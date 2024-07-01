@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2302140952" />
+	<mode Name="rgb_to_ycbcr">
+		<data_format range="full">
+			<config Name="bt_601">
+				<param Name="a11" DecValue="526" />
+				<param Name="a12" DecValue="1032" />
+				<param Name="a13" DecValue="201" />
+				<param Name="a21" DecValue="64" />
+				<param Name="a22" DecValue="-305" />
+				<param Name="a23" DecValue="-596" />
+				<param Name="a31" DecValue="899" />
+				<param Name="a32" DecValue="512" />
+				<param Name="a33" DecValue="899" />
+				<param Name="c1" DecValue="-754" />
+				<param Name="c2" DecValue="-145" />
+				<param Name="c3" DecValue="512" />
+			</config>
+			<config Name="bt_709">
+				<param Name="a11" DecValue="375" />
+				<param Name="a12" DecValue="1257" />
+				<param Name="a13" DecValue="127" />
+				<param Name="a21" DecValue="64" />
+				<param Name="a22" DecValue="-207" />
+				<param Name="a23" DecValue="-692" />
+				<param Name="a31" DecValue="899" />
+				<param Name="a32" DecValue="512" />
+				<param Name="a33" DecValue="899" />
+				<param Name="c1" DecValue="-817" />
+				<param Name="c2" DecValue="-82" />
+				<param Name="c3" DecValue="512" />
+			</config>
+		</data_format>
+		<data_format range="limit">
+			<config Name="bt_601">
+				<param Name="a11" DecValue="612" />
+				<param Name="a12" DecValue="1202" />
+				<param Name="a13" DecValue="233" />
+				<param Name="a21" DecValue="0" />
+				<param Name="a22" DecValue="-352" />
+				<param Name="a23" DecValue="-694" />
+				<param Name="a31" DecValue="1046" />
+				<param Name="a32" DecValue="512" />
+				<param Name="a33" DecValue="1046" />
+				<param Name="c1" DecValue="-876" />
+				<param Name="c2" DecValue="-170" />
+				<param Name="c3" DecValue="512" />
+			</config>
+			<config Name="bt_709">
+				<param Name="a11" DecValue="436" />
+				<param Name="a12" DecValue="1464" />
+				<param Name="a13" DecValue="147" />
+				<param Name="a21" DecValue="0" />
+				<param Name="a22" DecValue="-240" />
+				<param Name="a23" DecValue="-807" />
+				<param Name="a31" DecValue="1046" />
+				<param Name="a32" DecValue="512" />
+				<param Name="a33" DecValue="1046" />
+				<param Name="c1" DecValue="-950" />
+				<param Name="c2" DecValue="-96" />
+				<param Name="c3" DecValue="512" />
+			</config>
+		</data_format>
+	</mode>
+	<mode Name="ycbcr_to_rgb">
+		<data_format range="full">
+			<config Name="bt_601">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1634" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-401" />
+				<param Name="a23" DecValue="-832" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2065" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_709">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1835" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-218" />
+				<param Name="a23" DecValue="-545" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2163" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_fcc">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1672" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-395" />
+				<param Name="a23" DecValue="-847" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2165" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_624">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1672" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-409" />
+				<param Name="a23" DecValue="-852" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2114" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_240M">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1876" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-270" />
+				<param Name="a23" DecValue="-568" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2175" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+		</data_format>
+		<data_format range="limit">
+			<config Name="bt_601">
+				<param Name="a11" DecValue="1024" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1403" />
+				<param Name="a21" DecValue="1024" />
+				<param Name="a22" DecValue="-344" />
+				<param Name="a23" DecValue="-714" />
+				<param Name="a31" DecValue="1024" />
+				<param Name="a32" DecValue="1774" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_709">
+				<param Name="a11" DecValue="1024" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1576" />
+				<param Name="a21" DecValue="1024" />
+				<param Name="a22" DecValue="-187" />
+				<param Name="a23" DecValue="-468" />
+				<param Name="a31" DecValue="1024" />
+				<param Name="a32" DecValue="1857" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_fcc">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1672" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-395" />
+				<param Name="a23" DecValue="-847" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2165" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_624">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1672" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-409" />
+				<param Name="a23" DecValue="-852" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2114" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+			<config Name="bt_240M">
+				<param Name="a11" DecValue="1192" />
+				<param Name="a12" DecValue="0" />
+				<param Name="a13" DecValue="1876" />
+				<param Name="a21" DecValue="1192" />
+				<param Name="a22" DecValue="-270" />
+				<param Name="a23" DecValue="-568" />
+				<param Name="a31" DecValue="1192" />
+				<param Name="a32" DecValue="2175" />
+				<param Name="a33" DecValue="0" />
+				<param Name="c1" DecValue="0" />
+				<param Name="c2" DecValue="0" />
+				<param Name="c3" DecValue="0" />
+			</config>
+		</data_format>
+	</mode>
+</root>

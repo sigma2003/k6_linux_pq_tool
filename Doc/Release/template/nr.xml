@@ -1,0 +1,3340 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2302081030" />
+	<mode Name="input_mapping_table">
+		<source Name="DTV_SD">
+			<param Name="nr" DecValue="0" />
+			<param Name="tnr" DecValue="0" />
+			<param Name="tnr_snr" DecValue="0" />
+			<param Name="tnrc" DecValue="0" />
+			<param Name="tnrz" DecValue="0" />
+			<param Name="tnrzc" DecValue="0" />
+			<param Name="snr1" DecValue="0" />
+			<param Name="snr2" DecValue="0" />
+			<param Name="sigma_nr" DecValue="0" />
+		</source>
+		<source Name="DTV_HD">
+			<param Name="nr" DecValue="0" />
+			<param Name="tnr" DecValue="0" />
+			<param Name="tnr_snr" DecValue="0" />
+			<param Name="tnrc" DecValue="0" />
+			<param Name="tnrz" DecValue="0" />
+			<param Name="tnrzc" DecValue="0" />
+			<param Name="snr1" DecValue="0" />
+			<param Name="snr2" DecValue="0" />
+			<param Name="sigma_nr" DecValue="0" />
+		</source>
+		<source Name="DTV_UHD">
+			<param Name="nr" DecValue="0" />
+			<param Name="tnr" DecValue="0" />
+			<param Name="tnr_snr" DecValue="0" />
+			<param Name="tnrc" DecValue="0" />
+			<param Name="tnrz" DecValue="0" />
+			<param Name="tnrzc" DecValue="0" />
+			<param Name="snr1" DecValue="0" />
+			<param Name="snr2" DecValue="0" />
+			<param Name="sigma_nr" DecValue="0" />
+		</source>
+		<source Name="HDMI_SD">
+			<param Name="nr" DecValue="1" />
+			<param Name="tnr" DecValue="1" />
+			<param Name="tnr_snr" DecValue="1" />
+			<param Name="tnrc" DecValue="1" />
+			<param Name="tnrz" DecValue="1" />
+			<param Name="tnrzc" DecValue="1" />
+			<param Name="snr1" DecValue="1" />
+			<param Name="snr2" DecValue="1" />
+			<param Name="sigma_nr" DecValue="1" />
+		</source>
+		<source Name="HDMI_HD">
+			<param Name="nr" DecValue="1" />
+			<param Name="tnr" DecValue="1" />
+			<param Name="tnr_snr" DecValue="1" />
+			<param Name="tnrc" DecValue="1" />
+			<param Name="tnrz" DecValue="1" />
+			<param Name="tnrzc" DecValue="1" />
+			<param Name="snr1" DecValue="1" />
+			<param Name="snr2" DecValue="1" />
+			<param Name="sigma_nr" DecValue="1" />
+		</source>
+		<source Name="HDMI_UHD">
+			<param Name="nr" DecValue="2" />
+			<param Name="tnr" DecValue="2" />
+			<param Name="tnr_snr" DecValue="2" />
+			<param Name="tnrc" DecValue="2" />
+			<param Name="tnrz" DecValue="2" />
+			<param Name="tnrzc" DecValue="2" />
+			<param Name="snr1" DecValue="2" />
+			<param Name="snr2" DecValue="2" />
+			<param Name="sigma_nr" DecValue="2" />
+		</source>
+		<source Name="DVI">
+			<param Name="nr" DecValue="3" />
+			<param Name="tnr" DecValue="3" />
+			<param Name="tnr_snr" DecValue="3" />
+			<param Name="tnrc" DecValue="3" />
+			<param Name="tnrz" DecValue="3" />
+			<param Name="tnrzc" DecValue="3" />
+			<param Name="snr1" DecValue="3" />
+			<param Name="snr2" DecValue="3" />
+			<param Name="sigma_nr" DecValue="3" />
+		</source>
+		<source Name="JPEG">
+			<param Name="nr" DecValue="3" />
+			<param Name="tnr" DecValue="3" />
+			<param Name="tnr_snr" DecValue="3" />
+			<param Name="tnrc" DecValue="3" />
+			<param Name="tnrz" DecValue="3" />
+			<param Name="tnrzc" DecValue="3" />
+			<param Name="snr1" DecValue="3" />
+			<param Name="snr2" DecValue="3" />
+			<param Name="sigma_nr" DecValue="3" />
+		</source>
+		<source Name="NETWORK">
+			<param Name="nr" DecValue="4" />
+			<param Name="tnr" DecValue="4" />
+			<param Name="tnr_snr" DecValue="4" />
+			<param Name="tnrc" DecValue="4" />
+			<param Name="tnrz" DecValue="4" />
+			<param Name="tnrzc" DecValue="4" />
+			<param Name="snr1" DecValue="4" />
+			<param Name="snr2" DecValue="4" />
+			<param Name="sigma_nr" DecValue="4" />
+		</source>
+		<source Name="HDR">
+			<param Name="nr" DecValue="5" />
+			<param Name="tnr" DecValue="5" />
+			<param Name="tnr_snr" DecValue="5" />
+			<param Name="tnrc" DecValue="5" />
+			<param Name="tnrz" DecValue="5" />
+			<param Name="tnrzc" DecValue="5" />
+			<param Name="snr1" DecValue="5" />
+			<param Name="snr2" DecValue="5" />
+			<param Name="sigma_nr" DecValue="5" />
+		</source>
+	</mode>
+	<table Name="tab_idx_0">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+	<table Name="tab_idx_1">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+	<table Name="tab_idx_2">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+	<table Name="tab_idx_3">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+	<table Name="tab_idx_4">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+	<table Name="tab_idx_5">
+		<mode Name="nr">
+			<config mode="weak">
+				<param Name="luma_tnr_strength" DecValue="4" />
+				<param Name="chroma_tnr_strength" DecValue="4" />
+				<param Name="luma_snr_strength" DecValue="4" />
+				<param Name="chroma_snr_strength" DecValue="4" />
+				<param Name="block_nr_coring" DecValue="2" />
+				<param Name="block_nr_strength" DecValue="2" />
+				<param Name="mosquito_nr_coring" DecValue="2" />
+				<param Name="mosquito_nr_strength" DecValue="2" />
+			</config>
+			<config mode="medium">
+				<param Name="luma_tnr_strength" DecValue="8" />
+				<param Name="chroma_tnr_strength" DecValue="8" />
+				<param Name="luma_snr_strength" DecValue="8" />
+				<param Name="chroma_snr_strength" DecValue="8" />
+				<param Name="block_nr_coring" DecValue="5" />
+				<param Name="block_nr_strength" DecValue="5" />
+				<param Name="mosquito_nr_coring" DecValue="5" />
+				<param Name="mosquito_nr_strength" DecValue="5" />
+			</config>
+			<config mode="strong">
+				<param Name="luma_tnr_strength" DecValue="12" />
+				<param Name="chroma_tnr_strength" DecValue="12" />
+				<param Name="luma_snr_strength" DecValue="12" />
+				<param Name="chroma_snr_strength" DecValue="12" />
+				<param Name="block_nr_coring" DecValue="8" />
+				<param Name="block_nr_strength" DecValue="8" />
+				<param Name="mosquito_nr_coring" DecValue="8" />
+				<param Name="mosquito_nr_strength" DecValue="8" />
+			</config>
+		</mode>
+		<mode Name="tnr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnr_snr">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="16" />
+				<param Name="th_1" DecValue="32" />
+				<param Name="th_2" DecValue="48" />
+				<param Name="th_3" DecValue="64" />
+				<param Name="th_4" DecValue="80" />
+				<param Name="slp_0" DecValue="22" />
+				<param Name="slp_1" DecValue="30" />
+				<param Name="slp_2" DecValue="30" />
+				<param Name="slp_3" DecValue="22" />
+				<param Name="slp_4" DecValue="16" />
+				<param Name="slp_5" DecValue="24" />
+				<param Name="fac_0" DecValue="8" />
+				<param Name="fac_1" DecValue="19" />
+				<param Name="fac_2" DecValue="34" />
+				<param Name="fac_3" DecValue="49" />
+				<param Name="fac_4" DecValue="60" />
+				<param Name="fac_5" DecValue="68" />
+			</config>
+		</mode>
+		<mode Name="tnrz">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="72" />
+				<param Name="slp_1" DecValue="34" />
+				<param Name="slp_2" DecValue="60" />
+				<param Name="slp_3" DecValue="26" />
+				<param Name="slp_4" DecValue="18" />
+				<param Name="slp_5" DecValue="23" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="tnrzc">
+			<config mode="all">
+				<param Name="tnr_map_en" DecValue="1" />
+			</config>
+			<config mode="weak">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="medium">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+			<config mode="strong">
+				<param Name="th_0" DecValue="12" />
+				<param Name="th_1" DecValue="24" />
+				<param Name="th_2" DecValue="32" />
+				<param Name="th_3" DecValue="48" />
+				<param Name="th_4" DecValue="64" />
+				<param Name="slp_0" DecValue="144" />
+				<param Name="slp_1" DecValue="69" />
+				<param Name="slp_2" DecValue="120" />
+				<param Name="slp_3" DecValue="52" />
+				<param Name="slp_4" DecValue="36" />
+				<param Name="slp_5" DecValue="46" />
+				<param Name="fac_0" DecValue="0" />
+				<param Name="fac_1" DecValue="27" />
+				<param Name="fac_2" DecValue="40" />
+				<param Name="fac_3" DecValue="55" />
+				<param Name="fac_4" DecValue="68" />
+				<param Name="fac_5" DecValue="77" />
+			</config>
+		</mode>
+		<mode Name="snr1">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="snr2">
+			<config mode="all">
+				<param Name="snr_bypass" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="medium">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+			<config mode="strong">
+				<channel type="luma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+				<channel type="chroma">
+					<param Name="snr_sel" DecValue="0" />
+					<param Name="chk_middle_pxl" DecValue="0" />
+					<param Name="th_1" DecValue="20" />
+					<param Name="gain_1" DecValue="150" />
+					<param Name="gain_2" DecValue="50" />
+					<param Name="slope" DecValue="80" />
+				</channel>
+			</config>
+		</mode>
+		<mode Name="sigma_nr">
+			<config mode="all">
+				<param Name="operate" DecValue="0" />
+				<param Name="mode" DecValue="0" />
+				<param Name="misc_ctrl" DecValue="0" />
+			</config>
+			<config mode="weak">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="2" />
+				<param Name="fil_gain" DecValue="4" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="medium">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="fil_gain" DecValue="5" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="4" />
+				<param Name="post_gain" DecValue="4" />
+			</config>
+			<config mode="strong">
+				<param Name="temporal" DecValue="1" />
+				<param Name="var_scale" DecValue="10" />
+				<param Name="fil_gain" DecValue="6" />
+				<param Name="v_mot_scale" DecValue="2" />
+				<param Name="v_ref_scale" DecValue="2" />
+				<param Name="post_gain" DecValue="2" />
+			</config>
+			<config mode="complexity_level">
+				<param Name="low_th" DecValue="10" />
+				<param Name="middle_th" DecValue="60" />
+				<param Name="high_th" DecValue="255" />
+				<param Name="complex_scale" DecValue="7" />
+			</config>
+			<config mode="adaptive_static_th">
+				<param Name="adaptive_static_th_weak" DecValue="255" />
+				<param Name="adaptive_static_th_normal" DecValue="255" />
+				<param Name="adaptive_static_th_strong" DecValue="255" />
+				<param Name="low_noise_th" DecValue="10" />
+				<param Name="adaptive_static_th" DecValue="5" />
+				<param Name="detail_th" DecValue="100" />
+				<param Name="var_scale" DecValue="8" />
+				<param Name="detail_scale" DecValue="10" />
+			</config>
+			<config mode="variance_upper_bound">
+				<param Name="weak_1" DecValue="65535" />
+				<param Name="weak_2" DecValue="65535" />
+				<param Name="normal_1" DecValue="65535" />
+				<param Name="normal_2" DecValue="65535" />
+				<param Name="strong_1" DecValue="65535" />
+				<param Name="strong_2" DecValue="65535" />
+			</config>
+			<config mode="variance_th">
+				<param Name="base" DecValue="25" />
+				<param Name="bound" DecValue="110" />
+				<param Name="variance_th_0" DecValue="2" />
+				<param Name="variance_th_1" DecValue="5" />
+				<param Name="variance_th_2" DecValue="8" />
+				<param Name="variance_th_3" DecValue="11" />
+				<param Name="variance_th_4" DecValue="14" />
+				<param Name="variance_th_5" DecValue="17" />
+				<param Name="variance_th_6" DecValue="20" />
+				<param Name="motion_th_0" DecValue="5" />
+				<param Name="motion_th_1" DecValue="25" />
+				<param Name="motion_th_2" DecValue="50" />
+				<param Name="motion_th_3" DecValue="100" />
+				<param Name="motion_th_4" DecValue="150" />
+				<param Name="motion_th_5" DecValue="200" />
+				<param Name="motion_th_6" DecValue="250" />
+			</config>
+		</mode>
+	</table>
+</root>

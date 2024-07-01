@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2302140955" />
+	<mode Name="input_mapping_table">
+		<param Name="DTV_SD" DecValue="0" />
+		<param Name="DTV_HD" DecValue="1" />
+		<param Name="DTV_UHD" DecValue="2" />
+		<param Name="HDMI_SD" DecValue="0" />
+		<param Name="HDMI_HD" DecValue="1" />
+		<param Name="HDMI_UHD" DecValue="2" />
+		<param Name="DVI" DecValue="3" />
+		<param Name="JPEG" DecValue="3" />
+		<param Name="NETWORK" DecValue="4" />
+		<param Name="HDR" DecValue="5" />
+	</mode>
+	<table Name="tab_idx_0">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+	<table Name="tab_idx_1">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+	<table Name="tab_idx_2">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+	<table Name="tab_idx_3">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+	<table Name="tab_idx_4">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+	<table Name="tab_idx_5">
+		<mode Name="uv_coring">
+			<param Name="uv_coring_en" DecValue="0" />
+			<param Name="uv_coring_opt" DecValue="0" />
+			<param Name="luma_th_lo_0" DecValue="32" />
+			<param Name="luma_th_lo_1" DecValue="32" />
+			<param Name="luma_th_hi_0" DecValue="64" />
+			<param Name="luma_th_hi_1" DecValue="64" />
+			<param Name="luma_blend_slope_0" DecValue="32768" />
+			<param Name="luma_blend_slope_1" DecValue="32768" />
+			<config mode="sat1">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat2">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+			<config mode="sat3">
+				<param Name="interval_a" DecValue="4" />
+				<param Name="interval_b" DecValue="8" />
+				<param Name="interval_c" DecValue="12" />
+				<param Name="interval_d" DecValue="16" />
+				<param Name="interval_e" DecValue="20" />
+				<param Name="interval_f" DecValue="24" />
+				<param Name="interval_g" DecValue="28" />
+			</config>
+		</mode>
+		<mode Name="uv_offset">
+			<param Name="uv_offset_en" DecValue="0" />
+			<param Name="uv_offset_method_sel" DecValue="0" />
+			<param Name="lumi_low" DecValue="300" />
+			<param Name="lumi_high" DecValue="600" />
+			<param Name="cb_method_1" DecValue="500" />
+			<param Name="cb_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cb" DecValue="-842150451" />
+			<param Name="cr_method_1" DecValue="500" />
+			<param Name="cr_method_2" DecValue="450" />
+			<param Name="slope_maxrgb_cr" DecValue="-842150451" />
+			<param Name="sat_low_low2" DecValue="100" />
+			<param Name="sat_low_low" DecValue="300" />
+			<param Name="sat_low" DecValue="500" />
+			<param Name="sat_high" DecValue="700" />
+			<param Name="sat_offset_cb" DecValue="0" />
+			<param Name="offset_cb" DecValue="450" />
+			<param Name="slope_sat_cb2" DecValue="-842150451" />
+			<param Name="slope_sat_cb" DecValue="-842150451" />
+			<param Name="sat_offset_cr" DecValue="0" />
+			<param Name="offset_cr" DecValue="450" />
+			<param Name="slope_sat_cr2" DecValue="-842150451" />
+			<param Name="slope_sat_cr" DecValue="-842150451" />
+		</mode>
+	</table>
+</root>

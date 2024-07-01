@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="源文件">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="头文件">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hpp;hxx;hm;inl;inc;xsd</Extensions>
+    </Filter>
+    <Filter Include="资源文件">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
+    </Filter>
+    <Filter Include="MemMgr">
+      <UniqueIdentifier>{d8240251-7e40-42ce-b7e7-795789123ab4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Utils">
+      <UniqueIdentifier>{4e5637d1-5af7-4e6b-95b7-dcbd7756e1b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="ErrorToString">
+      <UniqueIdentifier>{c5acdfd2-6e82-4227-b309-710f816b3641}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Calibration">
+      <UniqueIdentifier>{e824a10d-db8e-4cbd-a32e-29417cbd7261}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Calibration\Base">
+      <UniqueIdentifier>{5c4452a9-3169-4dbb-88a9-09eca09a7c2f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Calibration\External">
+      <UniqueIdentifier>{97ad21d1-9369-4801-a62f-f8d0b2784f8e}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="PQKernel.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="PQKernelImp.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="PQOprObserver.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="PyPqKernel.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="stdafx.cpp">
+      <Filter>源文件</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\MemMgr\dlmalloc.c">
+      <Filter>MemMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\MemMgr\MemoryMgr.cpp">
+      <Filter>MemMgr</Filter>
+    </ClCompile>
+    <ClCompile Include="DutOpr.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="OptionHelpper.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\Utils\Utils.cpp">
+      <Filter>Utils</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\ErrorToString\ErrorToString.cpp">
+      <Filter>ErrorToString</Filter>
+    </ClCompile>
+    <ClCompile Include="ColorCaliAutoTest.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="GammaCalibration.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="GammaFitting.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="HsvRgbLutConvert.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="LutCali.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="MeasureProc.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="WhitePointCali.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="BaseOpr.cpp">
+      <Filter>Calibration\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="LogImp.cpp">
+      <Filter>Calibration\Base</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\Thread\Thread.cpp">
+      <Filter>Calibration\Base</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="PQKernel.def">
+      <Filter>源文件</Filter>
+    </None>
+    <None Include="PQKernelD.def">
+      <Filter>源文件</Filter>
+    </None>
+    <None Include="res\PQKernel.rc2">
+      <Filter>资源文件</Filter>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="PQKernel.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PQKernelImp.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PQOprObserver.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="PyPqKernel.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="Resource.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="stdafx.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="targetver.h">
+      <Filter>头文件</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\MemMgr\dlmalloc.h">
+      <Filter>MemMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\MemMgr\MemoryMgr.h">
+      <Filter>MemMgr</Filter>
+    </ClInclude>
+    <ClInclude Include="DutOpr.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="OptionHelpper.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\PhaseCheckExport.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Utils\Utils.h">
+      <Filter>Utils</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\ErrorToString\ErrorToString.h">
+      <Filter>ErrorToString</Filter>
+    </ClInclude>
+    <ClInclude Include="ColorCaliAutoTest.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="GammaCalibration.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="GammaFitting.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="HsvRgbLutConvert.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="LutCali.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="MeasureProc.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="WhitePointCali.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="BaseOpr.h">
+      <Filter>Calibration\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="LogImp.h">
+      <Filter>Calibration\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Thread\Thread.h">
+      <Filter>Calibration\Base</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll_data.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll_data.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll_data.h">
+      <Filter>Calibration\External</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="PQKernel.rc">
+      <Filter>资源文件</Filter>
+    </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
+  </ItemGroup>
+</Project>

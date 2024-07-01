@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2302140955" />
+	<mode Name="input_mapping_table">
+		<param Name="DTV_SD" DecValue="0" />
+		<param Name="DTV_HD" DecValue="1" />
+		<param Name="DTV_UHD" DecValue="2" />
+		<param Name="HDMI_SD" DecValue="0" />
+		<param Name="HDMI_HD" DecValue="1" />
+		<param Name="HDMI_UHD" DecValue="2" />
+		<param Name="DVI" DecValue="3" />
+		<param Name="JPEG" DecValue="3" />
+		<param Name="NETWORK" DecValue="4" />
+		<param Name="HDR" DecValue="5" />
+	</mode>
+	<table Name="tab_idx_0">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+	<table Name="tab_idx_1">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+	<table Name="tab_idx_2">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+	<table Name="tab_idx_3">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+	<table Name="tab_idx_4">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+	<table Name="tab_idx_5">
+		<param Name="sat_en" DecValue="0" />
+		<param Name="sat_opt" DecValue="0" />
+		<param Name="sat_all" DecValue="64" />
+		<param Name="dpy_hue" DecValue="0" />
+		<param Name="sat_gain_0" DecValue="64" />
+		<param Name="sat_gain_1" DecValue="64" />
+		<param Name="sat_gain_2" DecValue="64" />
+		<param Name="sat_gain_3" DecValue="64" />
+		<param Name="sat_gain_4" DecValue="64" />
+		<param Name="sat_gain_5" DecValue="64" />
+		<param Name="sat_gain_6" DecValue="64" />
+		<param Name="sat_gain_7" DecValue="64" />
+		<param Name="sat_gain_8" DecValue="64" />
+		<param Name="sat_gain_9" DecValue="64" />
+		<param Name="sat_gain_10" DecValue="64" />
+		<param Name="sat_gain_11" DecValue="64" />
+		<param Name="sat_gain_12" DecValue="64" />
+		<param Name="sat_gain_13" DecValue="64" />
+		<param Name="sat_gain_14" DecValue="64" />
+		<param Name="sat_gain_15" DecValue="64" />
+		<param Name="sat_gain_16" DecValue="64" />
+	</table>
+</root>

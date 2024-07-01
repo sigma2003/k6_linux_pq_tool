@@ -1,0 +1,589 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <ProjectGuid>{B36430E3-A292-434F-8F5F-172F24E71919}</ProjectGuid>
+    <RootNamespace>ColorAdjustTool</RootNamespace>
+    <Keyword>MFCProj</Keyword>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v100</PlatformToolset>
+    <UseOfMfc>Static</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <PlatformToolset>v143</PlatformToolset>
+    <UseOfMfc>Dynamic</UseOfMfc>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+    <Import Project="$(VCTargetsPath)Microsoft.CPP.UpgradeFromVC60.props" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>17.0.34031.279</_ProjectFileVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>.\Release\</OutDir>
+    <IntDir>.\Release\</IntDir>
+    <LinkIncremental>false</LinkIncremental>
+    <PostBuildEventUseInBuild>false</PostBuildEventUseInBuild>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules />
+    <CodeAnalysisRuleAssemblies />
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>.\Doc\Debug</OutDir>
+    <IntDir>.\Doc\Debug</IntDir>
+    <LinkIncremental>true</LinkIncremental>
+    <ExecutablePath>$(ExecutablePath)</ExecutablePath>
+    <IncludePath>E:\GIT\PQ\TV_1016\new\PQTool_TV\;$(IncludePath)</IncludePath>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+    <CodeAnalysisRules />
+    <CodeAnalysisRuleAssemblies />
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <CustomBuildStep>
+      <Command />
+      <Outputs>$(TargetName);%(Outputs)</Outputs>
+    </CustomBuildStep>
+    <Midl>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetEnvironment>Win32</TargetEnvironment>
+      <TypeLibraryName>.\Release/ColorAdjustTool.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ClCompile>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_CRT_NONSTDC_NO_DEPRECATE;_CRT_SECURE_NO_DEPRECATE;_SCL_SECURE_NO_DEPRECATE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>.\Release/ColorAdjustTool.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Release/</AssemblerListingLocation>
+      <ObjectFileName>.\Release/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Release/</ProgramDataBaseFileName>
+      <BrowseInformation />
+      <BrowseInformationFile />
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <CallingConvention>Cdecl</CallingConvention>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0404</Culture>
+    </ResourceCompile>
+    <Link>
+      <OutputFile>Doc/Release/ColorAdjustTool.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <ProgramDatabaseFile>.\Release/ColorAdjustTool.pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention />
+      <TargetMachine>MachineX86</TargetMachine>
+    </Link>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>.\Release/ColorAdjustTool.bsc</OutputFile>
+    </Bscmake>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Midl>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MkTypLibCompatible>true</MkTypLibCompatible>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <TargetEnvironment>Win32</TargetEnvironment>
+      <TypeLibraryName>.\Debug/ColorAdjustTool.tlb</TypeLibraryName>
+      <HeaderFileName />
+    </Midl>
+    <ClCompile>
+      <AdditionalOptions>/wd4430 %(AdditionalOptions)</AdditionalOptions>
+      <Optimization>Disabled</Optimization>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_CRT_SECURE_NO_DEPRECAT;_SCL_SECURE_NO_DEPRECATE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <MinimalRebuild>true</MinimalRebuild>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>stdafx.h</PrecompiledHeaderFile>
+      <PrecompiledHeaderOutputFile>.\Debug/ColorAdjustTool.pch</PrecompiledHeaderOutputFile>
+      <AssemblerListingLocation>.\Debug/</AssemblerListingLocation>
+      <ObjectFileName>.\Debug/</ObjectFileName>
+      <ProgramDataBaseFileName>.\Debug/</ProgramDataBaseFileName>
+      <BrowseInformation>true</BrowseInformation>
+      <WarningLevel>Level3</WarningLevel>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <CallingConvention>Cdecl</CallingConvention>
+      <AdditionalIncludeDirectories>.\Doc\Debug;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <Culture>0x0404</Culture>
+    </ResourceCompile>
+    <Link>
+      <OutputFile>Doc/Debug/ColorAdjustTool.exe</OutputFile>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ProgramDatabaseFile>.\Debug/ColorAdjustTool.pdb</ProgramDatabaseFile>
+      <SubSystem>Windows</SubSystem>
+      <RandomizedBaseAddress>false</RandomizedBaseAddress>
+      <DataExecutionPrevention />
+      <TargetMachine>MachineX86</TargetMachine>
+      <AdditionalLibraryDirectories>.\Doc\Debug\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>gamut_mapping_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Bscmake>
+      <SuppressStartupBanner>true</SuppressStartupBanner>
+      <OutputFile>.\Debug/ColorAdjustTool.bsc</OutputFile>
+    </Bscmake>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AdiAnalyzeDlg.cpp" />
+    <ClCompile Include="AIPQDlg.cpp" />
+    <ClCompile Include="AisrDlg.cpp" />
+    <ClCompile Include="AutoComplete\AutoCompl.cpp" />
+    <ClCompile Include="AutoComplete\Subclass.cpp" />
+    <ClCompile Include="CCmDlg.cpp" />
+    <ClCompile Include="CColorlutDlg.cpp" />
+    <ClCompile Include="CCprDecDlg.cpp" />
+    <ClCompile Include="CCprDlg.cpp" />
+    <ClCompile Include="CCprEncDlg.cpp" />
+    <ClCompile Include="CDebugInfoDlg.cpp" />
+    <ClCompile Include="CHDRCurveLine.cpp" />
+    <ClCompile Include="CHDRDeCurveDlg.cpp" />
+    <ClCompile Include="CHDRGamutMappingDlg.cpp" />
+    <ClCompile Include="CHdrSubConfig.cpp" />
+    <ClCompile Include="CHdrSubDegamma.cpp" />
+    <ClCompile Include="CHdrSubRegamma.cpp" />
+    <ClCompile Include="CHdrSubToneMapping.cpp" />
+    <ClCompile Include="ChildView.cpp" />
+    <ClCompile Include="CKeysStoneDlg.cpp" />
+    <ClCompile Include="CMe10SubAcdcBldDlg.cpp" />
+    <ClCompile Include="CMe10SubGmvAdptPntCntDlg.cpp" />
+    <ClCompile Include="CMe10SubGmvAdptPntUnconfDlg.cpp" />
+    <ClCompile Include="CMe10SubGmvdCntGainDlg.cpp" />
+    <ClCompile Include="CMe10SubGmvdUnconfGainDlg.cpp" />
+    <ClCompile Include="CMe10SubGmvPsadPntDlg.cpp" />
+    <ClCompile Include="CMe10SubMultiMinIPMapDlg.cpp" />
+    <ClCompile Include="CMe10SubMultiMinPIMapDlg.cpp" />
+    <ClCompile Include="CMe10SubMvdBldDlg.cpp" />
+    <ClCompile Include="CMe10SubMvdDlg.cpp" />
+    <ClCompile Include="CMe10SubMvdDtlGainDlg.cpp" />
+    <ClCompile Include="CMe10SubMvdPsadGainDlg.cpp" />
+    <ClCompile Include="CMe10SubPsadNormDlg.cpp" />
+    <ClCompile Include="CMe10SubUpdataAdptPntDtlDlg.cpp" />
+    <ClCompile Include="CMe10SubZmvPsadPntDlg.cpp" />
+    <ClCompile Include="CMe11SubGmvUnconfDlg.cpp" />
+    <ClCompile Include="CMe11SubRmvUnconfDlg.cpp" />
+    <ClCompile Include="CMe2SubGmvdCntDlg.cpp" />
+    <ClCompile Include="CMe2SubGmvdUcfDlg.cpp" />
+    <ClCompile Include="CMe2SubMvdBldDlg.cpp" />
+    <ClCompile Include="CME2SubMvdDlg.cpp" />
+    <ClCompile Include="CMe2SubMvdDtlGainDlg.cpp" />
+    <ClCompile Include="CMe2SubMvdSadGainDlg.cpp" />
+    <ClCompile Include="CMe2SubPfvDiffDlg.cpp" />
+    <ClCompile Include="CMemcDlg.cpp" />
+    <ClCompile Include="CMemcMainDlg.cpp" />
+    <ClCompile Include="CMemcSubCprDlg.cpp" />
+    <ClCompile Include="CMemcSubMcDlg.cpp" />
+    <ClCompile Include="CMemcSubMe10Dlg.cpp" />
+    <ClCompile Include="CMemcSubMe11Dlg.cpp" />
+    <ClCompile Include="CMemcSubMe1CddSelDlg.cpp" />
+    <ClCompile Include="CMemcSubMe2CddSelDlg.cpp" />
+    <ClCompile Include="CMemcSubMe2Dlg.cpp" />
+    <ClCompile Include="CMemcSubPhaseTableDlg.cpp" />
+    <ClCompile Include="CMemcSubRegisterValueDlg.cpp" />
+    <ClCompile Include="ColorAdjustTool.cpp" />
+    <ClCompile Include="ColorLUTLib.cpp" />
+    <ClCompile Include="ColorLUTSimple.cpp" />
+    <ClCompile Include="ComboBoxH.cpp" />
+    <ClCompile Include="Connect.cpp" />
+    <ClCompile Include="CRangeCtrl.cpp" />
+    <ClCompile Include="DCSceneDetSub1Dlg.cpp" />
+    <ClCompile Include="DCSceneDetSub2Dlg.cpp" />
+    <ClCompile Include="DebugDlg.cpp" />
+    <ClCompile Include="DebugDlgPage1.cpp" />
+    <ClCompile Include="DebugDlgPage2.cpp" />
+    <ClCompile Include="DebugLogDlg.cpp" />
+    <ClCompile Include="DebugMiscDlg.cpp" />
+    <ClCompile Include="DeinterlaceDlg.cpp" />
+    <ClCompile Include="DpyAnalyzeDlg.cpp" />
+    <ClCompile Include="DPYTopSharpnessDlg.cpp" />
+    <ClCompile Include="DSDirectDlg.cpp" />
+    <ClCompile Include="DSSharpnessDarkItemDlg.cpp" />
+    <ClCompile Include="DSSharpnessDlg.cpp" />
+    <ClCompile Include="DSSharpnessItemDlg.cpp" />
+    <ClCompile Include="DynamicContrastSceneDetectDlg.cpp" />
+    <ClCompile Include="EditH.cpp" />
+    <ClCompile Include="EncodeDecode.cpp" />
+    <ClCompile Include="excel.cpp" />
+    <ClCompile Include="FineTuneDlg.cpp" />
+    <ClCompile Include="GammaDlg.cpp" />
+    <ClCompile Include="GammaManualDlg.cpp" />
+    <ClCompile Include="GammaMerge.cpp" />
+    <ClCompile Include="GammaSelDlg.cpp" />
+    <ClCompile Include="GammaSetupDlg.cpp" />
+    <ClCompile Include="GammaSmooth.cpp" />
+    <ClCompile Include="GammaVirtualPanel.cpp" />
+    <ClCompile Include="Global.cpp" />
+    <ClCompile Include="GridCtrl_src\GridCell.cpp" />
+    <ClCompile Include="GridCtrl_src\GridCellBase.cpp" />
+    <ClCompile Include="GridCtrl_src\GridCtrl.cpp" />
+    <ClCompile Include="GridCtrl_src\GridDropTarget.cpp" />
+    <ClCompile Include="GridCtrl_src\InPlaceEdit.cpp" />
+    <ClCompile Include="GridCtrl_src\TitleTip.cpp" />
+    <ClCompile Include="Hdr.cpp" />
+    <ClCompile Include="HSharpnessDarkItemDlg.cpp" />
+    <ClCompile Include="HSharpnessDlg.cpp" />
+    <ClCompile Include="HSharpnessItemDlg.cpp" />
+    <ClCompile Include="ListCtrlEx.cpp" />
+    <ClCompile Include="ListItemEdit.cpp" />
+    <ClCompile Include="LocalDimmingDlg.cpp" />
+    <ClCompile Include="LUTHUE.cpp" />
+    <ClCompile Include="LUTLUMA.cpp" />
+    <ClCompile Include="LUTLUMA_HUE.cpp" />
+    <ClCompile Include="LUTLUMA_LUMA.cpp" />
+    <ClCompile Include="LUTLUMA_SAT.cpp" />
+    <ClCompile Include="LUTSAT.cpp" />
+    <ClCompile Include="LUTSAT_HUE.cpp" />
+    <ClCompile Include="LUTSAT_LUMA.cpp" />
+    <ClCompile Include="LUTSAT_SAT.cpp" />
+    <ClCompile Include="MainFrm.cpp" />
+    <ClCompile Include="MenuSetDlg.cpp" />
+    <ClCompile Include="NewCellTypes\GridCellCheck.cpp" />
+    <ClCompile Include="NewCellTypes\GridCellCombo.cpp" />
+    <ClCompile Include="NewCellTypes\GridCellDateTime.cpp" />
+    <ClCompile Include="NewCellTypes\GridCellNumeric.cpp" />
+    <ClCompile Include="NewCellTypes\GridURLCell.cpp" />
+    <ClCompile Include="NoiseReductionDlg.cpp" />
+    <ClCompile Include="NoiseReductionNewSub1Dlg.cpp" />
+    <ClCompile Include="NoiseReductionNewSub2Dlg.cpp" />
+    <ClCompile Include="NoiseReductionNewSub3Dlg.cpp" />
+    <ClCompile Include="NRHistogramCtrl.cpp" />
+    <ClCompile Include="NRItemDlg.cpp" />
+    <ClCompile Include="NRItemMpegDlg.cpp" />
+    <ClCompile Include="NRItemSNRDlg.cpp" />
+    <ClCompile Include="NRItemTNRDlg.cpp" />
+    <ClCompile Include="PanelSetAllPLLDlg.cpp" />
+    <ClCompile Include="PanelSetDlg.cpp" />
+    <ClCompile Include="PanelSetFineTuneDlg.cpp" />
+    <ClCompile Include="PanelSetLogoDlg.cpp" />
+    <ClCompile Include="PanelSetLVDSDlg.cpp" />
+    <ClCompile Include="PanelSetPanelDlg.cpp" />
+    <ClCompile Include="PeakingDlg.cpp" />
+    <ClCompile Include="PEAK_LTI.cpp" />
+    <ClCompile Include="PEAK_LTI_CB.cpp" />
+    <ClCompile Include="PEAK_LTI_CR.cpp" />
+    <ClCompile Include="Post2DSharpness.cpp" />
+    <ClCompile Include="PostDCTI.cpp" />
+    <ClCompile Include="PostDLTI.cpp" />
+    <ClCompile Include="PreDCTI.cpp" />
+    <ClCompile Include="PreDLTI.cpp" />
+    <ClCompile Include="ProgressDlg.cpp" />
+    <ClCompile Include="pugixml.cpp" />
+    <ClCompile Include="RangeDlg.cpp" />
+    <ClCompile Include="RegisterCompareDlg.cpp" />
+    <ClCompile Include="RegisterDlg.cpp" />
+    <ClCompile Include="RegList.cpp" />
+    <ClCompile Include="ResultDlg.cpp" />
+    <ClCompile Include="RichButton.cpp" />
+    <ClCompile Include="RichStatusBar.cpp" />
+    <ClCompile Include="SaturationGain.cpp" />
+    <ClCompile Include="SCurveDlg.cpp" />
+    <ClCompile Include="SetupDlg.cpp" />
+    <ClCompile Include="SharpnessDlg.cpp" />
+    <ClCompile Include="SharpnessItemDlg.cpp" />
+    <ClCompile Include="SharpnessLib.cpp" />
+    <ClCompile Include="SigamaNR.cpp" />
+    <ClCompile Include="SlrCoeffDlg.cpp" />
+    <ClCompile Include="SLRSharpnessDlg.cpp" />
+    <ClCompile Include="SpinButtonCtrlEx.cpp" />
+    <ClCompile Include="StdAfx.cpp">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="TargetDlg.cpp" />
+    <ClCompile Include="TitleTree.cpp" />
+    <ClCompile Include="ToolBarCtrlEx.cpp" />
+    <ClCompile Include="ToolFun.cpp" />
+    <ClCompile Include="UserCurveDlg.cpp" />
+    <ClCompile Include="UV_CORING.cpp" />
+    <ClCompile Include="UV_Function.cpp" />
+    <ClCompile Include="UV_Offset.cpp" />
+    <ClCompile Include="VirtualPanelDlg.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="ColorAdjustTool.rc" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="..\..\..\Program Files\Microsoft Visual Studio\VC98\MFC\Include\AFXDLGS.H" />
+    <ClInclude Include="AdiAnalyzeDlg.h" />
+    <ClInclude Include="AIPQDlg.h" />
+    <ClInclude Include="AisrDlg.h" />
+    <ClInclude Include="AutoComplete\AutoCompl.h" />
+    <ClInclude Include="AutoComplete\Subclass.h" />
+    <ClInclude Include="CCmDlg.h" />
+    <ClInclude Include="CColorlutDlg.h" />
+    <ClInclude Include="CCprDecDlg.h" />
+    <ClInclude Include="CCprDlg.h" />
+    <ClInclude Include="CCprEncDlg.h" />
+    <ClInclude Include="CDebugInfoDlg.h" />
+    <ClInclude Include="CHDRCurveLine.h" />
+    <ClInclude Include="CHDRDeCurveDlg.h" />
+    <ClInclude Include="CHDRGamutMappingDlg.h" />
+    <ClInclude Include="CHdrSubConfig.h" />
+    <ClInclude Include="CHdrSubDegamma.h" />
+    <ClInclude Include="CHdrSubRegamma.h" />
+    <ClInclude Include="CHdrSubToneMapping.h" />
+    <ClInclude Include="ChildView.h" />
+    <ClInclude Include="CKeyStoneDlg.h" />
+    <ClInclude Include="CMe10SubAcdcBldDlg.h" />
+    <ClInclude Include="CMe10SubGmvAdptPntCntDlg.h" />
+    <ClInclude Include="CMe10SubGmvAdptPntUnconfDlg.h" />
+    <ClInclude Include="CMe10SubGmvdCntGainDlg.h" />
+    <ClInclude Include="CMe10SubGmvdUnconfGainDlg.h" />
+    <ClInclude Include="CMe10SubGmvPsadPntDlg.h" />
+    <ClInclude Include="CMe10SubMultiMinIPMapDlg.h" />
+    <ClInclude Include="CMe10SubMultiMinPIMapDlg.h" />
+    <ClInclude Include="CMe10SubMvdBldDlg.h" />
+    <ClInclude Include="CMe10SubMvdDlg.h" />
+    <ClInclude Include="CMe10SubMvdDtlGainDlg.h" />
+    <ClInclude Include="CMe10SubMvdPsadGainDlg.h" />
+    <ClInclude Include="CMe10SubPsadNormDlg.h" />
+    <ClInclude Include="CMe10SubUpdataAdptPntDtlDlg.h" />
+    <ClInclude Include="CMe10SubZmvPsadPntDlg.h" />
+    <ClInclude Include="CMe11SubGmvUnconfDlg.h" />
+    <ClInclude Include="CMe11SubRmvUnconfDlg.h" />
+    <ClInclude Include="CMe2SubGmvdCntDlg.h" />
+    <ClInclude Include="CMe2SubGmvdUcfDlg.h" />
+    <ClInclude Include="CMe2SubMvdBldDlg.h" />
+    <ClInclude Include="CME2SubMvdDlg.h" />
+    <ClInclude Include="CMe2SubMvdDtlGainDlg.h" />
+    <ClInclude Include="CMe2SubMvdSadGainDlg.h" />
+    <ClInclude Include="CMe2SubPfvDiffDlg.h" />
+    <ClInclude Include="CMemcDlg.h" />
+    <ClInclude Include="CMemcMainDlg.h" />
+    <ClInclude Include="CMemcSubCprDlg.h" />
+    <ClInclude Include="CMemcSubMcDlg.h" />
+    <ClInclude Include="CMemcSubMe10Dlg.h" />
+    <ClInclude Include="CMemcSubMe11Dlg.h" />
+    <ClInclude Include="CMemcSubMe1CddSelDlg.h" />
+    <ClInclude Include="CMemcSubMe2CddSelDlg.h" />
+    <ClInclude Include="CMemcSubMe2Dlg.h" />
+    <ClInclude Include="CMemcSubPhaseTableDlg.h" />
+    <ClInclude Include="CMemcSubRegisterValueDlg.h" />
+    <ClInclude Include="ColorAdjustTool.h" />
+    <ClInclude Include="ColorLUTLib.h" />
+    <ClInclude Include="ColorLUTSimple.h" />
+    <ClInclude Include="color_gamut_conv_dll.h" />
+    <ClInclude Include="color_gamut_conv_dll_data.h" />
+    <ClInclude Include="ComboBoxH.h" />
+    <ClInclude Include="Connect.h" />
+    <ClInclude Include="CRangeCtrl.h" />
+    <ClInclude Include="DCSceneDetSub1Dlg.h" />
+    <ClInclude Include="DCSceneDetSub2Dlg.h" />
+    <ClInclude Include="DebugLogDlg.h" />
+    <ClInclude Include="DeinterlaceDlg.h" />
+    <ClInclude Include="DpyAnalyzeDlg.h" />
+    <ClInclude Include="DPYTopSharpnessDlg.h" />
+    <ClInclude Include="DSDirectDlg.h" />
+    <ClInclude Include="DSSharpnessDarkItemDlg.h" />
+    <ClInclude Include="DSSharpnessDlg.h" />
+    <ClInclude Include="DSSharpnessItemDlg.h" />
+    <ClInclude Include="DynamicContrastSceneDetectDlg.h" />
+    <ClInclude Include="EditH.h" />
+    <ClInclude Include="EncodeDecode.h" />
+    <ClInclude Include="excel.h" />
+    <ClInclude Include="FineTuneDlg.h" />
+    <ClInclude Include="GammaDlg.h" />
+    <ClInclude Include="GammaManualDlg.h" />
+    <ClInclude Include="GammaMerge.h" />
+    <ClInclude Include="GammaSelDlg.h" />
+    <ClInclude Include="GammaSetupDlg.h" />
+    <ClInclude Include="GammaSmooth.h" />
+    <ClInclude Include="GammaVirtualPanel.h" />
+    <ClInclude Include="Global.h" />
+    <ClInclude Include="GridCtrl_src\CellRange.h" />
+    <ClInclude Include="GridCtrl_src\GridCell.h" />
+    <ClInclude Include="GridCtrl_src\GridCellBase.h" />
+    <ClInclude Include="GridCtrl_src\GridCtrl.h" />
+    <ClInclude Include="GridCtrl_src\GridDropTarget.h" />
+    <ClInclude Include="GridCtrl_src\InPlaceEdit.h" />
+    <ClInclude Include="GridCtrl_src\MemDC.h" />
+    <ClInclude Include="GridCtrl_src\TitleTip.h" />
+    <ClInclude Include="Hdr.h" />
+    <ClInclude Include="HSharpnessDarkItemDlg.h" />
+    <ClInclude Include="HSharpnessDlg.h" />
+    <ClInclude Include="HSharpnessItemDlg.h" />
+    <ClInclude Include="ListCtrlEx.h" />
+    <ClInclude Include="ListItemEdit.h" />
+    <ClInclude Include="LocalDimmingDlg.h" />
+    <ClInclude Include="LUTHUE.h" />
+    <ClInclude Include="LUTLUMA.h" />
+    <ClInclude Include="LUTLUMA_HUE.h" />
+    <ClInclude Include="LUTLUMA_LUMA.h" />
+    <ClInclude Include="LUTLUMA_SAT.h" />
+    <ClInclude Include="LUTSAT.h" />
+    <ClInclude Include="LUTSAT_HUE.h" />
+    <ClInclude Include="LUTSAT_LUMA.h" />
+    <ClInclude Include="LUTSAT_SAT.h" />
+    <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MenuSetDlg.h" />
+    <ClInclude Include="NewCellTypes\GridCellCheck.h" />
+    <ClInclude Include="NewCellTypes\GridCellCombo.h" />
+    <ClInclude Include="NewCellTypes\GridCellDateTime.h" />
+    <ClInclude Include="NewCellTypes\GridCellNumeric.h" />
+    <ClInclude Include="NewCellTypes\GridURLCell.h" />
+    <ClInclude Include="NoiseReductionDlg.h" />
+    <ClInclude Include="NoiseReductionNewSub1Dlg.h" />
+    <ClInclude Include="NoiseReductionNewSub2Dlg.h" />
+    <ClInclude Include="NoiseReductionNewSub3Dlg.h" />
+    <ClInclude Include="NRHistogramCtrl.h" />
+    <ClInclude Include="NRItemDlg.h" />
+    <ClInclude Include="NRItemMpegDlg.h" />
+    <ClInclude Include="NRItemSNRDlg.h" />
+    <ClInclude Include="NRItemTNRDlg.h" />
+    <ClInclude Include="PanelSetAllPLLDlg.h" />
+    <ClInclude Include="PanelSetDlg.h" />
+    <ClInclude Include="PanelSetFineTuneDlg.h" />
+    <ClInclude Include="PanelSetLogoDlg.h" />
+    <ClInclude Include="PanelSetLVDSDlg.h" />
+    <ClInclude Include="PanelSetPanelDlg.h" />
+    <ClInclude Include="ParamDefine.h" />
+    <ClInclude Include="PeakingDlg.h" />
+    <ClInclude Include="PEAK_LTI.h" />
+    <ClInclude Include="PEAK_LTI_CB.h" />
+    <ClInclude Include="PEAK_LTI_CR.h" />
+    <ClInclude Include="Post2DSharpness.h" />
+    <ClInclude Include="PostDCTI.h" />
+    <ClInclude Include="PostDLTI.h" />
+    <ClInclude Include="PreDCTI.h" />
+    <ClInclude Include="PreDLTI.h" />
+    <ClInclude Include="ProgressDlg.h" />
+    <ClInclude Include="pugiconfig.hpp" />
+    <ClInclude Include="pugixml.hpp" />
+    <ClInclude Include="RangeDlg.h" />
+    <ClInclude Include="RegDefine.h" />
+    <ClInclude Include="RegisterCompareDlg.h" />
+    <ClInclude Include="RegisterDlg.h" />
+    <ClInclude Include="RegList.h" />
+    <ClInclude Include="Resource.h" />
+    <ClInclude Include="ResultDlg.h" />
+    <ClInclude Include="RichButton.h" />
+    <ClInclude Include="RichStatusBar.h" />
+    <ClInclude Include="SaturationGain.h" />
+    <ClInclude Include="SCurveDlg.h" />
+    <ClInclude Include="SetupDlg.h" />
+    <ClInclude Include="SharpnessDlg.h" />
+    <ClInclude Include="SharpnessItemDlg.h" />
+    <ClInclude Include="SharpnessLib.h" />
+    <ClInclude Include="SigamaNR.h" />
+    <ClInclude Include="SlrCoeffDlg.h" />
+    <ClInclude Include="SLRSharpnessDlg.h" />
+    <ClInclude Include="SpinButtonCtrlEx.h" />
+    <ClInclude Include="StdAfx.h" />
+    <ClInclude Include="StructDefine.h" />
+    <ClInclude Include="TargetDlg.h" />
+    <ClInclude Include="TitleTree.h" />
+    <ClInclude Include="ToolBarCtrlEx.h" />
+    <ClInclude Include="ToolFun.h" />
+    <ClInclude Include="UserCurveDlg.h" />
+    <ClInclude Include="UV_CORING.h" />
+    <ClInclude Include="UV_Function.h" />
+    <ClInclude Include="UV_Offset.h" />
+    <ClInclude Include="VirtualPanelDlg.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\..\Program Files\Microsoft Visual Studio\VC98\MFC\Include\AFXWIN2.INL" />
+    <None Include="ClassDiagram1.cd" />
+    <None Include="ReadMe.txt" />
+    <None Include="res\bitmap1.bmp" />
+    <None Include="res\bitmap10.bmp" />
+    <None Include="res\bitmap11.bmp" />
+    <None Include="res\bitmap12.bmp" />
+    <None Include="res\bitmap13.bmp" />
+    <None Include="res\bitmap_h.bmp" />
+    <None Include="res\bmp00001.bmp" />
+    <None Include="res\bmp00002.bmp" />
+    <None Include="res\bmp00003.bmp" />
+    <None Include="res\ColorAdjustTool.ico" />
+    <None Include="res\ColorAdjustTool.rc2" />
+    <None Include="res\gzip.exe" />
+    <None Include="res\Histogram01.bmp" />
+    <None Include="res\Histogram02.bmp" />
+    <None Include="res\Histogram03.bmp" />
+    <None Include="res\Histogram04.bmp" />
+    <None Include="res\Histogram05.bmp" />
+    <None Include="res\Histogram06.bmp" />
+    <None Include="res\Histogram07.bmp" />
+    <None Include="res\Histogram08.bmp" />
+    <None Include="res\Histogram09.bmp" />
+    <None Include="res\Histogram10.bmp" />
+    <None Include="res\Histogram11.bmp" />
+    <None Include="res\Histogram12.bmp" />
+    <None Include="res\Histogram13.bmp" />
+    <None Include="res\Histogram14.bmp" />
+    <None Include="res\Histogram15.bmp" />
+    <None Include="res\Histogram16.bmp" />
+    <None Include="res\Histogram17.bmp" />
+    <None Include="res\Histogram18.bmp" />
+    <None Include="res\Histogram19.bmp" />
+    <None Include="res\Histogram20.bmp" />
+    <None Include="res\Histogram21.bmp" />
+    <None Include="res\Histogram22.bmp" />
+    <None Include="res\Histogram23.bmp" />
+    <None Include="res\Histogram24.bmp" />
+    <None Include="res\Histogram25.bmp" />
+    <None Include="res\Histogram26.bmp" />
+    <None Include="res\Histogram27.bmp" />
+    <None Include="res\Histogram28.bmp" />
+    <None Include="res\Histogram29.bmp" />
+    <None Include="res\Histogram30.bmp" />
+    <None Include="res\Histogram31.bmp" />
+    <None Include="res\Histogram32.bmp" />
+    <None Include="res\icon1.ico" />
+    <None Include="res\Logo.bmp" />
+    <None Include="res\Logo.JPG" />
+    <None Include="res\lut.bmp" />
+    <None Include="res\manual_g.bmp" />
+    <None Include="res\PwrSeq.bmp" />
+    <None Include="res\SiS Logo.bmp" />
+    <None Include="res\SiS Logo.jpg" />
+    <None Include="res\svd_scri.bmp" />
+    <None Include="res\svd_scri1.bmp" />
+    <None Include="res\T1 Logo.bmp" />
+    <None Include="res\test.bmp" />
+    <None Include="res\Toolbar.bmp" />
+    <None Include="res\XPStyle.bin" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+  <ProjectExtensions>
+    <VisualStudio>
+      <UserProperties RESOURCE_FILE="ColorAdjustTool.rc" />
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

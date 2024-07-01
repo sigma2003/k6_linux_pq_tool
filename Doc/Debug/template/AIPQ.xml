@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2306130945" />
+	<mode Name="input_mapping_table">
+		<param Name="bluesky" TabValue="0" />
+		<param Name="sunrise" TabValue="1" />
+		<param Name="snow" TabValue="2" />
+		<param Name="night" TabValue="3" />
+		<param Name="firework" TabValue="4" />
+		<param Name="greenplant" TabValue="5" />
+		<param Name="flower" TabValue="6" />
+		<param Name="food" TabValue="7" />
+		<param Name="building" TabValue="8" />
+		<param Name="animal" TabValue="9" />
+		<param Name="text" TabValue="10" />
+		<param Name="cartoon" TabValue="11" />
+		<param Name="people" TabValue="12" />
+	</mode>	
+	<table Name="tab_idx_0">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="26"/>
+		<param Name="sharpness" DecValue="0"/>
+		<param Name="sat" DecValue="46"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="-10"/>
+	</table>
+	<table Name="tab_idx_1">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="0"/>
+		<param Name="sat" DecValue="16"/>
+		<param Name="ct_gain0" DecValue="26"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_2">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="-9"/>
+		<param Name="sharpness" DecValue="0"/>
+		<param Name="sat" DecValue="0"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="26"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_3">
+		<param Name="brightness" DecValue="-6"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="0"/>
+		<param Name="sat" DecValue="-14"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_4">
+		<param Name="brightness" DecValue="10"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="3"/>
+		<param Name="sat" DecValue="0"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_5">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="6"/>
+		<param Name="sat" DecValue="36"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_6">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="6"/>
+		<param Name="sat" DecValue="26"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_7">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="26"/>
+		<param Name="sharpness" DecValue="0"/>
+		<param Name="sat" DecValue="26"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_8">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="16"/>
+		<param Name="sharpness" DecValue="6"/>
+		<param Name="sat" DecValue="0"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_9">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="5"/>
+		<param Name="sat" DecValue="24"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_10">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="-6"/>
+		<param Name="sat" DecValue="0"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_11">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="-4"/>
+		<param Name="sat" DecValue="6"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+	<table Name="tab_idx_12">
+		<param Name="brightness" DecValue="0"/>
+		<param Name="contrast" DecValue="0"/>
+		<param Name="sharpness" DecValue="5"/>
+		<param Name="sat" DecValue="24"/>
+		<param Name="ct_gain0" DecValue="0"/>
+		<param Name="ct_gain1" DecValue="0"/>
+		<param Name="ct_gain2" DecValue="0"/>
+		<param Name="ct_bias0" DecValue="0"/>
+		<param Name="ct_bias1" DecValue="0"/>
+		<param Name="ct_bias2" DecValue="0"/>
+	</table>
+</root>

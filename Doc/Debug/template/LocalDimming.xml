@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+   <!--
+   SPDX-FileCopyrightText: 2023 Unisoc (Shanghai) Technologies Co., Ltd
+   SPDX-License-Identifier: LicenseRef-Unisoc-General-1.0
+   
+   Copyright 2023 Unisoc (Shanghai) Technologies Co., Ltd.
+   Licensed under the Unisoc General Software License, version 1.0 (the License);
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+   https://www.unisoc.com/en_us/license/UNISOC_GENERAL_LICENSE_V1.0-EN_US
+   Software distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OF ANY KIND, either express or implied.
+   See the Unisoc General Software License, version 1.0 for more details.
+   -->
+<root>
+	<enhance major_version="12" />
+	<enhance version="2302140955" />
+	<mode Name="local_dimming">
+		<param Name="bl_zone_hor_num" DecValue="15" />
+		<param Name="bl_zone_ver_num" DecValue="17" />
+		<param Name="large_psf_hor_num" DecValue="31" />
+		<param Name="large_psf_ver_num" DecValue="35" />
+		<param Name="local_hist_hor_num" DecValue="15" />
+		<param Name="local_hist_ver_num" DecValue="17" />
+		<param Name="hist_zone_width" DecValue="57" />
+		<param Name="hist_zone_height" DecValue="44" />
+		<param Name="offset_x" DecValue="316" />
+		<param Name="offset_y" DecValue="3" />
+		<param Name="img_width" DecValue="859" />
+		<param Name="img_height" DecValue="749" />
+		<param Name="hist_bin" DecValue="64" />
+		<param Name="cdf_threshold0" DecValue="36" />
+		<param Name="cdf_threshold1" DecValue="20" />
+		<param Name="cdf_threshold2" DecValue="21" />
+		<param Name="cdf_threshold3" DecValue="21" />
+		<param Name="integration_factor" DecValue="1" />
+		<param Name="hist_filter_en" DecValue="0" />
+		<param Name="hist_filter_number" DecValue="3" />
+		<param Name="threshold_clip_rate" DecValue="2" />
+		<param Name="light_level_bit" DecValue="6" />
+		<param Name="bl_dwnsc_mode" DecValue="0" />
+		<param Name="slope_limit_en" DecValue="1" />
+		<param Name="lvl_adj_en" DecValue="1" />
+		<param Name="day_night_threshold" DecValue="32" />
+		<param Name="slope_speed" DecValue="96" />
+		<param Name="slope_strength" DecValue="0" />
+		<param Name="conv_stage2_number" DecValue="1" />
+		<param Name="level_adj_stage1_number" DecValue="1" />
+		<param Name="lvl_adj_min_light" DecValue="0" />
+		<param Name="lvl_adj_max_light_en" DecValue="1" />
+		<param Name="lvl_adj_max_light" DecValue="4000" />
+		<param Name="gain_correct_en" DecValue="0" />
+		<param Name="gain_correct" DecValue="1024" />
+		<param Name="gain_adj" DecValue="1024" />
+		<param Name="dithering_en" DecValue="1" />
+		<param Name="CPR_en" DecValue="0" />
+		<param Name="lpsf_compression_en" DecValue="1" />
+		<param Name="spsf_compression_en" DecValue="0" />
+		<param Name="DDR_bypass_mode" DecValue="0" />
+		<param Name="g2l_en" DecValue="1" />
+		<param Name="pxl_ver_step" DecValue="383" />
+		<param Name="pxl_hor_step" DecValue="296" />
+		<param Name="pixel_comp_en" DecValue="1" />
+		<param Name="large_convolution_option" DecValue="0" />
+		<param Name="cdf_threshold_max" DecValue="255" />
+		<param Name="scene_change_flag" DecValue="0" />
+		<param Name="convert_en" DecValue="1" />
+		<param Name="cpr_frame_buffer_format" DecValue="2" />
+		<param Name="csc_coef_00" DecValue="4096" />
+		<param Name="csc_coef_01" DecValue="0" />
+		<param Name="csc_coef_02" DecValue="6450" />
+		<param Name="csc_coef_const0" DecValue="-806" />
+		<param Name="csc_coef_10" DecValue="4096" />
+		<param Name="csc_coef_11" DecValue="-767" />
+		<param Name="csc_coef_12" DecValue="-1917" />
+		<param Name="csc_coef_const1" DecValue="335" />
+		<param Name="csc_coef_20" DecValue="4096" />
+		<param Name="csc_coef_21" DecValue="7601" />
+		<param Name="csc_coef_22" DecValue="0" />
+		<param Name="csc_coef_const2" DecValue="-950" />
+		<param Name="lvl_adj_lpf_mode" DecValue="1" />
+		<param Name="lvl_adj_stg2_sel" DecValue="0" />
+		<param Name="stage3_en" DecValue="1" />
+		<param Name="ddr_delay_frame_select" DecValue="1" />
+		<param Name="bl_default_val" DecValue="2048" />
+	</mode>
+</root>
