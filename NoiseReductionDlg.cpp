@@ -1088,6 +1088,7 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
+			system("adb root");
 			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 			//检测文件是否存在
