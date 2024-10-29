@@ -14,6 +14,7 @@ struct SearchInfo {
 	CString modeName;
 	CString params;
 };
+
 class CMemcSubRegisterValueDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CMemcSubRegisterValueDlg)
@@ -64,6 +65,7 @@ public:
 	int m_intCurSelModeIndex;
 	int m_intCurSelParamIndex;
 	CList<CString> m_strList;
+	CStringArray unDownList;
 	int searchResult;
 	int showCurrentResult;
 	CList<SearchInfo> m_searchList;

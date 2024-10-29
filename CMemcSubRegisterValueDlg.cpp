@@ -26,7 +26,15 @@ CMemcSubRegisterValueDlg::CMemcSubRegisterValueDlg(CWnd* pParent /*=nullptr*/)
 		m_ValueCtrlIds[i] = IDC_STATIC_BIT_VALUE0 + i;
 		m_BitCtrlIds[i] = IDC_STATIC_BIT0 + i;
 	}
-
+	unDownList.Add("CRTC1");
+	unDownList.Add("IPPRE");
+	unDownList.Add("KMC_DM_TOP");
+	unDownList.Add("KMC_TOP");
+	unDownList.Add("KME_DM_TOP0");
+	unDownList.Add("KME_DM_TOP2");
+	unDownList.Add("KME_TOP");
+	unDownList.Add("Kphase");
+	unDownList.Add("KPOST_TOP");
 }
 
 CMemcSubRegisterValueDlg::~CMemcSubRegisterValueDlg()
@@ -309,6 +317,24 @@ void CMemcSubRegisterValueDlg::OnLbnSelchangeListMemcRegisterMode()
 	CString   strTemp;
 	mListCtrlMode.GetText(mListCtrlMode.GetCurSel(), strTemp);
 	xml_node curSelNode = rootnode.find_child_by_attribute("mode", "Name", strTemp);
+	bool isUndown = FALSE;
+	for (int i = 0;i < unDownList.GetSize();i++) {
+		if (!unDownList.GetAt(i).CompareNoCase(strTemp)) {
+			isUndown = TRUE;
+			break;
+		}
+	}
+	if (isUndown)
+	{
+		
+		((CButton*)GetDlgItem(IDC_BUTTON_MEMC_SET_MODE_VALUE))->EnableWindow(FALSE);
+		((CButton*)GetDlgItem(IDC_BUTTON_MEMC_REGISTER_SET))->EnableWindow(FALSE);
+	}
+	else
+	{
+		((CButton*)GetDlgItem(IDC_BUTTON_MEMC_SET_MODE_VALUE))->EnableWindow(TRUE);
+		((CButton*)GetDlgItem(IDC_BUTTON_MEMC_REGISTER_SET))->EnableWindow(TRUE);
+	}
 	if (curSelNode != NULL) 
 	{
 		mListCtrlParameters.ResetContent();
@@ -630,11 +656,12 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetModeValue()
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
-		return;
+		//return;
 	}
 	CString   strTemp;
 	xml_node rootnode = m_docMemc.first_child();
 	mListCtrlMode.GetText(mListCtrlMode.GetCurSel(), strTemp);
+
 	xml_node curSelNode = rootnode.find_child_by_attribute("mode", "Name", strTemp);
 	if (curSelNode != NULL)
 	{
@@ -663,7 +690,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
-		return;
+		//return;
 	}
 	xml_node rootnode = m_docMemc.first_child();
 	xml_node next = rootnode.first_child();
@@ -672,6 +699,17 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 		if (strcmp(next.name(), "mode") == 0)
 		{
 			xml_node curSelNode = rootnode.find_child_by_attribute("mode", "Name", next.attribute("Name").value());
+			bool isUndown = FALSE;
+			for (int i = 0;i < unDownList.GetSize();i++) {
+				if (!unDownList.GetAt(i).CompareNoCase(next.attribute("Name").value())) {
+					isUndown = TRUE;
+					break;
+				}
+			}
+			if (isUndown) {
+				CString te = next.attribute("Name").value();
+				continue;
+			}
 			if (curSelNode != NULL)
 			{
 				xml_node firstParmaNode = curSelNode.first_child();
