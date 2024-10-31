@@ -128,6 +128,7 @@ BEGIN
     LTEXT           "search result",IDC_STATIC,218,39,44,8
     PUSHBUTTON      "Next",IDC_BUTTON_MEMC_SEARCH_RESULT_NEXT,332,35,50,14
     LTEXT           "",IDC_STATIC_SEARCH_RESULT_MEMC,277,38,47,8
+    PUSHBUTTON      "Get All Value",IDC_BUTTON_GET_ALL_VALUE,404,249,61,14
 END
 
 IDD_DIALOG_MEMC_REGISTER_SET1 DIALOGEX 0, 0, 631, 393
@@ -476,6 +477,7 @@ BEGIN
     0, 0, 0, 0,
     100, 0, 0, 0,
     100, 0, 0, 0,
+    0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,

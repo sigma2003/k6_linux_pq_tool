@@ -93,4 +93,5 @@ public:
 	afx_msg void OnBnClickedButtonMemcRegGetValue();
 	virtual BOOL PreTranslateMessage(MSG* pMsg);
 	afx_msg void OnBnClickedButtonMemcSearchResultNext();
+	afx_msg void OnBnClickedButtonGetAllValue();
 };

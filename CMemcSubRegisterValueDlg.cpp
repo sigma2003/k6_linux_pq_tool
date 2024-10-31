@@ -75,6 +75,7 @@ BEGIN_MESSAGE_MAP(CMemcSubRegisterValueDlg, CDialog)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_SET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_REG_GET_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcRegGetValue)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_SEARCH_RESULT_NEXT, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSearchResultNext)
+	ON_BN_CLICKED(IDC_BUTTON_GET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue)
 END_MESSAGE_MAP()
 
 
@@ -656,7 +657,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetModeValue()
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
-		//return;
+		return;
 	}
 	CString   strTemp;
 	xml_node rootnode = m_docMemc.first_child();
@@ -682,6 +683,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetModeValue()
 			firstParmaNode = firstParmaNode.next_sibling();
 		}
 	}
+	AfxMessageBox("Set Mode value succes!");
 }
 
 
@@ -690,7 +692,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
-		//return;
+		return;
 	}
 	xml_node rootnode = m_docMemc.first_child();
 	xml_node next = rootnode.first_child();
@@ -731,6 +733,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 		}
 		next = next.next_sibling();
 	}
+	AfxMessageBox("Set register value succes!");
 }
 
 
@@ -758,6 +761,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcRegGetValue()
 	sprintf(ch, "%X", value);
 	SetDlgItemInt(IDC_EDIT_MEMC_GET_REG_VALUE, value);
 	SetDlgItemText(IDC_EDIT_MEMC_GET_HEX_VALUE, ch);
+	AfxMessageBox("Get  register value succes!");
 }
 
 
@@ -814,3 +818,69 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSearchResultNext()
 	}
 }
 
+
+
+void CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue()
+{
+	if (!g_CFrmConnect->m_bTvConnect)
+	{
+		AfxMessageBox("Please connect TV first.");
+		return;
+	}
+	if (m_docMemc == NULL)
+	{
+		AfxMessageBox("Have no register address ,please import MEMC xml.");
+		return;
+	}
+	xml_node rootnode = m_docMemc.first_child();
+	xml_node next = rootnode.first_child();
+	while (next != NULL)
+	{
+		if (strcmp(next.name(), "mode") == 0)
+		{
+			xml_node curSelNode = rootnode.find_child_by_attribute("mode", "Name", next.attribute("Name").value());
+			bool isUndown = FALSE;
+			CString temps = next.attribute("Name").value();
+			for (int i = 0;i < unDownList.GetSize();i++) {
+				if (!unDownList.GetAt(i).CompareNoCase(next.attribute("Name").value())) {
+					isUndown = TRUE;
+					break;
+				}
+			}
+			if (isUndown) {
+				CString te = next.attribute("Name").value();
+				next = next.next_sibling();
+				continue;
+			}
+			if (curSelNode != NULL)
+			{
+				xml_node firstParmaNode = curSelNode.first_child();
+				while (firstParmaNode != NULL)
+				{
+					if (strcmp(firstParmaNode.name(), "param") == 0)
+					{
+						xml_node paramnode = curSelNode.find_child_by_attribute("Name", firstParmaNode.attribute("Name").value());
+						int bitStart = paramnode.attribute("BitStart").as_int();
+						int bitEnd = paramnode.attribute("BitEnd").as_int();
+						int value = paramnode.attribute("DecValue").as_int();
+						DWORD addr = paramnode.attribute("Addr").as_int();
+						DWORD retValue = getAddrValue(paramnode.attribute("Name").as_string(), addr, value);
+						INT32 getValueInt = 0;
+						GetValueFromTV(addr, bitStart, bitEnd, getValueInt);
+						paramnode.attribute("DecValue").set_value(getValueInt);
+						char hexText[32];
+						sprintf_s(hexText, "%X", getValueInt);
+						paramnode.attribute("Value").set_value(hexText);
+					}
+					firstParmaNode = firstParmaNode.next_sibling();
+				}
+			}
+		}
+		next = next.next_sibling();
+	}
+	if (!g_CFrmConnect->m_bTvConnect)
+	{
+		AfxMessageBox("Get all register value succes!");
+	}
+	updateDocData();
+}
