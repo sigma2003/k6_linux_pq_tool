@@ -56,29 +56,29 @@
 typedef struct _PHASE_TABLE    
 {
 	//msb  32bit  
-	UINT32 msb_out_3d_enable[10];   //1bit
-	UINT32 msb_film_mode[10];         //2bit
-	UINT32 msb_out_phase[10];         //6bit
-	UINT32 msb_film_phase[10];        //6bit
-	UINT32 msb_me2_ppfv_buf_idx[10];          //2bit
-	UINT32 msb_me2_lbme_p_index_offset[10];       //3bit
-	UINT32 msb_me2_lbme_i_index_offset[10];        //3bit
-	UINT32 msb_me2_phase[10];                //6bit         
-	UINT32 msb_me2_fisrt_phase[10];         //1bit
-	UINT32 msb_crtc_mc_hf_index[10];       //2bit
+	UINT32 msb_out_3d_enable[255];   //1bit
+	UINT32 msb_film_mode[255];         //2bit
+	UINT32 msb_out_phase[255];         //6bit
+	UINT32 msb_film_phase[255];        //6bit
+	UINT32 msb_me2_ppfv_buf_idx[255];          //2bit
+	UINT32 msb_me2_lbme_p_index_offset[255];       //3bit
+	UINT32 msb_me2_lbme_i_index_offset[255];        //3bit
+	UINT32 msb_me2_phase[255];                //6bit         
+	UINT32 msb_me2_fisrt_phase[255];         //1bit
+	UINT32 msb_crtc_mc_hf_index[255];       //2bit
 
 	//lsb  32bit
-	UINT32 lsb_crtc_mc_lf_index[10];     //4bit
-	UINT32 lsb_me_last_phase[10];			//1bit
-	UINT32 lsb_me_dts_p_index[10];        //3bit
-	UINT32 lsb_me_dts_i_index[10];          //3bit
-	UINT32 lsb_mc_mode_hf_update[10];   //1bit
-	UINT32 lsb_mc_mode_lf_update[10];    //1bit
-	UINT32 lsb_mc_cts_p_index[10];         //3bit
-	UINT32 lsb_mc_cts_i_index[10];          //3bit
-	UINT32 lsb_mc_phase[10];                  //7bit
-	UINT32 lsb_mc_hf_index[10];              //2bit
-	UINT32 lsb_mc_lf_index[10];               //4bit
+	UINT32 lsb_crtc_mc_lf_index[255];     //4bit
+	UINT32 lsb_me_last_phase[255];			//1bit
+	UINT32 lsb_me_dts_p_index[255];        //3bit
+	UINT32 lsb_me_dts_i_index[255];          //3bit
+	UINT32 lsb_mc_mode_hf_update[255];   //1bit
+	UINT32 lsb_mc_mode_lf_update[255];    //1bit
+	UINT32 lsb_mc_cts_p_index[255];         //3bit
+	UINT32 lsb_mc_cts_i_index[255];          //3bit
+	UINT32 lsb_mc_phase[255];                  //7bit
+	UINT32 lsb_mc_hf_index[255];              //2bit
+	UINT32 lsb_mc_lf_index[255];               //4bit
 }PHASE_TABLE;
 
 typedef struct _FILM_INFO    
@@ -145,7 +145,7 @@ public:
 	BOOL kphase_lut_sel; 
 
 	PHASE_TABLE m_PhaseTableData[2];
-	UINT32 lsb[10], msb[10], lsbBackUp[10], msbBackUp[10];
+	UINT32 lsb[255], msb[255], lsbBackUp[255], msbBackUp[255];
 
 	FILM_INFO m_FilmInfoData;
 	KPHASE_METER m_KphaseMeterData;

@@ -7094,8 +7094,8 @@
 #define IDC_EDIT_MEMC_GET_HEX_VALUE     6064
 #define IDC_BUTTON_MEMC_SEARCH_RESULT_NEXT 6065
 #define IDC_STATIC_SEARCH_RESULT_MEMC   6066
-#define IDC_BUTTON3                     6067
 #define IDC_BUTTON_GET_ALL_VALUE        6067
+#define IDC_CUSTOM1                     6068
 #define IDC_STATIC_BIT0                 15000
 #define IDC_STATIC_BIT1                 15001
 #define IDC_STATIC_BIT2                 15002
@@ -7165,9 +7165,9 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        4715
+#define _APS_NEXT_RESOURCE_VALUE        4716
 #define _APS_NEXT_COMMAND_VALUE         4651
-#define _APS_NEXT_CONTROL_VALUE         6068
+#define _APS_NEXT_CONTROL_VALUE         6069
 #define _APS_NEXT_SYMED_VALUE           4643
 #endif
 #endif

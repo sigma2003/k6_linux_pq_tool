@@ -710,6 +710,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 			}
 			if (isUndown) {
 				CString te = next.attribute("Name").value();
+				next = next.next_sibling();
 				continue;
 			}
 			if (curSelNode != NULL)

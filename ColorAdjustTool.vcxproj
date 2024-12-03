@@ -15,6 +15,7 @@
     <ProjectGuid>{B36430E3-A292-434F-8F5F-172F24E71919}</ProjectGuid>
     <RootNamespace>ColorAdjustTool</RootNamespace>
     <Keyword>MFCProj</Keyword>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
   </PropertyGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">

@@ -29,7 +29,7 @@ using namespace std;
 static char THIS_FILE[] = __FILE__;
 #endif
 
-#define MEMC_PHASE_TABLE_GRID_COLUMN_COUNT  10+1
+#define MEMC_PHASE_TABLE_GRID_COLUMN_COUNT  256+1
 #define MEMC_PHASE_TABLE_GRID_ROW_COUNT  21+1
 #define MEMC_FILM_INFO_GRID_COLUMN_COUNT 64+1
 #define MEMC_FILM_INFO_GRID_ROW_COUNT 5+1
@@ -45,17 +45,17 @@ CMemcSubPhaseTableDlg::CMemcSubPhaseTableDlg(CWnd* pParent /*=NULL*/)
 {
 	//{{AFX_DATA_INIT(CMemcSubPhaseTableDlg)
 	kphase_lut_sel = 0;
-	for (int i =0;  i < 10; i++)
+	for (int i =0;  i < 255; i++)
 	{
-		lsb[i] = 4294967295;
-		msb[i] = 4294967295;
+		lsb[i] = 0;
+		msb[i] = 0;
 	}
 
 	memset(&m_PhaseTableData, 0, sizeof(m_PhaseTableData));
 	memset(&m_FilmInfoData, 0, sizeof(m_FilmInfoData));
 	memset(&m_KphaseMeterData, 0, sizeof(m_KphaseMeterData));
 	m_StartPhaseTable = 0;
-	m_EndPhaseTable = 9;
+	m_EndPhaseTable = 255;
 	//}}AFX_DATA_INIT
 }
 
@@ -63,9 +63,9 @@ void CMemcSubPhaseTableDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	//{{AFX_DATA_MAP(CMemcSubPhaseTableDlg)
-	DDX_Control(pDX, IDC_GRID_MEMC_PHASE_TABLE, m_PhaseTableGrid);
-	DDX_Control(pDX, IDC_GRID_MEMC_FILM_INFO, m_FilmInfoGrid);
-	DDX_Control(pDX, IDC_GRID_MEMC_KPHASE_METER, m_KPhaseMeterGrid);
+	DDX_GridControl(pDX, IDC_GRID_MEMC_PHASE_TABLE, m_PhaseTableGrid);
+	DDX_GridControl(pDX, IDC_GRID_MEMC_FILM_INFO, m_FilmInfoGrid);
+	DDX_GridControl(pDX, IDC_GRID_MEMC_KPHASE_METER, m_KPhaseMeterGrid);
 	//}}AFX_DATA_MAP
 }
 
@@ -149,7 +149,7 @@ void CMemcSubPhaseTableDlg::InitPhaseTableGridUI()
 
 	for (UINT c = 1; c < MEMC_PHASE_TABLE_GRID_COLUMN_COUNT; c++)  // col
 	{ 
-		m_PhaseTableGrid.SetColumnWidth(c, 30);
+		m_PhaseTableGrid.SetColumnWidth(c, 40);
 		clColName.Format("%d", c-1);
 		m_PhaseTableGrid.SetItemText(0, c, clColName); 
 	}
@@ -159,7 +159,8 @@ void CMemcSubPhaseTableDlg::InitPhaseTableGridUI()
 		m_PhaseTableGrid.SetItemText(r, 0, clRowName[r - 1]);
 	}
 	m_PhaseTableGrid.EnableSelection(FALSE);
-	m_PhaseTableGrid.ExpandColumnsToFit();
+
+	//m_PhaseTableGrid.ExpandColumnsToFit();
 	m_PhaseTableGrid.ExpandRowsToFit();
 	m_PhaseTableGrid.Refresh();
 }
@@ -253,7 +254,7 @@ void CMemcSubPhaseTableDlg::InitKPhaseMeterGridUI()
 	m_KPhaseMeterGrid.EnableSelection(FALSE);
 	m_KPhaseMeterGrid.ExpandRowsToFit();
 	m_KPhaseMeterGrid.ExpandColumnsToFit();
-	m_KPhaseMeterGrid.Refresh();
+	m_KPhaseMeterGrid.Invalidate();
 }
 
 void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
@@ -273,7 +274,7 @@ void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
 		m_PhaseTableData[kphase_lut_sel].msb_out_phase[c -1] = (msb[c -1]>>23) & 0x3f; //6bit
 		m_PhaseTableData[kphase_lut_sel].msb_film_mode[c -1] = (msb[c -1]>>29) & 0x3; //2bit
 		m_PhaseTableData[kphase_lut_sel].msb_out_3d_enable[c -1] = (msb[c -1]>>31) & 0x1; //1bit
-
+		
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].msb_out_3d_enable[c -1]);
 		m_PhaseTableGrid.SetItemText(1, c, valStr);
 
@@ -303,7 +304,7 @@ void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
 
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].msb_crtc_mc_hf_index[c -1]);
 		m_PhaseTableGrid.SetItemText(10, c, valStr);
-
+		
 		//lsb  32bit
 		m_PhaseTableData[kphase_lut_sel].lsb_mc_lf_index[c -1] = lsb[c -1] & 0xf;		//4bit
 		m_PhaseTableData[kphase_lut_sel].lsb_mc_hf_index[c -1] = (lsb[c -1]>>4) & 0x3;			//2bit
@@ -350,7 +351,7 @@ void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].lsb_mc_lf_index[c -1]);
 		m_PhaseTableGrid.SetItemText(21, c, valStr);
 	}
-	m_PhaseTableGrid.Refresh();
+	m_PhaseTableGrid.Invalidate();
 }
 
 void CMemcSubPhaseTableDlg::UpDataUI()
@@ -381,11 +382,12 @@ void CMemcSubPhaseTableDlg::SetFilmInfoGridItem()
 		valStr.Format(_T("%d"), m_FilmInfoData.me2_index[c -1]);
 		m_FilmInfoGrid.SetItemText(5, c, valStr);
 	}
-	m_FilmInfoGrid.Refresh();
+	m_FilmInfoGrid.Invalidate();
 }
 
 void CMemcSubPhaseTableDlg::SetKPhaseMeterGridItem()
 {
+
 	CString valStr;
 	for (UINT c = 1; c < MEMC_KPHASE_METER_GRID_COLUMN_COUNT; c++)  // col
 	{
@@ -455,7 +457,7 @@ void CMemcSubPhaseTableDlg::SetKPhaseMeterGridItem()
 		valStr.Format(_T("%d"), m_KphaseMeterData.kphase_g_me_last_phase[c -1]);
 		m_KPhaseMeterGrid.SetItemText(19, c, valStr);
 	}
-	m_KPhaseMeterGrid.Refresh();
+	m_KPhaseMeterGrid.Invalidate();
 }
 
 void CMemcSubPhaseTableDlg::SetKPhaseMeterItem()
@@ -501,7 +503,7 @@ BOOL CMemcSubPhaseTableDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 		else if (nCtrlID == IDC_EDIT_MEMC_END_PHASE_TABLE)
 		{
 			m_EndPhaseTable = GetDlgItemInt(IDC_EDIT_MEMC_END_PHASE_TABLE);
-			if(m_EndPhaseTable >9 || (m_StartPhaseTable > m_EndPhaseTable))
+			if(m_EndPhaseTable >255 || (m_StartPhaseTable > m_EndPhaseTable))
 			{
 				AfxMessageBox("EndPhaseTable is in range of [StartPhaseTable, 9]");
 				m_EndPhaseTable = m_StartPhaseTable;
@@ -515,7 +517,7 @@ BOOL CMemcSubPhaseTableDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 
 void CMemcSubPhaseTableDlg::GetPhaseTableGridItem()
 {
-	for (UINT c = 1; c < MEMC_PHASE_TABLE_GRID_COLUMN_COUNT; c++)  // col
+	for (UINT c = 1; c <= m_EndPhaseTable +1; c++)  // col
 	{
 		m_PhaseTableData[kphase_lut_sel].msb_out_3d_enable[c -1] = atoi(m_PhaseTableGrid.GetItemText(1, c));
 		m_PhaseTableData[kphase_lut_sel].msb_film_mode[c -1]  = atoi(m_PhaseTableGrid.GetItemText(2, c));
@@ -567,11 +569,12 @@ void CMemcSubPhaseTableDlg::GetPhaseTableGridItem()
 
 void CMemcSubPhaseTableDlg::OnBtnWritePhaseTable()
 {
-	if (g_CFrmConnect->m_bTvConnect) 
+	if (g_CFrmConnect->m_bTvConnect ) 
 	{
 		GetPhaseTableGridItem();
 
 		g_CFrmConnect->WriteRegByAddr(0x58104f00, 0);
+	
 		for (int index = m_StartPhaseTable; index <= m_EndPhaseTable; index++)
 		{
 			// write 4f00 (0x80000000+index)
@@ -585,7 +588,7 @@ void CMemcSubPhaseTableDlg::OnBtnWritePhaseTable()
 		UINT32 u32_Temp;
 		u32_Temp = g_CFrmConnect->ReadRegByAddr(kphase_in_dec_index);
 		kphase_lut_sel = (((u32_Temp >> 16 ) & 0x0001) == 1) ? 0 : 1;
-		u32_Temp = (u32_Temp & 0xfffeffff) + kphase_lut_sel << 16;
+		u32_Temp = (u32_Temp & 0xfffeffff) + (kphase_lut_sel << 16);
 		g_CFrmConnect->WriteRegByAddr(kphase_in_dec_index, u32_Temp);
 
 		((CComboBox*)GetDlgItem(IDC_COMBO_MEMC_LUT_SELECT))->SetCurSel(kphase_lut_sel);
@@ -602,9 +605,11 @@ void CMemcSubPhaseTableDlg::OnBtnReadPhaseTable()
 {
 	//set lut_sel
 	UINT32 u32_Temp;
+
 	u32_Temp = g_CFrmConnect->ReadRegByAddr(kphase_in_dec_index);
+
 	kphase_lut_sel = ((CComboBox*)GetDlgItem(IDC_COMBO_MEMC_LUT_SELECT))->GetCurSel();
-	u32_Temp = (u32_Temp & 0xfffeffff) + kphase_lut_sel << 16;
+	u32_Temp = (u32_Temp & 0xfffeffff) + (kphase_lut_sel << 16);
 	g_CFrmConnect->WriteRegByAddr(kphase_in_dec_index, u32_Temp);
 
 	g_CFrmConnect->WriteRegByAddr(0x58104f00, 0);
@@ -616,6 +621,8 @@ void CMemcSubPhaseTableDlg::OnBtnReadPhaseTable()
 		lsb[index] = g_CFrmConnect->ReadRegByAddr(0x58104f04);
 		msb[index] = g_CFrmConnect->ReadRegByAddr(0x58104f08);
 	}
+	
+	AfxMessageBox(_T("Read Phase table success"));
 	SetPhaseTableGridItem();
 }
 
@@ -625,7 +632,7 @@ void CMemcSubPhaseTableDlg::OnBtnReadFilmInfo()
 	int idx=0;
 	for (unsigned long addr = kphase_in_phase_p00; addr <= kphase_in_phase_p63; addr++)
 	{
-			u32_Temp = g_CFrmConnect->ReadByteByAddr(addr);
+		u32_Temp = g_CFrmConnect->ReadByteByAddr(addr);
 			m_FilmInfoData.mc_in_idx[idx] = (u32_Temp >> 5) & 0x7;
 			m_FilmInfoData.mc_finalPhase[idx] = (u32_Temp >> 4) & 0x1;
 			m_FilmInfoData.me1_in_idx[idx] = (u32_Temp >> 1) & 0x7;
@@ -636,7 +643,7 @@ void CMemcSubPhaseTableDlg::OnBtnReadFilmInfo()
 	idx=0;
 	for (unsigned long addr = kphase_me2_filed0; addr <= kphase_me2_filed7; addr = addr + 4)
 	{
-		u32_Temp = g_CFrmConnect->ReadByteByAddr(addr);
+		u32_Temp =  g_CFrmConnect->ReadByteByAddr(addr);
 		m_FilmInfoData.me2_index[8*idx] = (u32_Temp) & 0xf;
 		m_FilmInfoData.me2_index[8*idx + 1] = (u32_Temp >> 4) & 0xf;
 		m_FilmInfoData.me2_index[8*idx + 2] = (u32_Temp >> 8) & 0xf;
@@ -647,7 +654,8 @@ void CMemcSubPhaseTableDlg::OnBtnReadFilmInfo()
 		m_FilmInfoData.me2_index[8*idx + 7] = (u32_Temp >> 28) & 0xf;
 		idx++;
 	}
-	SetKPhaseMeterGridItem();
+	SetFilmInfoGridItem();
+	AfxMessageBox(_T("Read File info success"));
 }
 
 void CMemcSubPhaseTableDlg::OnBtnReadKPhaseMeter()
@@ -679,7 +687,7 @@ void CMemcSubPhaseTableDlg::OnBtnReadKPhaseMeter()
 	m_KphaseMeterData.kphase_in_lr = (u32_Temp >> 23) & 0x1;
 
 	int idx = 0;
-	for (DWORD addr = kphase_meter_g0_a; addr <= kphase_meter_g11_a; addr = addr+4)
+	for (DWORD addr = kphase_meter_g0_a; addr <= kphase_meter_g11_a; addr = addr+8)
 	{
 		u32_Temp = g_CFrmConnect->ReadRegByAddr(addr);
 		m_KphaseMeterData.kphase_g_out_phase[idx] = u32_Temp & 0x3f;
@@ -703,7 +711,10 @@ void CMemcSubPhaseTableDlg::OnBtnReadKPhaseMeter()
 		m_KphaseMeterData.kphase_g_me_last_phase[idx] = (u32_Temp >> 29) & 0x1;
 		idx++;
 	}
-	SetPhaseTableGridItem();
+	SetKPhaseMeterGridItem();
+	SetKPhaseMeterItem();
+	AfxMessageBox(_T("Read KPhaseMeter success"));
+	return;
 }
 
 
@@ -916,7 +927,7 @@ void CMemcSubPhaseTableDlg::onLoadPhaseTable()
 		{
 			rownumber++;
 			UINT32 iValue = strtoul(strText,NULL,16);
-			if (rownumber > 20 || iValue < 0 || iValue > 4294967295) {
+			if (rownumber>512 || iValue < 0 || iValue > 4294967295) {
 				AfxMessageBox(_T("Read txt fail! (Invalid Input)"));
 				file.Close();
 				return;
@@ -939,7 +950,7 @@ void CMemcSubPhaseTableDlg::onLoadPhaseTable()
 			}
 			if(rownumber < 20)
 			{
-				for (int i = rownumber/2;  i < 10; i++)
+				for (int i = rownumber/2;  i < 255; i++)
 				{
 					msb[i] = 0;
 					lsb[i] = 0;
@@ -973,19 +984,25 @@ void CMemcSubPhaseTableDlg::onSavePhaseTable()
 	fileName=dlg.GetPathName();
 
 	CStdioFile file;
-	CString strInput[20];
+	CStringArray listString;
 	CFileException mExcept;
-	for (int i = 0;  i < 10; i++)
+	
+	for (int i = 0;  i < m_EndPhaseTable + 1; i++)
 	{
-		strInput[i*2].Format("0x%x",lsb[i]);
-		strInput[i*2+1].Format("0x%x",msb[i]);
+		CString strInput;
+		strInput.Format("0x%x", lsb[i]);
+		listString.Add(strInput);
+		CString strInput1;
+		strInput1.Format("0x%x",msb[i]);
+		listString.Add(strInput1);
 	}
 	if (file.Open(_T(fileName), CFile::modeWrite|CFile::modeCreate),&mExcept)
 	{
 		//file.Seek(0,CFile::end);
-		for(int j = 0;  j < 20; j++)
+		for(int j = 0;  j < listString.GetSize(); j++)
 		{
-			file.WriteString(strInput[j]);
+			CString strInput;
+			file.WriteString(listString.GetAt(j));
 			file.WriteString("\n");
 		}
 		file.Close();
