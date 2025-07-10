@@ -45,7 +45,7 @@ CMemcSubPhaseTableDlg::CMemcSubPhaseTableDlg(CWnd* pParent /*=NULL*/)
 {
 	//{{AFX_DATA_INIT(CMemcSubPhaseTableDlg)
 	kphase_lut_sel = 0;
-	for (int i =0;  i < 255; i++)
+	for (int i =0;  i <= 255; i++)
 	{
 		lsb[i] = 0;
 		msb[i] = 0;
@@ -332,10 +332,10 @@ void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
 
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].lsb_mc_mode_hf_update[c -1]);
 		m_PhaseTableGrid.SetItemText(15, c, valStr);
-
+		DebugLogPrint("SetPhaseTableGridItem index=%d , 0x%08x,lsb_mc_mode_hf_update=%s)\r\n", c, lsb[c - 1], valStr);
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].lsb_mc_mode_lf_update[c -1]);
 		m_PhaseTableGrid.SetItemText(16, c, valStr);
-
+		DebugLogPrint("SetPhaseTableGridItem index=%d , 0x%08x,lsb_mc_mode_lf_update=%s)\r\n", c, lsb[c - 1], valStr);
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].lsb_mc_cts_p_index[c -1]);
 		m_PhaseTableGrid.SetItemText(17, c, valStr);
 
@@ -350,6 +350,16 @@ void CMemcSubPhaseTableDlg::SetPhaseTableGridItem()
 
 		valStr.Format(_T("%d"), m_PhaseTableData[kphase_lut_sel].lsb_mc_lf_index[c -1]);
 		m_PhaseTableGrid.SetItemText(21, c, valStr);
+		if (c == 1) {
+			CString msgTemp;
+			msgTemp.Format(_T("msb[0]:0x%8x,outphase:%d,msb_me2_ppfv_buf_idx:%d,msb_me2_lbme_p_index_offset:%d,msb_me2_fisrt_phase:%d"),msb[c-1],
+				m_PhaseTableData[kphase_lut_sel].msb_out_phase[c - 1],
+				m_PhaseTableData[kphase_lut_sel].msb_me2_ppfv_buf_idx[c - 1],
+				m_PhaseTableData[kphase_lut_sel].msb_me2_lbme_p_index_offset[c - 1],
+				m_PhaseTableData[kphase_lut_sel].msb_me2_fisrt_phase[c - 1]);
+			//AfxMessageBox(msgTemp);
+		}
+
 	}
 	m_PhaseTableGrid.Invalidate();
 }
@@ -552,7 +562,7 @@ void CMemcSubPhaseTableDlg::GetPhaseTableGridItem()
 		m_PhaseTableData[kphase_lut_sel].lsb_mc_phase[c -1] = atoi(m_PhaseTableGrid.GetItemText(19, c));
 		m_PhaseTableData[kphase_lut_sel].lsb_mc_hf_index[c -1] = atoi(m_PhaseTableGrid.GetItemText(20, c));
 		m_PhaseTableData[kphase_lut_sel].lsb_mc_lf_index[c -1] = atoi(m_PhaseTableGrid.GetItemText(21, c));
-
+		
 		lsb[c -1] = m_PhaseTableData[kphase_lut_sel].lsb_mc_lf_index[c -1]
 			+ (m_PhaseTableData[kphase_lut_sel].lsb_mc_hf_index[c -1] << 4)
 			+ (m_PhaseTableData[kphase_lut_sel].lsb_mc_phase[c -1] << 6)
@@ -593,6 +603,7 @@ void CMemcSubPhaseTableDlg::OnBtnWritePhaseTable()
 
 		((CComboBox*)GetDlgItem(IDC_COMBO_MEMC_LUT_SELECT))->SetCurSel(kphase_lut_sel);
 		SetPhaseTableGridItem();
+		AfxMessageBox("Write Phasetable Success!");
 	}
 	else
 	{
@@ -620,6 +631,8 @@ void CMemcSubPhaseTableDlg::OnBtnReadPhaseTable()
 		// write 4f04(lsb)  4f08(msb)
 		lsb[index] = g_CFrmConnect->ReadRegByAddr(0x58104f04);
 		msb[index] = g_CFrmConnect->ReadRegByAddr(0x58104f08);
+		DebugLogPrint("ReadPhaseIndex(0x58104f04, 0x%08x)\r\n", index, lsb[index]);
+		DebugLogPrint("ReadPhaseIndex(0x58104f08, 0x%08x)\r\n", index, msb[index]);
 	}
 	
 	AfxMessageBox(_T("Read Phase table success"));
@@ -629,22 +642,27 @@ void CMemcSubPhaseTableDlg::OnBtnReadPhaseTable()
 void CMemcSubPhaseTableDlg::OnBtnReadFilmInfo()
 {
 	DWORD u32_Temp;
-	int idx=0;
-	for (unsigned long addr = kphase_in_phase_p00; addr <= kphase_in_phase_p63; addr++)
+	int idx = 0;
+	for (unsigned long addr = kphase_in_phase_p00; addr <= kphase_in_phase_p63; addr = addr + 4)
 	{
-		u32_Temp = g_CFrmConnect->ReadByteByAddr(addr);
-			m_FilmInfoData.mc_in_idx[idx] = (u32_Temp >> 5) & 0x7;
-			m_FilmInfoData.mc_finalPhase[idx] = (u32_Temp >> 4) & 0x1;
-			m_FilmInfoData.me1_in_idx[idx] = (u32_Temp >> 1) & 0x7;
-			m_FilmInfoData.logo_en[idx] = (u32_Temp) & 0x1;
+		u32_Temp = g_CFrmConnect->ReadRegByAddr(addr);
+
+		for (int i = 0;i < 4;i++)
+		{
+			DWORD u32_Temp1 = (u32_Temp >>( 8 * i)) & 0xff;
+			m_FilmInfoData.mc_in_idx[idx] = (u32_Temp1 >> 5) & 0x7;
+			m_FilmInfoData.mc_finalPhase[idx] = (u32_Temp1 >> 4) & 0x1;
+			m_FilmInfoData.me1_in_idx[idx] = (u32_Temp1 >> 1) & 0x7;
+			m_FilmInfoData.logo_en[idx] = (u32_Temp1) & 0x1;
 			idx++;
+		}
 	}
 
 	idx=0;
 	for (unsigned long addr = kphase_me2_filed0; addr <= kphase_me2_filed7; addr = addr + 4)
 	{
-		u32_Temp =  g_CFrmConnect->ReadByteByAddr(addr);
-		m_FilmInfoData.me2_index[8*idx] = (u32_Temp) & 0xf;
+		u32_Temp =  g_CFrmConnect->ReadRegByAddr(addr);
+		m_FilmInfoData.me2_index[8*idx] = (u32_Temp) & 0xf; 
 		m_FilmInfoData.me2_index[8*idx + 1] = (u32_Temp >> 4) & 0xf;
 		m_FilmInfoData.me2_index[8*idx + 2] = (u32_Temp >> 8) & 0xf;
 		m_FilmInfoData.me2_index[8*idx + 3] = (u32_Temp >> 12) & 0xf;
@@ -682,7 +700,7 @@ void CMemcSubPhaseTableDlg::OnBtnReadKPhaseMeter()
 	m_KphaseMeterData.kphase_out_phase = u32_Temp & 0x3f;
 	m_KphaseMeterData.kphase_out_film_phase = (u32_Temp >> 6) & 0x3f;
 	m_KphaseMeterData.kphase_in_phase = (u32_Temp >> 12) & 0xf;
-	m_KphaseMeterData.kphase_in_film_phase = (u32_Temp >> 16) & 0xf;
+	m_KphaseMeterData.kphase_in_film_phase = (u32_Temp >> 16) & 0x3f;
 	m_KphaseMeterData.kphase_dec_no_match = (u32_Temp >> 22) & 0x1;
 	m_KphaseMeterData.kphase_in_lr = (u32_Temp >> 23) & 0x1;
 
@@ -705,7 +723,7 @@ void CMemcSubPhaseTableDlg::OnBtnReadKPhaseMeter()
 		m_KphaseMeterData.kphase_g_mc_phase[idx] = (u32_Temp >> 6) & 0x7f;
 		m_KphaseMeterData.kphase_g_in_me2_index[idx] = (u32_Temp >> 13) & 0x7;
 		m_KphaseMeterData.kphase_g_me2_ppfv_buf_idx[idx] = (u32_Temp >> 17) & 0x3;
-		m_KphaseMeterData.kphase_g_me2_lbme_p_index[idx] = (u32_Temp >> 19) & 0x3;
+		m_KphaseMeterData.kphase_g_me2_lbme_p_index[idx] = (u32_Temp >> 19) & 0x7;
 		m_KphaseMeterData.kphase_g_out_lr[idx] = (u32_Temp >> 24) & 0x1;
 		m_KphaseMeterData.kphase_g_me2_lbme_i_index[idx] = (u32_Temp >> 26) & 0x7;
 		m_KphaseMeterData.kphase_g_me_last_phase[idx] = (u32_Temp >> 29) & 0x1;

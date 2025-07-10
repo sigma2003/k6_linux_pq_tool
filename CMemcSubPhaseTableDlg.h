@@ -145,7 +145,7 @@ public:
 	BOOL kphase_lut_sel; 
 
 	PHASE_TABLE m_PhaseTableData[2];
-	UINT32 lsb[255], msb[255], lsbBackUp[255], msbBackUp[255];
+	UINT32 lsb[256], msb[256], lsbBackUp[256], msbBackUp[256];
 
 	FILM_INFO m_FilmInfoData;
 	KPHASE_METER m_KphaseMeterData;
