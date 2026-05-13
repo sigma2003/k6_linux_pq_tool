@@ -10,10 +10,16 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#define	_WIN32_IE	0x500
+#define _WIN32_IE	0x500
 
+// VS2022 upgrade: MFC requires WINVER >= 0x0501, upgraded from 0x0500 (Win2000) to 0x0600 (WinVista)
+#ifndef WINVER
+#define WINVER 0x0600
+#endif
+
+// VS2022 upgrade: MFC requires _WIN32_WINNT >= 0x0501, upgraded from 0x0500 (Win2000) to 0x0600 (WinVista)
 #ifndef _WIN32_WINNT
-#define _WIN32_WINNT 0x0500
+#define _WIN32_WINNT 0x0600
 #endif
 
 #define VC_EXTRALEAN		// Exclude rarely-used stuff from Windows headers
@@ -49,7 +55,8 @@
 
 
 #define ROUND(X)	(int)((X) +0.5)
-#define round(n, d) ((n>0)?((2*(n)+(d))/(2*(d))):((-1)*((-2*(n)+(d))/(2*(d)))))
+// VS2022 upgrade: removed #define round(n, d) — conflicts with std::round() in C++17 <cmath>
+// #define round(n, d) ((n>0)?((2*(n)+(d))/(2*(d))):((-1)*((-2*(n)+(d))/(2*(d)))))
 #define ROUNDM(X)	(int)((X) -0.5)
 #include "Global.h"
 

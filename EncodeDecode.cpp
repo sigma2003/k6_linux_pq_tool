@@ -3,7 +3,7 @@
 *SPDX-FileContributor:  CRegisterCompareDlg implementation, modify the read/write register address and function.
 */
 #include "stdafx.h"
-#include "EncodeDecode.h" 
+#include "EncodeDecode.h"
 #include "time.h"
 
 CCode::CCode()
