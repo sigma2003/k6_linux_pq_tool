@@ -978,6 +978,12 @@ void CPeakingDlg::SetPeakingRange()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H4))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H5))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H6))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H7))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H8))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H9))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H10))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H11))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H12))->SetScrollRange(-1024, 1023, TRUE);
 	
 }
 
@@ -991,7 +997,12 @@ void CPeakingDlg::SetPeakingScroll()
 	int nH4 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4;
 	int nH5 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5;
 	int nH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6;
-	
+	int nH7 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7;
+	int nH8 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8;
+	int nH9 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9;
+	int nH10 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10;
+	int nH11 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11;
+	int nH12 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12;
 
 	sprintf(szText, "%d", nH1);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H1))->SetScrollPos(nH1);
@@ -1011,7 +1022,24 @@ void CPeakingDlg::SetPeakingScroll()
 	sprintf(szText, "%d", nH6);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H6))->SetScrollPos(nH6);
 	SetDlgItemText(IDC_EDIT_H6, szText);
-
+	sprintf(szText, "%d", nH7);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H7))->SetScrollPos(nH7);
+	SetDlgItemText(IDC_EDIT_H7, szText);
+	sprintf(szText, "%d", nH8);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H8))->SetScrollPos(nH8);
+	SetDlgItemText(IDC_EDIT_H8, szText);
+	sprintf(szText, "%d", nH9);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H9))->SetScrollPos(nH9);
+	SetDlgItemText(IDC_EDIT_H9, szText);
+	sprintf(szText, "%d", nH10);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H10))->SetScrollPos(nH10);
+	SetDlgItemText(IDC_EDIT_H10, szText);
+	sprintf(szText, "%d", nH11);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H11))->SetScrollPos(nH11);
+	SetDlgItemText(IDC_EDIT_H11, szText);
+	sprintf(szText, "%d", nH12);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H12))->SetScrollPos(nH12);
+	SetDlgItemText(IDC_EDIT_H12, szText);
 	SetPeakingScrollEnable();
 }
 
@@ -1084,6 +1112,12 @@ void CPeakingDlg::SetPeakingScrollEnable()
 	GetDlgItem(IDC_SCROLLBAR_H4)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H5)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H6)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H7)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H8)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H9)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H10)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H11)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_H12)->EnableWindow(bEnable);
 #endif
 
 	bEnable = m_ctrlRadioFilterAlpha.GetCheck();
@@ -1518,6 +1552,25 @@ void CPeakingDlg::OnLoad()
 				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h6"), szDefinition[i]);
 				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
 					m_pk[i][j].nH6 = _tcstoul(szStr, 0, (szStr[1]=='x')?16:10);
+
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h7"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH7 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h8"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH8 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h9"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH9 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h10"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH10 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h11"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH11 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h12"), szDefinition[i]);
+				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
+					m_pk[i][j].nH12 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
 			}
 		}
 		memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));

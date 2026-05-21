@@ -1850,7 +1850,7 @@ void CAdiAnalyzeDlg::GetDataFunc()
 	{
 		double dHHStart, dHHEnd, dHVStart, dHVEnd;
 
-		//g_SiSUart.WriteToSiS(0x5840c09b, (g_SiSUart.ReadFromSiS(0x5840c09b)&0xfffffffe));
+		//g_CFrmConnect->WriteRegByAddr(0x5840c09b, (g_SiSUart.ReadFromSiS(0x5840c09b)&0xfffffffe));
 		g_pVirtualPanelDlg->EnableADIMark(FALSE, FALSE);
 
 		if (g_pVirtualPanelDlg->m_dptStart.x > g_pVirtualPanelDlg->m_dptEnd.x)
@@ -1967,7 +1967,7 @@ void CAdiAnalyzeDlg::GetDataFunc()
 			DrawV();
 		}
 
-		//g_SiSUart.WriteToSiS(0x5840c09b, (g_SiSUart.ReadFromSiS(0x5840c09b)&0xfffffffe)+1);
+		//g_CFrmConnect->WriteRegByAddr(0x5840c09b, (g_SiSUart.ReadFromSiS(0x5840c09b)&0xfffffffe)+1);
 		g_pVirtualPanelDlg->EnableADIMark(TRUE, TRUE);
 	}
 }

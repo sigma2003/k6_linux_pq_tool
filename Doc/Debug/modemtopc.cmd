@@ -10,6 +10,7 @@
 ::See the Unisoc General Software License, version 1.0 for more details.
 adb root
 adb remount
+timeout /nobreak /t 5
 adb shell setprop persist.vendor.sys.modem.diag ,vser
 timeout /nobreak /t 1
 adb shell setprop persist.vendor.modem.log_dest 1

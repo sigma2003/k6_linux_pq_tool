@@ -171,7 +171,10 @@
     <ClCompile Include="CCprDecDlg.cpp" />
     <ClCompile Include="CCprDlg.cpp" />
     <ClCompile Include="CCprEncDlg.cpp" />
+    <ClCompile Include="CCVD2Dlg.cpp" />
     <ClCompile Include="CDebugInfoDlg.cpp" />
+    <ClCompile Include="CDecontourDlg.cpp" />
+    <ClCompile Include="CDeringDlg.cpp" />
     <ClCompile Include="CHDRCurveLine.cpp" />
     <ClCompile Include="CHDRDeCurveDlg.cpp" />
     <ClCompile Include="CHDRGamutMappingDlg.cpp" />
@@ -181,6 +184,7 @@
     <ClCompile Include="CHdrSubToneMapping.cpp" />
     <ClCompile Include="ChildView.cpp" />
     <ClCompile Include="CKeysStoneDlg.cpp" />
+    <ClCompile Include="CLocalContrastDlg.cpp" />
     <ClCompile Include="CMe10SubAcdcBldDlg.cpp" />
     <ClCompile Include="CMe10SubGmvAdptPntCntDlg.cpp" />
     <ClCompile Include="CMe10SubGmvAdptPntUnconfDlg.cpp" />
@@ -216,6 +220,7 @@
     <ClCompile Include="CMemcSubMe2Dlg.cpp" />
     <ClCompile Include="CMemcSubPhaseTableDlg.cpp" />
     <ClCompile Include="CMemcSubRegisterValueDlg.cpp" />
+    <ClCompile Include="CMnrDlg.cpp" />
     <ClCompile Include="ColorAdjustTool.cpp" />
     <ClCompile Include="ColorLUTLib.cpp" />
     <ClCompile Include="ColorLUTSimple.cpp" />
@@ -260,6 +265,7 @@
     <ClCompile Include="HSharpnessDlg.cpp" />
     <ClCompile Include="HSharpnessItemDlg.cpp" />
     <ClCompile Include="ListCtrlEx.cpp" />
+    <ClCompile Include="ListCtrlScript.cpp" />
     <ClCompile Include="ListItemEdit.cpp" />
     <ClCompile Include="LocalDimmingDlg.cpp" />
     <ClCompile Include="LUTHUE.cpp" />
@@ -278,6 +284,7 @@
     <ClCompile Include="NewCellTypes\GridCellDateTime.cpp" />
     <ClCompile Include="NewCellTypes\GridCellNumeric.cpp" />
     <ClCompile Include="NewCellTypes\GridURLCell.cpp" />
+    <ClCompile Include="NoiseMeterDlg.cpp" />
     <ClCompile Include="NoiseReductionDlg.cpp" />
     <ClCompile Include="NoiseReductionNewSub1Dlg.cpp" />
     <ClCompile Include="NoiseReductionNewSub2Dlg.cpp" />
@@ -333,6 +340,25 @@
     <ClCompile Include="UV_CORING.cpp" />
     <ClCompile Include="UV_Function.cpp" />
     <ClCompile Include="UV_Offset.cpp" />
+    <ClCompile Include="VideoDecoderChromaEnhance.cpp" />
+    <ClCompile Include="VideoDecoderDeMesh.cpp" />
+    <ClCompile Include="VideoDecoderDlg.cpp" />
+    <ClCompile Include="VideoDecoderHistogram.cpp" />
+    <ClCompile Include="VideoDecoderLumaAdjust.cpp" />
+    <ClCompile Include="VideoDecoderMISC.cpp" />
+    <ClCompile Include="VideoDecoderNewSub1Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub2Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub3Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub4Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub5Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub6Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub7Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub8Dlg.cpp" />
+    <ClCompile Include="VideoDecoderNewSub9Dlg.cpp" />
+    <ClCompile Include="VideoDecoderSADWeight.cpp" />
+    <ClCompile Include="VideoDecoderScript.cpp" />
+    <ClCompile Include="VideoDecoderScriptAddDlg.cpp" />
+    <ClCompile Include="VideoDecoderTimingDlg.cpp" />
     <ClCompile Include="VirtualPanelDlg.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -350,7 +376,10 @@
     <ClInclude Include="CCprDecDlg.h" />
     <ClInclude Include="CCprDlg.h" />
     <ClInclude Include="CCprEncDlg.h" />
+    <ClInclude Include="CCVD2Dlg.h" />
     <ClInclude Include="CDebugInfoDlg.h" />
+    <ClInclude Include="CDecontourDlg.h" />
+    <ClInclude Include="CDeringDlg.h" />
     <ClInclude Include="CHDRCurveLine.h" />
     <ClInclude Include="CHDRDeCurveDlg.h" />
     <ClInclude Include="CHDRGamutMappingDlg.h" />
@@ -360,6 +389,7 @@
     <ClInclude Include="CHdrSubToneMapping.h" />
     <ClInclude Include="ChildView.h" />
     <ClInclude Include="CKeyStoneDlg.h" />
+    <ClInclude Include="CLocalContrastDlg.h" />
     <ClInclude Include="CMe10SubAcdcBldDlg.h" />
     <ClInclude Include="CMe10SubGmvAdptPntCntDlg.h" />
     <ClInclude Include="CMe10SubGmvAdptPntUnconfDlg.h" />
@@ -395,6 +425,7 @@
     <ClInclude Include="CMemcSubMe2Dlg.h" />
     <ClInclude Include="CMemcSubPhaseTableDlg.h" />
     <ClInclude Include="CMemcSubRegisterValueDlg.h" />
+    <ClInclude Include="CMnrDlg.h" />
     <ClInclude Include="ColorAdjustTool.h" />
     <ClInclude Include="ColorLUTLib.h" />
     <ClInclude Include="ColorLUTSimple.h" />
@@ -439,6 +470,7 @@
     <ClInclude Include="HSharpnessDlg.h" />
     <ClInclude Include="HSharpnessItemDlg.h" />
     <ClInclude Include="ListCtrlEx.h" />
+    <ClInclude Include="ListCtrlScript.h" />
     <ClInclude Include="ListItemEdit.h" />
     <ClInclude Include="LocalDimmingDlg.h" />
     <ClInclude Include="LUTHUE.h" />
@@ -457,6 +489,7 @@
     <ClInclude Include="NewCellTypes\GridCellDateTime.h" />
     <ClInclude Include="NewCellTypes\GridCellNumeric.h" />
     <ClInclude Include="NewCellTypes\GridURLCell.h" />
+    <ClInclude Include="NoiseMeterDlg.h" />
     <ClInclude Include="NoiseReductionDlg.h" />
     <ClInclude Include="NoiseReductionNewSub1Dlg.h" />
     <ClInclude Include="NoiseReductionNewSub2Dlg.h" />
@@ -514,6 +547,26 @@
     <ClInclude Include="UV_CORING.h" />
     <ClInclude Include="UV_Function.h" />
     <ClInclude Include="UV_Offset.h" />
+    <ClInclude Include="VideoDecoderChromaEnhance.h" />
+    <ClInclude Include="VideoDecoderDefaultVal.h" />
+    <ClInclude Include="VideoDecoderDeMesh.h" />
+    <ClInclude Include="VideoDecoderDlg.h" />
+    <ClInclude Include="VideoDecoderHistogram.h" />
+    <ClInclude Include="VideoDecoderLumaAdjust.h" />
+    <ClInclude Include="VideoDecoderMISC.h" />
+    <ClInclude Include="VideoDecoderNewSub1Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub2Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub3Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub4Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub5Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub6Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub7Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub8Dlg.h" />
+    <ClInclude Include="VideoDecoderNewSub9Dlg.h" />
+    <ClInclude Include="VideoDecoderSADWeight.h" />
+    <ClInclude Include="VideoDecoderScript.h" />
+    <ClInclude Include="VideoDecoderScriptAddDlg.h" />
+    <ClInclude Include="VideoDecoderTimingDlg.h" />
     <ClInclude Include="VirtualPanelDlg.h" />
   </ItemGroup>
   <ItemGroup>

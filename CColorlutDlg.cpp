@@ -466,7 +466,7 @@ void CColorlutDlg::CheckSyncToTV(int H, int S , int Y)
 
 		g_CFrmConnect->WriteRegByAddr(0x5840c180,addr);//set HW Address
 		g_CFrmConnect->WriteRegByAddr(0x5840c184,GetHWTableValue(H,S,Y));//Write Address
-		//g_SiSUart.WriteToSiS(0x5840c180,0);//Reset HW address
+		//g_CFrmConnect->WriteRegByAddr(0x5840c180,0);//Reset HW address
 	}
 }
 

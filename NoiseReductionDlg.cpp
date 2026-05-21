@@ -20,6 +20,8 @@ extern SigamaNR *g_pSigamaNR;
 CNoiseReductionDlg *g_pNoiseReduction;
 CNoiseReductionNewSub2Dlg *g_pNRSub2;
 CNoiseReductionNewSub3Dlg *g_pNRSub3;
+CNoiseReductionNewSub2Dlg* g_pNRSub5;
+NoiseMeterDlg* g_pNoiseMeter;
 BOOL bSupportSNR;
 extern CProgressDlg* g_pProgressDlg;
 extern CFrmConnect *g_CFrmConnect;
@@ -73,7 +75,7 @@ END_MESSAGE_MAP()
 
 void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 {
-	BOOL bSub1 = FALSE, bSub2[TNR_TAB_NUM] = {FALSE}, bSub3[SNR_TAB_NUM] = {FALSE};
+	BOOL bSub1 = FALSE, bSub2[TNR_TAB_NUM] = {FALSE}, bSub3[SNR_TAB_NUM] = {FALSE}, bSub4 = FALSE,bSub5[NR_V_TAB_NUM] = { FALSE };
 	int i;
 
 	if (TAB_SEL_AUTO == nIndex)
@@ -105,6 +107,14 @@ void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 			g_pNRSub3 = &m_dlgNRSub3[nIndex-NR_TAB_SEL_SNR1];
 		}
 		break;
+	case NR_TAB_SEL_NM:
+		bSub4 = TRUE;
+		break;
+	case NR_TAB_SEL_TNR_V:
+	case NR_TAB_SEL_TNRZ_V:
+		bSub5[nIndex - NR_TAB_SEL_TNR_V] = TRUE;
+		g_pNRSub5 = &m_dlgNRSub4[nIndex - NR_TAB_SEL_TNR_V];
+		break;
 	default:
 		break;
 	}
@@ -120,11 +130,18 @@ void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 		m_dlgNRSub3[i].EnableWindow(bSub3[i]);
 		m_dlgNRSub3[i].ShowWindow(bSub3[i] ? SW_SHOW : SW_HIDE);
 	}
+	m_dlgNoiseMeter.EnableWindow(bSub4);
+	m_dlgNoiseMeter.ShowWindow(bSub4 ? SW_SHOW : SW_HIDE);
+	for (i = 0; i < NR_V_TAB_NUM; i++)
+	{
+		m_dlgNRSub4[i].EnableWindow(bSub5[i]);
+		m_dlgNRSub4[i].ShowWindow(bSub5[i] ? SW_SHOW : SW_HIDE);
+	}
 }
 
 void CNoiseReductionDlg::CreateSubDlg()
 {
-	TCHAR szSubName[NR_TAB_SEL_NUM][10] = {"NR", "TNR", "TNR-SNR", "TNRC", "TNRZ", "TNRZC", "SNR1", "SNR2"};
+	TCHAR szSubName[NR_TAB_SEL_NUM][10] = {"NR", "TNR", "TNR-SNR", "TNRC", "TNRZ", "TNRZC", "SNR1", "SNR2","NM","TNR_V","TRNZ_V"};
 	CRect rect;
 	int i = 0, num = bSupportSNR ? NR_TAB_SEL_NUM : NR_TAB_SEL_NUM-2;
 
@@ -155,6 +172,14 @@ void CNoiseReductionDlg::CreateSubDlg()
 	{
 		m_dlgNRSub3[i].Create(IDD_DIALOG_NR_NEW_SUB3, this);
 		m_dlgNRSub3[i].MoveWindow(&rect, FALSE);
+	}
+
+	m_dlgNoiseMeter.Create(IDD_DIALOG_NR_NEW_SUB4,this);
+	m_dlgNoiseMeter.MoveWindow(&rect, FALSE);
+	for (i = 0; i < NR_V_TAB_NUM; i++)
+	{
+		m_dlgNRSub4[i].Create(IDD_DIALOG_NR_NEW_SUB2, this);
+		m_dlgNRSub4[i].MoveWindow(&rect, FALSE);
 	}
 }
 

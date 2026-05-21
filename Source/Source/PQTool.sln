@@ -1,12 +1,11 @@
 ﻿
-Microsoft Visual Studio Solution File, Format Version 10.00
-# Visual Studio 2008
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PQKernel", "PQKernel\PQKernel\PQKernel.vcproj", "{FE6FC99C-0A10-475C-9118-9CEA72A1FDD8}"
-	ProjectSection(ProjectDependencies) = postProject
-		{DED3CC2D-A344-4D3E-997B-8CAD97B810FC} = {DED3CC2D-A344-4D3E-997B-8CAD97B810FC}
-	EndProjectSection
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34031.279
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "PQKernel", "PQKernel\PQKernel\PQKernel.vcxproj", "{FE6FC99C-0A10-475C-9118-9CEA72A1FDD8}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CAManager", "CAManager\CAManager\CAManager.vcproj", "{DED3CC2D-A344-4D3E-997B-8CAD97B810FC}"
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CAManager", "CAManager\CAManager\CAManager.vcxproj", "{DED3CC2D-A344-4D3E-997B-8CAD97B810FC}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,5 +24,8 @@ Global
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {D210D311-3E10-4381-9917-C62BCBC1294C}
 	EndGlobalSection
 EndGlobal

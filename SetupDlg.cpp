@@ -225,6 +225,10 @@ BOOL CSetupDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				{
 					g_nChipID = CHIP_ID_UIS6780;
 				}
+				else if (strcmp(szText, "UIS6761"))
+				{
+					g_nChipID = CHIP_ID_UIS6761;
+				}
 //				SetChipSeperateFun();
 			}
 			else if(nCtrlID == IDC_COMBO_CONNECTION_TYPE)
@@ -361,11 +365,16 @@ void CSetupDlg::ConnectAndGetInfo()
 	if (bRet)
 	{
 		bRet = g_FrmConnect.GetDutInfo(&bufinfo);
+		
 		g_FrmConnect.m_bTvConnect = bRet;
 		if(!bRet) 
 		{
 			AfxMessageBox("Fail to connect TV");
 			return;
+		}
+		else 
+		{
+			GetDlgItem(IDC_COMBO_CHIP_SET)->SetWindowTextA(bufinfo.szChipName);
 		}
 	}
 	else

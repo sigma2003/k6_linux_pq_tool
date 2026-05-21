@@ -37,8 +37,8 @@
 		<param Name="TOP__kmc_top__reg_kmc_meter_detail_coring_0" Value="0" DecValue="0" Addr="0x5810001C" BitStart="0" BitEnd="24" />
 		<param Name="TOP__kmc_top__reg_vhdtl_hact" Value="780" DecValue="1920" Addr="0x58100020" BitStart="0" BitEnd="11" />
 		<param Name="TOP__kmc_top__reg_vhdtl_vact" Value="870" DecValue="2160" Addr="0x58100020" BitStart="12" BitEnd="23" />
-		<param Name="TOP__kmc_top__reg_vhdtl_y_coef" Value="4" DecValue="4" Addr="0x58100020" BitStart="24" BitEnd="27" />
-		<param Name="TOP__kmc_top__reg_vhdtl_c_coef" Value="2" DecValue="2" Addr="0x58100020" BitStart="28" BitEnd="30" />
+		<param Name="TOP__kmc_top__reg_vhdtl_y_c" Value="4" DecValue="4" Addr="0x58100020" BitStart="24" BitEnd="27" />
+		<param Name="TOP__kmc_top__reg_vhdtl_c_c" Value="2" DecValue="2" Addr="0x58100020" BitStart="28" BitEnd="30" />
 		<param Name="TOP__kmc_top__reg_vhdtl_h_th" Value="20" DecValue="32" Addr="0x58100024" BitStart="0" BitEnd="9" />
 		<param Name="TOP__kmc_top__reg_vhdtl_v_th" Value="20" DecValue="32" Addr="0x58100024" BitStart="10" BitEnd="19" />
 		<param Name="TOP__kmc_top__dummy24" Value="0" DecValue="0" Addr="0x58100024" BitStart="20" BitEnd="31" />
@@ -64,15 +64,15 @@
 		<param Name="TOP__kmc_top__reg_ipmc_sram_ls_en" Value="0" DecValue="0" Addr="0x58100040" BitStart="23" BitEnd="23" />
 		<param Name="TOP__kmc_top__reg_ipmc_sram_ls_value" Value="0" DecValue="0" Addr="0x58100040" BitStart="24" BitEnd="24" />
 		<param Name="TOP__kmc_top__dummy40" Value="0" DecValue="0" Addr="0x58100040" BitStart="25" BitEnd="31" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef00" Value="0" DecValue="0" Addr="0x58100044" BitStart="0" BitEnd="14" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef01" Value="0" DecValue="0" Addr="0x58100044" BitStart="15" BitEnd="29" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef02" Value="0" DecValue="0" Addr="0x58100048" BitStart="0" BitEnd="14" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef10" Value="0" DecValue="0" Addr="0x58100048" BitStart="15" BitEnd="29" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef11" Value="0" DecValue="0" Addr="0x5810004C" BitStart="0" BitEnd="14" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef12" Value="0" DecValue="0" Addr="0x5810004C" BitStart="15" BitEnd="29" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef20" Value="0" DecValue="0" Addr="0x58100050" BitStart="0" BitEnd="14" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef21" Value="0" DecValue="0" Addr="0x58100050" BitStart="15" BitEnd="29" />
-		<param Name="TOP__kmc_top__reg_knr_usr_coef22" Value="0" DecValue="0" Addr="0x58100054" BitStart="0" BitEnd="14" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c00" Value="0" DecValue="0" Addr="0x58100044" BitStart="0" BitEnd="14" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c01" Value="0" DecValue="0" Addr="0x58100044" BitStart="15" BitEnd="29" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c02" Value="0" DecValue="0" Addr="0x58100048" BitStart="0" BitEnd="14" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c10" Value="0" DecValue="0" Addr="0x58100048" BitStart="15" BitEnd="29" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c11" Value="0" DecValue="0" Addr="0x5810004C" BitStart="0" BitEnd="14" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c12" Value="0" DecValue="0" Addr="0x5810004C" BitStart="15" BitEnd="29" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c20" Value="0" DecValue="0" Addr="0x58100050" BitStart="0" BitEnd="14" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c21" Value="0" DecValue="0" Addr="0x58100050" BitStart="15" BitEnd="29" />
+		<param Name="TOP__kmc_top__reg_knr_usr_c22" Value="0" DecValue="0" Addr="0x58100054" BitStart="0" BitEnd="14" />
 		<param Name="TOP__kmc_top__reg_knr_usr_const0" Value="0" DecValue="0" Addr="0x58100054" BitStart="15" BitEnd="26" />
 		<param Name="TOP__kmc_top__reg_knr_usr_const1" Value="0" DecValue="0" Addr="0x58100058" BitStart="0" BitEnd="11" />
 		<param Name="TOP__kmc_top__reg_knr_usr_const2" Value="0" DecValue="0" Addr="0x58100058" BitStart="12" BitEnd="23" />
@@ -121,8 +121,8 @@
 		<param Name="TOP__IPPRE__dummy14" Value="0" DecValue="0" Addr="0x58100114" BitStart="12" BitEnd="15" />
 		<param Name="TOP__IPPRE__reg_patt_vtotal" Value="8CA" DecValue="2250" Addr="0x58100114" BitStart="16" BitEnd="28" />
 		<param Name="TOP__IPPRE__Dummy14_2" Value="0" DecValue="0" Addr="0x58100114" BitStart="29" BitEnd="31" />
-		<param Name="TOP__IPPRE__reg_ippre_444to422_coef" Value="402400FC" DecValue="1076101372" Addr="0x58100118" BitStart="0" BitEnd="31" />
-		<param Name="TOP__IPPRE__reg_ippre_444to422_coef1" Value="FC0024" DecValue="16515108" Addr="0x5810011C" BitStart="0" BitEnd="23" />
+		<param Name="TOP__IPPRE__reg_ippre_444to422_c" Value="402400FC" DecValue="1076101372" Addr="0x58100118" BitStart="0" BitEnd="31" />
+		<param Name="TOP__IPPRE__reg_ippre_444to422_c1" Value="FC0024" DecValue="16515108" Addr="0x5810011C" BitStart="0" BitEnd="23" />
 		<param Name="TOP__IPPRE__dummy1c" Value="0" DecValue="0" Addr="0x5810011C" BitStart="24" BitEnd="31" />
 		<param Name="TOP__IPPRE__reg_freerun_ctrl_enable" Value="0" DecValue="0" Addr="0x58100120" BitStart="0" BitEnd="0" />
 		<param Name="TOP__IPPRE__reg_patt_3d_fs_lr_inv" Value="0" DecValue="0" Addr="0x58100120" BitStart="2" BitEnd="2" />
@@ -181,30 +181,30 @@
 		<param Name="TOP__IPPRE__reg_hsd_tap" Value="0" DecValue="0" Addr="0x58100174" BitStart="31" BitEnd="31" />
 		<param Name="TOP__IPPRE__reg_hsd_offset" Value="0" DecValue="0" Addr="0x58100178" BitStart="0" BitEnd="15" />
 		<param Name="TOP__IPPRE__reg_hsd_phase_sel" Value="0" DecValue="0" Addr="0x58100178" BitStart="16" BitEnd="17" />
-		<param Name="TOP__IPPRE__reg_usr_coef00_h" Value="0" DecValue="0" Addr="0x58100180" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef01_h" Value="0" DecValue="0" Addr="0x58100180" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef02_h" Value="0" DecValue="0" Addr="0x58100184" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef10_h" Value="0" DecValue="0" Addr="0x58100184" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef11_h" Value="0" DecValue="0" Addr="0x58100188" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef12_h" Value="0" DecValue="0" Addr="0x58100188" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef20_h" Value="0" DecValue="0" Addr="0x5810018C" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef21_h" Value="0" DecValue="0" Addr="0x5810018C" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef22_h" Value="0" DecValue="0" Addr="0x58100190" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c00_h" Value="0" DecValue="0" Addr="0x58100180" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c01_h" Value="0" DecValue="0" Addr="0x58100180" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c02_h" Value="0" DecValue="0" Addr="0x58100184" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c10_h" Value="0" DecValue="0" Addr="0x58100184" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c11_h" Value="0" DecValue="0" Addr="0x58100188" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c12_h" Value="0" DecValue="0" Addr="0x58100188" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c20_h" Value="0" DecValue="0" Addr="0x5810018C" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c21_h" Value="0" DecValue="0" Addr="0x5810018C" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c22_h" Value="0" DecValue="0" Addr="0x58100190" BitStart="0" BitEnd="14" />
 		<param Name="TOP__IPPRE__reg_usr_const0_h" Value="0" DecValue="0" Addr="0x58100190" BitStart="15" BitEnd="26" />
 		<param Name="TOP__IPPRE__reg_usr_const1_h" Value="0" DecValue="0" Addr="0x58100194" BitStart="0" BitEnd="11" />
 		<param Name="TOP__IPPRE__reg_usr_const2_h" Value="0" DecValue="0" Addr="0x58100194" BitStart="12" BitEnd="23" />
 		<param Name="TOP__IPPRE__reg_convert_on_h" Value="1" DecValue="1" Addr="0x58100194" BitStart="24" BitEnd="24" />
 		<param Name="TOP__IPPRE__reg_convert_mode_h" Value="6" DecValue="6" Addr="0x58100194" BitStart="25" BitEnd="28" />
 		<param Name="TOP__IPPRE__reg_convert_map_h" Value="0" DecValue="0" Addr="0x58100194" BitStart="29" BitEnd="31" />
-		<param Name="TOP__IPPRE__reg_usr_coef00_l" Value="0" DecValue="0" Addr="0x5810019C" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef01_l" Value="0" DecValue="0" Addr="0x5810019C" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef02_l" Value="0" DecValue="0" Addr="0x581001A0" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef10_l" Value="0" DecValue="0" Addr="0x581001A0" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef11_l" Value="0" DecValue="0" Addr="0x581001A4" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef12_l" Value="0" DecValue="0" Addr="0x581001A4" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef20_l" Value="0" DecValue="0" Addr="0x581001A8" BitStart="0" BitEnd="14" />
-		<param Name="TOP__IPPRE__reg_usr_coef21_l" Value="0" DecValue="0" Addr="0x581001A8" BitStart="15" BitEnd="29" />
-		<param Name="TOP__IPPRE__reg_usr_coef22_l" Value="0" DecValue="0" Addr="0x581001AC" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c00_l" Value="0" DecValue="0" Addr="0x5810019C" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c01_l" Value="0" DecValue="0" Addr="0x5810019C" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c02_l" Value="0" DecValue="0" Addr="0x581001A0" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c10_l" Value="0" DecValue="0" Addr="0x581001A0" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c11_l" Value="0" DecValue="0" Addr="0x581001A4" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c12_l" Value="0" DecValue="0" Addr="0x581001A4" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c20_l" Value="0" DecValue="0" Addr="0x581001A8" BitStart="0" BitEnd="14" />
+		<param Name="TOP__IPPRE__reg_usr_c21_l" Value="0" DecValue="0" Addr="0x581001A8" BitStart="15" BitEnd="29" />
+		<param Name="TOP__IPPRE__reg_usr_c22_l" Value="0" DecValue="0" Addr="0x581001AC" BitStart="0" BitEnd="14" />
 		<param Name="TOP__IPPRE__reg_usr_const0_l" Value="0" DecValue="0" Addr="0x581001AC" BitStart="15" BitEnd="26" />
 		<param Name="TOP__IPPRE__reg_usr_const1_l" Value="0" DecValue="0" Addr="0x581001B0" BitStart="0" BitEnd="11" />
 		<param Name="TOP__IPPRE__reg_usr_const2_l" Value="0" DecValue="0" Addr="0x581001B0" BitStart="12" BitEnd="23" />
@@ -829,14 +829,14 @@
 		<param Name="TOP__MC__reg_mc_dummy_e0" Value="0" DecValue="0" Addr="0x581006E0" BitStart="13" BitEnd="31" />
 	</mode>
 	<mode Name="MC2">
-		<param Name="TOP__MC2__reg_mc_obmc_coef_0x" Value="55555432" DecValue="1431655474" Addr="0x58100700" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_1x" Value="44445432" DecValue="1145328690" Addr="0x58100704" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_2x" Value="33335432" DecValue="859001906" Addr="0x58100708" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_3x" Value="22225432" DecValue="572675122" Addr="0x5810070C" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_4x" Value="0" DecValue="0" Addr="0x58100710" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_5x" Value="0" DecValue="0" Addr="0x58100714" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_6x" Value="0" DecValue="0" Addr="0x58100718" BitStart="0" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_obmc_coef_7x" Value="0" DecValue="0" Addr="0x5810071C" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_0x" Value="55555432" DecValue="1431655474" Addr="0x58100700" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_1x" Value="44445432" DecValue="1145328690" Addr="0x58100704" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_2x" Value="33335432" DecValue="859001906" Addr="0x58100708" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_3x" Value="22225432" DecValue="572675122" Addr="0x5810070C" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_4x" Value="0" DecValue="0" Addr="0x58100710" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_5x" Value="0" DecValue="0" Addr="0x58100714" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_6x" Value="0" DecValue="0" Addr="0x58100718" BitStart="0" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_obmc_c_7x" Value="0" DecValue="0" Addr="0x5810071C" BitStart="0" BitEnd="31" />
 		<param Name="TOP__MC2__reg_mc_logo_en" Value="3" DecValue="3" Addr="0x58100720" BitStart="0" BitEnd="1" />
 		<param Name="TOP__MC2__reg_mc_blk_logo_h_size" Value="1" DecValue="1" Addr="0x58100720" BitStart="2" BitEnd="2" />
 		<param Name="TOP__MC2__reg_mc_blk_logo_v_size" Value="1" DecValue="1" Addr="0x58100720" BitStart="3" BitEnd="3" />
@@ -859,11 +859,11 @@
 		<param Name="TOP__MC2__reg_mc_sc_ret_1st_izpz_mod" Value="0" DecValue="0" Addr="0x58100724" BitStart="17" BitEnd="19" />
 		<param Name="TOP__MC2__reg_mc_pxl_logo_h_num" Value="3C0" DecValue="960" Addr="0x58100728" BitStart="0" BitEnd="9" />
 		<param Name="TOP__MC2__reg_mc_pxl_logo_v_num" Value="21C" DecValue="540" Addr="0x58100728" BitStart="16" BitEnd="25" />
-		<param Name="TOP__MC2__reg_mc_logo_lpf_coef0_00" Value="4" DecValue="4" Addr="0x5810072C" BitStart="0" BitEnd="3" />
-		<param Name="TOP__MC2__reg_mc_logo_lpf_coef0_01" Value="3" DecValue="3" Addr="0x5810072C" BitStart="4" BitEnd="7" />
-		<param Name="TOP__MC2__reg_mc_logo_lpf_coef0_02" Value="3" DecValue="3" Addr="0x5810072C" BitStart="8" BitEnd="11" />
-		<param Name="TOP__MC2__reg_mc_logo_lpf_coef1_00" Value="5" DecValue="5" Addr="0x5810072C" BitStart="12" BitEnd="15" />
-		<param Name="TOP__MC2__reg_mc_logo_lpf_coef1_01" Value="3" DecValue="3" Addr="0x5810072C" BitStart="16" BitEnd="19" />
+		<param Name="TOP__MC2__reg_mc_logo_lpf_c0_00" Value="4" DecValue="4" Addr="0x5810072C" BitStart="0" BitEnd="3" />
+		<param Name="TOP__MC2__reg_mc_logo_lpf_c0_01" Value="3" DecValue="3" Addr="0x5810072C" BitStart="4" BitEnd="7" />
+		<param Name="TOP__MC2__reg_mc_logo_lpf_c0_02" Value="3" DecValue="3" Addr="0x5810072C" BitStart="8" BitEnd="11" />
+		<param Name="TOP__MC2__reg_mc_logo_lpf_c1_00" Value="5" DecValue="5" Addr="0x5810072C" BitStart="12" BitEnd="15" />
+		<param Name="TOP__MC2__reg_mc_logo_lpf_c1_01" Value="3" DecValue="3" Addr="0x5810072C" BitStart="16" BitEnd="19" />
 		<param Name="TOP__MC2__reg_mc_logo_self_alpha_th" Value="0" DecValue="0" Addr="0x58100730" BitStart="0" BitEnd="7" />
 		<param Name="TOP__MC2__reg_mc_logo_self_alpha_slp" Value="6" DecValue="6" Addr="0x58100730" BitStart="8" BitEnd="15" />
 		<param Name="TOP__MC2__reg_mc_logo_self_alpha_min" Value="0" DecValue="0" Addr="0x58100730" BitStart="16" BitEnd="19" />
@@ -882,12 +882,12 @@
 		<param Name="TOP__MC2__reg_mc_var_fir_slope" Value="4" DecValue="4" Addr="0x58100758" BitStart="8" BitEnd="11" />
 		<param Name="TOP__MC2__reg_mc_var_fir_y_min" Value="8" DecValue="8" Addr="0x58100758" BitStart="12" BitEnd="15" />
 		<param Name="TOP__MC2__reg_mc_var_fir_y_max" Value="F" DecValue="15" Addr="0x58100758" BitStart="16" BitEnd="19" />
-		<param Name="TOP__MC2__reg_mc_var_fir_coef" Value="33444" DecValue="209988" Addr="0x5810075C" BitStart="0" BitEnd="19" />
+		<param Name="TOP__MC2__reg_mc_var_fir_c" Value="33444" DecValue="209988" Addr="0x5810075C" BitStart="0" BitEnd="19" />
 		<param Name="TOP__MC2__reg_mc_occlt_dia_en" Value="1" DecValue="1" Addr="0x58100760" BitStart="0" BitEnd="0" />
 		<param Name="TOP__MC2__reg_mc_occ_dly_ctrl" Value="B" DecValue="11" Addr="0x58100760" BitStart="1" BitEnd="4" />
-		<param Name="TOP__MC2__reg_mc_dia_cnt_coef1" Value="3" DecValue="3" Addr="0x58100760" BitStart="5" BitEnd="7" />
-		<param Name="TOP__MC2__reg_mc_dia_cnt_coef2" Value="2" DecValue="2" Addr="0x58100760" BitStart="8" BitEnd="10" />
-		<param Name="TOP__MC2__reg_mc_dia_cnt_coef3" Value="0" DecValue="0" Addr="0x58100760" BitStart="11" BitEnd="13" />
+		<param Name="TOP__MC2__reg_mc_dia_cnt_c1" Value="3" DecValue="3" Addr="0x58100760" BitStart="5" BitEnd="7" />
+		<param Name="TOP__MC2__reg_mc_dia_cnt_c2" Value="2" DecValue="2" Addr="0x58100760" BitStart="8" BitEnd="10" />
+		<param Name="TOP__MC2__reg_mc_dia_cnt_c3" Value="0" DecValue="0" Addr="0x58100760" BitStart="11" BitEnd="13" />
 		<param Name="TOP__MC2__reg_mc_dia_v_th0" Value="C" DecValue="12" Addr="0x58100760" BitStart="14" BitEnd="21" />
 		<param Name="TOP__MC2__reg_mc_dia_v_th1" Value="C" DecValue="12" Addr="0x58100760" BitStart="22" BitEnd="29" />
 		<param Name="TOP__MC2__reg_mc_rim_occl_excu" Value="0" DecValue="0" Addr="0x58100760" BitStart="30" BitEnd="30" />
@@ -896,15 +896,15 @@
 		<param Name="TOP__MC2__reg_mc_dia_h_th0" Value="10" DecValue="16" Addr="0x58100768" BitStart="0" BitEnd="8" />
 		<param Name="TOP__MC2__reg_mc_dia_h_th1" Value="10" DecValue="16" Addr="0x58100768" BitStart="9" BitEnd="17" />
 		<param Name="TOP__MC2__reg_mc_var17tap_en" Value="1" DecValue="1" Addr="0x58100768" BitStart="18" BitEnd="18" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef0" Value="0" DecValue="0" Addr="0x5810076C" BitStart="0" BitEnd="7" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef1" Value="13" DecValue="19" Addr="0x5810076C" BitStart="8" BitEnd="15" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef2" Value="12" DecValue="18" Addr="0x5810076C" BitStart="16" BitEnd="23" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef3" Value="11" DecValue="17" Addr="0x5810076C" BitStart="24" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef4" Value="10" DecValue="16" Addr="0x58100770" BitStart="0" BitEnd="7" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef5" Value="E" DecValue="14" Addr="0x58100770" BitStart="8" BitEnd="15" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef6" Value="D" DecValue="13" Addr="0x58100770" BitStart="16" BitEnd="23" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef7" Value="C" DecValue="12" Addr="0x58100770" BitStart="24" BitEnd="31" />
-		<param Name="TOP__MC2__reg_mc_varfir17_coef8" Value="A" DecValue="10" Addr="0x58100774" BitStart="0" BitEnd="7" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c0" Value="0" DecValue="0" Addr="0x5810076C" BitStart="0" BitEnd="7" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c1" Value="13" DecValue="19" Addr="0x5810076C" BitStart="8" BitEnd="15" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c2" Value="12" DecValue="18" Addr="0x5810076C" BitStart="16" BitEnd="23" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c3" Value="11" DecValue="17" Addr="0x5810076C" BitStart="24" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c4" Value="10" DecValue="16" Addr="0x58100770" BitStart="0" BitEnd="7" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c5" Value="E" DecValue="14" Addr="0x58100770" BitStart="8" BitEnd="15" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c6" Value="D" DecValue="13" Addr="0x58100770" BitStart="16" BitEnd="23" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c7" Value="C" DecValue="12" Addr="0x58100770" BitStart="24" BitEnd="31" />
+		<param Name="TOP__MC2__reg_mc_varfir17_c8" Value="A" DecValue="10" Addr="0x58100774" BitStart="0" BitEnd="7" />
 		<param Name="TOP__MC2__reg_lbmc_logo_diff_th" Value="0" DecValue="0" Addr="0x58100774" BitStart="8" BitEnd="15" />
 		<param Name="TOP__MC2__reg_lbmc_logo_y1" Value="0" DecValue="0" Addr="0x58100774" BitStart="16" BitEnd="23" />
 		<param Name="TOP__MC2__reg_lbmc_logo_y2" Value="0" DecValue="0" Addr="0x58100774" BitStart="24" BitEnd="31" />
@@ -912,9 +912,9 @@
 		<param Name="TOP__MC2__reg_lbmc_logo_color_bypa" Value="0" DecValue="0" Addr="0x5810077C" BitStart="8" BitEnd="8" />
 		<param Name="TOP__MC2__reg_lbmc_logo_zdiff_byps" Value="0" DecValue="0" Addr="0x5810077C" BitStart="9" BitEnd="9" />
 		<param Name="TOP__MC2__reg_lbmc_logo_continu_bypa" Value="0" DecValue="0" Addr="0x5810077C" BitStart="10" BitEnd="10" />
-		<param Name="TOP__MC2__reg_lbmc_logo_dil_coef0" Value="0" DecValue="0" Addr="0x5810077C" BitStart="11" BitEnd="14" />
-		<param Name="TOP__MC2__reg_lbmc_logo_dil_coef1" Value="0" DecValue="0" Addr="0x5810077C" BitStart="15" BitEnd="18" />
-		<param Name="TOP__MC2__reg_lbmc_logo_dil_coef2" Value="0" DecValue="0" Addr="0x5810077C" BitStart="19" BitEnd="22" />
+		<param Name="TOP__MC2__reg_lbmc_logo_dil_c0" Value="0" DecValue="0" Addr="0x5810077C" BitStart="11" BitEnd="14" />
+		<param Name="TOP__MC2__reg_lbmc_logo_dil_c1" Value="0" DecValue="0" Addr="0x5810077C" BitStart="15" BitEnd="18" />
+		<param Name="TOP__MC2__reg_lbmc_logo_dil_c2" Value="0" DecValue="0" Addr="0x5810077C" BitStart="19" BitEnd="22" />
 		<param Name="TOP__MC2__reg_lbmc_logo_dil_th" Value="0" DecValue="0" Addr="0x5810077C" BitStart="23" BitEnd="29" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rgn_x1" Value="0" DecValue="0" Addr="0x58100780" BitStart="0" BitEnd="11" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rgn_x2" Value="0" DecValue="0" Addr="0x58100780" BitStart="12" BitEnd="23" />
@@ -930,11 +930,11 @@
 		<param Name="TOP__MC2__reg_lbmc_logo_c_range" Value="0" DecValue="0" Addr="0x5810078C" BitStart="24" BitEnd="31" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rgn_y4" Value="0" DecValue="0" Addr="0x58100790" BitStart="0" BitEnd="11" />
 		<param Name="TOP__MC2__reg_lbmc_logo_tran_sw_en" Value="0" DecValue="0" Addr="0x58100790" BitStart="12" BitEnd="23" />
-		<param Name="TOP__MC2__reg_lbmc_logo_coef1" Value="0" DecValue="0" Addr="0x58100790" BitStart="24" BitEnd="27" />
-		<param Name="TOP__MC2__reg_lbmc_logo_coef2" Value="0" DecValue="0" Addr="0x58100790" BitStart="28" BitEnd="31" />
+		<param Name="TOP__MC2__reg_lbmc_logo_c1" Value="0" DecValue="0" Addr="0x58100790" BitStart="24" BitEnd="27" />
+		<param Name="TOP__MC2__reg_lbmc_logo_c2" Value="0" DecValue="0" Addr="0x58100790" BitStart="28" BitEnd="31" />
 		<param Name="TOP__MC2__reg_lbmc_logo_transbit" Value="0" DecValue="0" Addr="0x58100794" BitStart="0" BitEnd="11" />
-		<param Name="TOP__MC2__reg_lbmc_logo_coef3" Value="0" DecValue="0" Addr="0x58100794" BitStart="12" BitEnd="15" />
-		<param Name="TOP__MC2__reg_lbmc_logo_coef4" Value="0" DecValue="0" Addr="0x58100794" BitStart="16" BitEnd="19" />
+		<param Name="TOP__MC2__reg_lbmc_logo_c3" Value="0" DecValue="0" Addr="0x58100794" BitStart="12" BitEnd="15" />
+		<param Name="TOP__MC2__reg_lbmc_logo_c4" Value="0" DecValue="0" Addr="0x58100794" BitStart="16" BitEnd="19" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rs1" Value="0" DecValue="0" Addr="0x58100794" BitStart="20" BitEnd="22" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rs2" Value="0" DecValue="0" Addr="0x58100794" BitStart="23" BitEnd="25" />
 		<param Name="TOP__MC2__reg_lbmc_logo_rs3" Value="0" DecValue="0" Addr="0x58100794" BitStart="26" BitEnd="28" />
@@ -1408,8 +1408,8 @@
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logo_limit_mode_sel" Value="0" DecValue="0" Addr="0x58102254" BitStart="1" BitEnd="1" />
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logo_searchx" Value="1F" DecValue="31" Addr="0x58102254" BitStart="2" BitEnd="6" />
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logo_searchy" Value="1F" DecValue="31" Addr="0x58102254" BitStart="7" BitEnd="11" />
-		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logolimit_coef_x" Value="7" DecValue="7" Addr="0x58102254" BitStart="12" BitEnd="14" />
-		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logolimit_coef_y" Value="5" DecValue="5" Addr="0x58102254" BitStart="15" BitEnd="17" />
+		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logolimit_c_x" Value="7" DecValue="7" Addr="0x58102254" BitStart="12" BitEnd="14" />
+		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logolimit_c_y" Value="5" DecValue="5" Addr="0x58102254" BitStart="15" BitEnd="17" />
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_logo_enable" Value="1" DecValue="1" Addr="0x58102254" BitStart="18" BitEnd="18" />
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_dm_req_interval" Value="2" DecValue="2" Addr="0x58102258" BitStart="0" BitEnd="7" />
 		<param Name="TOP__KME_VBUF_TOP__reg_vbuf_self_upd_interval" Value="2" DecValue="2" Addr="0x58102258" BitStart="8" BitEnd="15" />
@@ -3486,8 +3486,8 @@
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_vh_ratio" Value="0" DecValue="0" Addr="0x58103910" BitStart="27" BitEnd="31" />
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_zrmv_cnt_th" Value="0" DecValue="0" Addr="0x58103914" BitStart="0" BitEnd="11" />
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_zrmv_ucf_th" Value="0" DecValue="0" Addr="0x58103914" BitStart="12" BitEnd="23" />
-		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_bv_act_xcoef" Value="0" DecValue="0" Addr="0x58103918" BitStart="0" BitEnd="7" />
-		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_bv_act_ycoef" Value="0" DecValue="0" Addr="0x58103918" BitStart="8" BitEnd="15" />
+		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_bv_act_xc" Value="0" DecValue="0" Addr="0x58103918" BitStart="0" BitEnd="7" />
+		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_bv_act_yc" Value="0" DecValue="0" Addr="0x58103918" BitStart="8" BitEnd="15" />
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_bv_act_th" Value="0" DecValue="0" Addr="0x58103918" BitStart="16" BitEnd="31" />
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_zmv_sad_dc_pnt" Value="0" DecValue="0" Addr="0x5810391C" BitStart="0" BitEnd="13" />
 		<param Name="TOP__KME_ME1_TOP6__reg_me1_statis_zmv_sad_ac_pnt" Value="0" DecValue="0" Addr="0x5810391C" BitStart="16" BitEnd="29" />
@@ -3887,15 +3887,15 @@
 		<param Name="TOP__KPOST_TOP__reg_post_seg_place_y_3" Value="4A" DecValue="74" Addr="0x5810405C" BitStart="12" BitEnd="23" />
 		<param Name="TOP__KPOST_TOP__reg_post_seg_disp_data_color_2" Value="777" DecValue="1911" Addr="0x58104060" BitStart="0" BitEnd="11" />
 		<param Name="TOP__KPOST_TOP__reg_post_seg_disp_data_color_3" Value="5AB" DecValue="1451" Addr="0x58104060" BitStart="12" BitEnd="23" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef00" Value="0" DecValue="0" Addr="0x58104064" BitStart="0" BitEnd="14" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef01" Value="0" DecValue="0" Addr="0x58104064" BitStart="15" BitEnd="29" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef02" Value="0" DecValue="0" Addr="0x58104068" BitStart="0" BitEnd="14" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef10" Value="0" DecValue="0" Addr="0x58104068" BitStart="15" BitEnd="29" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef11" Value="0" DecValue="0" Addr="0x5810406C" BitStart="0" BitEnd="14" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef12" Value="0" DecValue="0" Addr="0x5810406C" BitStart="15" BitEnd="29" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef20" Value="0" DecValue="0" Addr="0x58104070" BitStart="0" BitEnd="14" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef21" Value="0" DecValue="0" Addr="0x58104070" BitStart="15" BitEnd="29" />
-		<param Name="TOP__KPOST_TOP__reg_post_usr_coef22" Value="0" DecValue="0" Addr="0x58104074" BitStart="0" BitEnd="14" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c00" Value="0" DecValue="0" Addr="0x58104064" BitStart="0" BitEnd="14" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c01" Value="0" DecValue="0" Addr="0x58104064" BitStart="15" BitEnd="29" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c02" Value="0" DecValue="0" Addr="0x58104068" BitStart="0" BitEnd="14" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c10" Value="0" DecValue="0" Addr="0x58104068" BitStart="15" BitEnd="29" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c11" Value="0" DecValue="0" Addr="0x5810406C" BitStart="0" BitEnd="14" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c12" Value="0" DecValue="0" Addr="0x5810406C" BitStart="15" BitEnd="29" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c20" Value="0" DecValue="0" Addr="0x58104070" BitStart="0" BitEnd="14" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c21" Value="0" DecValue="0" Addr="0x58104070" BitStart="15" BitEnd="29" />
+		<param Name="TOP__KPOST_TOP__reg_post_usr_c22" Value="0" DecValue="0" Addr="0x58104074" BitStart="0" BitEnd="14" />
 		<param Name="TOP__KPOST_TOP__reg_post_usr_const0" Value="0" DecValue="0" Addr="0x58104074" BitStart="15" BitEnd="26" />
 		<param Name="TOP__KPOST_TOP__reg_post_usr_const1" Value="0" DecValue="0" Addr="0x58104078" BitStart="0" BitEnd="11" />
 		<param Name="TOP__KPOST_TOP__reg_post_usr_const2" Value="0" DecValue="0" Addr="0x58104078" BitStart="12" BitEnd="23" />
@@ -4809,9 +4809,9 @@
 		<param Name="TOP__PQL_1__pql_fb_good_rng_sad_th" Value="6000" DecValue="24576" Addr="0x581046A8" BitStart="0" BitEnd="19" />
 		<param Name="TOP__PQL_1__pql_fb_good_rng_gmv_unconf_th" Value="316" DecValue="790" Addr="0x581046A8" BitStart="20" BitEnd="31" />
 		<param Name="TOP__PQL_1__pql_rb_tc_mode" Value="0" DecValue="0" Addr="0x581046B0" BitStart="0" BitEnd="1" />
-		<param Name="TOP__PQL_1__pql_rb_tc_coef1" Value="0" DecValue="0" Addr="0x581046B0" BitStart="2" BitEnd="5" />
-		<param Name="TOP__PQL_1__pql_rb_tc_coef2" Value="0" DecValue="0" Addr="0x581046B0" BitStart="6" BitEnd="9" />
-		<param Name="TOP__PQL_1__pql_rb_tc_coef3" Value="0" DecValue="0" Addr="0x581046B0" BitStart="10" BitEnd="13" />
+		<param Name="TOP__PQL_1__pql_rb_tc_c1" Value="0" DecValue="0" Addr="0x581046B0" BitStart="2" BitEnd="5" />
+		<param Name="TOP__PQL_1__pql_rb_tc_c2" Value="0" DecValue="0" Addr="0x581046B0" BitStart="6" BitEnd="9" />
+		<param Name="TOP__PQL_1__pql_rb_tc_c3" Value="0" DecValue="0" Addr="0x581046B0" BitStart="10" BitEnd="13" />
 		<param Name="TOP__PQL_1__pql_rb_ctrl_dummy_b0" Value="0" DecValue="0" Addr="0x581046B0" BitStart="14" BitEnd="31" />
 		<param Name="TOP__PQL_1__pql_scAls_glb_dtl_th" Value="280" DecValue="640" Addr="0x581046B4" BitStart="0" BitEnd="15" />
 		<param Name="TOP__PQL_1__pql_scAls_dummy_b4" Value="0" DecValue="0" Addr="0x581046B4" BitStart="16" BitEnd="23" />

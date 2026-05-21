@@ -37,6 +37,12 @@ typedef struct _PEAKING
 	int nH4;
 	int nH5;
 	int nH6;
+	int nH7;
+	int nH8;
+	int nH9;
+	int nH10;
+	int nH11;
+	int nH12;
 } PEAKING, *LPPEAKING;
 
 class CPeakingDlg : public CDialog
