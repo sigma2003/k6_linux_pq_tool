@@ -75,7 +75,8 @@ BEGIN_MESSAGE_MAP(CMemcSubRegisterValueDlg, CDialog)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_SET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_REG_GET_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcRegGetValue)
 	ON_BN_CLICKED(IDC_BUTTON_MEMC_SEARCH_RESULT_NEXT, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSearchResultNext)
-	ON_BN_CLICKED(IDC_BUTTON_GET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue)
+	//ON_BN_CLICKED(IDC_BUTTON_GET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue)
+	ON_BN_CLICKED(IDC_BUTTON_MEMC_GET_ALL_VALUE, &CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue)
 END_MESSAGE_MAP()
 
 
@@ -821,7 +822,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSearchResultNext()
 
 
 
-void CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue()
+void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue()
 {
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
@@ -885,3 +886,6 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonGetAllValue()
 	}
 	updateDocData();
 }
+
+
+
