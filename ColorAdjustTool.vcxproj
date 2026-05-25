@@ -58,7 +58,7 @@
     <IntDir>.\Doc\Debug</IntDir>
     <LinkIncremental>true</LinkIncremental>
     <ExecutablePath>$(ExecutablePath)</ExecutablePath>
-    <IncludePath>E:\GIT\PQ\TV_1016\new\PQTool_TV\;$(IncludePath)</IncludePath>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);</IncludePath>
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
     <CodeAnalysisRules />
     <CodeAnalysisRuleAssemblies />
@@ -137,7 +137,7 @@
       <SuppressStartupBanner>true</SuppressStartupBanner>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
       <CallingConvention>Cdecl</CallingConvention>
-      <AdditionalIncludeDirectories>.\Doc\Debug;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>.\Doc\Debug;$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -184,7 +184,9 @@
     <ClCompile Include="CHdrSubToneMapping.cpp" />
     <ClCompile Include="ChildView.cpp" />
     <ClCompile Include="CKeysStoneDlg.cpp" />
-    <ClCompile Include="CLocalContrastDlg.cpp" />
+    <ClCompile Include="LocalContrast\CLocalContrastChromaProveDlg.cpp" />
+    <ClCompile Include="LocalContrast\CLocalContrastPureLumaDlg.cpp" />
+    <ClCompile Include="LocalContrast\CLocalContrastDlg.cpp" />
     <ClCompile Include="CMe10SubAcdcBldDlg.cpp" />
     <ClCompile Include="CMe10SubGmvAdptPntCntDlg.cpp" />
     <ClCompile Include="CMe10SubGmvAdptPntUnconfDlg.cpp" />
@@ -389,7 +391,9 @@
     <ClInclude Include="CHdrSubToneMapping.h" />
     <ClInclude Include="ChildView.h" />
     <ClInclude Include="CKeyStoneDlg.h" />
-    <ClInclude Include="CLocalContrastDlg.h" />
+    <ClInclude Include="LocalContrast\CLocalContrastChromaProveDlg.h" />
+    <ClInclude Include="LocalContrast\CLocalContrastPureLumaDlg.h" />
+    <ClInclude Include="LocalContrast\CLocalContrastDlg.h" />
     <ClInclude Include="CMe10SubAcdcBldDlg.h" />
     <ClInclude Include="CMe10SubGmvAdptPntCntDlg.h" />
     <ClInclude Include="CMe10SubGmvAdptPntUnconfDlg.h" />
