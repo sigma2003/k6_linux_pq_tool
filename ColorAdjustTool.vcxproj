@@ -272,7 +272,11 @@
     <ClCompile Include="ListCtrlEx.cpp" />
     <ClCompile Include="ListCtrlScript.cpp" />
     <ClCompile Include="ListItemEdit.cpp" />
+    <ClCompile Include="LocalContrast\LCUtil.cpp" />
+    <ClCompile Include="LocalContrast\XYChartStatic.cpp" />
+    <ClCompile Include="LocalContrast\XYLineChart.cpp" />
     <ClCompile Include="LocalDimmingDlg.cpp" />
+    <ClCompile Include="Log\AppLogger.cpp" />
     <ClCompile Include="LUTHUE.cpp" />
     <ClCompile Include="LUTLUMA.cpp" />
     <ClCompile Include="LUTLUMA_HUE.cpp" />
@@ -482,7 +486,12 @@
     <ClInclude Include="ListCtrlEx.h" />
     <ClInclude Include="ListCtrlScript.h" />
     <ClInclude Include="ListItemEdit.h" />
+    <ClInclude Include="LocalContrast\ILCDlgDelegate.h" />
+    <ClInclude Include="LocalContrast\LCUtil.h" />
+    <ClInclude Include="LocalContrast\XYChartStatic.h" />
+    <ClInclude Include="LocalContrast\XYLineChart.h" />
     <ClInclude Include="LocalDimmingDlg.h" />
+    <ClInclude Include="Log\AppLogger.h" />
     <ClInclude Include="LUTHUE.h" />
     <ClInclude Include="LUTLUMA.h" />
     <ClInclude Include="LUTLUMA_HUE.h" />

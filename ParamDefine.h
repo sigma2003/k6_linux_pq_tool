@@ -16,7 +16,7 @@ typedef struct _subversion
 {
 	UINT32 version;
 	UINT32 enable;
-} subversion,*lpsubversion;
+} subversion, * lpsubversion;
 typedef struct _CPR_PARAM
 {
 	INT32 gen_mode_10bit;
@@ -58,14 +58,14 @@ typedef struct _CPR_PARAM
 	INT32 hf_curve_trunc_var[3][8];
 	INT32 csc_coef[3][4];
 	INT32 icsc_coef[3][4];
-}CPR_PARAM, *LPCPR_PARAM;
+}CPR_PARAM, * LPCPR_PARAM;
 
 typedef struct _CPR_COMMON
 {
 	UINT32 nMajorVersion;
 	UINT32 version;
 	CPR_PARAM m_cprParam[3];
-}CPR_COMMON, *LPCPR_COMMON;
+}CPR_COMMON, * LPCPR_COMMON;
 
 
 ////////colorlut Function/////////
@@ -173,7 +173,7 @@ typedef struct _cm_table
 	short c1;
 	short c2;
 	short c3;
-} cm_table, *lpcmtable;
+} cm_table, * lpcmtable;
 
 typedef struct _cm_common
 {
@@ -182,7 +182,7 @@ typedef struct _cm_common
 	cm_table rgb_to_ycbcr[2][2];
 	cm_table ycbcr_to_rgb[2][5];
 	//cm_table cm [2][2][2];
-} cm_common, *LPcm_common;
+} cm_common, * LPcm_common;
 
 typedef struct _cm_reg
 {
@@ -193,24 +193,24 @@ typedef struct _cm_reg
 typedef struct _Converter_Matrix
 {
 	INT m_nRGB_YUV[2][3][3];
-} Converter_Matrix, *LPConverter_Matrix;
+} Converter_Matrix, * LPConverter_Matrix;
 ////////////Color Matrix/////////////
 
 ///////////Nr//////////
-typedef struct  
+typedef struct
 {
 	UINT16 tnr_cfg[3][17];
 	UINT16 tnr_map_en;
 } tnr_mode;
 
-typedef struct  
+typedef struct
 {
 	UINT16 snr_bypass;
 	UINT16 luma_cfg[3][6];
 	UINT16 chroma_cfg[3][6];
 } snr_mode;
 
-typedef struct  
+typedef struct
 {
 	UINT16 all[3];
 	UINT16 weak[3][6];
@@ -220,7 +220,7 @@ typedef struct
 	UINT16 variance_th[16];
 } sigma_nr;
 
-typedef struct  
+typedef struct
 {
 	UINT16 nr_mode[3][8];
 	tnr_mode Tnr_mode[5];
@@ -228,7 +228,7 @@ typedef struct
 	sigma_nr Sigma_nr;
 } nr_table;
 
-typedef struct  
+typedef struct
 {
 	UINT32 nMajorVersion;
 	UINT32 version;
@@ -318,14 +318,14 @@ typedef struct
 ///////////LocalDimming//////////
 typedef struct _LOCALDIMMING_PARAM
 {
-	INT32 bl_zone_hor_num;  
+	INT32 bl_zone_hor_num;
 	INT32 bl_zone_ver_num;
 	INT32 large_psf_hor_num;
 	INT32 large_psf_ver_num;
 	INT32 local_hist_hor_num;
 	INT32 local_hist_ver_num;
 
-	INT32 hist_zone_width; 
+	INT32 hist_zone_width;
 	INT32 hist_zone_height;
 	INT32 offset_x;//
 	INT32 offset_y;//
@@ -337,14 +337,14 @@ typedef struct _LOCALDIMMING_PARAM
 	INT32 cdf_threshold1;
 	INT32 cdf_threshold2;
 	INT32 cdf_threshold3;
-	INT32 integration_factor;     
+	INT32 integration_factor;
 	INT32 hist_filter_en;
 	INT32 hist_filter_number;
-	INT32 threshold_clip_rate; 
+	INT32 threshold_clip_rate;
 
 	INT32 light_level_bit;
 	INT32 bl_dwnsc_mode;
-	INT32 slope_limit_en;	
+	INT32 slope_limit_en;
 	INT32 lvl_adj_en;
 	INT32 day_night_threshold;
 	INT32 slope_speed;
@@ -352,7 +352,7 @@ typedef struct _LOCALDIMMING_PARAM
 	INT32 conv_stage2_number;
 	INT32 level_adj_stage1_number;
 	INT32 lvl_adj_min_light;
-	INT32 lvl_adj_max_light_en; 
+	INT32 lvl_adj_max_light_en;
 	INT32 lvl_adj_max_light;
 	INT32 gain_correct_en;
 	INT32 gain_correct;
@@ -378,7 +378,7 @@ typedef struct _LOCALDIMMING_PARAM
 	INT32 stage3_en;
 	INT32 ddr_delay_frame_select;
 	INT32 bl_default_val;//
-} LOCALDIMMING_PARAM, *LPLOCALDIMMING_PARAM;
+} LOCALDIMMING_PARAM, * LPLOCALDIMMING_PARAM;
 typedef struct
 {
 	UINT32 nMajorVersion;
@@ -387,7 +387,7 @@ typedef struct
 }LOCALDIMMING_Common;
 ///////////LocalDimming//////////
 ///////////Dynamic Contrast//////////
-typedef struct 
+typedef struct
 {
 	short dcc_en;
 	short var_cond_en;
@@ -412,7 +412,7 @@ typedef struct
 	UINT32 flesh_tone;
 } general_cfg;
 
-typedef struct 
+typedef struct
 {
 	short contrast_lv;
 	short chroma_lv;
@@ -445,7 +445,7 @@ typedef struct _DI_FILTER
 	BOOL bMadHLPEn;
 	INT nSlr_mix_ach;
 	INT nSlr_mix_bch;
-} DI_FILTER, *LPDI_FILTER;
+} DI_FILTER, * LPDI_FILTER;
 
 typedef struct _deinterlace_common
 {
@@ -525,14 +525,14 @@ typedef struct _HDR_REGAMMA_DATA
 	UINT16 HdrRegammaLut[HDR_SCENE][HDR_REGAMMA_LEVEL];
 }HDR_REGAMMA_DATA;
 
-  //Degamma
+//Degamma
 typedef struct _HDR_DEGAMMA_DATA
 {
-	BOOL m_bDegamma_Bypass; 
+	BOOL m_bDegamma_Bypass;
 	INT HdrDegammaLut[HDR_SCENE][HDR_DEGAMMA_LEVEL];
 }HDR_DEGAMMA_DATA;
 
-  //ToneMapping
+//ToneMapping
 typedef struct _HDR_TM_PARAM
 {
 	UINT16 NormGain;
@@ -567,14 +567,14 @@ typedef struct _HDR_TM_LUT_DATA_T
 	INT16 HdrTMLut[HDR_TMLUT_LEVEL];
 	INT16 HdrTMReserved;
 }HDR_TM_LUT_DATA_T;
-  //Config
+//Config
 typedef struct _HDR_CONFIG_PARAM
 {
 	UINT16 Csc1[3][3];
 	UINT16 Csc1_ucb2;
 	UINT16 Csc1_vcr2;
 	UINT16 Csc1_yls[2];
-	UINT16 Csc1_uls[2];	
+	UINT16 Csc1_uls[2];
 	UINT16 Csc1_vls[2];
 	UINT16 Csc2[3][3];
 	UINT16 Csc2_2[3][3];
@@ -603,7 +603,7 @@ typedef struct
 	UINT16 Csc1_ucb2;
 	UINT16 Csc1_vcr2;
 	UINT16 Csc1_yls;
-	UINT16 Csc1_uls;	
+	UINT16 Csc1_uls;
 	UINT16 Csc1_vls;
 	UINT16 Csc2[3][3];
 	UINT16 Csc2_2[3][3];
@@ -625,7 +625,7 @@ typedef struct
 	UINT16 Hdr_sat_thr;
 }HDR_CONFIG_REG;
 
-  //HDR
+//HDR
 typedef struct _HDR_PARAM
 {
 	HDR_TM_DATA m_hdr_tm_data;
@@ -677,7 +677,7 @@ typedef struct _REG_KEYSTONE_T
 	int keystone_ycc_clip;
 	int no_dram_mode;
 	int lpf_gain_sel;
-} REG_KEYSTONE_T, *LPREG_KEYSTONE_T;
+} REG_KEYSTONE_T, * LPREG_KEYSTONE_T;
 typedef struct
 {
 	int block3_422_even_avg;
@@ -702,7 +702,7 @@ typedef struct
 } KeyStoneCommon;
 ///////////keyStone/////////////////////
 ///////////DebugInfo/////////////////////
-enum 
+enum
 {
 	EN_HANCE_HDR_OFF = 0,
 	EN_HANCE_HDR_DOLBY,
@@ -789,3 +789,80 @@ typedef struct debug_info_t
 	UINT32 aipq_mode;
 	UINT32 aipq_scene;
 } Debug_Info;
+
+////////// Local Contrast //////////
+typedef struct local_contrast_curve_slope {
+	UINT16 curve_slope[4][15];
+} LocalContrastCurveSlope;
+
+typedef struct local_contrast_hw_mode {
+	UINT16 reg_luma_level;
+}LocalContrastHwMode;
+
+typedef struct local_contrast_sw_mode {
+	UINT8 Default_Contrast_Alpha[4];
+	UINT16 BLK_EQ_Strength[4];
+	UINT16 Global_EQ_Strength[4];
+} LocalContrastSwMode;
+
+typedef struct local_contrast_hw_para_common {
+	UINT8 lc_enable;
+	UINT8 lc_bypass;
+	UINT8 lc_bl_zone_hor_num;
+	UINT8 lc_bl_zone_ver_num;
+	UINT16 reg_chroma_prove_en;
+	UINT16 lc_chroma_gain_min;
+	UINT16 lc_chroma_gain_max;
+	UINT16 reg_chroma_prove_x0;
+	UINT16 reg_chroma_prove_x1;
+	UINT16 reg_chroma_prove_s0;
+	UINT16 reg_chroma_prove_s1;
+	UINT8 lc_before_eq;
+	UINT8 decrease_luma_c_enhance_en;
+	UINT8 hist_filter_en;
+	UINT8 hist_filter_num;
+	UINT8 hist_denominator_bit0;
+	UINT8 hist_denominator_bit1;
+	UINT8 hist_denominator_bit2;
+	UINT8 hist_denominator_bit3;
+	LocalContrastCurveSlope curve_lope;
+} LocalContrastHwParaCommon;
+
+typedef struct local_contrast_sw_para_common {
+	UINT16 LC_Ratio[6];
+	UINT8 VarCondEn[8];
+	UINT16 LC_Factor[5];
+	UINT16 LC_Filter_Alpha_Temporal;
+	UINT16 LC_Filter_Temporal_Diff_Max;
+	UINT16 LC_Filter_Temporal_Diff_Min;
+	UINT16 LC_Filter_Alpha_Spatial;
+	UINT8 LC_BLK_Spatial_Filter_En;
+	UINT8 LC_BLK_Spatial_Filter_N;
+	UINT8 LC_BLK_Pure_Color_Filter_En;
+	UINT8 LC_BLK_Pure_Color_Filter_N;
+	UINT16 LC_BLK_Pure_Gain[3];
+	UINT16 LC_BLK_Pure_Luma_Th[4];
+	UINT8 LC_BLK_Pure_Color_Degrade_Global_En;
+	UINT16 LC_BLK_Pure_Color_Th[2];
+	UINT16 LC_BLK_Pure_Color_Global_Alpha[2];
+
+	UINT8 Default_Contrast_En;
+	UINT16 Dark_Th;
+	UINT16 Bright_Th;
+	UINT16 Dark_Alpha;
+	UINT16 Bright_Alpha;
+	UINT8 Blk_SC_Detect_En;
+	UINT8 BLK_Use_Global_Scene_Alpha_En;
+	UINT8 Global_Use_Global_Scene_Alpha_En;
+	UINT8 BLK_Brightness_Adj_En;
+	UINT8 Global_Brightness_Adj_en;
+}LocalContrastSwParaCommon;
+
+typedef struct local_contrast_para {
+	LocalContrastHwParaCommon hw_para_common;
+	LocalContrastHwMode hw_para_mode[3];
+	LocalContrastSwParaCommon sw_para_common;
+	LocalContrastSwMode sw_para_mode[3];
+} LocalContrastPara;
+
+////////// Local Contrast //////////
