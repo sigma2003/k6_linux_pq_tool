@@ -174,7 +174,10 @@
     <ClCompile Include="CCVD2Dlg.cpp" />
     <ClCompile Include="CDebugInfoDlg.cpp" />
     <ClCompile Include="CDecontourDlg.cpp" />
+    <ClCompile Include="CDejaggyDlg.cpp" />
+    <ClCompile Include="CDejaggySub1.cpp" />
     <ClCompile Include="CDeringDlg.cpp" />
+    <ClCompile Include="CDeringSubDlg.cpp" />
     <ClCompile Include="CHDRCurveLine.cpp" />
     <ClCompile Include="CHDRDeCurveDlg.cpp" />
     <ClCompile Include="CHDRGamutMappingDlg.cpp" />
@@ -381,7 +384,10 @@
     <ClInclude Include="CCVD2Dlg.h" />
     <ClInclude Include="CDebugInfoDlg.h" />
     <ClInclude Include="CDecontourDlg.h" />
+    <ClInclude Include="CDejaggyDlg.h" />
+    <ClInclude Include="CDejaggySub1.h" />
     <ClInclude Include="CDeringDlg.h" />
+    <ClInclude Include="CDeringSubDlg.h" />
     <ClInclude Include="CHDRCurveLine.h" />
     <ClInclude Include="CHDRDeCurveDlg.h" />
     <ClInclude Include="CHDRGamutMappingDlg.h" />

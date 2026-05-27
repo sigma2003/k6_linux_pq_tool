@@ -43,13 +43,25 @@ extern CDPYTopSharpnessDlg *gDpyTop;
 static char THIS_FILE[] = __FILE__;
 #endif
 
-static int st_nFilter_y_h1[] = { 8, 5, 1, -2, -6, -9, -8, -11 };
-static int st_nFilter_y_h2[] = { 2, 4, 7, 16, 12, 7, 1, 2 };
-static int st_nFilter_y_h3[] = { 0, 3, 2, -2, 2, 6, 6, 7 };
-static int st_nFilter_y_h4[] = { 0, 1, 1, -2, -2, 0, 3, 4 };
-static int st_nFilter_y_h5[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
-static int st_nFilter_y_h6[] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 
+
+
+
+
+
+
+static int st_nFilter_y_h1[] = { 8, 5, 1, -2,	 -6, -9, -8, -11,70 };
+static int st_nFilter_y_h2[] = { 2, 4, 7, 16, 12, 7, 1, 2 ,68 };
+static int st_nFilter_y_h3[] = { 0, 3, 2, -2, 2, 6, 6, 7 ,66 };
+static int st_nFilter_y_h4[] = { 0, 1, 1, -2, -2, 0, 3, 4 ,64 };
+static int st_nFilter_y_h5[] = { 0, 0, 0, 0, 0, 0, 0, 0,62 };
+static int st_nFilter_y_h6[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,58 };
+static int st_nFilter_y_h7[] = { 8, 5, 1, -2, -6, -9, -8, -11,56 };
+static int st_nFilter_y_h8[] = { 2, 4, 7, 16, 12, 7, 1, 2 ,50};
+static int st_nFilter_y_h9[] = { 0, 3, 2, -2, 2, 6, 6, 7 ,46};
+static int st_nFilter_y_h10[] = { 0, 1, 1, -2, -2, 0, 3, 4 ,42};
+static int st_nFilter_y_h11[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,38};
+static int st_nFilter_y_h12[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,32};
 CPeakingDlg *g_pPeaking;
 /////////////////////////////////////////////////////////////////////////////
 // CPeakingDlg dialog
@@ -70,6 +82,11 @@ CPeakingDlg::CPeakingDlg(CWnd* pParent /*=NULL*/)
 	m_nResSel = RES_SD;
 	memset(m_bAlphaEnable, 0, sizeof(BOOL)*MAP_SRCINDEX_MAX_NUM*8*4);
 	memset(m_dAlpha, 0, sizeof(double)*MAP_SRCINDEX_MAX_NUM*8*4);
+#ifdef K6
+	nDataSize = sizeof(PEAKING_K6);
+#else
+	nDataSize = sizeof(PEAKING);
+#endif // K6
 
 	InitialValue();
 	
@@ -86,7 +103,8 @@ CPeakingDlg::CPeakingDlg(CWnd* pParent /*=NULL*/)
 		m_pk[0][i].nH4 = st_nFilter_y_h4[7];
 		m_pk[0][i].nH5 = st_nFilter_y_h5[7];
 		m_pk[0][i].nH6 = st_nFilter_y_h6[7];
-		
+
+
 		
 		m_pk[1][i].nH1 = st_nFilter_y_h1[3];
 		m_pk[1][i].nH2 = st_nFilter_y_h2[3];
@@ -94,6 +112,8 @@ CPeakingDlg::CPeakingDlg(CWnd* pParent /*=NULL*/)
 		m_pk[1][i].nH4 = st_nFilter_y_h4[3];
 		m_pk[1][i].nH5 = st_nFilter_y_h5[3];
 		m_pk[1][i].nH6 = st_nFilter_y_h6[3];
+
+
 		
 		m_pk[2][i].nH1 = st_nFilter_y_h1[2];
 		m_pk[2][i].nH2 = st_nFilter_y_h2[2];
@@ -102,16 +122,95 @@ CPeakingDlg::CPeakingDlg(CWnd* pParent /*=NULL*/)
 		m_pk[2][i].nH5 = st_nFilter_y_h5[2];
 		m_pk[2][i].nH6 = st_nFilter_y_h6[2];
 		
+
+
 		m_pk[3][i].nH1 = 0;
 		m_pk[3][i].nH2 = 0;
 		m_pk[3][i].nH3 = 0;
 		m_pk[3][i].nH4 = 0;
 		m_pk[3][i].nH5 = 0;
 		m_pk[3][i].nH6 = 0;
+#ifdef K6
+		m_pk[0][i].nH7 = st_nFilter_y_h1[7];
+		m_pk[0][i].nH8 = st_nFilter_y_h2[7];
+		m_pk[0][i].nH9 = st_nFilter_y_h3[7];
+		m_pk[0][i].nH10 = st_nFilter_y_h4[7];
+		m_pk[0][i].nH11 = st_nFilter_y_h5[7];
+		m_pk[0][i].nH12 = st_nFilter_y_h6[7];
+
+		m_pk[1][i].nH7 = st_nFilter_y_h1[7];
+		m_pk[1][i].nH8 = st_nFilter_y_h2[7];
+		m_pk[1][i].nH9 = st_nFilter_y_h3[7];
+		m_pk[1][i].nH10 = st_nFilter_y_h4[7];
+		m_pk[1][i].nH11 = st_nFilter_y_h5[7];
+		m_pk[1][i].nH12 = st_nFilter_y_h6[7];
+
+		m_pk[2][i].nH7 = st_nFilter_y_h1[7];
+		m_pk[2][i].nH8 = st_nFilter_y_h2[7];
+		m_pk[2][i].nH9 = st_nFilter_y_h3[7];
+		m_pk[2][i].nH10 = st_nFilter_y_h4[7];
+		m_pk[2][i].nH11 = st_nFilter_y_h5[7];
+		m_pk[2][i].nH12 = st_nFilter_y_h6[7];
+
+		m_pk[3][i].nH7 = 0;
+		m_pk[3][i].nH8 = 0;
+		m_pk[3][i].nH9 = 0;
+		m_pk[3][i].nH10 = 0;
+		m_pk[3][i].nH11 = 0;
+		m_pk[3][i].nH12 = 0;
+
+		m_pk[0][i].nSpareH1 = -195;
+		m_pk[0][i].nSpareH2 = 387;
+		m_pk[0][i].nSpareH3 = 373;
+		m_pk[0][i].nSpareH4 = 328;
+		m_pk[0][i].nSpareH5 = -210;
+		m_pk[0][i].nSpareH6 = 315;
+		m_pk[1][i].nSpareH1 = -195;
+
+		m_pk[1][i].nSpareH2 = 387;
+		m_pk[1][i].nSpareH3 = 373;
+		m_pk[1][i].nSpareH4 = 328;
+		m_pk[1][i].nSpareH5 = -210;
+		m_pk[1][i].nSpareH6 = 315;
+
+		m_pk[2][i].nSpareH1 = -195;
+		m_pk[2][i].nSpareH2 = 387;
+		m_pk[2][i].nSpareH3 = 373;
+		m_pk[2][i].nSpareH4 = 328;
+		m_pk[2][i].nSpareH5 = -210;
+		m_pk[2][i].nSpareH6 = 315;
+
+		m_pk[3][i].nSpareH1 = -195;
+		m_pk[3][i].nSpareH2 = 387;
+		m_pk[3][i].nSpareH3 = 373;
+		m_pk[3][i].nSpareH4 = 328;
+		m_pk[3][i].nSpareH5 = -210;
+		m_pk[3][i].nSpareH6 = 315;
+
+
+		m_pk[0][i].two_filter = 0;
+		m_pk[0][i].shoot_ctrl_mode = 0;
+		m_pk[0][i].two_coeff_th = 0;
+
+
+		m_pk[1][i].two_filter = 0;
+		m_pk[1][i].shoot_ctrl_mode = 0;
+		m_pk[1][i].two_coeff_th = 0;
+
+
+		m_pk[2][i].two_filter = 0;
+		m_pk[2][i].shoot_ctrl_mode = 0;
+		m_pk[2][i].two_coeff_th = 0;
+
+		m_pk[3][i].two_filter = 0;
+        m_pk[3][i].shoot_ctrl_mode = 0;
+        m_pk[3][i].two_coeff_th = 0;
+
+#endif
 	}
 
-	memcpy(&m_pkCur, &m_pk[0][0], sizeof(PEAKING));
-	memset(&m_pkCustom, 0, sizeof(PEAKING));
+	memcpy(&m_pkCur, &m_pk[0][0], nDataSize);
+	memset(&m_pkCustom, 0, nDataSize);
 	InitialMapSrcIndex(m_bySrcIndex);
 	m_nPeakingSrcSel = MAP_SRC_DTV_SD;
 	m_nPeakingSrcIdxSel = m_bySrcIndex[m_nPeakingSrcSel];
@@ -138,6 +237,7 @@ void CPeakingDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_RADIO_P_F_60, m_ctrlRadioFilter60);
 	DDX_Control(pDX, IDC_RADIO_P_F_70, m_ctrlRadioFilter70);
 	DDX_Control(pDX, IDC_RADIO_P_F_80, m_ctrlRadioFilter80);
+	DDX_Control(pDX, IDC_RADIO_P_F_90, m_ctrlRadioFilter90);
 	DDX_Control(pDX, IDC_EDIT_F_10, m_ctrlEditFilter10);
 	DDX_Control(pDX, IDC_EDIT_F_20, m_ctrlEditFilter20);
 	DDX_Control(pDX, IDC_EDIT_F_30, m_ctrlEditFilter30);
@@ -150,6 +250,9 @@ void CPeakingDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_RADIO_ALPHA, m_ctrlRadioFilterAlpha);
 	DDX_Control(pDX, IDC_RADIO_P_F_LP, m_ctrlRadioFilterLowPass);
 	//}}AFX_DATA_MAP
+	DDX_Control(pDX, IDC_COMBO_SHOOT_CTRL_MODE, m_cmbShootMode);
+	DDX_Control(pDX, IDC_CHECK_TWO_FILTER, m_chkTwoFilter);
+
 }
 
 
@@ -185,10 +288,13 @@ BEGIN_MESSAGE_MAP(CPeakingDlg, CDialog)
 	ON_BN_CLICKED(IDC_RADIO_P_F_60, OnRadioPF)
 	ON_BN_CLICKED(IDC_RADIO_P_F_70, OnRadioPF)
 	ON_BN_CLICKED(IDC_RADIO_P_F_80, OnRadioPF)
+	ON_BN_CLICKED(IDC_RADIO_P_F_90, OnRadioPF)
 	ON_BN_CLICKED(IDC_BTN_PEAKING_SET_INDEX, OnBtnPeakingSetIndex)
 	ON_BN_CLICKED(IDC_BTN_DPYPEAKING_ImportValue, OnBTNDPYPEAKINGImportValue)
 	ON_BN_CLICKED(IDC_BTN_DPYPEAKING_ExportValue, OnBTNDPYPEAKINGExportValue)
 	//}}AFX_MSG_MAP
+	ON_CBN_SELCHANGE(IDC_COMBO_SHOOT_CTRL_MODE, &CPeakingDlg::OnCbnSelchangeComboShootCtrlMode)
+	ON_BN_CLICKED(IDC_CHECK_TWO_FILTER, &CPeakingDlg::OnBnClickedCheckTwoFilter)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -212,6 +318,7 @@ BOOL CPeakingDlg::OnInitDialog()
 	m_btnFilter[5] = &m_ctrlRadioFilter60;
 	m_btnFilter[6] = &m_ctrlRadioFilter70;
 	m_btnFilter[7] = &m_ctrlRadioFilter80;
+	m_btnFilter[8] = &m_ctrlRadioFilter90;
 
 	m_chkFilter[0] = &m_ctrlCheckFilter10;
 	m_chkFilter[1] = &m_ctrlCheckFilter20;
@@ -243,7 +350,9 @@ BOOL CPeakingDlg::OnInitDialog()
 	InitialComboMapSrc(pComboSrc, m_bySrcIndex, TRUE);
 	pComboSrc->SetCurSel(m_nPeakingSrcSel);
 	SetDlgItemInt(IDC_EDIT_PEAKING_SRC_INDEX, m_bySrcIndex[m_nPeakingSrcSel]);
-
+	m_cmbShootMode.AddString("0");
+	m_cmbShootMode.AddString("1");
+	m_cmbShootMode.SetCurSel(0);
 	
 
 	char szText[32];
@@ -284,7 +393,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				int nSel = pComboSrcIndex->GetCurSel();
 				if (m_nPeakingSrcIdxSel == nSel) break;
 				m_nPeakingSrcIdxSel = nSel;
-				memcpy(&m_pkCur, &m_pk[m_nRes][nSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[m_nRes][nSel], nDataSize);
 				SetDlgItem();
 				SetPeakingScroll();
 
@@ -319,7 +428,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			else if (nCtrlID == IDC_RADIO_SD)
 			{
 				m_nRes = RES_SD;
-				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 				SetDlgItem();
 				SetPeakingScroll();
 
@@ -328,7 +437,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			else if (nCtrlID == IDC_RADIO_MD)
 			{
 				m_nRes = RES_MD;
-				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 				SetDlgItem();
 				SetPeakingScroll();
 
@@ -337,7 +446,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			else if (nCtrlID == IDC_RADIO_HD)
 			{
 				m_nRes = RES_HD;
-				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 				SetDlgItem();
 				SetPeakingScroll();
 
@@ -346,7 +455,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			else if (nCtrlID == IDC_RADIO_CURRENT)
 			{
 				m_nRes = RES_CUR;
-				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 				SetDlgItem();
 				SetPeakingScroll();
 				
@@ -359,9 +468,9 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			}
 			else if (nCtrlID == IDC_BTN_SET_TO_CUSTOM)
 			{
-				memcpy(&m_pkCustom, &m_pkCur, sizeof(PEAKING));
-				memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkCustom, sizeof(PEAKING));
-				for (int i = 0; i < 8; i++)
+				memcpy(&m_pkCustom, &m_pkCur, nDataSize);
+				memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkCustom, nDataSize);
+				for (int i = 0; i < 9; i++)
 				{
 					m_btnFilter[i]->SetCheck(0);
 				}
@@ -372,10 +481,10 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			}
 			else if (nCtrlID == IDC_BTN_SET_GETDATA_TO_CUSTOM)
 			{
-				memcpy(&m_pkCur, &m_pk[3][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+				memcpy(&m_pkCur, &m_pk[3][m_nPeakingSrcIdxSel], nDataSize);
 				memcpy(&m_pkCustom, &m_pkCur, sizeof(PEAKING));
-				memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkCustom, sizeof(PEAKING));
-				for (int i = 0; i < 8; i++)
+				memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkCustom, nDataSize);
+				for (int i = 0; i < 9; i++)
 				{
 					m_btnFilter[i]->SetCheck(0);
 				}
@@ -639,7 +748,7 @@ void CPeakingDlg::OnRadioPF()
 {
 	int i, nIndex = 7;
 	
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 9; i++)
 	{
 		if (m_btnFilter[i]->GetCheck()) nIndex = i;
 	}
@@ -652,8 +761,16 @@ void CPeakingDlg::OnRadioPF()
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4 = st_nFilter_y_h4[nIndex]*16;
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = st_nFilter_y_h5[nIndex]*16;
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = st_nFilter_y_h6[nIndex]*16;
+#ifdef K6
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7 = st_nFilter_y_h7[nIndex] * 16;
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8 = st_nFilter_y_h8[nIndex] * 16;
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9 = st_nFilter_y_h9[nIndex] * 16;
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10 = st_nFilter_y_h10[nIndex] * 16;
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11 = st_nFilter_y_h11[nIndex] * 16;
+	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12 = st_nFilter_y_h12[nIndex] * 16;
+#endif // K6
 
-	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 
 	SetPeakingScroll();
 	DrawPeaking();
@@ -668,7 +785,7 @@ void CPeakingDlg::OnRadioCustom()
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH3 = m_pkCustom.nH3;
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4 = m_pkCustom.nH4;
 
-	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 
 	SetPeakingScroll();
 	DrawPeaking();
@@ -684,7 +801,7 @@ void CPeakingDlg::OnRadioPFLp()
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = 0;
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = 0;
 
-	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 	
 	SetPeakingScroll();
 	DrawPeaking();
@@ -697,7 +814,7 @@ BOOL CPeakingDlg::SetDlgItem()
 	bool bFind = FALSE;
 	char szText[32];
 
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 9; i++)
 	{
 	
 		if (m_pk[m_nRes][m_nPeakingSrcIdxSel].nH1 == st_nFilter_y_h1[i]*16 && m_pk[m_nRes][m_nPeakingSrcIdxSel].nH2 == st_nFilter_y_h2[i]*16 &&
@@ -737,7 +854,7 @@ BOOL CPeakingDlg::SetDlgItem()
 		}
 		else if (m_bAutoSet)
 		{
-			memcpy(&m_pkCustom, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+			memcpy(&m_pkCustom, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 			m_ctrlRadioFilterCustom.SetCheck(!bFind);
 		}
 		else
@@ -757,7 +874,7 @@ BOOL CPeakingDlg::SetDlgItem()
 }
 void CPeakingDlg::SetValue()
 {
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPYPeaking,BSL_CMD_WRITE_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPYPeaking,BSL_CMD_WRITE_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 	if (!bRet)
 	{
 		AfxMessageBox("Write DPYPeaking parameter Failed!");
@@ -858,9 +975,11 @@ void CPeakingDlg::GetValue()
 */
 void CPeakingDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[RES_CUR][m_nPeakingSrcIdxSel], sizeof(PEAKING));
 
-	if (nRet != sizeof(PEAKING))
+
+	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[RES_CUR][m_nPeakingSrcIdxSel], nDataSize);
+
+	if (nRet != nDataSize)
 	{
 		AfxMessageBox("Read DPYPeaking parameter Failed!");
 		return;
@@ -872,7 +991,10 @@ void CPeakingDlg::GetValue()
 		((CButton*)GetDlgItem(IDC_RADIO_HD))->SetCheck(0);
 		((CButton*)GetDlgItem(IDC_RADIO_CURRENT))->SetCheck(1);
 		m_nRes = RES_CUR;	
-		memcpy(&m_pk[RES_CUR][m_nPeakingSrcIdxSel], &m_pkCur, sizeof(PEAKING));
+
+		memcpy(&m_pk[RES_CUR][m_nPeakingSrcIdxSel], &m_pkCur, nDataSize);
+
+
 		SetDlgItem();
 		SetPeakingScroll();
 		DrawPeaking();
@@ -915,6 +1037,7 @@ void CPeakingDlg::InitialValue()
 
 void CPeakingDlg::OnSetValue() 
 {
+	
 	if (g_bThreadRunning) return;
 
 	if (!g_CFrmConnect->m_bTvConnect)
@@ -928,7 +1051,7 @@ void CPeakingDlg::OnSetValue()
 	{
 		if (IDYES != AfxMessageBox("Source Selection is not match.\nDo you want to do it anyway?", MB_YESNO|MB_ICONWARNING)) return;
 	}
-
+	
 	SetValue();	
 }
 
@@ -962,12 +1085,13 @@ void CPeakingDlg::OnApplyAll()
 		for (i=0; i<MAP_SRCINDEX_MAX_NUM; i++)
 		{
 			m_nFilter[j][i] = m_nFilter[j][m_nPeakingSrcIdxSel];
-			memcpy(&m_pk[j][i], &m_pk[j][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+			memcpy(&m_pk[j][i], &m_pk[j][m_nPeakingSrcIdxSel], nDataSize);
 
 			memcpy(m_bAlphaEnable[j][i], m_bAlphaEnable[j][m_nPeakingSrcIdxSel], sizeof(BOOL)*8);
 			memcpy(m_dAlpha[j][i], m_dAlpha[j][m_nPeakingSrcIdxSel], sizeof(double)*8);
 		}
-	}	
+	}
+
 }
 
 void CPeakingDlg::SetPeakingRange()
@@ -978,12 +1102,21 @@ void CPeakingDlg::SetPeakingRange()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H4))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H5))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H6))->SetScrollRange(-1024, 1023, TRUE);
+#ifdef K6
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H7))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H8))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H9))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H10))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H11))->SetScrollRange(-1024, 1023, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H12))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H1))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H2))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H3))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H4))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H5))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H6))->SetScrollRange(-1024, 1023, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_TWO_COEF_TH))->SetScrollRange(-1024, 1023, TRUE);
+#endif
 	
 }
 
@@ -991,6 +1124,8 @@ void CPeakingDlg::SetPeakingScroll()
 {
 	char szText[32];
 
+
+#ifdef K6
 	int nH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH1;
 	int nH2 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH2;
 	int nH3 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH3;
@@ -1004,6 +1139,16 @@ void CPeakingDlg::SetPeakingScroll()
 	int nH11 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11;
 	int nH12 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12;
 
+	int nSPareH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH1;
+	int nSPareH2 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH2;
+	int nSPareH3 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH3;
+	int nSPareH4 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH4;
+	int nSPareH5 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH5;
+	int nSPareH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH6;
+
+	int nCoeffTh = m_pk[m_nRes][m_nPeakingSrcIdxSel].two_coeff_th;
+	m_chkTwoFilter.SetCheck(m_pk[m_nRes][m_nPeakingSrcIdxSel].two_coeff_th);
+	m_cmbShootMode.SetCurSel(m_pk[m_nRes][m_nPeakingSrcIdxSel].shoot_ctrl_mode);
 	sprintf(szText, "%d", nH1);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H1))->SetScrollPos(nH1);
 	SetDlgItemText(IDC_EDIT_H1, szText);
@@ -1022,6 +1167,7 @@ void CPeakingDlg::SetPeakingScroll()
 	sprintf(szText, "%d", nH6);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H6))->SetScrollPos(nH6);
 	SetDlgItemText(IDC_EDIT_H6, szText);
+
 	sprintf(szText, "%d", nH7);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H7))->SetScrollPos(nH7);
 	SetDlgItemText(IDC_EDIT_H7, szText);
@@ -1040,6 +1186,57 @@ void CPeakingDlg::SetPeakingScroll()
 	sprintf(szText, "%d", nH12);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H12))->SetScrollPos(nH12);
 	SetDlgItemText(IDC_EDIT_H12, szText);
+
+	sprintf(szText, "%d", nSPareH1);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H1))->SetScrollPos(nSPareH1);
+	SetDlgItemText(IDC_EDIT_SH1, szText);
+	sprintf(szText, "%d", nSPareH2);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H2))->SetScrollPos(nSPareH2);
+	SetDlgItemText(IDC_EDIT_SH2, szText);
+	sprintf(szText, "%d", nSPareH3);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H3))->SetScrollPos(nSPareH3);
+	SetDlgItemText(IDC_EDIT_SH3, szText);
+	sprintf(szText, "%d", nSPareH4);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H4))->SetScrollPos(nSPareH4);
+	SetDlgItemText(IDC_EDIT_SH4, szText);
+	sprintf(szText, "%d", nSPareH5);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H5))->SetScrollPos(nSPareH5);
+	SetDlgItemText(IDC_EDIT_SH5, szText);
+	sprintf(szText, "%d", nSPareH6);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SPARE_H6))->SetScrollPos(nSPareH6);
+	SetDlgItemText(IDC_EDIT_SH6, szText);
+
+	sprintf(szText, "%d", nCoeffTh);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_TWO_COEF_TH))->SetScrollPos(nCoeffTh);
+	SetDlgItemText(IDC_EDIT_TWO_COEF_TH, szText);
+	
+#else
+	int nH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH1;
+	int nH2 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH2;
+	int nH3 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH3;
+	int nH4 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4;
+	int nH5 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5;
+	int nH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6;
+	sprintf(szText, "%d", nH1);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H1))->SetScrollPos(nH1);
+	SetDlgItemText(IDC_EDIT_H1, szText);
+	sprintf(szText, "%d", nH2);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H2))->SetScrollPos(nH2);
+	SetDlgItemText(IDC_EDIT_H2, szText);
+	sprintf(szText, "%d", nH3);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H3))->SetScrollPos(nH3);
+	SetDlgItemText(IDC_EDIT_H3, szText);
+	sprintf(szText, "%d", nH4);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H4))->SetScrollPos(nH4);
+	SetDlgItemText(IDC_EDIT_H4, szText);
+	sprintf(szText, "%d", nH5);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H5))->SetScrollPos(nH5);
+	SetDlgItemText(IDC_EDIT_H5, szText);
+	sprintf(szText, "%d", nH6);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_H6))->SetScrollPos(nH6);
+	SetDlgItemText(IDC_EDIT_H6, szText);
+#endif // K6
+
 	SetPeakingScrollEnable();
 }
 
@@ -1067,8 +1264,8 @@ void CPeakingDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 			;
 	}
 	pScrollBar->SetScrollPos(iPos);
-
-	switch(pScrollBar->GetDlgCtrlID())
+#ifdef K6
+	switch (pScrollBar->GetDlgCtrlID())
 	{
 	case IDC_SCROLLBAR_H1:
 		m_pkCur.nH1 = m_pkCustom.nH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH1 = pScrollBar->GetScrollPos();
@@ -1087,10 +1284,75 @@ void CPeakingDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		break;
 	case IDC_SCROLLBAR_H6:
 		m_pkCur.nH6 = m_pkCustom.nH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = pScrollBar->GetScrollPos();
-		break;	
+
+	case IDC_SCROLLBAR_H7:
+		m_pkCur.nH7 = m_pkCustom.nH7 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H8:
+		m_pkCur.nH8 = m_pkCustom.nH8 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H9:
+		m_pkCur.nH9 = m_pkCustom.nH9 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H10:
+		m_pkCur.nH10 = m_pkCustom.nH10 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H11:
+		m_pkCur.nH11 = m_pkCustom.nH11 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H12:
+		m_pkCur.nH12 = m_pkCustom.nH12 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_SPARE_H1:
+		m_pkCur.nSpareH1 = m_pkCustom.nSpareH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH1 = pScrollBar->GetScrollPos();
+
+	case IDC_SCROLLBAR_SPARE_H2:
+		m_pkCur.nSpareH2 = m_pkCustom.nSpareH2 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH2 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_SPARE_H3:
+		m_pkCur.nSpareH3 = m_pkCustom.nSpareH3 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH3 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_SPARE_H4:
+		m_pkCur.nSpareH4 = m_pkCustom.nSpareH4 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH4 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_SPARE_H5:
+		m_pkCur.nSpareH5 = m_pkCustom.nSpareH5 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH5 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_SPARE_H6:
+		m_pkCur.nSpareH6 = m_pkCustom.nSpareH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nSpareH6 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_TWO_COEF_TH:
+		m_pkCur.two_coeff_th = m_pkCustom.two_coeff_th = m_pk[m_nRes][m_nPeakingSrcIdxSel].two_coeff_th = pScrollBar->GetScrollPos();
+		break;
 	default:
 		;
 	}
+#else
+	switch (pScrollBar->GetDlgCtrlID())
+	{
+	case IDC_SCROLLBAR_H1:
+		m_pkCur.nH1 = m_pkCustom.nH1 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH1 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H2:
+		m_pkCur.nH2 = m_pkCustom.nH2 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH2 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H3:
+		m_pkCur.nH3 = m_pkCustom.nH3 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH3 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H4:
+		m_pkCur.nH4 = m_pkCustom.nH4 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H5:
+		m_pkCur.nH5 = m_pkCustom.nH5 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = pScrollBar->GetScrollPos();
+		break;
+	case IDC_SCROLLBAR_H6:
+		m_pkCur.nH6 = m_pkCustom.nH6 = m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = pScrollBar->GetScrollPos();
+
+		break;
+	default:
+		;
+	}
+#endif
 
 	SetPeakingScroll();
 	DrawPeaking();
@@ -1112,12 +1374,21 @@ void CPeakingDlg::SetPeakingScrollEnable()
 	GetDlgItem(IDC_SCROLLBAR_H4)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H5)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H6)->EnableWindow(bEnable);
+#ifdef K6
 	GetDlgItem(IDC_SCROLLBAR_H7)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H8)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H9)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H10)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H11)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H12)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H1)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H2)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H3)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H4)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H5)->EnableWindow(bEnable);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H6)->EnableWindow(bEnable);
+	
+#endif
 #endif
 
 	bEnable = m_ctrlRadioFilterAlpha.GetCheck();
@@ -1143,8 +1414,14 @@ BOOL CPeakingDlg::CalcPeakingAlpha()
 {
 	int i;
 	char szText[32];
-	double dH1 = 0, dH2 = 0, dH3 = 0, dH4 = 0, dH5 = 0, dH6 = 0;
+	double dH1 = 0, dH2 = 0, dH3 = 0, dH4 = 0, dH5 = 0, dH6 = 0, dH7 = 0, dH8 = 0, dH9 = 0, dH10 = 0, dH11 = 0, dH12 = 0;
+#ifdef K6
+	PEAKING_K6 pkAlpha;
+#else
 	PEAKING pkAlpha;
+#endif // K6
+
+
 
 	for (i = 0; i < 8; i++)
 	{
@@ -1169,6 +1446,15 @@ BOOL CPeakingDlg::CalcPeakingAlpha()
 	pkAlpha.nH4 = (int) (dH4*16);
 	pkAlpha.nH5 = (int) (dH5*16);
 	pkAlpha.nH6 = (int) (dH6*16);
+#ifdef K6
+	pkAlpha.nH7 = (int)(dH7 * 16);
+	pkAlpha.nH8 = (int)(dH8 * 16);
+	pkAlpha.nH9 = (int)(dH9 * 16);
+	pkAlpha.nH10 = (int)(dH10 * 16);
+	pkAlpha.nH11 = (int)(dH11 * 16);
+	pkAlpha.nH12 = (int)(dH12 * 16);
+#endif // K6
+
 	
 	if (pkAlpha.nH1 > 1023 || pkAlpha.nH1 < -1024 || pkAlpha.nH2 > 1023 || pkAlpha.nH2 < -1024 ||
 	pkAlpha.nH3 > 1023 || pkAlpha.nH3 < -1024 || pkAlpha.nH4 > 1023 || pkAlpha.nH4 < -1024 ||
@@ -1183,9 +1469,9 @@ BOOL CPeakingDlg::CalcPeakingAlpha()
 	{
 		SetDlgItemText(IDC_RICHEDIT_RANGE_CHECK, "OK");
 		((CRichEditCtrl*)GetDlgItem(IDC_RICHEDIT_RANGE_CHECK))->SetBackgroundColor(FALSE, RGB(0,255,0));
-		memcpy(&m_pkAlpha, &pkAlpha, sizeof(PEAKING));
-		memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkAlpha, sizeof(PEAKING));
-		memcpy(&m_pkCur, &m_pkAlpha, sizeof(PEAKING));
+		memcpy(&m_pkAlpha, &pkAlpha, nDataSize);
+		memcpy(&m_pk[m_nRes][m_nPeakingSrcIdxSel], &m_pkAlpha, nDataSize);
+		memcpy(&m_pkCur, &m_pkAlpha, nDataSize);
 		SetPeakingScroll();
 		DrawPeaking();
 		if (g_CFrmConnect->m_bTvConnect && m_bSync) SetValue();
@@ -1408,6 +1694,12 @@ void CPeakingDlg::OnReset()
 		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH4 = st_nFilter_y_h4[nSel]*16;
 		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = st_nFilter_y_h5[nSel]*16;
 		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = st_nFilter_y_h6[nSel]*16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7 = st_nFilter_y_h1[nSel] * 16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8 = st_nFilter_y_h2[nSel] * 16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9 = st_nFilter_y_h3[nSel] * 16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10 = st_nFilter_y_h4[nSel] * 16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11 = st_nFilter_y_h5[nSel] * 16;
+		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12 = st_nFilter_y_h6[nSel] * 16;
 		
 	}
 	else
@@ -1419,7 +1711,11 @@ void CPeakingDlg::OnReset()
 		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = 5;
 		m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = 5;
 	}
-	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+
+	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
+
+
+	
 
 	SetDlgItem();
 	SetPeakingScroll();
@@ -1433,8 +1729,8 @@ void CPeakingDlg::ApplyData(int nIndex)
 	for (i=0; i<3; i++)
 	{
 		m_nFilter[i][nIndex] = m_nFilter[i][m_nPeakingSrcIdxSel];
-		memcpy(&m_pk[i][nIndex], &m_pk[i][m_nPeakingSrcIdxSel], sizeof(PEAKING));
 
+		memcpy(&m_pk[i][nIndex], &m_pk[i][m_nPeakingSrcIdxSel], nDataSize);
 		memcpy(m_bAlphaEnable[i][nIndex], m_bAlphaEnable[i][m_nPeakingSrcIdxSel], sizeof(BOOL)*8);
 		memcpy(m_dAlpha[i][nIndex], m_dAlpha[i][m_nPeakingSrcIdxSel], sizeof(double)*8);
 	}
@@ -1508,6 +1804,26 @@ void CPeakingDlg::OnSave()
 				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h6"), szDefinition[i]);
 				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH6);
 				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+#ifdef K6
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h7"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH7);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h8"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH8);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h9"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH9);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h10"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH10);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h11"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH11);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h12"), szDefinition[i]);
+				sprintf_s(szStr, _T("%d"), m_pk[i][j].nH12);
+				WritePrivateProfileString(g_szMapSrcIdx[j], szKey, szStr, szINI);
+#endif
 				
 			}
 		}
@@ -1552,7 +1868,7 @@ void CPeakingDlg::OnLoad()
 				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h6"), szDefinition[i]);
 				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
 					m_pk[i][j].nH6 = _tcstoul(szStr, 0, (szStr[1]=='x')?16:10);
-
+#ifdef K6
 				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h7"), szDefinition[i]);
 				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
 					m_pk[i][j].nH7 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
@@ -1571,9 +1887,10 @@ void CPeakingDlg::OnLoad()
 				sprintf_s(szKey, _T("VIP_var_%s_dpy_filter_y_h12"), szDefinition[i]);
 				if (GetPrivateProfileString(g_szMapSrcIdx[j], szKey, szDefault, szStr, MAX_PATH, szINI))
 					m_pk[i][j].nH12 = _tcstoul(szStr, 0, (szStr[1] == 'x') ? 16 : 10);
+#endif // K6
 			}
 		}
-		memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], sizeof(PEAKING));
+		memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 		SetDlgItem();
 		SetPeakingScroll();
 	}
@@ -1631,7 +1948,11 @@ void CPeakingDlg::OnBTNDPYPEAKINGImportValue()
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
 				CString g_strXmldic(g_szXmldic);
+#ifdef K6
+				system("adb pull /mnt/vendor/prodnv/enhance / " + g_strXmldic); 
+#else
 				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+#endif // K6
 
 				//检测文件是否存在
 				strcpy(xmlPath, g_szXmldic);
@@ -1918,6 +2239,67 @@ void CPeakingDlg::ExportXml(xml_node tab_node, int tabidx)
 	filter_h6.append_attribute("Name") = "filter_h6";
 	filter_h6.append_attribute("DecValue") = m_pk[0][tabidx].nH6;
 
+#ifdef K6
+	xml_node filter_h7 = format.append_child("param");
+	filter_h7.append_attribute("Name") = "filter_h7";
+	filter_h7.append_attribute("DecValue") = m_pk[0][tabidx].nH7;
+
+	xml_node filter_h8 = format.append_child("param");
+	filter_h8.append_attribute("Name") = "filter_h8";
+	filter_h8.append_attribute("DecValue") = m_pk[0][tabidx].nH8;
+
+	xml_node filter_h9 = format.append_child("param");
+	filter_h9.append_attribute("Name") = "filter_h9";
+	filter_h9.append_attribute("DecValue") = m_pk[0][tabidx].nH9;
+
+	xml_node filter_h10 = format.append_child("param");
+	filter_h10.append_attribute("Name") = "filter_h10";
+	filter_h10.append_attribute("DecValue") = m_pk[0][tabidx].nH10;
+
+	xml_node filter_h11 = format.append_child("param");
+	filter_h11.append_attribute("Name") = "filter_h11";
+	filter_h11.append_attribute("DecValue") = m_pk[0][tabidx].nH11;
+
+	xml_node filter_h12 = format.append_child("param");
+	filter_h12.append_attribute("Name") = "filter_h12";
+	filter_h12.append_attribute("DecValue") = m_pk[0][tabidx].nH12;
+
+	xml_node two_filter = format.append_child("param");
+	two_filter.append_attribute("Name") = "two_filter";
+	two_filter.append_attribute("DecValue") = m_pk[0][tabidx].two_filter;
+
+	xml_node shoot_ctrl_mode = format.append_child("param");
+	shoot_ctrl_mode.append_attribute("Name") = "shoot_ctrl_mode";
+	shoot_ctrl_mode.append_attribute("DecValue") = m_pk[0][tabidx].shoot_ctrl_mode;
+
+	xml_node two_coeff_th = format.append_child("param");
+	two_coeff_th.append_attribute("Name") = "two_filter";
+	two_coeff_th.append_attribute("DecValue") = m_pk[0][tabidx].two_filter;
+
+	xml_node spare_h1 = format.append_child("param");
+	spare_h1.append_attribute("Name") = "spare_h1";
+	spare_h1.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH1;
+
+	xml_node spare_h2 = format.append_child("param");
+	spare_h2.append_attribute("Name") = "spare_h2";
+	spare_h2.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH2;
+
+	xml_node spare_h3 = format.append_child("param");
+	spare_h3.append_attribute("Name") = "spare_h3";
+	spare_h3.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH3;
+
+	xml_node spare_h4 = format.append_child("param");
+	spare_h4.append_attribute("Name") = "spare_h4";
+	spare_h4.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH4;
+
+	xml_node spare_h5 = format.append_child("param");
+	spare_h5.append_attribute("Name") = "spare_h5";
+	spare_h5.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH5;
+
+	xml_node spare_h6 = format.append_child("param");
+	spare_h6.append_attribute("Name") = "spare_h6";
+	spare_h6.append_attribute("DecValue") = m_pk[0][tabidx].nSpareH6;
+#endif
 	//hd
 	format= peaking_filter.append_child("format");
 	format.append_attribute("mode") = "hd";
@@ -1945,7 +2327,67 @@ void CPeakingDlg::ExportXml(xml_node tab_node, int tabidx)
 	filter_h6= format.append_child("param");
 	filter_h6.append_attribute("Name") = "filter_h6";
 	filter_h6.append_attribute("DecValue") = m_pk[1][tabidx].nH6;
+#ifdef K6
+	filter_h7 = format.append_child("param");
+	filter_h7.append_attribute("Name") = "filter_h7";
+	filter_h7.append_attribute("DecValue") = m_pk[1][tabidx].nH7;
 
+	filter_h8 = format.append_child("param");
+	filter_h8.append_attribute("Name") = "filter_h8";
+	filter_h8.append_attribute("DecValue") = m_pk[1][tabidx].nH8;
+
+	filter_h9 = format.append_child("param");
+	filter_h9.append_attribute("Name") = "filter_h9";
+	filter_h9.append_attribute("DecValue") = m_pk[1][tabidx].nH9;
+
+	filter_h10 = format.append_child("param");
+	filter_h10.append_attribute("Name") = "filter_h10";
+	filter_h10.append_attribute("DecValue") = m_pk[1][tabidx].nH10;
+
+	filter_h11 = format.append_child("param");
+	filter_h11.append_attribute("Name") = "filter_h11";
+	filter_h11.append_attribute("DecValue") = m_pk[1][tabidx].nH11;
+
+	filter_h12 = format.append_child("param");
+	filter_h12.append_attribute("Name") = "filter_h12";
+	filter_h12.append_attribute("DecValue") = m_pk[1][tabidx].nH12;
+
+	two_filter = format.append_child("param");
+	two_filter.append_attribute("Name") = "two_filter";
+	two_filter.append_attribute("DecValue") = m_pk[1][tabidx].two_filter;
+
+	shoot_ctrl_mode = format.append_child("param");
+	shoot_ctrl_mode.append_attribute("Name") = "shoot_ctrl_mode";
+	shoot_ctrl_mode.append_attribute("DecValue") = m_pk[1][tabidx].shoot_ctrl_mode;
+
+	two_coeff_th = format.append_child("param");
+	two_coeff_th.append_attribute("Name") = "two_filter";
+	two_coeff_th.append_attribute("DecValue") = m_pk[1][tabidx].two_filter;
+
+	spare_h1 = format.append_child("param");
+	spare_h1.append_attribute("Name") = "spare_h1";
+	spare_h1.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH1;
+
+	spare_h2 = format.append_child("param");
+	spare_h2.append_attribute("Name") = "spare_h2";
+	spare_h2.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH2;
+
+	spare_h3 = format.append_child("param");
+	spare_h3.append_attribute("Name") = "spare_h3";
+	spare_h3.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH3;
+
+	spare_h4 = format.append_child("param");
+	spare_h4.append_attribute("Name") = "spare_h4";
+	spare_h4.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH4;
+
+	spare_h5 = format.append_child("param");
+	spare_h5.append_attribute("Name") = "spare_h5";
+	spare_h5.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH5;
+
+	spare_h6 = format.append_child("param");
+	spare_h6.append_attribute("Name") = "spare_h6";
+	spare_h6.append_attribute("DecValue") = m_pk[1][tabidx].nSpareH6;
+#endif
 	//uhd
 	format= peaking_filter.append_child("format");
 	format.append_attribute("mode") = "uhd";
@@ -1973,6 +2415,69 @@ void CPeakingDlg::ExportXml(xml_node tab_node, int tabidx)
 	filter_h6= format.append_child("param");
 	filter_h6.append_attribute("Name") = "filter_h6";
 	filter_h6.append_attribute("DecValue") = m_pk[2][tabidx].nH6;
+
+#ifdef K6
+
+	filter_h7 = format.append_child("param");
+	filter_h7.append_attribute("Name") = "filter_h7";
+	filter_h7.append_attribute("DecValue") = m_pk[2][tabidx].nH7;
+
+	filter_h8 = format.append_child("param");
+	filter_h8.append_attribute("Name") = "filter_h8";
+	filter_h8.append_attribute("DecValue") = m_pk[2][tabidx].nH8;
+
+	filter_h9 = format.append_child("param");
+	filter_h9.append_attribute("Name") = "filter_h9";
+	filter_h9.append_attribute("DecValue") = m_pk[2][tabidx].nH9;
+
+	filter_h10 = format.append_child("param");
+	filter_h10.append_attribute("Name") = "filter_h10";
+	filter_h10.append_attribute("DecValue") = m_pk[2][tabidx].nH10;
+
+	filter_h11 = format.append_child("param");
+	filter_h11.append_attribute("Name") = "filter_h11";
+	filter_h11.append_attribute("DecValue") = m_pk[2][tabidx].nH11;
+
+	filter_h12 = format.append_child("param");
+	filter_h12.append_attribute("Name") = "filter_h12";
+	filter_h12.append_attribute("DecValue") = m_pk[2][tabidx].nH12;
+
+	two_filter = format.append_child("param");
+	two_filter.append_attribute("Name") = "two_filter";
+	two_filter.append_attribute("DecValue") = m_pk[2][tabidx].two_filter;
+
+	shoot_ctrl_mode = format.append_child("param");
+	shoot_ctrl_mode.append_attribute("Name") = "shoot_ctrl_mode";
+	shoot_ctrl_mode.append_attribute("DecValue") = m_pk[2][tabidx].shoot_ctrl_mode;
+
+	two_coeff_th = format.append_child("param");
+	two_coeff_th.append_attribute("Name") = "two_filter";
+	two_coeff_th.append_attribute("DecValue") = m_pk[2][tabidx].two_filter;
+
+	spare_h1 = format.append_child("param");
+	spare_h1.append_attribute("Name") = "spare_h1";
+	spare_h1.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH1;
+
+	spare_h2 = format.append_child("param");
+	spare_h2.append_attribute("Name") = "spare_h2";
+	spare_h2.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH2;
+
+	spare_h3 = format.append_child("param");
+	spare_h3.append_attribute("Name") = "spare_h3";
+	spare_h3.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH3;
+
+	spare_h4 = format.append_child("param");
+	spare_h4.append_attribute("Name") = "spare_h4";
+	spare_h4.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH4;
+
+	spare_h5 = format.append_child("param");
+	spare_h5.append_attribute("Name") = "spare_h5";
+	spare_h5.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH5;
+
+	spare_h6 = format.append_child("param");
+	spare_h6.append_attribute("Name") = "spare_h6";
+	spare_h6.append_attribute("DecValue") = m_pk[2][tabidx].nSpareH6;
+#endif
 }
 
 void CPeakingDlg::ImportXml(xml_node tab_node, int tabidx)
@@ -2001,7 +2506,51 @@ void CPeakingDlg::ImportXml(xml_node tab_node, int tabidx)
 
 	paramnode = paramnode.next_sibling();
 	m_pk[0][tabidx].nH6 = atoi(paramnode.attribute("DecValue").value());
-	
+#ifdef K6
+	m_pk[0][tabidx].nH7 = atoi(paramnode.attribute("DecValue").value());//filter_h1
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nH8 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nH9 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nH10 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nH11 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nH12 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].two_filter = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].shoot_ctrl_mode = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].two_coeff_th = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH1 = atoi(paramnode.attribute("DecValue").value());//filter_h1
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH2 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH3 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH4 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH5 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[0][tabidx].nSpareH6 = atoi(paramnode.attribute("DecValue").value());
+#endif // K6
 	//hd
 	format= format.next_sibling();
 	
@@ -2022,7 +2571,51 @@ void CPeakingDlg::ImportXml(xml_node tab_node, int tabidx)
 	
 	paramnode = paramnode.next_sibling();
 	m_pk[1][tabidx].nH6 = atoi(paramnode.attribute("DecValue").value());
+#ifdef K6
+	m_pk[1][tabidx].nH7 = atoi(paramnode.attribute("DecValue").value());//filter_h1
 
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nH8 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nH9 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nH10 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nH11 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nH12 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].two_filter = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].shoot_ctrl_mode = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].two_coeff_th = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH1 = atoi(paramnode.attribute("DecValue").value());//filter_h1
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH2 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH3 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH4 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH5 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[1][tabidx].nSpareH6 = atoi(paramnode.attribute("DecValue").value());
+#endif // K6
 	//uhd
 	format= format.next_sibling();
 	
@@ -2044,4 +2637,64 @@ void CPeakingDlg::ImportXml(xml_node tab_node, int tabidx)
 	paramnode = paramnode.next_sibling();
 	m_pk[2][tabidx].nH6 = atoi(paramnode.attribute("DecValue").value());
 
+#ifdef K6
+	m_pk[2][tabidx].nH7 = atoi(paramnode.attribute("DecValue").value());//filter_h1
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nH8 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nH9 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nH10 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nH11 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nH12 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].two_filter = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].shoot_ctrl_mode = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].two_coeff_th = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH1 = atoi(paramnode.attribute("DecValue").value());//filter_h1
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH2 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH3 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH4 = atoi(paramnode.attribute("DecValue").value());//filter_h4
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH5 = atoi(paramnode.attribute("DecValue").value());
+
+	paramnode = paramnode.next_sibling();
+	m_pk[2][tabidx].nSpareH6 = atoi(paramnode.attribute("DecValue").value());
+#endif // K6
+
+}
+
+
+void CPeakingDlg::OnCbnSelchangeComboShootCtrlMode()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	m_pkCur.shoot_ctrl_mode = m_pkCustom.shoot_ctrl_mode = m_pk[m_nRes][m_nPeakingSrcIdxSel].shoot_ctrl_mode = m_cmbShootMode.GetCurSel();
+}
+
+
+void CPeakingDlg::OnBnClickedCheckTwoFilter()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	m_pkCur.two_filter = m_pkCustom.two_filter = m_pk[m_nRes][m_nPeakingSrcIdxSel].two_filter = m_chkTwoFilter.GetCheck();
 }

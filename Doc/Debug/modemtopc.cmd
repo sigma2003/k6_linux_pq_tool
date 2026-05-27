@@ -13,6 +13,7 @@ adb remount
 timeout /nobreak /t 5
 adb shell setprop persist.vendor.sys.modem.diag ,vser
 timeout /nobreak /t 1
+adb shell cplogctl setlog wcn usb
 adb shell setprop persist.vendor.modem.log_dest 1
 adb shell stop vendor.engpcclientlte
 adb shell start vendor.engpcclientlte
