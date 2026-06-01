@@ -3,32 +3,32 @@
 #include"CDeringSubDlg.h"
 #define XML_ITEM_MAX_VALUE 10
 typedef struct _dering_data_t {
-	bool dering_en;
-	unsigned char  penalty_config;
-	unsigned char  varr_med_rsh;
-	unsigned char  varr_snr_rsh;
-	unsigned char  conr_max;
-	unsigned char  luma_afa;
-	unsigned char  luma_slp;
-	unsigned char  luma_max;
-	unsigned char  luma_cor;
-	unsigned char  edge_gain0;
-	unsigned char  edge_gain1;
-	unsigned char  edge_gain2;
-	unsigned char  edge_rsh;
-	unsigned char  edge_max;
-	unsigned char  csat_cor;
-	unsigned char  csat_gain;
-	unsigned char  csat_max;
-	unsigned char  alpha_gain;
-	unsigned char  alpha_dbg;
-	unsigned char  alpha_dbg_th;
-	unsigned char  snr_sel;
-	bool snr_chk_middle_pxl;
-	unsigned char  snr_th1;
-	unsigned char  snr_gain1;
-	unsigned char  snr_gain2;
-	unsigned char  snr_slope;
+	unsigned short dering_en;
+	unsigned short  penalty_config;
+	unsigned short  varr_med_rsh;
+	unsigned short  varr_snr_rsh;
+	unsigned short  conr_max;
+	unsigned short  luma_afa;
+	unsigned short  luma_slp;
+	unsigned short  luma_max;
+	unsigned short  luma_cor;
+	unsigned short  edge_gain0;
+	unsigned short  edge_gain1;
+	unsigned short  edge_gain2;
+	unsigned short  edge_rsh;
+	unsigned short  edge_max;
+	unsigned short  csat_cor;
+	unsigned short  csat_gain;
+	unsigned short  csat_max;
+	unsigned short  alpha_gain;
+	unsigned short  alpha_dbg;
+	unsigned short  alpha_dbg_th;
+	unsigned short  snr_sel;
+	unsigned short snr_chk_middle_pxl;
+	unsigned short  snr_th1;
+	unsigned short  snr_gain1;
+	unsigned short  snr_gain2;
+	unsigned short  snr_slope;
 }DERING, * LPDERING;
 // CDeringDlg 对话框
 typedef struct  input_mapping_table {

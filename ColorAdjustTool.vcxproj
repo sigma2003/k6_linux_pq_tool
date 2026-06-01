@@ -176,6 +176,7 @@
     <ClCompile Include="CDecontourDlg.cpp" />
     <ClCompile Include="CDejaggyDlg.cpp" />
     <ClCompile Include="CDejaggySub1.cpp" />
+    <ClCompile Include="CDejaggySub2.cpp" />
     <ClCompile Include="CDeringDlg.cpp" />
     <ClCompile Include="CDeringSubDlg.cpp" />
     <ClCompile Include="CHDRCurveLine.cpp" />
@@ -390,6 +391,7 @@
     <ClInclude Include="CDecontourDlg.h" />
     <ClInclude Include="CDejaggyDlg.h" />
     <ClInclude Include="CDejaggySub1.h" />
+    <ClInclude Include="CDejaggySub2.h" />
     <ClInclude Include="CDeringDlg.h" />
     <ClInclude Include="CDeringSubDlg.h" />
     <ClInclude Include="CHDRCurveLine.h" />

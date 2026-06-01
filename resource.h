@@ -1035,7 +1035,6 @@
 #define IDC_RADIO_P_F_70                1021
 #define IDC_RADIO_P_F_80                1022
 #define IDC_BTN_REFRESH                 1023
-#define IDC_RADIO_P_F_81                1023
 #define IDC_RADIO_P_F_90                1023
 #define IDC_SCROLLBAR_CONTRAST          1024
 #define IDC_SCROLLBAR_BRIGHTNESS        1025
@@ -1210,6 +1209,7 @@
 #define IDC_EDIT_SH2                    1151
 #define IDC_CHECK_P_F_80                1152
 #define IDC_BTN_O_H_B                   1153
+#define IDC_CHECK_P_F_90                1153
 #define IDC_EDIT_MS_709_23              1154
 #define IDC_EDIT_MS_709_31              1155
 #define IDC_BTN_B_M_L                   1156
@@ -1223,6 +1223,7 @@
 #define IDC_BTN_C_M_H                   1164
 #define IDC_EDIT_F_40                   1165
 #define IDC_EDIT_MS_RGB_12              1166
+#define IDC_EDIT_F_90                   1166
 #define IDC_BTN_B_M_H                   1167
 #define IDC_SPIN_F_10                   1168
 #define IDC_EDIT_MS_RGB_13              1169
@@ -1233,6 +1234,7 @@
 #define IDC_EDIT_MS_RGB_22              1174
 #define IDC_SPIN_F_40                   1175
 #define IDC_EDIT_MS_RGB_23              1176
+#define IDC_SPIN_F_90                   1176
 #define IDC_RICHEDIT_RANGE_CHECK        1177
 #define IDC_EDIT_MS_RGB_31              1178
 #define IDC_BTN_SAVE_ALPHA              1179
@@ -6550,14 +6552,17 @@
 #define IDC_SCROLLBAR_MC_SHOW_GAIN      5506
 #define IDC_SCROLLBAR_KEYSTONE_X1       5506
 #define IDC_SCROLLBAR_X0                5506
+#define IDC_SCROLLBAR_FINAL_GAIN        5506
 #define IDC_EDIT_BV2_OFST_SEL           5507
 #define IDC_SCROLLBAR_X1                5507
 #define IDC_SCROLLBAR_Y0                5508
 #define IDC_SCROLLBAR_Y1                5509
 #define IDC_SCROLLBAR_S0                5510
 #define IDC_COMBO_MC_SHOW_PT_MODE1      5512
+#define IDC_SCROLLBAR_Y3                5512
 #define IDC_COMBO_MC_SHOW_PT_MODE2      5513
 #define IDC_COMBO_MC_SHOW_INTP_MODE     5514
+#define IDC_SCROLLBAR_S2                5514
 #define IDC_COMBO_MC_SHOW_LBMC          5515
 #define IDC_COMBO_MC_SHOW_SEL           5516
 #define IDC_CHECK_MC_SHOW_SCENE_CHG     5517
@@ -7031,6 +7036,7 @@
 #define IDC_EDIT_SHARPNESS              5959
 #define IDD_DIALOG_DJG_SUB1             5959
 #define IDC_TAB_RANGE                   5960
+#define IDD_DIALOG_DJG_SUB2             5960
 #define IDC_COMBO_AIPQ_SCENE_INDEX      5961
 #define IDC_COMBO_AIPQ_SCENE            5962
 #define IDC_EDIT_AIPQ_SCENE_INDEX       5963
@@ -7048,6 +7054,7 @@
 #define IDC_EDIT_NM_CUR_FLAG_THD0       5976
 #define IDC_EDIT_VARR_MED_RSH           5976
 #define IDC_EDIT_X0                     5976
+#define IDC_EDIT_FINAL_GAIN             5976
 #define IDC_STATIC_ADDR                 5977
 #define IDC_EDIT_GMMAP_RED_Y            5977
 #define IDC_EDIT_CUR_THD0               5977
@@ -7075,11 +7082,13 @@
 #define IDC_EDIT_GMMAP_WHITE_X          5982
 #define IDC_EDIT_CUR_THD5               5982
 #define IDC_EDIT_LUMA_COR               5982
+#define IDC_EDIT_Y3                     5982
 #define IDC_EDIT_GMMAP_WHITE_Y          5983
 #define IDC_EDIT_REF_TH0                5983
 #define IDC_EDIT_EDGE_GAIN0             5983
 #define IDC_EDIT_REF_TH1                5984
 #define IDC_EDIT_EDGE_GAIN1             5984
+#define IDC_EDIT_S2                     5984
 #define IDC_CHECK_GMMAP_GAMMAUT_MAPPING 5985
 #define IDC_EDIT_REF_TH2                5985
 #define IDC_EDIT_EDGE_GAIN2             5985
@@ -7412,6 +7421,7 @@
 #define IDC_DJY_2STAGE_CURVE            6223
 #define IDC_COMBO_CURVE_TYPE            6224
 #define IDC_CHECK_ENABLE                6225
+
 #define IDC_SCROLLBAR_LOCAL_CONTRAST_REG_BL_ZONE_HOR_NUM 6226
 #define IDC_SCROLLBAR_LOCAL_CONTRAST_REG_BL_ZONE_VER_NUM 6227
 #define IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0 6228
@@ -7427,6 +7437,14 @@
 #define IDC_CHECK_LOCAL_CONTRAST_REG_DEC_LUMA_ENHANCE_C_EN 6238
 #define IDC_COMBO_LOCAL_CONTRAST_SW_CONFIG 6239
 #define IDC_CHECK_LOCAL_CONTRAST_BLK_SC_DETECT_EN 6240
+
+#define IDC_SCROLLBAR_X2                6241
+#define IDC_EDIT_X2                     6242
+#define IDC_SCROLLBAR_X3                6243
+#define IDC_EDIT_X3                     6244
+#define IDC_EDIT_DJY_INDEX_0            6245
+#define IDC_DJY_3STAGE_CURVE            6246
+
 #define IDC_STATIC_BIT0                 15000
 #define IDC_STATIC_BIT1                 15001
 #define IDC_STATIC_BIT2                 15002
@@ -7498,7 +7516,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4727
 #define _APS_NEXT_COMMAND_VALUE         4651
-#define _APS_NEXT_CONTROL_VALUE         6241
+#define _APS_NEXT_CONTROL_VALUE         6248
 #define _APS_NEXT_SYMED_VALUE           4643
 #endif
 #endif

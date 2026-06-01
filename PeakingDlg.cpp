@@ -50,18 +50,18 @@ static char THIS_FILE[] = __FILE__;
 
 
 
-static int st_nFilter_y_h1[] = { 8, 5, 1, -2,	 -6, -9, -8, -11,70 };
-static int st_nFilter_y_h2[] = { 2, 4, 7, 16, 12, 7, 1, 2 ,68 };
-static int st_nFilter_y_h3[] = { 0, 3, 2, -2, 2, 6, 6, 7 ,66 };
-static int st_nFilter_y_h4[] = { 0, 1, 1, -2, -2, 0, 3, 4 ,64 };
-static int st_nFilter_y_h5[] = { 0, 0, 0, 0, 0, 0, 0, 0,62 };
-static int st_nFilter_y_h6[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,58 };
-static int st_nFilter_y_h7[] = { 8, 5, 1, -2, -6, -9, -8, -11,56 };
-static int st_nFilter_y_h8[] = { 2, 4, 7, 16, 12, 7, 1, 2 ,50};
-static int st_nFilter_y_h9[] = { 0, 3, 2, -2, 2, 6, 6, 7 ,46};
-static int st_nFilter_y_h10[] = { 0, 1, 1, -2, -2, 0, 3, 4 ,42};
-static int st_nFilter_y_h11[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,38};
-static int st_nFilter_y_h12[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,32};
+static int st_nFilter_y_h1[] = { 8, 5, 1, -2,	 -6, -9, -8, -11,5 };
+static int st_nFilter_y_h2[] = { 2, 4, 7, 16, 12, 7, 1, 2 ,4 };
+static int st_nFilter_y_h3[] = { 0, 3, 2, -2, 2, 6, 6, 7 ,4 };
+static int st_nFilter_y_h4[] = { 0, 1, 1, -2, -2, 0, 3, 4 ,4 };
+static int st_nFilter_y_h5[] = { 0, 0, 0, 0, 0, 0, 0, 0,0 };
+static int st_nFilter_y_h6[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,0 };
+static int st_nFilter_y_h7[] = { 0, 0, 0, 0, 0, 0, 0, 0,0 };
+static int st_nFilter_y_h8[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,0};
+static int st_nFilter_y_h9[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,0};
+static int st_nFilter_y_h10[] = { 0, 0, 0, 0, 0, 0, 0, 0, 0};
+static int st_nFilter_y_h11[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,0};
+static int st_nFilter_y_h12[] = { 0, 0, 0, 0, 0, 0, 0, 0 ,0};
 CPeakingDlg *g_pPeaking;
 /////////////////////////////////////////////////////////////////////////////
 // CPeakingDlg dialog
@@ -253,6 +253,8 @@ void CPeakingDlg::DoDataExchange(CDataExchange* pDX)
 	DDX_Control(pDX, IDC_COMBO_SHOOT_CTRL_MODE, m_cmbShootMode);
 	DDX_Control(pDX, IDC_CHECK_TWO_FILTER, m_chkTwoFilter);
 
+	DDX_Control(pDX, IDC_EDIT_F_90, m_ctrlEditFilter90);
+	DDX_Control(pDX, IDC_CHECK_P_F_90, m_ctrlCheckFilter90);
 }
 
 
@@ -274,6 +276,7 @@ BEGIN_MESSAGE_MAP(CPeakingDlg, CDialog)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_F_60, OnDeltaposSpinF60)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_F_70, OnDeltaposSpinF70)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_F_80, OnDeltaposSpinF80)
+
 	ON_BN_CLICKED(IDC_BTN_SAVE_ALPHA, OnSaveAlpha)
 	ON_BN_CLICKED(IDC_BTN_LOAD_ALPHA, OnLoadAlpha)
 	ON_BN_CLICKED(IDC_BTN_RESET, OnReset)
@@ -295,6 +298,7 @@ BEGIN_MESSAGE_MAP(CPeakingDlg, CDialog)
 	//}}AFX_MSG_MAP
 	ON_CBN_SELCHANGE(IDC_COMBO_SHOOT_CTRL_MODE, &CPeakingDlg::OnCbnSelchangeComboShootCtrlMode)
 	ON_BN_CLICKED(IDC_CHECK_TWO_FILTER, &CPeakingDlg::OnBnClickedCheckTwoFilter)
+	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_F_90, &CPeakingDlg::OnDeltaposSpinF90)
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
@@ -328,6 +332,7 @@ BOOL CPeakingDlg::OnInitDialog()
 	m_chkFilter[5] = &m_ctrlCheckFilter60;
 	m_chkFilter[6] = &m_ctrlCheckFilter70;
 	m_chkFilter[7] = &m_ctrlCheckFilter80;
+	m_chkFilter[8] = &m_ctrlCheckFilter90;
 
 	m_edtFilter[0] = &m_ctrlEditFilter10;
 	m_edtFilter[1] = &m_ctrlEditFilter20;
@@ -337,7 +342,7 @@ BOOL CPeakingDlg::OnInitDialog()
 	m_edtFilter[5] = &m_ctrlEditFilter60;
 	m_edtFilter[6] = &m_ctrlEditFilter70;
 	m_edtFilter[7] = &m_ctrlEditFilter80;
-
+	m_edtFilter[8] = &m_ctrlEditFilter90;
 	((CButton*)GetDlgItem(IDC_CHECK_AUTO_SET))->SetCheck(m_bAutoSet);
 	((CButton*)GetDlgItem(IDC_RADIO_SD))->SetCheck(RES_SD == m_nRes);
 	((CButton*)GetDlgItem(IDC_RADIO_MD))->SetCheck(RES_MD == m_nRes);
@@ -356,7 +361,7 @@ BOOL CPeakingDlg::OnInitDialog()
 	
 
 	char szText[32];
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 9; i++)
 	{
 		sprintf_s(szText, "%.1lf", m_dAlpha[m_nRes][m_nPeakingSrcIdxSel][i]);
 		m_edtFilter[i]->SetWindowText(szText);
@@ -462,7 +467,7 @@ BOOL CPeakingDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				if (g_CFrmConnect->m_bTvConnect && m_bSync) SetValue();
 			}
 			else if (nCtrlID == IDC_CHECK_P_F_10 || nCtrlID == IDC_CHECK_P_F_20 || nCtrlID == IDC_CHECK_P_F_30 || nCtrlID == IDC_CHECK_P_F_40 ||
-					nCtrlID == IDC_CHECK_P_F_50 || nCtrlID == IDC_CHECK_P_F_60 || nCtrlID == IDC_CHECK_P_F_70 || nCtrlID == IDC_CHECK_P_F_80)
+					nCtrlID == IDC_CHECK_P_F_50 || nCtrlID == IDC_CHECK_P_F_60 || nCtrlID == IDC_CHECK_P_F_70 || nCtrlID == IDC_CHECK_P_F_80|| nCtrlID == IDC_CHECK_P_F_90)
 			{
 				CalcPeakingAlpha();
 			}
@@ -671,7 +676,7 @@ void CPeakingDlg::DrawPeaking()
 	// Draw Peaking
 	double dGain[3] = { 0.6, 1, 1.7 };
 	//int nIndex;
-	double dH1, dH2, dH3, dH4, dH5, dH6;
+	double dH1, dH2, dH3, dH4, dH5, dH6, dH7, dH8, dH9, dH10, dH11, dH12;
 	double dR, dI, dNdB;
 	
 	dH1 = (double)m_pkCur.nH1/16;
@@ -680,6 +685,12 @@ void CPeakingDlg::DrawPeaking()
 	dH4 = (double)m_pkCur.nH4/16;
 	dH5 = (double)m_pkCur.nH5/16;
 	dH6 = (double)m_pkCur.nH6/16;
+	dH7 = (double)m_pkCur.nH7 / 16;
+	dH8 = (double)m_pkCur.nH8 / 16;
+	dH9 = (double)m_pkCur.nH9 / 16;
+	dH10 = (double)m_pkCur.nH10 / 16;
+	dH11 = (double)m_pkCur.nH11 / 16;
+	dH12 = (double)m_pkCur.nH12 / 16;
 
 	for (j = 0; j < 3; j++)
 	{
@@ -692,9 +703,14 @@ void CPeakingDlg::DrawPeaking()
 #ifdef CUSTOMER
 			if (i%2 == 1) continue;
 #endif
+#ifdef K6
+			dR = m_cOrg[i].r + (dH1 * m_cH1[i].r + dH2 * m_cH2[i].r + dH3 * m_cH3[i].r + dH4 * m_cH4[i].r + dH5 * m_cH5[i].r + dH6 * m_cH6[i].r + dH7 * m_cH7[i].r + dH8 * m_cH8[i].r + dH9 * m_cH9[i].r + dH10 * m_cH10[i].r + dH11 * m_cH11[i].r + dH12 * m_cH12[i].r) * dGain[j];
+			dI = m_cOrg[i].i + (dH1 * m_cH1[i].i + dH2 * m_cH2[i].i + dH3 * m_cH3[i].i + dH4 * m_cH4[i].i + dH5 * m_cH5[i].i + dH6 * m_cH6[i].i + dH7 * m_cH7[i].i + dH8 * m_cH8[i].i + dH9 * m_cH9[i].i + dH10 * m_cH10[i].i + dH11 * m_cH11[i].i + dH12 * m_cH12[i].i) * dGain[j];
+#else
+			dR = m_cOrg[i].r + (dH1 * m_cH1[i].r + dH2 * m_cH2[i].r + dH3 * m_cH3[i].r + dH4 * m_cH4[i].r + dH5 * m_cH5[i].r + dH6 * m_cH6[i].r) * dGain[j];
+			dI = m_cOrg[i].i + (dH1 * m_cH1[i].i + dH2 * m_cH2[i].i + dH3 * m_cH3[i].i + dH4 * m_cH4[i].i + dH5 * m_cH5[i].i + dH6 * m_cH6[i].i) * dGain[j];
+#endif // K6
 
-			dR = m_cOrg[i].r+(dH1*m_cH1[i].r + dH2*m_cH2[i].r + dH3*m_cH3[i].r + dH4*m_cH4[i].r + dH5*m_cH5[i].r + dH6*m_cH6[i].r)*dGain[j];
-			dI = m_cOrg[i].i+(dH1*m_cH1[i].i + dH2*m_cH2[i].i + dH3*m_cH3[i].i + dH4*m_cH4[i].i + dH6*m_cH6[i].i + dH6*m_cH6[i].i)*dGain[j];
 			
 			
 			dNdB = 20*log10(sqrt(dR*dR+dI*dI));
@@ -762,12 +778,14 @@ void CPeakingDlg::OnRadioPF()
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH5 = st_nFilter_y_h5[nIndex]*16;
 	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH6 = st_nFilter_y_h6[nIndex]*16;
 #ifdef K6
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7 = st_nFilter_y_h7[nIndex] * 16;
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8 = st_nFilter_y_h8[nIndex] * 16;
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9 = st_nFilter_y_h9[nIndex] * 16;
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10 = st_nFilter_y_h10[nIndex] * 16;
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11 = st_nFilter_y_h11[nIndex] * 16;
-	m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12 = st_nFilter_y_h12[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH7 = st_nFilter_y_h7[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH8 = st_nFilter_y_h8[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH9 = st_nFilter_y_h9[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH10 = st_nFilter_y_h10[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH11 = st_nFilter_y_h11[nIndex] * 16;
+			m_pk[m_nRes][m_nPeakingSrcIdxSel].nH12 = st_nFilter_y_h12[nIndex] * 16;
+
+
 #endif // K6
 
 	memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
@@ -1005,6 +1023,34 @@ void CPeakingDlg::GetValue()
 void CPeakingDlg::InitialValue()
 {
 	int i;
+#ifdef K6
+	double OrgR[33] = { 1,0.3827,-0.7071,-0.9239,0,0.9239,0.7071,-0.3827,-1,-0.3827,0.7071,0.9239,0,-0.9239,-0.7071,0.3827,1,0.3827,-0.7071,-0.9239,0,0.9239,0.7071,-0.3827,-1,-0.3827,0.7071,0.9239,0,-0.9239,-0.7071,0.3827,1 };
+	double OrgI[33] = { 0,-0.9239,-0.7071,0.3827,1,0.3827,-0.7071,-0.9239,0,0.9239,0.7071,-0.3827,-1,-0.3827,0.7071,0.9239,0,-0.9239,-0.7071,0.3827,1,0.3827,-0.7071,-0.9239,0,0.9239,0.7071,-0.3827,-1,-0.3827,0.7071,0.9239,0 };
+	double H1R[33] = { 0,0.0001,-0.0008,-0.0025,0,0.0068,0.0074,-0.0054,-0.0183,-0.0087,0.0196,0.0305,0,-0.041,-0.0356,0.0216,0.0625,0.0263,-0.0528,-0.0745,0,0.085,0.0687,-0.0391,-0.1067,-0.0424,0.0809,0.1087,0,-0.113,-0.0875,0.0477,0.125 };
+	double H1I[33] = { 0,-0.0003,-0.0008,0.001,0.0048,0.0028,-0.0074,-0.0131,0,0.0211,0.0196,-0.0126,-0.0386,-0.017,0.0356,0.0521,0,-0.0634,-0.0528,0.0309,0.0864,0.0352 - 0.0687 - 0.0944,0,0.1024,0.0809,-0.045,-0.1202,-0.0468,0.0875,0.1152,0 };
+	double H2R[33] = { 0,0.0005,-0.0034,-0.0097,0,0.0257,0.0273,-0.0193,-0.0625,-0.0286,0.0611,0.0898,0,-0.1058,-0.085,0.0474,0.125,0.0474,-0.085,-0.1058,0,0.0898,0.0611,-0.0286,-0.0625,-0.0193,0.0273,0.0257,0,-0.0097,-0.0034,0.0005,0 };
+	double H2I[33] = { 0,-0.0011,-0.0034,0.004,0.0183,0.0106,-0.0273,-0.0465,0,0.069,0.0611,-0.0372,-0.1067,-0.0438,0.085,0.1144,0,-0.1144,-0.085,0.0438,0.1067,0.0372,-0.0611,-0.069,0,0.0465,0.0273,-0.0106,-0.0183,-0.004,0.0034,0.0011,0 };
+	double H3R[33] = { 0,0.001,-0.0074,-0.0211,0,0.0521,0.0528,-0.0352,-0.1067,-0.045,0.0875,0.1152,0,-0.1024,-0.0687,0.0309,0.0625,0.017,-0.0196,-0.0131,0,0.0003,0.0008,-0.0028,-0.0183,-0.0126,0.0356,0.0634,0,-0.0944,-0.0809,0.0468,0.125 };
+	double H3I[33] = { 0,-0.0025,-0.0074,0.0087,0.0386,0.0216,-0.0528,-0.085,0,0.1087,0.0875,-0.0477,-0.1202,-0.0424,0.0687,0.0745,0,-0.041,-0.0196,0.0054,0.0048,0.0001,-0.0008,-0.0068,0,0.0305,0.0356,-0.0263,-0.0864,-0.0391,0.0809,0.113,0 };
+	double H4R[33] = { 0,0.0018,-0.0129,-0.0356,0,0.0798,0.0754,-0.046,-0.125,-0.046,0.0754,0.0798,0,-0.0356,-0.0129,0.0018,0,0.0018,-0.0129,-0.0356,0,0.0798,0.0754,-0.046,-0.125,-0.046,0.0754,0.0798,0,-0.0356,-0.0129,0.0018,0 };
+	double H4I[33] = { 0,-0.0044,-0.0129,0.0148,0.0625,0.0331,-0.0754,-0.1111,0,0.1111,0.0754,-0.0331,-0.0625,-0.0148,0.0129,0.0044,0,-0.0044,-0.0129,0.0148,0.0625,0.0331,-0.0754,-0.1111,0,0.1111,0.0754,-0.0331,-0.0625,-0.0148,0.0129,0.0044,0 };
+	double H5R[33] = { 0,0.0028,-0.0196,-0.0521,0,0.1024,0.0875,-0.0468,-0.1067,-0.0309,0.0356,0.0211,0,-0.0003,-0.0074,0.0126,0.0625,0.0352,-0.0809,-0.1152,0,0.0944,0.0528,-0.017,-0.0183,-0.001,0.0008,0.0131,0,-0.0634,-0.0687,0.045,0.125 };
+	double H5I[33] = { 0,-0.0068,-0.0196,0.0216,0.0864,0.0424,-0.0875,-0.113,0,0.0745,0.0356,-0.0087,-0.0048,-0.0001,0.0074,0.0305,0,-0.085,-0.0809,0.0477,0.1202,0.0391,-0.0528,-0.041,0,0.0025,0.0008,-0.0054,-0.0386,-0.0263,0.0687,0.1087,0 };
+	double H6R[33] = { 0,0.004,-0.0273,-0.069,0,0.1144,0.085,-0.0372,-0.0625,-0.0106,0.0034,0.0011,0,-0.0465,-0.0611,0.0438,0.125,0.0438,-0.0611,-0.0465,0,0.0011,0.0034,-0.0106,-0.0625,-0.0372,0.085,0.1144,0,-0.069,-0.0273,0.004,0 };
+	double H6I[33] = { 0,-0.0097,-0.0273,0.0286,0.1067,0.0474,-0.085,-0.0898,0,0.0257,0.0034,-0.0005,-0.0183,-0.0193,0.0611,0.1058,0,-0.1058,-0.0611,0.0193,0.0183,0.0005,-0.0034,-0.0257,0,0.0898,0.085,-0.0474,-0.1067,-0.0286,0.0273,0.0097,0 };
+	double H7R[33] = { 0,0.0054,-0.0356,-0.085,0,0.113,0.0687,-0.0216,-0.0183,-0.0001,0.0074,0.041,0,-0.1087,-0.0875,0.0391,0.0625,0.0087,-0.0008,-0.0068,0,0.0745,0.0809,-0.0477,-0.1067,-0.0263,0.0196,0.0025,0,-0.0305,-0.0528,0.0424,0.125 };
+	double H7I[33] = { 0,-0.0131,-0.0356,0.0352,0.1202,0.0468,-0.0687,-0.0521,0,0.0003,0.0074,-0.017,-0.0864,-0.045,0.0875,0.0944,0,-0.0211,-0.0008,0.0028,0.0386,0.0309,-0.0809,-0.1152,0,0.0634,0.0196,-0.001,-0.0048,-0.0126,0.0528,0.1024,0 };
+	double H8R[33] = { 0,0.007,-0.0442,-0.0986,0,0.0986,0.0442,-0.007,0,-0.007,0.0442,0.0986,0,-0.0986,-0.0442,0.007,0,0.007,-0.0442,-0.0986,0,0.0986,0.0442,-0.007,0,-0.007,0.0442,0.0986,0,-0.0986,-0.0442,0.007,0 };
+	double H8I[33] = { 0,-0.0169,-0.0442,0.0408,0.125,0.0408,-0.0442,-0.0169,0,0.0169,0.0442,-0.0408,-0.125,-0.0408,0.0442,0.0169,0,-0.0169,-0.0442,0.0408,0.125,0.0408,-0.0442,-0.0169,0,0.0169,0.0442,-0.0408,-0.125,-0.0408,0.0442,0.0169,0 };
+	double H9R[33] = { 0,0.0087,-0.0528,-0.1087,0,0.0745,0.0196,-0.0001,-0.0183,-0.0263,0.0809,0.113,0,-0.0305,-0.0008,0.0054,0.0625,0.0424,-0.0875,-0.085,0,0.0025,0.0074,-0.0216,-0.1067,-0.0477,0.0687,0.041,0,-0.0068,-0.0356,0.0391,0.125 };
+	double H9I[33] = { 0,-0.0211,-0.0528,0.045,0.1202,0.0309,-0.0196,-0.0003,0,0.0634,0.0809,-0.0468,-0.0864,-0.0126,0.0008,0.0131,0,-0.1024,-0.0875,0.0352,0.0386,0.001,-0.0074,-0.0521,0,0.1152,0.0687,-0.017,-0.0048,-0.0028,0.0356,0.0944,0 };
+	double H10R[33] = { 0,0.0106,-0.0611,-0.1144,0,0.0465,0.0034,-0.004,-0.0625,-0.0438,0.085,0.069,0,-0.0011,-0.0273,0.0372,0.125,0.0372,-0.0273,-0.0011,0,0.069,0.085,-0.0438,-0.0625,-0.004,0.0034,0.0465,0,-0.1144,-0.0611,0.0106,0 };
+	double H10I[33] = { 0,-0.0257,-0.0611,0.0474,0.1067,0.0193,-0.0034,-0.0097,0,0.1058,0.085,-0.0286,-0.0183,-0.0005,0.0273,0.0898,0,-0.0898,-0.0273,0.0005,0.0183,0.0286,-0.085,-0.1058,0,0.0097,0.0034,-0.0193,-0.1067,-0.0474,0.0611,0.0257,0 };
+	double H11R[33] = { 0,0.0126,-0.0687,-0.1152,0,0.0211,0.0008,-0.017,-0.1067,-0.0468,0.0528,0.0131,0,-0.0521,-0.0809,0.045,0.0625,0.0028,-0.0074,-0.0634,0,0.1024,0.0356,-0.001,-0.0183,-0.0309,0.0875,0.0944,0,-0.0003,-0.0196,0.0352,0.125 };
+	double H11I[33] = { 0,-0.0305,-0.0687,0.0477,0.0864,0.0087,-0.0008,-0.041,0,0.113,0.0528,-0.0054,-0.0048,-0.0216,0.0809,0.1087,0,-0.0068,-0.0074,0.0263,0.1202,0.0424,-0.0356,-0.0025,0,0.0745,0.0875,-0.0391,-0.0386,-0.0001,0.0196,0.085,0 };
+	double H12R[33] = { 0,0.0148,-0.0754,-0.1111,0,0.0044,0.0129,-0.0331,-0.125,-0.0331,0.0129,0.0044,0,-0.1111,-0.0754,0.0148,0,0.0148,-0.0754,-0.1111,0,0.0044,0.0129,-0.0331,-0.125,-0.0331,0.0129,0.0044,0,-0.1111,-0.0754,0.0148,0 };
+	double H12I[33] = { 0,-0.0356,-0.0754,0.046,0.0625,0.0018,-0.0129,-0.0798,0,0.0798,0.0129,-0.0018,-0.0625,-0.046,0.0754,0.0356,0,-0.0356,-0.0754,0.046,0.0625,0.0018,-0.0129,-0.0798,0,0.0798,0.0129,-0.0018,-0.0625,-0.046,0.0754,0.0356,0 };
+#else
 	double OrgR[33] = { 1, 0.9239, 0.7071, 0.3827, 0, -0.3827, -0.7071, -0.9239, -1, -0.9239, -0.7071, -0.3827, 0, 0.3827, 0.7071, 0.9239, 1, 0.9239, 0.7071, 0.3827, 0, -0.3827, -0.7071, -0.9239, -1, -0.9239, -0.7071, -0.3827, 0, 0.3827, 0.7071, 0.9239, 0.9997 };
 	double OrgI[33] = { 0, -0.3827, -0.7071, -0.9239, -1, -0.9239, -0.7071, -0.3827, 0, 0.3827, 0.7071, 0.9239, 1, 0.9239, 0.7071, 0.3827, 0, -0.3827, -0.7071, -0.9239, -1, -0.9239, -0.7071, -0.3827, 0, 0.3827, 0.7071, 0.9239, 1, 0.9239, 0.7071, 0.3827, 0.0245 };
 	double H1R[33] = { 0, 0.0003, 0.0008, 0.001, 0, -0.0028, -0.0074, -0.0131, -0.0183, -0.0211, -0.0196, -0.0126, 0, 0.017, 0.0356, 0.0521, 0.0625, 0.0634, 0.0528, 0.0309, 0, -0.0352, -0.0687, -0.0944, -0.1067, -0.1024, -0.0809, -0.045, 0, 0.0468, 0.0875, 0.1152, 0.125 };
@@ -1015,6 +1061,10 @@ void CPeakingDlg::InitialValue()
 	double H3I[33] = { 0, -0.001, -0.0074, -0.0211, -0.0386, -0.0521, -0.0528, -0.0352, 0, 0.045, 0.0875, 0.1152, 0.1202, 0.1024, 0.0687, 0.0309, 0, -0.017, -0.0196, -0.0131, -0.0048, -0.0003, -0.0008, -0.0028, 0, 0.0126, 0.0356, 0.0634, 0.0864, 0.0944, 0.0809, 0.0468, 0.0031 };
 	double H4R[33] = { 0, 0.0044, 0.0129, 0.0148, 0, -0.0331, -0.0754, -0.1111, -0.125, -0.1111, -0.0754, -0.0331, 0, 0.0148, 0.0129, 0.0044, 0, 0.0044, 0.0129, 0.0148, 0, -0.0331, -0.0754, -0.1111, -0.125, -0.1111, -0.0754, -0.0331, 0, 0.0148, 0.0129, 0.0044, 0 };
 	double H4I[33] = { 0, -0.0018, -0.0129, -0.0356, -0.0625, -0.0798, -0.0754, -0.046, 0, 0.046, 0.0754, 0.0798, 0.0625, 0.0356, 0.0129, 0.0018, 0, -0.0018, -0.0129, -0.0356, -0.0625, -0.0798, -0.0754, -0.046, 0, 0.046, 0.0754, 0.0798, 0.0625, 0.0356, 0.0129, 0.0018, 0 };
+#endif // K6
+
+
+	
 
 	for (i = 0; i < 33; i++)
 	{
@@ -1032,13 +1082,39 @@ void CPeakingDlg::InitialValue()
 
 		m_cH4[i].r = H4R[i];
 		m_cH4[i].i = H4I[i];
+
+
+		m_cH5[i].r = H5R[i];
+		m_cH5[i].i = H5I[i];
+
+		m_cH6[i].r = H6R[i];
+		m_cH6[i].i = H6I[i];
+
+		m_cH7[i].r = H7R[i];
+		m_cH7[i].i = H7I[i];
+
+		m_cH8[i].r = H8R[i];
+		m_cH8[i].i = H8I[i];
+
+
+		m_cH9[i].r = H9R[i];
+		m_cH9[i].i = H9I[i];
+
+		m_cH10[i].r = H10R[i];
+		m_cH10[i].i = H10I[i];
+
+		m_cH11[i].r = H11R[i];
+		m_cH11[i].i = H11I[i];
+
+		m_cH12[i].r = H12R[i];
+		m_cH12[i].i = H12I[i];
 	}
 }
 
 void CPeakingDlg::OnSetValue() 
 {
 	
-	if (g_bThreadRunning) return;
+	/*if (g_bThreadRunning) return;
 
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
@@ -1050,7 +1126,7 @@ void CPeakingDlg::OnSetValue()
 	if (!m_bCheckSrcMatch)
 	{
 		if (IDYES != AfxMessageBox("Source Selection is not match.\nDo you want to do it anyway?", MB_YESNO|MB_ICONWARNING)) return;
-	}
+	}*/
 	
 	SetValue();	
 }
@@ -1381,12 +1457,13 @@ void CPeakingDlg::SetPeakingScrollEnable()
 	GetDlgItem(IDC_SCROLLBAR_H10)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H11)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SCROLLBAR_H12)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H1)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H2)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H3)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H4)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H5)->EnableWindow(bEnable);
-	GetDlgItem(IDC_SCROLLBAR_SPARE_H6)->EnableWindow(bEnable);
+	
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H1)->EnableWindow(true);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H2)->EnableWindow(true);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H3)->EnableWindow(true);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H4)->EnableWindow(true);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H5)->EnableWindow(true);
+	GetDlgItem(IDC_SCROLLBAR_SPARE_H6)->EnableWindow(true);
 	
 #endif
 #endif
@@ -1400,7 +1477,8 @@ void CPeakingDlg::SetPeakingScrollEnable()
 	GetDlgItem(IDC_SPIN_F_60)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SPIN_F_70)->EnableWindow(bEnable);
 	GetDlgItem(IDC_SPIN_F_80)->EnableWindow(bEnable);
-	for (i = 0; i < 8; i++)
+	GetDlgItem(IDC_SPIN_F_90)->EnableWindow(bEnable);
+	for (i = 0; i < 9; i++)
 	{
 		m_chkFilter[i]->EnableWindow(bEnable);
 	}
@@ -1423,7 +1501,7 @@ BOOL CPeakingDlg::CalcPeakingAlpha()
 
 
 
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < 9; i++)
 	{
 		m_bAlphaEnable[m_nRes][m_nPeakingSrcIdxSel][i] = m_chkFilter[i]->GetCheck()?TRUE:FALSE;
 		m_edtFilter[i]->GetWindowText(szText, 32);
@@ -1436,6 +1514,14 @@ BOOL CPeakingDlg::CalcPeakingAlpha()
 			dH4 += (dAlpha*st_nFilter_y_h4[i]);
 			dH5 += (dAlpha*st_nFilter_y_h5[i]);
 			dH6 += (dAlpha*st_nFilter_y_h6[i]);
+#ifdef K6
+			dH7 += (dAlpha * st_nFilter_y_h7[i]);
+			dH8 += (dAlpha * st_nFilter_y_h8[i]);
+			dH9 += (dAlpha * st_nFilter_y_h9[i]);
+			dH10 += (dAlpha * st_nFilter_y_h10[i]);
+			dH11 += (dAlpha * st_nFilter_y_h11[i]);
+			dH12 += (dAlpha * st_nFilter_y_h12[i]);
+#endif // K6
 			
 		}
 	}
@@ -2697,4 +2783,18 @@ void CPeakingDlg::OnBnClickedCheckTwoFilter()
 {
 	// TODO: 在此添加控件通知处理程序代码
 	m_pkCur.two_filter = m_pkCustom.two_filter = m_pk[m_nRes][m_nPeakingSrcIdxSel].two_filter = m_chkTwoFilter.GetCheck();
+}
+
+
+void CPeakingDlg::OnDeltaposSpinF90(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+	char szText[32];
+	m_edtFilter[8]->GetWindowText(szText, 32);
+	sprintf_s(szText, "%.1lf", atof(szText) - pNMUpDown->iDelta * 0.1);
+	m_edtFilter[8]->SetWindowText(szText);
+
+	CalcPeakingAlpha();
+
+	*pResult = 0;
 }

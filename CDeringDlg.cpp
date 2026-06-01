@@ -116,14 +116,14 @@ void CDeringDlg::CreateSubDlg()
 
 void CDeringDlg::OnBnClickedBtnSetValue()
 {
-	if (g_bThreadRunning) return;
 
+	
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
 		return;
 	}
-	m_dlgDreingSub.UpdateValue();
+	m_dlgDreingSub.GetDlgItemValue();
 	SetValue();
 }
 void CDeringDlg::SetValue()
@@ -148,8 +148,9 @@ void CDeringDlg::OnBnClickedBtnGetValue()
 		AfxMessageBox("Please connect TV first.");
 		return;
 	}
-	m_dlgDreingSub.GetDlgItemValue();
+
 	GetValue();
+	m_dlgDreingSub.UpdateValue();
 }
 void CDeringDlg::GetValue()
 {

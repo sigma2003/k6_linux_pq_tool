@@ -23,7 +23,7 @@ using namespace pugi;
 #define RES_HD	2
 #define RES_CUR	3
 #define K6 "k6"
-
+/*
 typedef struct sharp_peaking_filter_para {
 	int filter_h1;
 	int filter_h2;
@@ -55,7 +55,7 @@ typedef struct sharp_peaking_filter_data_t {
 	struct sharp_peaking_filter_para filter_para;
 	struct sharp_peaking_filter_spare_para y;
 	//struct sharp_peaking_filter_spare_para c;
-} filter_all_data;
+} filter_all_data;*/
 typedef struct _COMPLEX
 {
 	double r;
@@ -70,13 +70,13 @@ typedef struct _PEAKING
 	int nH4;
 	int nH5;
 	int nH6;
-
+	unsigned char reserved[104];
 } PEAKING, *LPPEAKING;
 typedef struct _PEAKING_K6
 {
-	unsigned char two_filter;
-	unsigned char shoot_ctrl_mode;
-	unsigned short two_coeff_th;
+	int two_filter;
+	int shoot_ctrl_mode;
+	int two_coeff_th;
 	int nH1;
 	int nH2;
 	int nH3;
@@ -95,6 +95,7 @@ typedef struct _PEAKING_K6
 	int nSpareH4;
 	int nSpareH5;
 	int nSpareH6;
+	unsigned char reserved[44];
 
 } PEAKING_K6, * LPPEAKING_K6;
 class CPeakingDlg : public CDialog
@@ -169,11 +170,11 @@ protected:
 	CDC m_MemDC;
 	CBitmap m_MemBitmap, *m_pOldBit;
 
-	CButton *m_btnFilter[9], *m_chkFilter[8];
-	CEdit *m_edtFilter[8];
+	CButton *m_btnFilter[9], *m_chkFilter[9];
+	CEdit *m_edtFilter[9];
 	int m_nFilter[4][MAP_SRCINDEX_MAX_NUM];
-	BOOL m_bAlphaEnable[4][MAP_SRCINDEX_MAX_NUM][8];
-	double m_dAlpha[4][MAP_SRCINDEX_MAX_NUM][8];
+	BOOL m_bAlphaEnable[4][MAP_SRCINDEX_MAX_NUM][9];
+	double m_dAlpha[4][MAP_SRCINDEX_MAX_NUM][9];
 
 #ifdef K6
 	PEAKING_K6 m_pkCustom, m_pkAlpha;
@@ -182,7 +183,7 @@ protected:
 #endif
 	int m_nPanelRes;
 	BOOL m_bSync, m_bAutoSet;
-	COMPLEX m_cOrg[33], m_cH1[33], m_cH2[33], m_cH3[33], m_cH4[33], m_cH5[33], m_cH6[33];
+	COMPLEX m_cOrg[33], m_cH1[33], m_cH2[33], m_cH3[33], m_cH4[33], m_cH5[33], m_cH6[33], m_cH7[33], m_cH8[33], m_cH9[33], m_cH10[33], m_cH11[33], m_cH12[33];
 	BOOL m_bCheckSrcMatch;
 	int m_nResSel;
 	
@@ -235,6 +236,9 @@ public:
 	afx_msg void OnBnClickedCheckTwoFilter();
 	CButton m_chkTwoFilter;
 	CButton m_ctrlRadioFilter90;
+	CEdit m_ctrlEditFilter90;
+	CButton m_ctrlCheckFilter90;
+	afx_msg void OnDeltaposSpinF90(NMHDR* pNMHDR, LRESULT* pResult);
 };
 
 //{{AFX_INSERT_LOCATION}}

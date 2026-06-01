@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "CDejaggySub1.h"
+#include "CDejaggySub2.h"
 typedef struct { 
     int32_t slope_x0;
     int32_t slope_x1;
@@ -16,12 +17,11 @@ typedef struct {
     int32_t slope_x3;
     int32_t slope_y0;
     int32_t slope_y1;
-    int32_t slope_y2;
     int32_t slope_y3;
     int32_t slope_s0;
     int32_t slope_s2;
 } djy_config_3;
-typedef struct {
+typedef struct _djy_data {
     /* --- 基础使能 --- */
     int32_t reg_djg_enable;           // 总使能开关
 
@@ -83,14 +83,33 @@ typedef struct {
 
 } DEJAGGY ,*LPDEJAGGY;
 
+typedef struct _djy_data_ {
+    int32_t reg_djg_enable;
+    djy_config_2 config_2[4];
+    int32_t reg_djg_clr_prct_enable;
+    djy_config_3 config_3[2];
+    int32_t reg_djg_final_gain;
+}DEJAGGY_ARR, * LPDEJAGGY_ARR;
 
+typedef struct  _mapping_table {
+    char name[100];
+    unsigned int value;
+}MAPITEM, * LPMAP_ITEM;
 
+typedef struct  _xml_data {
+    unsigned int map_num;
+    unsigned int data_num;
+    MAPITEM map_item[10];
+    DEJAGGY_ARR dejaggy_arr[10];
+
+}XML_DATA, * LPXMLDATA;
 // CDejaggyDlg 对话框
 
 class CDejaggyDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CDejaggyDlg)
     friend class CDejaggySub1;
+    friend class CDejaggySub2;
 public:
 	CDejaggyDlg(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~CDejaggyDlg();
@@ -98,16 +117,17 @@ public:
 	CString GetXmlPath();
     BOOL ImportXml(int nSelection = 100);
     BOOL ExportXml();
+    XML_DATA m_strXmlData;
     DEJAGGY m_strDejaggy;
-    djy_config_2 m_strDjyConfig2[4];
-    djy_config_3 m_strDjyConfig3[2];
+    DEJAGGY_ARR m_DejaggyArr;
     CDejaggySub1 m_dlgDjySub1;
+    CDejaggySub2 m_dlgDjySub2;
     void ChangeTabSel(int nIndex);
-    //BOOL ReadXml(CString path, LPDERING_XML_DATA pData);
-    //BOOL WriteXml(CString path, LPDERING_XML_DATA pData);
+    BOOL ReadXml(CString path, LPXMLDATA pData);
+    BOOL WriteXml(CString path, LPXMLDATA pData);
     void SetValue();
     void GetValue();
-    void UpdateUI();
+    void UpdateUI(int tableIdx);
 // 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DJY };
@@ -120,5 +140,21 @@ protected:
 public:
 	CTabCtrl m_tabDjy;
     virtual BOOL OnInitDialog();
-    afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+//    afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    CButton m_btnEnable;
+    CScrollBar m_ScrollBarFinalGain;
+    CEdit m_editFinalGain;
+    int m_nTableIdx;
+    afx_msg void OnBnClickedBtnNrImportvalue();
+    afx_msg void OnBnClickedBtnNrExportvalue();
+    afx_msg void OnBnClickedBtnSetValue();
+    afx_msg void OnBnClickedBtnGetValue();
+    CComboBox m_cmbTableIdx;
+    CComboBox m_cmbSource;
+    afx_msg void OnBnClickedBtbSetIndex();
+    CEdit m_editIndex;
+    afx_msg void OnTcnSelchangeTabDjyCurveNew(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnCbnSelchangeComboNrSrc();
+    afx_msg void OnCbnSelchangeComboNrSrcIndex();
+    afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 };
