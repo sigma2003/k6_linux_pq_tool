@@ -24,6 +24,13 @@ typedef struct tagLocalContrastXmlMeta {
 	UINT32 version;
 } LocalContrastXmlMeta;
 
+// 发送/接收REG数据
+typedef struct tagLocalContrastReg {
+	LocalContrastHwParaCommon hw_para_common;
+	LocalContrastHwMode hw_para_mode; // 与XML不同
+	UINT8 reg_luma_level_selected;
+} LocalContrastReg;
+
 class CLocalContrastDlg : public CDialog, public ILCDlgDelegate
 {
 	DECLARE_DYNAMIC(CLocalContrastDlg)
@@ -45,9 +52,9 @@ private:
 	// Tab页签控件
 	CTabCtrl m_tabLocalContrastCurve;
 	// 硬件，第一个页签
-	CLocalContrastPureLumaDlg m_pureLumaDlg;
-	// 软件，第二个页签
 	CLocalContrastChromaProveDlg m_chromaProveDlg;
+	// 软件，第二个页签
+	CLocalContrastPureLumaDlg m_pureLumaDlg;
 
 	// Local Contrast参数数组
 	LocalContrastPara m_localContrastPara[LOCAL_CONTRAST_TABLE_NUM];

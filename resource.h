@@ -7444,7 +7444,7 @@
 #define IDC_EDIT_X3                     6244
 #define IDC_EDIT_DJY_INDEX_0            6245
 #define IDC_DJY_3STAGE_CURVE            6246
-
+#define IDC_COMBO_LOCAL_CONTRAST_REG_LUMA_LEVEL_SELECTED 6247
 #define IDC_STATIC_BIT0                 15000
 #define IDC_STATIC_BIT1                 15001
 #define IDC_STATIC_BIT2                 15002
@@ -7516,7 +7516,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        4727
 #define _APS_NEXT_COMMAND_VALUE         4651
-#define _APS_NEXT_CONTROL_VALUE         6248
+#define _APS_NEXT_CONTROL_VALUE         6249
 #define _APS_NEXT_SYMED_VALUE           4643
 #endif
 #endif

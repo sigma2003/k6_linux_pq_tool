@@ -861,6 +861,10 @@ typedef struct local_contrast_sw_para_common {
 typedef struct local_contrast_para {
 	LocalContrastHwParaCommon hw_para_common;
 	LocalContrastHwMode hw_para_mode[3];
+
+	// not in xml, used for set/get value only
+	UINT8 reg_luma_level_selected;
+
 	LocalContrastSwParaCommon sw_para_common;
 	LocalContrastSwMode sw_para_mode[3];
 } LocalContrastPara;

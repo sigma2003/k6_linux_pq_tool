@@ -6,8 +6,7 @@ class LCUtil
 {
 public:
 	static void InitCompareBase(LocalContrastPara lcPara);
-	static CString DumpDiffFromLastChange(LocalContrastPara lcPara);
-
+	static CString DumpRegDiffFromLastChange(LocalContrastPara lcPara);
 private:
 	static LocalContrastPara m_lcParamCompare;
 

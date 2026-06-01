@@ -78,6 +78,7 @@ void CLocalContrastChromaProveDlg::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(CLocalContrastChromaProveDlg, CDialogEx)
 	ON_WM_HSCROLL()
+	ON_CBN_SELCHANGE(IDC_COMBO_LOCAL_CONTRAST_REG_LUMA_LEVEL_SELECTED, &CLocalContrastChromaProveDlg::OnSelchangeComboLocalContrastRegLumaLevelSelected)
 END_MESSAGE_MAP()
 
 
@@ -138,23 +139,32 @@ void CLocalContrastChromaProveDlg::UpdateUi() {
 	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_REG_BL_ZONE_VER_NUM))->SetReadOnly(TRUE);
 	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_BL_ZONE_VER_NUM, m_pLocalContrastPara->hw_para_common.lc_bl_zone_ver_num);
 
-	// 滑动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetScrollPos(m_pLocalContrastPara->hw_para_mode[0].reg_luma_level, TRUE);
-	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetReadOnly(TRUE);
-	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0, m_pLocalContrastPara->hw_para_mode[0].reg_luma_level);
+	// 下拉框，选择Reg Luma Level级别，XML文件无该字段
+	{
+		int comboList[] = { 0, 1, 2 };
+		CString comboNameList[] = { _T("weak"), _T("medium"), _T("strong") };
+		CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_LOCAL_CONTRAST_REG_LUMA_LEVEL_SELECTED);
+		pCombo->ResetContent();
+
+		for (int i = 0; i < 3; i++)
+		{
+			CString comboItem;
+			comboItem.Format("%d:%s", comboList[i], comboNameList[i]);
+			pCombo->AddString(comboItem);
+		}
+
+		if (m_pLocalContrastPara->reg_luma_level_selected < 3)
+		{
+			pCombo->SetCurSel(m_pLocalContrastPara->reg_luma_level_selected);
+		}
+	}
 
 	// 滑动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL1))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL1))->SetScrollPos(m_pLocalContrastPara->hw_para_mode[1].reg_luma_level, TRUE);
-	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL1))->SetReadOnly(TRUE);
-	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL1, m_pLocalContrastPara->hw_para_mode[1].reg_luma_level);
-
-	// 滑动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL2))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL2))->SetScrollPos(m_pLocalContrastPara->hw_para_mode[2].reg_luma_level, TRUE);
-	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL2))->SetReadOnly(TRUE);
-	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL2, m_pLocalContrastPara->hw_para_mode[2].reg_luma_level);
+	if (m_pLocalContrastPara->reg_luma_level_selected < 3)
+	{
+		// Leve0/1/2 用一个滑动条可视化
+		UpdateRegLumaLevel();
+	}
 
 	// 复选框
 	((CButton*)GetDlgItem(IDC_CHECK_LOCAL_CONTRAST_CHROMA_PROVE_EN))->SetCheck(m_pLocalContrastPara->hw_para_common.reg_chroma_prove_en);
@@ -258,11 +268,11 @@ void CLocalContrastChromaProveDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar
 	case SB_PAGERIGHT:
 		iPos += 3;
 		break;
-	case SB_PAGELEFT: 
-		iPos -= 3; 
+	case SB_PAGELEFT:
+		iPos -= 3;
 		break;
-	case SB_THUMBTRACK: 
-		iPos = nPos; 
+	case SB_THUMBTRACK:
+		iPos = nPos;
 		break;
 	case SB_ENDSCROLL:
 		CDialogEx::OnHScroll(nSBCode, nPos, pScrollBar);
@@ -286,19 +296,7 @@ void CLocalContrastChromaProveDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar
 	case IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0:
 		LIMIT_RANGE(iPos, BIT_10_MIN, BIT_10_MAX);
 		SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0, iPos);
-		m_pLocalContrastPara->hw_para_mode[0].reg_luma_level = iPos;
-		break;
-
-	case IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL1:
-		LIMIT_RANGE(iPos, BIT_10_MIN, BIT_10_MAX);
-		SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL1, iPos);
-		m_pLocalContrastPara->hw_para_mode[1].reg_luma_level = iPos;
-		break;
-
-	case IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL2:
-		LIMIT_RANGE(iPos, BIT_10_MIN, BIT_10_MAX);
-		SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL2, iPos);
-		m_pLocalContrastPara->hw_para_mode[2].reg_luma_level = iPos;
+		m_pLocalContrastPara->hw_para_mode[m_pLocalContrastPara->reg_luma_level_selected].reg_luma_level = iPos;
 		break;
 
 	case IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_GAIN_MIN:
@@ -526,4 +524,23 @@ void CLocalContrastChromaProveDlg::UpdateGraph() {
 void CLocalContrastChromaProveDlg::SetLCDlgDelegate(ILCDlgDelegate* pDlg)
 {
 	m_lcDlgDelegate = pDlg;
+}
+
+void CLocalContrastChromaProveDlg::OnSelchangeComboLocalContrastRegLumaLevelSelected()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	m_pLocalContrastPara->reg_luma_level_selected = ((CComboBox*)GetDlgItem(IDC_COMBO_LOCAL_CONTRAST_REG_LUMA_LEVEL_SELECTED))->GetCurSel();
+
+	UpdateRegLumaLevel();
+
+}
+
+void CLocalContrastChromaProveDlg::UpdateRegLumaLevel()
+{
+	int regLumaLevelSelected = m_pLocalContrastPara->reg_luma_level_selected;
+
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetScrollPos(m_pLocalContrastPara->hw_para_mode[regLumaLevelSelected].reg_luma_level, TRUE);
+	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetReadOnly(TRUE);
+	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0, m_pLocalContrastPara->hw_para_mode[regLumaLevelSelected].reg_luma_level);
 }

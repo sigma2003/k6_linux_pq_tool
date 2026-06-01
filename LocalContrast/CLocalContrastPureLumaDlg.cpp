@@ -629,10 +629,10 @@ void CLocalContrastPureLumaDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* p
 
 	pScrollBar->SetScrollPos(iPos);
 
-	// 调用主Dialog的函数，自动Set Value
-	if (m_lcDlgDelegate->GetSyncDelegate()) {
-		m_lcDlgDelegate->SetValueDelegate();
-	}
+	//// 调用主Dialog的函数，自动Set Value
+	//if (m_lcDlgDelegate->GetSyncDelegate()) {
+	//	m_lcDlgDelegate->SetValueDelegate();
+	//}
 
 	CDialogEx::OnHScroll(nSBCode, nPos, pScrollBar);
 }
@@ -791,10 +791,10 @@ BOOL CLocalContrastPureLumaDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 		return CDialogEx::OnCommand(wParam, lParam);
 	}
 
-	// 调用主Dialog的函数，自动Set Value
-	if (m_lcDlgDelegate->GetSyncDelegate()) {
-		m_lcDlgDelegate->SetValueDelegate();
-	}
+	//// 调用主Dialog的函数，自动Set Value
+	//if (m_lcDlgDelegate->GetSyncDelegate()) {
+	//	m_lcDlgDelegate->SetValueDelegate();
+	//}
 
 	return CDialogEx::OnCommand(wParam, lParam);
 }

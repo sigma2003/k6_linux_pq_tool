@@ -49,9 +49,11 @@ private:
 	UINT16 CalcChromaProveS0();
 	void UpdateS0();
 	void GraphPointChanged(int index, int x, int y);
+	void UpdateRegLumaLevel();
 
 public:
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	afx_msg void OnSelchangeComboLocalContrastRegLumaLevelSelected();
 
 	void setMemory(LocalContrastPara* pLocalContrastPara);
 	void UpdateUi();

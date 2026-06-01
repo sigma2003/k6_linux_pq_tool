@@ -234,13 +234,14 @@ void CLocalContrastDlg::SetLocalContrastParaDefault()
 		pCurLocalContrast->hw_para_common.lc_enable = TRUE;
 		pCurLocalContrast->hw_para_common.lc_bypass = TRUE;
 
-		// 这两个要显示吗？
+		// 这两个要显示
 		pCurLocalContrast->hw_para_common.lc_bl_zone_hor_num = 16;
 		pCurLocalContrast->hw_para_common.lc_bl_zone_ver_num = 12;
-		// 三个滑动条
+		// 三个滑动条，通过下拉框控制
 		pCurLocalContrast->hw_para_mode[0].reg_luma_level = 1023;
 		pCurLocalContrast->hw_para_mode[1].reg_luma_level = 1023;
 		pCurLocalContrast->hw_para_mode[2].reg_luma_level = 1023;
+		pCurLocalContrast->reg_luma_level_selected = 0;
 
 		pCurLocalContrast->hw_para_common.reg_chroma_prove_en = FALSE;
 		pCurLocalContrast->hw_para_common.lc_chroma_gain_min = 20;
@@ -365,10 +366,10 @@ void CLocalContrastDlg::OnClickedBtnSetValue()
 {
 	// TODO: 在此添加控件通知处理程序代码
 	if (DEBUG) {
-		CString diffMsg = LCUtil::DumpDiffFromLastChange(m_localContrastPara[m_localContrastTableIdx]);
+		CString diffMsg = LCUtil::DumpRegDiffFromLastChange(m_localContrastPara[m_localContrastTableIdx]);
 
 		CString logMsg;
-		logMsg.Format("Table Index:%d, Diff: %s", m_localContrastTableIdx, diffMsg);
+		logMsg.Format("Table Index:%d, Reg Diff: %s", m_localContrastTableIdx, diffMsg);
 
 		CAppLogger::WriteLine(logMsg);
 	}
@@ -550,10 +551,18 @@ void CLocalContrastDlg::OnClickedBtnNrExportvalue()
 /// 一次写入一个table
 /// </summary>
 void CLocalContrastDlg::SetValue() {
+	LocalContrastReg lcReg{};	
+
+	UINT8 regLumaLevelSelected = m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected;
+
+	lcReg.hw_para_common = m_localContrastPara[m_localContrastTableIdx].hw_para_common;
+	lcReg.hw_para_mode = m_localContrastPara[m_localContrastTableIdx].hw_para_mode[regLumaLevelSelected];
+	lcReg.reg_luma_level_selected = regLumaLevelSelected;
+
 	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_LOCAL_CONTRAST,
 		BSL_CMD_WRITE_TUNING_MODULE,
-		&m_localContrastPara[m_localContrastTableIdx],
-		m_nDataSize);
+		&lcReg,
+		sizeof(LocalContrastReg));
 
 	if (!bRet)
 	{
@@ -567,12 +576,18 @@ void CLocalContrastDlg::SetValue() {
 
 void CLocalContrastDlg::GetValue()
 {
+	LocalContrastReg lcReg{};
+
 	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_LOCAL_CONTRAST,
 		BSL_CMD_READ_TUNING_MODULE,
-		&m_localContrastPara[m_localContrastTableIdx],
-		m_nDataSize);
+		&lcReg,
+		sizeof(LocalContrastReg));
 
-	if (nRet != m_nDataSize)
+	m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
+	m_localContrastPara[m_localContrastTableIdx].hw_para_mode[lcReg.reg_luma_level_selected] = lcReg.hw_para_mode;
+	m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
+	
+	if (nRet != sizeof(LocalContrastReg))
 	{
 		AfxMessageBox("Read Local Contrast parameter Failed!", MB_ICONERROR);
 		return;
@@ -1063,6 +1078,9 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].hw_para_common.curve_lope.curve_slope[3][12]);
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].hw_para_common.curve_lope.curve_slope[3][13]);
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].hw_para_common.curve_lope.curve_slope[3][14]);
+
+		// leve selected not in xml !!!!!
+		m_localContrastPara[tabIdx].reg_luma_level_selected = 0;
 
 		// weak config
 		config_item = config_item.next_sibling();

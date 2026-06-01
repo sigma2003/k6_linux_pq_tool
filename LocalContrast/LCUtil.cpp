@@ -8,7 +8,7 @@ void LCUtil::InitCompareBase(LocalContrastPara lcPara)
 	LCUtil::m_lcParamCompare = lcPara;
 }
 
-CString LCUtil::DumpDiffFromLastChange(LocalContrastPara lcPara)
+CString LCUtil::DumpRegDiffFromLastChange(LocalContrastPara lcPara)
 {
 	CString diffMsg;
 	diffMsg += DiffInteger("hw_para_common.lc_enable", m_lcParamCompare.hw_para_common.lc_enable, lcPara.hw_para_common.lc_enable);
@@ -42,7 +42,9 @@ CString LCUtil::DumpDiffFromLastChange(LocalContrastPara lcPara)
 	diffMsg += DiffInteger("hw_param_mode[0].reg_luma_level", m_lcParamCompare.hw_para_mode[0].reg_luma_level, lcPara.hw_para_mode[0].reg_luma_level);
 	diffMsg += DiffInteger("hw_param_mode[1].reg_luma_level", m_lcParamCompare.hw_para_mode[1].reg_luma_level, lcPara.hw_para_mode[1].reg_luma_level);
 	diffMsg += DiffInteger("hw_param_mode[2].reg_luma_level", m_lcParamCompare.hw_para_mode[2].reg_luma_level, lcPara.hw_para_mode[2].reg_luma_level);
+	diffMsg += DiffInteger("reg_luma_level_selected", m_lcParamCompare.reg_luma_level_selected, lcPara.reg_luma_level_selected);
 
+	/*
 	for (int i = 0; i < 6; i++) {
 		CString tmpMsg;
 		tmpMsg.Format("sw_para_common.LC_Ratio[%d]", i);
@@ -129,7 +131,7 @@ CString LCUtil::DumpDiffFromLastChange(LocalContrastPara lcPara)
 			tmpMsg.Format("sw_para_mode[%d].Global_EQ_Strength[%d]", i, j);
 			diffMsg += DiffInteger(tmpMsg, m_lcParamCompare.sw_para_mode[i].Global_EQ_Strength[j], lcPara.sw_para_mode[i].Global_EQ_Strength[j]);
 		}
-	}
+	}*/
 
 	m_lcParamCompare = lcPara;
 
