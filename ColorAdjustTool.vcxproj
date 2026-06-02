@@ -161,6 +161,16 @@
     </Bscmake>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="3DLUT\C3DLutControlEditTable.cpp" />
+    <ClCompile Include="3DLUT\C3DLutControlLineChart.cpp" />
+    <ClCompile Include="3DLUT\C3DLutDlg.cpp" />
+    <ClCompile Include="3DLUT\C3DLutPageTemplate.cpp" />
+    <ClCompile Include="3DLUT\C3DLutPanelLuma.cpp" />
+    <ClCompile Include="3DLUT\C3DLutPanelSatbin.cpp" />
+    <ClCompile Include="3DLUT\C3DLutPanelSatbinScroll.cpp" />
+    <ClCompile Include="3DLUT\C3DLutSubPageHueOffset.cpp" />
+    <ClCompile Include="3DLUT\C3DLutSubPageLumaBin.cpp" />
+    <ClCompile Include="3DLUT\CLineChart.cpp" />
     <ClCompile Include="AdiAnalyzeDlg.cpp" />
     <ClCompile Include="AIPQDlg.cpp" />
     <ClCompile Include="AisrDlg.cpp" />
@@ -376,6 +386,16 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\..\Program Files\Microsoft Visual Studio\VC98\MFC\Include\AFXDLGS.H" />
+    <ClInclude Include="3DLUT\C3DLutControlEditTable.h" />
+    <ClInclude Include="3DLUT\C3DLutControlLineChart.h" />
+    <ClInclude Include="3DLUT\C3DLutDlg.h" />
+    <ClInclude Include="3DLUT\C3DLutPageTemplate.h" />
+    <ClInclude Include="3DLUT\C3DLutPanelLuma.h" />
+    <ClInclude Include="3DLUT\C3DLutPanelSatbin.h" />
+    <ClInclude Include="3DLUT\C3DLutPanelSatbinScroll.h" />
+    <ClInclude Include="3DLUT\C3DLutSubPageHueOffset.h" />
+    <ClInclude Include="3DLUT\C3DLutSubPageLumaBin.h" />
+    <ClInclude Include="3DLUT\CLineChart.h" />
     <ClInclude Include="AdiAnalyzeDlg.h" />
     <ClInclude Include="AIPQDlg.h" />
     <ClInclude Include="AisrDlg.h" />
