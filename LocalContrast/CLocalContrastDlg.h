@@ -104,21 +104,22 @@ private:
 	void DecontructXmlParamNode(xml_node& node, UINT16& nodeValue);
 	BOOL ImportXml(int nSelection = 100);
 
+	BOOL SaveXmlToLocal(CString pathName);
+
 public:
 	afx_msg void OnSelchangeTabLocalcontrastCurve(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnSelchangeComboNrSrc();
 	afx_msg void OnSelchangeComboNrSrcIndex();
 	afx_msg void OnClickedBtbSetIndex();
-
 	afx_msg void OnClickedBtnSetValue();
-
 	afx_msg void OnClickedBtnGetValue();
 	afx_msg void OnClickedBtnApplyAll();
 	afx_msg void OnClickedBtnApplyTo();
 	afx_msg void OnClickedBtnNrImportvalue();
 	afx_msg void OnClickedBtnNrExportvalue();
 	afx_msg void OnClickedCheckSync();
+	afx_msg void OnClickedButtonNrWritexml();
 
 	int GetSyncDelegate();
-	void SetValueDelegate();
+	void SetValueDelegate();	
 };

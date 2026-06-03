@@ -54,6 +54,7 @@ BEGIN_MESSAGE_MAP(CLocalContrastDlg, CDialog)
 	ON_BN_CLICKED(IDC_BTN_NR_ImportValue, &CLocalContrastDlg::OnClickedBtnNrImportvalue)
 	ON_BN_CLICKED(IDC_BTN_NR_ExportValue, &CLocalContrastDlg::OnClickedBtnNrExportvalue)
 	ON_BN_CLICKED(IDC_CHECK_SYNC, &CLocalContrastDlg::OnClickedCheckSync)
+	ON_BN_CLICKED(IDC_BUTTON_NR_WRITEXML, &CLocalContrastDlg::OnClickedButtonNrWritexml)
 END_MESSAGE_MAP()
 
 
@@ -124,8 +125,8 @@ BOOL CLocalContrastDlg::OnInitDialog()
 	OnInitBindSourcePanel();
 
 	// 初始化Tab页签
-	InitTabItem(0, _T("Chroma Prove"), m_chromaProveDlg, IDD_DIALOG_LOCAL_CONTRAST_CHROMA_PROVE);
-	InitTabItem(1, _T("Pure Luma"), m_pureLumaDlg, IDD_DIALOG_LOCAL_CONTRAST_PURE_LUMA);
+	InitTabItem(0, _T("Hardware"), m_chromaProveDlg, IDD_DIALOG_LOCAL_CONTRAST_CHROMA_PROVE);
+	InitTabItem(1, _T("Software"), m_pureLumaDlg, IDD_DIALOG_LOCAL_CONTRAST_PURE_LUMA);
 	ShowTabDlg(0);
 
 	// 向子窗口传递Memroy
@@ -375,6 +376,7 @@ void CLocalContrastDlg::OnClickedBtnSetValue()
 	}
 
 	if (g_bThreadRunning) {
+		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
 	}
 
@@ -390,6 +392,7 @@ void CLocalContrastDlg::OnClickedBtnGetValue()
 {
 	// TODO: 在此添加控件通知处理程序代码
 	if (g_bThreadRunning) {
+		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
 	}
 
@@ -518,12 +521,14 @@ void CLocalContrastDlg::OnClickedBtnNrImportvalue()
 	}
 
 	if (bRet) {
-		// 更新UI, TODO
+		// 更新UI
 		m_chromaProveDlg.UpdateUi();
 		m_pureLumaDlg.UpdateUi();
 
 		m_chromaProveDlg.UpdateGraph();
 		m_pureLumaDlg.UpdateGraph();
+
+		OnInitBindSourcePanel();
 
 		AfxMessageBox(_T("Import Local Contrast parameter Succeeded!"), MB_ICONINFORMATION);
 	}
@@ -590,14 +595,14 @@ void CLocalContrastDlg::GetValue()
 		BSL_CMD_READ_TUNING_MODULE,
 		&lcReg,
 		sizeof(LocalContrastReg));
-	
+
 	if (nRet != sizeof(LocalContrastReg))
 	{
 		AfxMessageBox("Read Local Contrast parameter Failed!", MB_ICONERROR);
 		return;
 	}
-	
-	if (lcReg.reg_luma_level_selected < 0 || lcReg.reg_luma_level_selected > 3) 
+
+	if (lcReg.reg_luma_level_selected < 0 || lcReg.reg_luma_level_selected > 3)
 	{
 		CString msg;
 		msg.Format("Reg luma level selected should be between 0 and 3, current value is %d", lcReg.reg_luma_level_selected);
@@ -609,7 +614,7 @@ void CLocalContrastDlg::GetValue()
 		m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
 		m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
 	}
-	else 
+	else
 	{
 		m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
 		m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
@@ -623,7 +628,7 @@ void CLocalContrastDlg::GetValue()
 	m_chromaProveDlg.UpdateGraph();
 	m_pureLumaDlg.UpdateGraph();
 
-	AfxMessageBox("Read Local Contrast parameter Succeeded!", MB_ICONINFORMATION);	
+	AfxMessageBox("Read Local Contrast parameter Succeeded!", MB_ICONINFORMATION);
 }
 
 void CLocalContrastDlg::ContructXmlParamNode(xml_node& parent, CString nodeName, UINT32 nodeValue) {
@@ -643,6 +648,16 @@ BOOL CLocalContrastDlg::ExportXml()
 		return FALSE;
 	}
 
+	CString pathName = dlg.GetPathName();
+	if (!SaveXmlToLocal(pathName)) {
+		return FALSE;
+	}
+
+	return TRUE;
+}
+
+BOOL CLocalContrastDlg::SaveXmlToLocal(CString pathName)
+{
 	xml_document doc;
 
 	//declaration
@@ -913,8 +928,12 @@ BOOL CLocalContrastDlg::ExportXml()
 	}
 
 	//Save Xml file
-	doc.save_file(dlg.GetPathName());
-	return true;
+	if (!doc.save_file(pathName))
+	{
+		return FALSE;
+	}
+
+	return TRUE;
 }
 
 void CLocalContrastDlg::DecontructXmlParamNode(xml_node& node, UINT8& nodeValue) {
@@ -956,7 +975,7 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			system("adb pull /vendor/etc/enhance " + g_strXmldic);
 
 			strcpy(xmlPath, g_szXmldic);
 			_tcscat(xmlPath, _T("\\enhance\\local_contrast.xml"));
@@ -1181,7 +1200,7 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_common.Global_Brightness_Adj_en);
 
 		//// weak config
-		config_item = config_mode.first_child();
+		config_item = config_item.next_sibling();
 
 		paramnode = config_item.first_child();
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_mode[0].Default_Contrast_Alpha[0]);
@@ -1200,7 +1219,7 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_mode[0].Global_EQ_Strength[3]);
 
 		//// medium config
-		config_item = config_mode.first_child();
+		config_item = config_item.next_sibling();
 
 		paramnode = config_item.first_child();
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_mode[1].Default_Contrast_Alpha[0]);
@@ -1219,7 +1238,7 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_mode[1].Global_EQ_Strength[3]);
 
 		//// strong config
-		config_item = config_mode.first_child();
+		config_item = config_item.next_sibling();
 
 		paramnode = config_item.first_child();
 		DecontructXmlParamNode(paramnode, m_localContrastPara[tabIdx].sw_para_mode[2].Default_Contrast_Alpha[0]);
@@ -1256,4 +1275,59 @@ void CLocalContrastDlg::SetValueDelegate()
 {
 	// 相当于点击Set Value按钮
 	OnClickedBtnSetValue();
+}
+
+void CLocalContrastDlg::OnClickedButtonNrWritexml()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	if (g_bThreadRunning) {
+		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
+		return;
+	}
+
+	if (!g_CFrmConnect->m_bTvConnect) {
+		AfxMessageBox("Please check TV is connected.", MB_ICONERROR);
+		return;
+	}
+
+	TCHAR xmlPath[MAX_PATH] = {};
+	if (!GetExeFilePath(xmlPath, _T("local_contrast.xml"), MAX_PATH))
+	{
+		AfxMessageBox("Get xml path Failed.", MB_ICONERROR);
+		return;
+	}
+
+	if (!SaveXmlToLocal(xmlPath))
+	{
+		CString msg;
+		msg.Format(_T("Save xml file Failed, path: %s"), xmlPath);
+		AfxMessageBox(msg, MB_ICONERROR);
+		return;
+	}
+
+	// 执行命令push xml
+	CString pushXmlCmd;
+	pushXmlCmd.Format(_T("adb push \"%s\" /data/local_contrast.xml"), xmlPath);
+
+	CString cmds[] = {
+		_T("adb root") ,
+		_T("adb shell setenforce 0"),
+		_T("adb remount"),
+		pushXmlCmd,		
+		_T("adb shell setprop debug.localcontrast.xmlread 1"),
+		_T("adb shell sync")
+	};
+
+	for (int i = 0; i < sizeof(cmds) / sizeof(cmds[0]); i++)
+	{
+		int ret = system(cmds[i]);
+		if (ret != 0) {
+			CString msg;
+			msg.Format(_T("Execute cmd Failed: %s"), cmds[i]);
+			AfxMessageBox(msg, MB_ICONERROR);
+			return;
+		}
+	}
+
+	AfxMessageBox(_T("Write xml Succeeded!"), MB_ICONINFORMATION);
 }
