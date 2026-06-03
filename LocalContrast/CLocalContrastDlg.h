@@ -24,11 +24,12 @@ typedef struct tagLocalContrastXmlMeta {
 	UINT32 version;
 } LocalContrastXmlMeta;
 
-// 发送/接收REG数据
+// 发送/接收REG数据，字节数被4整除
 typedef struct tagLocalContrastReg {
 	LocalContrastHwParaCommon hw_para_common;
-	LocalContrastHwMode hw_para_mode; // 与XML不同
+	LocalContrastHwMode hw_para_mode; // XML中是数组，长度3
 	UINT8 reg_luma_level_selected;
+	UINT8 reserved[2];
 } LocalContrastReg;
 
 class CLocalContrastDlg : public CDialog, public ILCDlgDelegate

@@ -551,13 +551,21 @@ void CLocalContrastDlg::OnClickedBtnNrExportvalue()
 /// 一次写入一个table
 /// </summary>
 void CLocalContrastDlg::SetValue() {
-	LocalContrastReg lcReg{};	
+	LocalContrastReg lcReg{};
 
 	UINT8 regLumaLevelSelected = m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected;
 
 	lcReg.hw_para_common = m_localContrastPara[m_localContrastTableIdx].hw_para_common;
-	lcReg.hw_para_mode = m_localContrastPara[m_localContrastTableIdx].hw_para_mode[regLumaLevelSelected];
 	lcReg.reg_luma_level_selected = regLumaLevelSelected;
+
+	if (regLumaLevelSelected < 1 || regLumaLevelSelected > 3)
+	{
+		lcReg.hw_para_mode = {};
+	}
+	else
+	{
+		lcReg.hw_para_mode = m_localContrastPara[m_localContrastTableIdx].hw_para_mode[regLumaLevelSelected - 1];
+	}
 
 	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_LOCAL_CONTRAST,
 		BSL_CMD_WRITE_TUNING_MODULE,
@@ -582,26 +590,40 @@ void CLocalContrastDlg::GetValue()
 		BSL_CMD_READ_TUNING_MODULE,
 		&lcReg,
 		sizeof(LocalContrastReg));
-
-	m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
-	m_localContrastPara[m_localContrastTableIdx].hw_para_mode[lcReg.reg_luma_level_selected] = lcReg.hw_para_mode;
-	m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
 	
 	if (nRet != sizeof(LocalContrastReg))
 	{
 		AfxMessageBox("Read Local Contrast parameter Failed!", MB_ICONERROR);
 		return;
 	}
-	else
+	
+	if (lcReg.reg_luma_level_selected < 0 || lcReg.reg_luma_level_selected > 3) 
 	{
-		m_chromaProveDlg.UpdateUi();
-		m_pureLumaDlg.UpdateUi();
-
-		m_chromaProveDlg.UpdateGraph();
-		m_pureLumaDlg.UpdateGraph();
-
-		AfxMessageBox("Read Local Contrast parameter Succeeded!", MB_ICONINFORMATION);
+		CString msg;
+		msg.Format("Reg luma level selected should be between 0 and 3, current value is %d", lcReg.reg_luma_level_selected);
+		AfxMessageBox(msg, MB_ICONERROR);
+		return;
 	}
+	else if (lcReg.reg_luma_level_selected == 0)
+	{
+		m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
+		m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
+	}
+	else 
+	{
+		m_localContrastPara[m_localContrastTableIdx].hw_para_common = lcReg.hw_para_common;
+		m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
+
+		m_localContrastPara[m_localContrastTableIdx].hw_para_mode[lcReg.reg_luma_level_selected - 1] = lcReg.hw_para_mode;
+	}
+
+	m_chromaProveDlg.UpdateUi();
+	m_pureLumaDlg.UpdateUi();
+
+	m_chromaProveDlg.UpdateGraph();
+	m_pureLumaDlg.UpdateGraph();
+
+	AfxMessageBox("Read Local Contrast parameter Succeeded!", MB_ICONINFORMATION);	
 }
 
 void CLocalContrastDlg::ContructXmlParamNode(xml_node& parent, CString nodeName, UINT32 nodeValue) {
