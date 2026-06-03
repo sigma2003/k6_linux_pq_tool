@@ -13,17 +13,19 @@ IMPLEMENT_DYNAMIC(CDecontourDlg, CDialog)
 CDecontourDlg::CDecontourDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_DECONTOUR, pParent)
 {
-
+	m_pXmlData = NULL;
 }
 
 CDecontourDlg::~CDecontourDlg()
 {
+	m_pXmlData = NULL;
 }
 
 void CDecontourDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
-	DDX_Control(pDX, IDC_TAB_DE_CURVE_NEW, m_tabCurve);
+
+	DDX_Control(pDX, IDC_COMBO_CURVE_TYPE, m_cmbCurveType);
 }
 
 
@@ -37,9 +39,10 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
 	ON_BN_CLICKED(IDC_BTN_APPLY_CURRENT, OnApplyCurrent)
 	ON_NOTIFY(TCN_SELCHANGE, IDC_TAB_NR_NEW, OnSelchangeTabNrNew)
 	ON_BN_CLICKED(IDC_BTB_SET_INDEX, OnSetIndex)
-	ON_BN_CLICKED(IDC_RESUME_NRADJUST, OnResumeNradjust)
+
 	ON_BN_CLICKED(IDC_BTN_NR_ImportValue, OnBTNNRImportValue)
 	ON_BN_CLICKED(IDC_BTN_NR_ExportValue, OnBTNNRExportValue)
+	ON_WM_HSCROLL()
 END_MESSAGE_MAP()
  void CDecontourDlg::OnSetValue() 
 {
@@ -86,7 +89,7 @@ END_MESSAGE_MAP()
 }
  void CDecontourDlg::OnBTNNRImportValue()
 {
-
+	 ImportXml(100);
 }
  void CDecontourDlg::ChangeTabSel(int nIndex)
  {
@@ -94,12 +97,7 @@ END_MESSAGE_MAP()
  }
  void CDecontourDlg::CreateSubDlg() 
  {
-	 TCHAR szSubName[9][10] = { "NR", "TNR", "TNR-SNR", "TNRC", "TNRZ", "TNRZC", "SNR1", "SNR2","NM" };
-	 //根据szSubName 往m_tabCurve 中添加子窗口
-     for (int i = 0; i < 9; i++)
-     {
-		 m_tabCurve.InsertItem(i, szSubName[i]);
-     }
+
  }
  void CDecontourDlg::InitialValue()
  {
@@ -123,10 +121,50 @@ END_MESSAGE_MAP()
  }
  CString CDecontourDlg::GetXmlPath()
  {
-	 return "";
+	 CFileDialog dlg(TRUE, _T("xml"), NULL, OFN_FILEMUSTEXIST, _T("decontour Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+	 if (IDOK != dlg.DoModal())
+	 {
+		 return "";
+	 }
+	 return dlg.GetPathName();
  }
  BOOL CDecontourDlg::ImportXml(int nSelection)
  {
+	 char xmlPath[MAX_PATH] = "";
+	switch (nSelection)
+	{
+	case 100:
+		strcpy(xmlPath, GetXmlPath());
+		break;
+	case 101:
+		if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+		{
+			//获取当前PC的配置
+			char g_szXmldic[MAX_PATH];
+			GetExeFilePath(g_szXmldic, "", MAX_PATH);
+			_tcscat(g_szXmldic, _T("\\template"));
+			CString g_strXmldic(g_szXmldic);
+			system("adb root");
+			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+
+			//检测文件是否存在
+			strcpy(xmlPath, g_szXmldic);
+			_tcscat(xmlPath, _T("\\enhance\\decontour.xml"));
+			if (FILE* file = fopen(xmlPath, "r")) {
+				fclose(file);
+			}
+			else {
+				AfxMessageBox("Get TV decontour XML Failed!");
+				return false;
+			}
+		}
+		break;
+	}
+
+	if (mXmlHandler.ReadFromFile(xmlPath) < 0) {
+		return false;
+	}
+	m_pXmlData = mXmlHandler.GetData();
 	 return true;
  
  }
@@ -145,4 +183,12 @@ BOOL CDecontourDlg::OnInitDialog()
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
+}
+
+
+void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+{
+	// TODO: 在此添加消息处理程序代码和/或调用默认值
+
+	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }

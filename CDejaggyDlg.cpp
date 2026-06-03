@@ -434,15 +434,16 @@ BOOL CDejaggyDlg::WriteXml(CString path, LPXMLDATA pData)
 }
 void CDejaggyDlg::SetValue()
 {
-	memcpy(&m_strDejaggy, &(m_strXmlData.dejaggy_arr[m_cmbTableIdx.GetCurSel()]), sizeof(DEJAGGY));
+	int idx = m_cmbTableIdx.GetCurSel();
+	memcpy(&m_strDejaggy, &(m_strXmlData.dejaggy_arr[idx]), sizeof(DEJAGGY));
 	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DEJAGGY, BSL_CMD_WRITE_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));
 	if (!bRet)
 	{
-		AfxMessageBox("Write Dering parameter Failed!");
+		AfxMessageBox("Write Dejaggy parameter Failed!");
 	}
 	else
 	{
-		AfxMessageBox("Write Dering parameter Successed!");
+		AfxMessageBox("Write Dejaggy parameter Successed!");
 	}
 }
 void CDejaggyDlg::UpdateUI(int tableIdx )
@@ -464,8 +465,8 @@ void CDejaggyDlg::UpdateUI(int tableIdx )
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_FINAL_GAIN))->SetScrollPos(m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_final_gain);
 	SetDlgItemInt(IDC_EDIT_FINAL_GAIN, m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_final_gain);
 	((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->SetCheck(m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_enable);
-	m_dlgDjySub2.UpdateUI(tableIdx,0);
-    m_dlgDjySub1.SetUIValue(tableIdx, 0);
+	m_dlgDjySub2.UpdateUI(tableIdx,m_dlgDjySub2.m_nCurIdx);
+    m_dlgDjySub1.SetUIValue(tableIdx, m_dlgDjySub1.m_nCurIdx);
 }
 void CDejaggyDlg::GetValue()
 {
@@ -473,12 +474,12 @@ void CDejaggyDlg::GetValue()
 
 	if (nRet != sizeof(DEJAGGY))
 	{
-		AfxMessageBox("Read Dering parameter Failed!");
+		AfxMessageBox("Read Dejaggy parameter Failed!");
 	}
 	else
 	{
         memcpy(&m_strXmlData.dejaggy_arr[m_nTableIdx], &m_strDejaggy, sizeof(DEJAGGY));
-		AfxMessageBox("Read Dering parameter Successed!");
+		AfxMessageBox("Read Dejaggy parameter Successed!");
 	}
 	UpdateUI(m_nTableIdx);
 }
@@ -489,6 +490,8 @@ BOOL CDejaggyDlg::OnInitDialog()
 
 	// TODO:  在此添加额外的初始化
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_FINAL_GAIN))->SetScrollRange(0, 255);
+	m_cmbTableIdx.AddString("0");
+	m_cmbTableIdx.SetCurSel(0);
 	CreateSubDlg();
 	ChangeTabSel(0);
 	UpdateUI(0);

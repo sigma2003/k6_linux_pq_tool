@@ -995,7 +995,7 @@ void CPeakingDlg::GetValue()
 {
 
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[RES_CUR][m_nPeakingSrcIdxSel], nDataSize);
+	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 
 	if (nRet != nDataSize)
 	{
@@ -1008,9 +1008,9 @@ void CPeakingDlg::GetValue()
 		((CButton*)GetDlgItem(IDC_RADIO_MD))->SetCheck(0);
 		((CButton*)GetDlgItem(IDC_RADIO_HD))->SetCheck(0);
 		((CButton*)GetDlgItem(IDC_RADIO_CURRENT))->SetCheck(1);
-		m_nRes = RES_CUR;	
+		//m_nRes = RES_CUR;	
 
-		memcpy(&m_pk[RES_CUR][m_nPeakingSrcIdxSel], &m_pkCur, nDataSize);
+		memcpy(&m_pkCur, &m_pk[m_nRes][m_nPeakingSrcIdxSel],nDataSize);
 
 
 		SetDlgItem();

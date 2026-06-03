@@ -1,8 +1,81 @@
 ﻿#pragma once
-
-
-
-// CDecontourDlg 对话框
+#define XML_ITEM_MAX_VALUE 10
+#include "CDecontourXml.h"
+typedef unsigned char      uint08_t;
+typedef struct {//glod para
+    uint08_t level_idx;
+    uint08_t dbg;
+    uint08_t en;
+    uint08_t intp_diff_gain;
+    uint08_t grid_diff_gain;
+    uint08_t pixl_diff_gain;
+    uint08_t ctr_diff_gain;
+    uint08_t dta_diff_gain;
+    uint08_t ctr_pxl_thr;
+    uint08_t ctr_var_thr;
+    uint08_t mix_th1;
+    uint08_t mix_gain1;
+    uint08_t mix_gain2;
+    uint16_t luma_slope;
+    uint16_t mix_slope;
+    uint08_t luma_th1;
+    uint08_t luma_gain1;
+    uint08_t luma_gain2;
+    uint08_t global_th1;
+    uint08_t global_gain1;
+    uint08_t global_gain2;
+    uint16_t global_slope;
+    uint16_t iter_slope;
+    uint08_t iter_th1;
+    uint08_t iter_gain1;
+    uint08_t iter_gain2;
+    uint08_t med_mix_th1;
+    uint08_t med_mix_th2;
+    uint08_t idiff_acc_gain;
+    uint08_t gflat_cnt_gain;
+    uint08_t med_iter;
+    uint08_t coring_th1;
+    uint08_t coring_gain1;
+    uint08_t coring_gain2;
+    uint08_t med_flat_th;
+    uint08_t med_glow_th;
+    uint08_t med_ghigh_th;
+    uint08_t intp_cor_th;
+    uint08_t mmdiff_cor_th;
+    uint08_t coring_gain_mmdiff;
+    uint08_t coring_gain_luma;
+    uint16_t coring_slope;
+    uint16_t grid_slope;
+    uint08_t grid_th1;
+    uint08_t grid_gain1;
+    uint08_t grid_gain2;
+    uint08_t sobel_th1;
+    uint08_t sobel_th2;
+    uint16_t scn_stb_th;
+    uint08_t scn_cnt_mode;
+    uint08_t edge_cnt_th1;
+    uint08_t edge_cnt_th2;
+    uint16_t glow_cnt_th;
+    uint16_t grid_coring_slope;
+    uint08_t grid_coring_th1;
+    uint08_t grid_coring_gain1;
+    uint08_t grid_coring_gain2;
+    uint08_t cnt_flat_th;
+    uint08_t map_flat_th;
+    uint08_t avg_bi_diff_th;
+    uint08_t bi_diff_ubnd;
+    uint08_t bi_diff_adap_th1;
+    uint08_t bi_diff_adap_gain1;
+    uint08_t bi_diff_adap_gain2;
+    uint16_t bi_diff_adap_slope;
+    uint08_t bi_diff_map_gain1;
+    uint08_t bi_diff_map_gain2;
+    uint08_t bi_diff_mot_th1;
+    uint08_t bi_diff_mot_gain1;
+    uint08_t bi_diff_mot_gain2;
+    uint16_t bi_diff_mot_slope;
+    uint16_t coring_var_pen;
+}dctr_data;
 
 class CDecontourDlg : public CDialog
 {
@@ -11,7 +84,8 @@ class CDecontourDlg : public CDialog
 public:
 	CDecontourDlg(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~CDecontourDlg();
-
+    CDecontourXml mXmlHandler;
+	LP_DEC_XML_DATA m_pXmlData;
 // 对话框数据
 //#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DECONTOUR };
@@ -47,4 +121,6 @@ private:
 	BOOL ExportXml();
 public:
 	virtual BOOL OnInitDialog();
+	CComboBox m_cmbCurveType;
+	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 };
