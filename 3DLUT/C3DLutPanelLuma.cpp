@@ -5,8 +5,14 @@
 #include "../ColorAdjustTool.h"
 #include "afxdialogex.h"
 #include "C3DLutPanelLuma.h"
+#include "../Log/AppLogger.h"
 
-
+namespace C3DLutPanelLumaNS {
+	void GraphPointConstrain(int dragIndex, int proposedX, int proposedY, std::vector<XY3DLutChartPoint>& points)
+	{
+		points[dragIndex].y = proposedY;
+	}
+}
 // C3DLutPanelLuma 对话框
 
 IMPLEMENT_DYNAMIC(C3DLutPanelLuma, CDialogEx)
@@ -46,7 +52,43 @@ BOOL C3DLutPanelLuma::OnInitDialog()
 	CDialogEx::OnInitDialog();
 
 	// TODO:  在此添加额外的初始化
-	m_lineChart.SetTitle(_T("Luma"));
+
+	/* 图形相关设置 */
+	m_lineChart.SetXAxisMinValue(0);
+	m_lineChart.SetXAxisMaxValue(360);
+	m_lineChart.SetXAxisStep(60);
+
+	m_lineChart.SetYAxisMinValue(0);
+	m_lineChart.SetYAxisMaxValue(100);
+	m_lineChart.SetYAxisStep(25);
+
+	m_lineChart.SetYAxisDisplayScale(100);
+
+	const int xOffset = 10;
+	const int xGap = 11;
+	std::vector<XY3DLutChartPoint> pts = {};
+	for (int i = 0; i < 32; i++) {
+		pts.push_back({ i * xGap + xOffset, 25 });
+	}
+	m_lineChart.SetData(pts);
+	
+	for (int i = 0; i < 32; i++)
+	{
+		CString label;
+		label.Format(_T("%d"), i);
+		m_lineChart.SetPointLabel(i, label);
+	}
+
+	// 注册数据点约束回调
+	m_lineChart.SetOnPointDragConstrain(C3DLutPanelLumaNS::GraphPointConstrain);
+
+	// 注册数据点变动回调
+	m_lineChart.SetOnPointChanged([this](int index, int x, int y)
+		{
+			GraphPointChanged(index, x, y);
+		}
+	);
+	/* 图形相关设置 */
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
@@ -57,4 +99,13 @@ void C3DLutPanelLuma::OnSize(UINT nType, int cx, int cy)
 	CDialogEx::OnSize(nType, cx, cy);
 
 	// TODO: 在此处添加消息处理程序代码
+}
+
+void C3DLutPanelLuma::GraphPointChanged(int index, int x, int y)
+{
+	const int scale = m_lineChart.GetYAxisDisplayScale();
+
+	CString msg;
+	msg.Format(_T("index=%d,x=%d,y=%d, y scale=%d"), index, x, y, scale);
+	CAppLogger::WriteLine(msg);
 }

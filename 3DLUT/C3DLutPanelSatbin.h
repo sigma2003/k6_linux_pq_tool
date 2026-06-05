@@ -2,7 +2,16 @@
 #include "afxdialogex.h"
 #include "C3DLutControlLineChart.h"
 #include "C3DLutControlEditTable.h"
+#include "DataStruct.h"
 
+namespace C3DLutPanelSatbinNS {
+	void GraphPointConstrain(int dragIndex, int proposedX, int proposedY, std::vector<XY3DLutChartPoint>& points);
+
+	typedef struct lut_3d_hsv_item_data_display {
+		int dx;
+		int value;
+	} Lut3DHsvItemDataDisplay;
+}
 
 // C3DLutPanelSatbin 对话框
 
@@ -24,9 +33,25 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 private:
+	// 折线图控件
 	C3DLutControlLineChart m_pictureControlLineChart;
+
+	// 表格控件
 	C3DLutControlEditTable m_listEditTable;
+
+	// 内存数据结构，外部传入
+	Lut3DHsv_32* m_pLut3DHsv;
+
+	// 内存数据结构，数组长度
+	const int m_nLut3DHsvLength = 32;
+
+	// 打桩，注意删除
+	Lut3DHsv_32  m_lut3DHsvMock = {};
+
+	void GraphPointChanged(int index, int x, int y);
+
 public:
 	virtual BOOL OnInitDialog();
 	afx_msg void OnDestroy();
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
 };

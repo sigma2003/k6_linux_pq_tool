@@ -42,7 +42,7 @@ BOOL C3DLutSubPageLumaBin::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
 
-	// 左侧Luma
+	// 左侧Luma，单个tab
 	m_tabLuma.InsertItem(0, _T("Luma"));
 
 	CRect tabClientRect;

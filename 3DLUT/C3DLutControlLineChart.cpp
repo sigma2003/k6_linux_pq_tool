@@ -3,10 +3,10 @@
 
 namespace
 {
-	class C3DLutMemDCEx : public CDC
+	class CMemDC3DLutEx : public CDC
 	{
 	public:
-		C3DLutMemDCEx(CDC* pDC, const CRect& rect)
+		CMemDC3DLutEx(CDC* pDC, const CRect& rect)
 			: m_pDC(pDC)
 			, m_rect(rect)
 			, m_pOldBitmap(nullptr)
@@ -17,7 +17,7 @@ namespace
 			SetWindowOrg(rect.left, rect.top);
 		}
 
-		~C3DLutMemDCEx()
+		~CMemDC3DLutEx()
 		{
 			m_pDC->BitBlt(m_rect.left, m_rect.top, m_rect.Width(), m_rect.Height(),
 				this, m_rect.left, m_rect.top, SRCCOPY);
@@ -44,64 +44,145 @@ C3DLutControlLineChart::C3DLutControlLineChart()
 {
 }
 
-void C3DLutControlLineChart::SetData(const std::vector<int>& values)
+void C3DLutControlLineChart::SetData(const std::vector<XY3DLutChartPoint>& points)
 {
-	m_lineChart.SetData(values);
+	m_chart.SetData(points);
 	Invalidate(FALSE);
 }
 
-const std::vector<int>& C3DLutControlLineChart::GetData() const
+const std::vector<XY3DLutChartPoint>& C3DLutControlLineChart::GetData() const
 {
-	return m_lineChart.GetData();
+	return m_chart.GetData();
 }
 
 void C3DLutControlLineChart::ResetData()
 {
-	m_lineChart.ResetData();
+	m_chart.ResetData();
 	Invalidate(FALSE);
 }
 
-void C3DLutControlLineChart::SetMoveAllPointsEnabled(bool enabled)
+void C3DLutControlLineChart::SetPoint(int index, int x, int y, bool notify)
 {
-	m_lineChart.SetMoveAllPointsEnabled(enabled);
+	m_chart.SetPoint(index, x, y, notify);
+	Invalidate(FALSE);
 }
 
-bool C3DLutControlLineChart::IsMoveAllPointsEnabled() const
+XY3DLutChartPoint C3DLutControlLineChart::GetPoint(int index) const
 {
-	return m_lineChart.IsMoveAllPointsEnabled();
+	return m_chart.GetPoint(index);
+}
+
+int C3DLutControlLineChart::GetPointCount() const
+{
+	return m_chart.GetPointCount();
+}
+
+void C3DLutControlLineChart::SetPointLabel(int index, LPCTSTR label)
+{
+	m_chart.SetPointLabel(index, label);
+	Invalidate(FALSE);
+}
+
+CString C3DLutControlLineChart::GetPointLabel(int index) const
+{
+	return m_chart.GetPointLabel(index);
+}
+
+void C3DLutControlLineChart::SetOnPointChanged(C3DLutXYLineChart::PointChangedCallback callback)
+{
+	m_chart.SetOnPointChanged(std::move(callback));
+}
+
+void C3DLutControlLineChart::SetOnPointDragConstrain(C3DLutXYLineChart::PointDragConstrainCallback callback)
+{
+	m_chart.SetOnPointDragConstrain(std::move(callback));
 }
 
 void C3DLutControlLineChart::SetYAxisMinValue(int value)
 {
-	m_lineChart.SetYAxisMinValue(value);
+	m_chart.SetYAxisMinValue(value);
 	Invalidate(FALSE);
 }
 
 void C3DLutControlLineChart::SetYAxisMaxValue(int value)
 {
-	m_lineChart.SetYAxisMaxValue(value);
+	m_chart.SetYAxisMaxValue(value);
 	Invalidate(FALSE);
 }
 
 void C3DLutControlLineChart::SetYAxisStep(int value)
 {
-	m_lineChart.SetYAxisStep(value);
+	m_chart.SetYAxisStep(value);
 	Invalidate(FALSE);
 }
 
 int C3DLutControlLineChart::GetYAxisMinValue() const
 {
-	return m_lineChart.GetYAxisMinValue();
+	return m_chart.GetYAxisMinValue();
 }
 
 int C3DLutControlLineChart::GetYAxisMaxValue() const
 {
-	return m_lineChart.GetYAxisMaxValue();
+	return m_chart.GetYAxisMaxValue();
 }
 
 int C3DLutControlLineChart::GetYAxisStep() const
 {
-	return m_lineChart.GetYAxisStep();
+	return m_chart.GetYAxisStep();
+}
+
+void C3DLutControlLineChart::SetYAxisDisplayScale(int scale)
+{
+	m_chart.SetYAxisDisplayScale(scale);
+	Invalidate(FALSE);
+}
+
+int C3DLutControlLineChart::GetYAxisDisplayScale() const
+{
+	return m_chart.GetYAxisDisplayScale();
+}
+
+CString C3DLutControlLineChart::FormatYDisplayValue(int internalY) const
+{
+	return m_chart.FormatYDisplayValue(internalY);
+}
+
+int C3DLutControlLineChart::ParseYDisplayValue(LPCTSTR displayText, bool* ok) const
+{
+	return m_chart.ParseYDisplayValue(displayText, ok);
+}
+
+void C3DLutControlLineChart::SetXAxisMinValue(int value)
+{
+	m_chart.SetXAxisMinValue(value);
+	Invalidate(FALSE);
+}
+
+void C3DLutControlLineChart::SetXAxisMaxValue(int value)
+{
+	m_chart.SetXAxisMaxValue(value);
+	Invalidate(FALSE);
+}
+
+void C3DLutControlLineChart::SetXAxisStep(int value)
+{
+	m_chart.SetXAxisStep(value);
+	Invalidate(FALSE);
+}
+
+int C3DLutControlLineChart::GetXAxisMinValue() const
+{
+	return m_chart.GetXAxisMinValue();
+}
+
+int C3DLutControlLineChart::GetXAxisMaxValue() const
+{
+	return m_chart.GetXAxisMaxValue();
+}
+
+int C3DLutControlLineChart::GetXAxisStep() const
+{
+	return m_chart.GetXAxisStep();
 }
 
 void C3DLutControlLineChart::PreSubclassWindow()
@@ -123,8 +204,8 @@ void C3DLutControlLineChart::OnPaint()
 	CRect rect;
 	GetClientRect(&rect);
 
-	C3DLutMemDCEx memDC(&dc, rect);
-	m_lineChart.Draw(&memDC, rect);
+	CMemDC3DLutEx memDC(&dc, rect);
+	m_chart.Draw(&memDC, rect);
 }
 
 void C3DLutControlLineChart::OnLButtonDown(UINT nFlags, CPoint point)
@@ -132,10 +213,10 @@ void C3DLutControlLineChart::OnLButtonDown(UINT nFlags, CPoint point)
 	CRect rect;
 	GetClientRect(&rect);
 
-	if (m_lineChart.BeginDrag(rect, point))
+	if (m_chart.BeginDrag(rect, point))
 	{
 		SetCapture();
-		SetCursor(AfxGetApp()->LoadStandardCursor(IDC_SIZENS));
+		SetCursor(AfxGetApp()->LoadStandardCursor(IDC_SIZEALL));
 		Invalidate(FALSE);
 	}
 
@@ -146,9 +227,9 @@ void C3DLutControlLineChart::OnLButtonUp(UINT nFlags, CPoint point)
 {
 	UNREFERENCED_PARAMETER(point);
 
-	if (m_lineChart.IsDragging())
+	if (m_chart.IsDragging())
 	{
-		m_lineChart.EndDrag();
+		m_chart.EndDrag();
 		ReleaseCapture();
 		Invalidate(FALSE);
 	}
@@ -158,22 +239,16 @@ void C3DLutControlLineChart::OnLButtonUp(UINT nFlags, CPoint point)
 
 void C3DLutControlLineChart::OnMouseMove(UINT nFlags, CPoint point)
 {
-	if (m_lineChart.IsDragging())
+	if (m_chart.IsDragging())
 	{
 		CRect rect;
 		GetClientRect(&rect);
 
-		if (m_lineChart.DragTo(rect, point))
+		if (m_chart.DragTo(rect, point))
 		{
 			Invalidate(FALSE);
 		}
 	}
 
 	CStatic::OnMouseMove(nFlags, point);
-}
-
-void C3DLutControlLineChart::SetTitle(CString title)
-{
-	m_lineChart.SetTitle(title);
-	Invalidate(FALSE);
 }

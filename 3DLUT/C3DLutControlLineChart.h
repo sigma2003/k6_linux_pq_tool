@@ -1,23 +1,45 @@
 #pragma once
 #include <afxwin.h>
-#include "CLineChart.h"
+#include "C3DLutXYLineChart.h"
 
 class C3DLutControlLineChart :public CStatic
 {
 public:
 	C3DLutControlLineChart();
-	void SetData(const std::vector<int>& values);
-	const std::vector<int>& GetData() const;
+
+	void SetData(const std::vector<XY3DLutChartPoint>& points);
+	const std::vector<XY3DLutChartPoint>& GetData() const;
 	void ResetData();
-	void SetMoveAllPointsEnabled(bool enabled);
-	bool IsMoveAllPointsEnabled() const;
+
+	void SetPoint(int index, int x, int y, bool notify = false);
+	XY3DLutChartPoint GetPoint(int index) const;
+	int GetPointCount() const;
+
+	void SetPointLabel(int index, LPCTSTR label);
+	CString GetPointLabel(int index) const;
+
+	void SetOnPointChanged(C3DLutXYLineChart::PointChangedCallback callback);
+	void SetOnPointDragConstrain(C3DLutXYLineChart::PointDragConstrainCallback callback);
+
 	void SetYAxisMinValue(int value);
 	void SetYAxisMaxValue(int value);
 	void SetYAxisStep(int value);
 	int GetYAxisMinValue() const;
 	int GetYAxisMaxValue() const;
 	int GetYAxisStep() const;
-	void SetTitle(CString title);
+
+	void SetXAxisMinValue(int value);
+	void SetXAxisMaxValue(int value);
+	void SetXAxisStep(int value);
+	void SetYAxisDisplayScale(int scale);
+	int GetYAxisDisplayScale() const;
+	CString FormatYDisplayValue(int internalY) const;
+	int ParseYDisplayValue(LPCTSTR displayText, bool* ok) const;
+
+	int GetXAxisMinValue() const;
+	int GetXAxisMaxValue() const;
+	int GetXAxisStep() const;
+
 protected:
 	virtual void PreSubclassWindow();
 
@@ -30,6 +52,5 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
-	CLineChart m_lineChart;
+	C3DLutXYLineChart m_chart;
 };
-

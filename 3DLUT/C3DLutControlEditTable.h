@@ -10,7 +10,7 @@ class C3DLutControlEditTable :
 	DECLARE_DYNAMIC(C3DLutControlEditTable)
 
 public:
-	using CellValueChangedCallback = std::function<void(int row, int column, int oldValue, int newValue)>;
+	using CellValueChangedCallback = std::function<void(int row, int column, const CString& oldText, const CString& newText)>;
 
 	C3DLutControlEditTable();
 	virtual ~C3DLutControlEditTable();
@@ -20,6 +20,8 @@ public:
 	std::vector<std::vector<CString>> GetData();
 	void SetEditableColumn(int column);
 	int GetEditableColumn() const;
+	void SetCellValue(int row, int column, LPCTSTR value, bool notify = false);
+	CString GetCellValue(int row, int column);	
 	void SetCellValueChangedCallback(CellValueChangedCallback callback);
 
 protected:
@@ -43,9 +45,13 @@ private:
 	void CancelEditCell();
 	void HideEditControls();
 	void PositionEditControls(const CRect& cellRect);
-	void QueueCellValueChanged(int row, int column, int oldValue, int newValue);
+	void QueueCellValueChanged(int row, int column, const CString& oldText, const CString& newText);
 	void FirePendingCellValueChanged();
 	bool IsEditing() const;
+	bool IsValidCellIndex(int row, int column) const;
+	void EnsureDataSize(int row);
+	CString QueryCellText(int row, int column) const;
+	void WriteCellToView(int row, int column, const CString& text);
 
 	CEdit m_cellEdit;
 	CSpinButtonCtrl m_cellSpin;
@@ -55,11 +61,12 @@ private:
 	int m_editRow;
 	int m_editColumn;
 	bool m_isCommittingEdit;
+
 	bool m_hasPendingCellValueChanged;
 	int m_pendingRow;
 	int m_pendingColumn;
-	int m_pendingOldValue;
-	int m_pendingNewValue;
+	CString m_pendingOldText;
+	CString m_pendingNewText;
 	CellValueChangedCallback m_cellValueChangedCallback;
 };
 

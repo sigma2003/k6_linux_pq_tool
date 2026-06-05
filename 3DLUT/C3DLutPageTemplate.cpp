@@ -62,10 +62,10 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	InitTabItem(1, _T("Luma Bin 1"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageLumaBin1);
 	InitTabItem(2, _T("Luma Bin 2"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageLumaBin2);
 	InitTabItem(3, _T("Luma Bin 3"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageLumaBin3);
-	InitTabItem(4, _T("Hue Offset"), IDD_DIALOG_3DLUT_SUBPAGE_HUEOFFSET, m_tabSubPageHueOffset);
-	InitTabItem(5, _T("RGB Calibration Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageRGBCali);
-	InitTabItem(6, _T("SCP Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageSCPCfg);
-	InitTabItem(7, _T("Loop HSV Tuning"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageLoopHSV);
+	//InitTabItem(4, _T("Hue Offset"), IDD_DIALOG_3DLUT_SUBPAGE_HUEOFFSET, m_tabSubPageHueOffset);
+	//InitTabItem(5, _T("RGB Calibration Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageRGBCali);
+	//InitTabItem(6, _T("SCP Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageSCPCfg);
+	//InitTabItem(7, _T("Loop HSV Tuning"), IDD_DIALOG_3DLUT_SUBPAGE_LUMABIN, m_tabSubPageLoopHSV);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE

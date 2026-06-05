@@ -170,7 +170,7 @@
     <ClCompile Include="3DLUT\C3DLutPanelSatbinScroll.cpp" />
     <ClCompile Include="3DLUT\C3DLutSubPageHueOffset.cpp" />
     <ClCompile Include="3DLUT\C3DLutSubPageLumaBin.cpp" />
-    <ClCompile Include="3DLUT\CLineChart.cpp" />
+    <ClCompile Include="3DLUT\C3DLutXYLineChart.cpp" />
     <ClCompile Include="AdiAnalyzeDlg.cpp" />
     <ClCompile Include="AIPQDlg.cpp" />
     <ClCompile Include="AisrDlg.cpp" />
@@ -396,7 +396,8 @@
     <ClInclude Include="3DLUT\C3DLutPanelSatbinScroll.h" />
     <ClInclude Include="3DLUT\C3DLutSubPageHueOffset.h" />
     <ClInclude Include="3DLUT\C3DLutSubPageLumaBin.h" />
-    <ClInclude Include="3DLUT\CLineChart.h" />
+    <ClInclude Include="3DLUT\C3DLutXYLineChart.h" />
+    <ClInclude Include="3DLUT\DataStruct.h" />
     <ClInclude Include="AdiAnalyzeDlg.h" />
     <ClInclude Include="AIPQDlg.h" />
     <ClInclude Include="AisrDlg.h" />

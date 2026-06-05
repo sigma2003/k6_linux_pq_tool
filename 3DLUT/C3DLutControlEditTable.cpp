@@ -6,6 +6,28 @@ namespace
 {
 	constexpr UINT_PTR CellValueChangedTimerId = 1;
 	constexpr UINT CellValueChangedTimerInterval = 30;
+	constexpr int CellNumericDecimalPlaces = 2;
+
+	CString FormatCellNumericText(double value)
+	{
+		CString format;
+		format.Format(_T("%%.%df"), CellNumericDecimalPlaces);
+		CString text;
+		text.Format(format, value);
+		return text;
+	}
+
+	// 手动编辑提交：解析为 double 再固定小数位（仅可编辑列）
+	CString NormalizeEditableCellText(const CString& rawText)
+	{
+		CString trimmed = rawText;
+		trimmed.Trim();
+		if (trimmed.IsEmpty())
+		{
+			return FormatCellNumericText(0.0);
+		}
+		return FormatCellNumericText(_ttof(trimmed));
+	}
 }
 
 IMPLEMENT_DYNAMIC(C3DLutControlEditTable, CListCtrl)
@@ -18,8 +40,6 @@ C3DLutControlEditTable::C3DLutControlEditTable()
 	, m_hasPendingCellValueChanged(false)
 	, m_pendingRow(-1)
 	, m_pendingColumn(-1)
-	, m_pendingOldValue(0)
-	, m_pendingNewValue(0)
 {
 }
 
@@ -60,22 +80,110 @@ void C3DLutControlEditTable::GetTableData(std::vector<CString>& headers, std::ve
 std::vector<std::vector<CString>> C3DLutControlEditTable::GetData()
 {
 	CommitEditCell();
+	return m_data;
+}
 
-	std::vector<std::vector<CString>> data;
-	const int rowCount = GetItemCount();
-	const int columnCount = static_cast<int>(m_headers.size());
-	data.resize(rowCount);
+bool C3DLutControlEditTable::IsValidCellIndex(int row, int column) const
+{
+	return row >= 0 && column >= 0 && column < static_cast<int>(m_headers.size());
+}
 
-	for (int row = 0; row < rowCount; ++row)
+void C3DLutControlEditTable::EnsureDataSize(int row)
+{
+	if (m_headers.empty() || row < 0)
 	{
-		data[row].resize(columnCount);
-		for (int column = 0; column < columnCount; ++column)
-		{
-			data[row][column] = GetItemText(row, column);
-		}
+		return;
 	}
 
-	return data;
+	const int columnCount = static_cast<int>(m_headers.size());
+	if (static_cast<int>(m_data.size()) <= row)
+	{
+		m_data.resize(row + 1);
+	}
+
+	if (static_cast<int>(m_data[row].size()) < columnCount)
+	{
+		m_data[row].resize(columnCount);
+	}
+}
+
+CString C3DLutControlEditTable::QueryCellText(int row, int column) const
+{
+	if (!IsValidCellIndex(row, column))
+	{
+		return CString();
+	}
+
+	if (row < static_cast<int>(m_data.size()) && column < static_cast<int>(m_data[row].size()))
+	{
+		return m_data[row][column];
+	}
+
+	if (::IsWindow(GetSafeHwnd()) && row < GetItemCount())
+	{
+		return GetItemText(row, column);
+	}
+
+	return CString();
+}
+
+void C3DLutControlEditTable::WriteCellToView(int row, int column, const CString& text)
+{
+	if (!::IsWindow(GetSafeHwnd()) || row < 0 || row >= GetItemCount())
+	{
+		return;
+	}
+
+	SetItemText(row, column, text);
+}
+
+void C3DLutControlEditTable::SetCellValue(int row, int column, LPCTSTR value, bool notify)
+{
+	CommitEditCell();
+
+	if (!IsValidCellIndex(row, column))
+	{
+		return;
+	}
+
+	if (::IsWindow(GetSafeHwnd()) && row >= GetItemCount())
+	{
+		return;
+	}
+
+	CString newText = value != nullptr ? value : _T("");
+	if (column == m_editableColumn)
+	{
+		newText = NormalizeEditableCellText(newText);
+	}
+
+	const CString oldText = QueryCellText(row, column);
+	EnsureDataSize(row);
+	m_data[row][column] = newText;
+	WriteCellToView(row, column, newText);
+
+	if (IsEditing() && m_editRow == row && m_editColumn == column
+		&& ::IsWindow(m_cellEdit.GetSafeHwnd()))
+	{
+		m_cellEdit.SetWindowText(newText);
+	}
+
+	if (notify && oldText != newText && m_cellValueChangedCallback)
+	{
+		QueueCellValueChanged(row, column, oldText, newText);
+	}
+}
+
+CString C3DLutControlEditTable::GetCellValue(int row, int column)
+{
+	CommitEditCell();
+
+	if (!IsValidCellIndex(row, column))
+	{
+		return CString();
+	}
+
+	return QueryCellText(row, column);
 }
 
 void C3DLutControlEditTable::SetEditableColumn(int column)
@@ -101,7 +209,7 @@ void C3DLutControlEditTable::EnsureEditControls()
 		return;
 	}
 
-	m_cellEdit.Create(WS_CHILD | ES_AUTOHSCROLL | ES_NUMBER | WS_BORDER,
+	m_cellEdit.Create(WS_CHILD | ES_AUTOHSCROLL | WS_BORDER,
 		CRect(0, 0, 0, 0), this, IDC_EDIT_3DLUT_CONTROL_TABLE_CELL_EDIT);
 	m_cellSpin.Create(WS_CHILD | UDS_ARROWKEYS | UDS_SETBUDDYINT,
 		CRect(0, 0, 0, 0), this, IDC_EDIT_3DLUT_CONTROL_TABLE_CELL_SPIN);
@@ -155,7 +263,7 @@ void C3DLutControlEditTable::UpdateColumnWidths()
 
 	CRect rect;
 	GetClientRect(&rect);
-	const int columnWidth = max(80, rect.Width() / static_cast<int>(m_headers.size()));
+	const int columnWidth = max(50, rect.Width() / static_cast<int>(m_headers.size()));
 	for (int column = 0; column < static_cast<int>(m_headers.size()); ++column)
 	{
 		SetColumnWidth(column, columnWidth);
@@ -181,7 +289,7 @@ void C3DLutControlEditTable::BeginEditCell(int row, int column)
 
 	m_editRow = row;
 	m_editColumn = column;
-	m_cellEdit.SetWindowText(GetItemText(row, column));
+	m_cellEdit.SetWindowText(QueryCellText(row, column));
 	PositionEditControls(cellRect);
 	m_cellEdit.SetFocus();
 	m_cellEdit.SetSel(0, -1);
@@ -198,18 +306,25 @@ void C3DLutControlEditTable::CommitEditCell()
 
 	const int row = m_editRow;
 	const int column = m_editColumn;
-	const CString oldText = GetItemText(row, column);
+	const CString oldText = QueryCellText(row, column);
 
 	CString text;
 	m_cellEdit.GetWindowText(text);
-	SetItemText(row, column, text);
+	if (column == m_editableColumn)
+	{
+		text = NormalizeEditableCellText(text);
+	}
+
+	EnsureDataSize(row);
+	m_data[row][column] = text;
+	WriteCellToView(row, column, text);
 	HideEditControls();
 
 	m_isCommittingEdit = false;
 
 	if (oldText != text && m_cellValueChangedCallback)
 	{
-		QueueCellValueChanged(row, column, _ttoi(oldText), _ttoi(text));
+		QueueCellValueChanged(row, column, oldText, text);
 	}
 }
 
@@ -252,13 +367,13 @@ void C3DLutControlEditTable::PositionEditControls(const CRect& cellRect)
 		SWP_SHOWWINDOW);
 }
 
-void C3DLutControlEditTable::QueueCellValueChanged(int row, int column, int oldValue, int newValue)
+void C3DLutControlEditTable::QueueCellValueChanged(int row, int column, const CString &oldText, const CString &newText)
 {
 	m_hasPendingCellValueChanged = true;
 	m_pendingRow = row;
 	m_pendingColumn = column;
-	m_pendingOldValue = oldValue;
-	m_pendingNewValue = newValue;
+	m_pendingOldText = oldText;
+	m_pendingNewText = newText;
 	SetTimer(CellValueChangedTimerId, CellValueChangedTimerInterval, nullptr);
 }
 
@@ -270,7 +385,7 @@ void C3DLutControlEditTable::FirePendingCellValueChanged()
 	}
 
 	m_hasPendingCellValueChanged = false;
-	m_cellValueChangedCallback(m_pendingRow, m_pendingColumn, m_pendingOldValue, m_pendingNewValue);
+	m_cellValueChangedCallback(m_pendingRow, m_pendingColumn, m_pendingOldText, m_pendingNewText);
 }
 
 bool C3DLutControlEditTable::IsEditing() const
@@ -319,14 +434,14 @@ void C3DLutControlEditTable::OnDeltaposSpinCell(NMHDR* pNMHDR, LRESULT* pResult)
 
 	CString text;
 	m_cellEdit.GetWindowText(text);
-	int value = _ttoi(text);
-	value += pNMUpDown->iDelta > 0 ? 1 : -1;
-	if (value < 0)
-	{
-		value = 0;
-	}
+	double value = _ttof(text);
+	value += pNMUpDown->iDelta > 0 ? 1.0 : -1.0;
+	//if (value < 0.0)
+	//{
+	//	value = 0.0;
+	//}
 
-	text.Format(_T("%d"), value);
+	text = FormatCellNumericText(value);
 	m_cellEdit.SetWindowText(text);
 	m_cellEdit.SetSel(0, -1);
 	m_cellEdit.SetFocus();
