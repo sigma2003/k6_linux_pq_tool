@@ -36,16 +36,12 @@ void CDeringSubDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_CHECK_DERING_EN, m_chkEnable);
-	DDX_Control(pDX, IDC_SLIDER_SNR_TH1, m_sliderTh1);
-	DDX_Control(pDX, IDC_SLIDER_SNR_TH2, m_sliderTh2);
+	DDX_Control(pDX, IDC_SCROLLBAR_SNR_TH2, m_ScTh2);
 }
 
 
 BEGIN_MESSAGE_MAP(CDeringSubDlg, CDialog)
-	ON_NOTIFY(TRBN_THUMBPOSCHANGING, IDC_SLIDER_SNR_TH1, &CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrTh1)
-	ON_NOTIFY(TRBN_THUMBPOSCHANGING, IDC_SLIDER_SNR_TH2, &CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrTh2)
-	ON_NOTIFY(TRBN_THUMBPOSCHANGING, IDC_SLIDER_SNR_GAIN1, &CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrGain1)
-	ON_NOTIFY(TRBN_THUMBPOSCHANGING, IDC_SLIDER_SNR_GAIN2, &CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrGain2)
+
 
 	ON_WM_PAINT()
 	ON_WM_LBUTTONDOWN()
@@ -73,6 +69,7 @@ BEGIN_MESSAGE_MAP(CDeringSubDlg, CDialog)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_SNR_SEL, &CDeringSubDlg::OnDeltaposSpinSnrSel)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_MID_PXL, &CDeringSubDlg::OnDeltaposSpinMidPxl)
 	ON_WM_VSCROLL()
+	ON_WM_HSCROLL()
 END_MESSAGE_MAP()
 
 
@@ -97,14 +94,10 @@ void CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrTh1(NMHDR* pNMHDR, LRESULT* p
 void CDeringSubDlg::initCtrlData()
 
 {
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH1))->SetRange(0, 255);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH2))->SetRange(0, 255);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN1))->SetRange(0, 255);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN2))->SetRange(0, 255);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH1))->SetPos(10);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN1))->SetPos(50);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH2))->SetPos(50);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN2))->SetPos(10);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->SetScrollRange(0, 255);
 
    
 	UpdateValue();
@@ -171,109 +164,23 @@ void CDeringSubDlg::OnPaint()
 	CPaintDC dc(this); // device context for painting
 	// TODO: 在此处添加消息处理程序代码
 	// 不为绘图消息调用 CDialog::OnPaint
-
+	ComputeXY();
 	DrawCurve();
 }
 
 
 void CDeringSubDlg::ComputeXY()
 {
-	int th2 = getTh2(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, g_pDeringDlg->m_Dering_data.snr_slope);
-	switch (m_nPtSel)
-	{
-	case 1:
-	case 2:
-		g_pDeringDlg->m_Dering_data.snr_gain1 = y[1];
-		g_pDeringDlg->m_Dering_data.snr_gain2 = y[2];
-		g_pDeringDlg->m_Dering_data.snr_th1 = x[1];
-		g_pDeringDlg->m_Dering_data.snr_slope = getSlope(y[1],y[2],x[1],x[2]);
-        th2 =  getTh2(y[1], y[2], x[1], g_pDeringDlg->m_Dering_data.snr_slope);
-		nP1 = x[1];//aPREDCTIx[1];s
-
-		nP3 = x[3];//aPREDCTIx[3];
-
-		//--------------------------------------------
-		break;
-	case 0:
-	case 3:
-
-		g_pDeringDlg->m_Dering_data.snr_gain2 = y[3];
-		g_pDeringDlg->m_Dering_data.snr_gain1 = y[0];
-		nP1 = x[1];//aPREDCTIx[1];
-
-		nP3 = x[3];//aPREDCTIx[3];
-
-		break;
-	}
-	TRACE("P1=%d,P2=%d,P3=%d\n", nP1, x[2], nP3);
-
-
-	if (g_pDeringDlg->m_Dering_data.snr_gain1 <= g_pDeringDlg->m_Dering_data.snr_gain2) g_pDeringDlg->m_Dering_data.snr_gain2 = g_pDeringDlg->m_Dering_data.snr_gain1;
-
-
-	g_pDeringDlg->m_Dering_data.snr_th1 = x[1];
-	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(y[1], y[2], x[1], x[2]);
-	if (g_pDeringDlg->m_Dering_data.snr_th1 < 0) g_pDeringDlg->m_Dering_data.snr_th1 = 0;
-	if (g_pDeringDlg->m_Dering_data.snr_th1 > 255) g_pDeringDlg->m_Dering_data.snr_th1 = 255;
-	if (th2 < g_pDeringDlg->m_Dering_data.snr_th1) g_pDeringDlg->m_Dering_data.snr_th1 = th2;
-	/*
-	if (nP1 < m_PostDCTIReg.modePara.nTh0) nP1 = m_PostDCTIReg.modePara.nTh0;if (nP1 > 255) nP1 = 255;
-	if (m_PostDCTIReg.modePara.nTh1 < nP1) m_PostDCTIReg.modePara.nTh1 = nP1;if (m_PostDCTIReg.modePara.nTh1 > 255) m_PostDCTIReg.modePara.nTh1 = 255;
-	if (nP3 < m_PostDCTIReg.modePara.nTh1) nP3 = m_PostDCTIReg.modePara.nTh1;if (nP3 > 255) nP3 = 255;
-
-	if (nP1 == m_PostDCTIReg.modePara.nTh0)
-		m_PostDCTIReg.modePara.nSlope0 = 0;//0xfff;
-	else
-		m_PostDCTIReg.modePara.nSlope0 = ((m_PostDCTIReg.modePara.nGain_1 - m_PostDCTIReg.modePara.nGain_0) << 6) / (nP1 - m_PostDCTIReg.modePara.nTh0);
-
-	if (m_PostDCTIReg.modePara.nTh1 == nP3)
-		m_PostDCTIReg.modePara.nSlope1 = 0;//0xfff;
-	else
-		m_PostDCTIReg.modePara.nSlope1 = ((m_PostDCTIReg.modePara.nGain_1 - m_PostDCTIReg.modePara.nGain_2) << 6) / (nP3 - m_PostDCTIReg.modePara.nTh1);
-	TRACE("P0=%d,P1=%d,P2=%d,P3=%d\n", m_PostDCTIReg.modePara.nTh0, nP1, m_PostDCTIReg.modePara.nTh1, nP3);*/
-
-
-
-	x[0] = 0;
-	y[0] = g_pDeringDlg->m_Dering_data.snr_gain1;
-	x[1] = nP1;
-	y[1] = g_pDeringDlg->m_Dering_data.snr_gain1;
-	x[2] = th2;
-	y[2] = g_pDeringDlg->m_Dering_data.snr_gain2;
-	x[3] = 255;
-	y[3] = g_pDeringDlg->m_Dering_data.snr_gain2;
-
-
-
-	aPOSTDCTIx[0] = x[0];
-	aPOSTDCTIy[0] = y[0];
-	aPOSTDCTIx[1] = x[1];
-	aPOSTDCTIy[1] = y[1];
-	aPOSTDCTIx[2] = x[2];
-	aPOSTDCTIy[2] = y[2];
-	aPOSTDCTIx[3] = x[3];
-	aPOSTDCTIy[3] = y[3];
-
-	//Data_SetValueToDlgItem(0xff,TRUE);
-}
-void CDeringSubDlg::DrawFG(CMemDCEx& MemDC_IDC_FRAME_POST_DCTI)
-{
-
 	int i, j;
 
-	for (i = 0;i < 1;i++)
-	{
+
 		int mG0, mG1, mG2, mP0, mP1, mP2, mP3, mS0, mS1;
-		
+
 		mG0 = g_pDeringDlg->m_Dering_data.snr_gain1;
 		mG1 = g_pDeringDlg->m_Dering_data.snr_gain2;
 		mP0 = g_pDeringDlg->m_Dering_data.snr_th1;
 		mS0 = g_pDeringDlg->m_Dering_data.snr_slope;
-
-		if (mS0 == 0)
-			mP1 = mP0;
-		else
-			mP1 = getTh2(mG0, mG1, mP0, mS0);
+		mP1 = m_ScTh2.GetScrollPos();
 
 
 		x[0] = 0;
@@ -284,32 +191,40 @@ void CDeringSubDlg::DrawFG(CMemDCEx& MemDC_IDC_FRAME_POST_DCTI)
 		y[2] = mG1;
 		x[3] = 255;
 		y[3] = mG1;
-	}	
-
-
-		for (i = 0;i < 4;i++)
-		{
-			
-				if (i < 3)
-					MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[i], y[i], x[i + 1], y[i + 1], PS_SOLID, 1, c[1]);
-				switch (i)
-				{
-				case 0:
-					MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(0, y[i], x[i], y[i], PS_DOT, 1, c[0]);//绢絬-c_gain_0	
-					break;
-				case 1:
-					MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[i], y[i], 255, y[i], PS_DOT, 1, c[2]);
-				case 2:
-
-				case 3:
-					MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[i], y[i], 255, y[i], PS_DOT, 1, c[2]);//绢絬-c_gain_2 (x3,y3)-(255,y3)
-					break;
-				}
-			
-		}
 	
+
+	//Data_SetValueToDlgItem(0xff,TRUE);
+}
+void CDeringSubDlg::DrawFG(CMemDCEx& MemDC_IDC_FRAME_POST_DCTI)
+{
+
+	
+
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[0], y[0], x[1], y[1], PS_SOLID, 3, c[1]);
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[1], y[1], x[2], y[2], PS_SOLID, 3, c[1]);
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[2], y[2], x[3], y[3], PS_SOLID, 3, c[1]);
+
+
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[1], 0, x[ 1], y[ 1], PS_DOT, 1, c[2]);
+
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(x[2], 0, x[2], y[2], PS_DOT, 1, c[2]);
+		MemDC_IDC_FRAME_POST_DCTI.DrawValueColorLine(0, y[2], x[2], y[2], PS_DOT, 1, c[2]);
+		sprintf_s(szText, "%d", y[1]);
+		rectText.SetRect(MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(-12, y[1] - 16), MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(10, y[1] + 16));
+		MemDC_IDC_FRAME_POST_DCTI.DrawColorText(szText, rectText, DT_LEFT | DT_VCENTER | DT_SINGLELINE, RGB(255, 0, 0));
+		sprintf_s(szText, "%d", y[2]);
+		rectText.SetRect(MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(-12, y[2] - 16), MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(10, y[2] + 16));
+		MemDC_IDC_FRAME_POST_DCTI.DrawColorText(szText, rectText, DT_LEFT | DT_VCENTER | DT_SINGLELINE, RGB(255, 0, 0));
+
+
+		sprintf_s(szText, "%d", x[1]);
+		rectText.SetRect(MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(x[1],- 16), MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(x[1]+10, 0));
+		MemDC_IDC_FRAME_POST_DCTI.DrawColorText(szText, rectText, DT_LEFT | DT_VCENTER | DT_SINGLELINE, RGB(255, 0, 0));
+		sprintf_s(szText, "%d", x[2]);
+		rectText.SetRect(MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(x[2], - 16), MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(x[2]+10,0));
+		MemDC_IDC_FRAME_POST_DCTI.DrawColorText(szText, rectText, DT_LEFT | DT_VCENTER | DT_SINGLELINE, RGB(255, 0, 0));
 	//-----------------------------------------------------------------------------------
-	for (i = 0;i < 4;i++)
+	/*for (i = 0;i < 4;i++)
 	{
 
 		MemDC_IDC_FRAME_POST_DCTI.EllipseValueEx(aPOSTDCTIx[i], aPOSTDCTIy[i], 1, CONST_COLOR_W, CONST_COLOR_W, 4);
@@ -342,7 +257,7 @@ void CDeringSubDlg::DrawFG(CMemDCEx& MemDC_IDC_FRAME_POST_DCTI)
 		sprintf(szText, "%d", aPOSTDCTIx[i]);
 		rectText.SetRect(MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(aPOSTDCTIx[i] - 5, -20), MemDC_IDC_FRAME_POST_DCTI.ValueToPoint(aPOSTDCTIx[i] + 10, 10));
 		MemDC_IDC_FRAME_POST_DCTI.DrawColorText(szText, rectText, DT_LEFT | DT_VCENTER | DT_SINGLELINE, c[nSharpness_Strength]);
-	}
+	}*/
 
 }
 void CDeringSubDlg::DrawBG(CMemDCEx& MemDC_IDC_FRAME_POST_DCTI)
@@ -447,10 +362,15 @@ void CDeringSubDlg::MovePoint(CPoint point)
 }
 void CDeringSubDlg::UpdateValue()
 {
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH1))->SetPos(g_pDeringDlg->m_Dering_data.snr_th1);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN1))->SetPos(g_pDeringDlg->m_Dering_data.snr_gain1);
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH2))->SetPos(getTh2(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, g_pDeringDlg->m_Dering_data.snr_slope));
-	((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN2))->SetPos(g_pDeringDlg->m_Dering_data.snr_gain2);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH1))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_th1);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->SetScrollPos(getTh2(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, g_pDeringDlg->m_Dering_data.snr_slope));
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_gain1);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_gain2);
+	SetDlgItemInt(IDC_SCROLLBAR_SNR_TH1,g_pDeringDlg->m_Dering_data.snr_th1);
+	SetDlgItemInt(IDC_SCROLLBAR_SNR_GAIN1, g_pDeringDlg->m_Dering_data.snr_th1);
+	SetDlgItemInt(IDC_SCROLLBAR_SNR_GAIN2, g_pDeringDlg->m_Dering_data.snr_th1);
+	SetDlgItemInt(IDC_SCROLLBAR_SNR_TH2, ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->GetScrollPos());
+	
 	m_chkEnable.SetCheck(g_pDeringDlg->m_Dering_data.dering_en);
 	SetDlgItemInt(IDC_EDIT_VARR_MED_RSH, g_pDeringDlg->m_Dering_data.varr_med_rsh);
 	SetDlgItemInt(IDC_EDIT_VARR_SNR_RSH, g_pDeringDlg->m_Dering_data.varr_snr_rsh);
@@ -478,10 +398,10 @@ void CDeringSubDlg::UpdateValue()
 }
 void CDeringSubDlg::GetDlgItemValue()
 {
-	g_pDeringDlg->m_Dering_data.snr_th1 = ((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH1))->GetPos();
-	g_pDeringDlg->m_Dering_data.snr_gain1 = ((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN1))->GetPos();
-	g_pDeringDlg->m_Dering_data.snr_gain2 = ((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_GAIN2))->GetPos();
-	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, ((CSliderCtrl*)GetDlgItem(IDC_SLIDER_SNR_TH2))->GetPos());
+	g_pDeringDlg->m_Dering_data.snr_th1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH1))->GetScrollPos();
+	g_pDeringDlg->m_Dering_data.snr_gain1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->GetScrollPos();
+	g_pDeringDlg->m_Dering_data.snr_gain2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->GetScrollPos();
+	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, m_ScTh2.GetScrollPos());
 	g_pDeringDlg->m_Dering_data.dering_en = m_chkEnable.GetCheck();
 	g_pDeringDlg->m_Dering_data.varr_med_rsh = GetDlgItemInt(IDC_EDIT_VARR_MED_RSH);
     g_pDeringDlg->m_Dering_data.varr_snr_rsh = GetDlgItemInt(IDC_EDIT_VARR_SNR_RSH);
@@ -966,48 +886,83 @@ void CDeringSubDlg::OnDeltaposSpinMidPxl(NMHDR* pNMHDR, LRESULT* pResult)
 //}
 
 
-void CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrTh2(NMHDR* pNMHDR, LRESULT* pResult)
-{
-	// 此功能要求 Windows Vista 或更高版本。
-	// _WIN32_WINNT 符号必须 >= 0x0600。
-	NMTRBTHUMBPOSCHANGING* pNMTPC = reinterpret_cast<NMTRBTHUMBPOSCHANGING*>(pNMHDR);
-	// TODO: 在此添加控件通知处理程序代码
-	*pResult = 0;
-	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, pNMTPC->dwPos);
-}
 
 
-void CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrGain1(NMHDR* pNMHDR, LRESULT* pResult)
-{
-	// 此功能要求 Windows Vista 或更高版本。
-	// _WIN32_WINNT 符号必须 >= 0x0600。
-	NMTRBTHUMBPOSCHANGING* pNMTPC = reinterpret_cast<NMTRBTHUMBPOSCHANGING*>(pNMHDR);
-	// TODO: 在此添加控件通知处理程序代码
-
-	g_pDeringDlg->m_Dering_data.snr_gain1 = pNMTPC->dwPos;
-			
-	*pResult = 0;
-}
 
 
-void CDeringSubDlg::OnTRBNThumbPosChangingSliderSnrGain2(NMHDR* pNMHDR, LRESULT* pResult)
-{
-	// 此功能要求 Windows Vista 或更高版本。
-	// _WIN32_WINNT 符号必须 >= 0x0600。
-	NMTRBTHUMBPOSCHANGING* pNMTPC = reinterpret_cast<NMTRBTHUMBPOSCHANGING*>(pNMHDR);
-
-		
-	
-
-	g_pDeringDlg->m_Dering_data.snr_gain2 = pNMTPC->dwPos;
-	// TODO: 在此添加控件通知处理程序代码
-	*pResult = 0;
-}
-
-
-void CDeringSubDlg::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+void CDeringSubDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	// TODO: 在此添加消息处理程序代码和/或调用默认值
-	g_pDeringDlg->m_Dering_data.snr_gain2 = nPos;
-	CDialog::OnVScroll(nSBCode, nPos, pScrollBar);
+	int iPos = pScrollBar->GetScrollPos();
+	int iID = pScrollBar->GetDlgCtrlID();
+
+	switch (nSBCode)
+	{
+	case SB_LINERIGHT:
+	case SB_PAGERIGHT:
+		iPos += 1;
+		break;
+	case SB_LINELEFT:
+	case SB_PAGELEFT:
+		iPos -= 1;
+		break;
+	case SB_THUMBTRACK:
+		iPos = nPos;
+		break;
+	case SB_ENDSCROLL:
+		break;
+	default:
+		;
+	}
+	pScrollBar->SetScrollPos(iPos);
+	int nValue = pScrollBar->GetScrollPos();
+
+	// 更新对应的EDIT控件
+
+    // 更新对应的EDIT控件
+    UINT nEditID = 0;
+	char szText[32];
+	sprintf(szText, "%d", nValue);
+	switch (iID) {
+	case IDC_SCROLLBAR_SNR_TH1:
+		g_pDeringDlg->m_Dering_data.snr_th1 = nValue;
+		if (nValue >= m_ScTh2.GetScrollPos()) {
+			nValue = m_ScTh2.GetScrollPos();
+			sprintf(szText, "%d", nValue);
+			pScrollBar->SetScrollPos(nValue);
+		}
+		SetDlgItemText(IDC_EDIT_SNR_TH1, szText);
+		break;
+	case IDC_SCROLLBAR_SNR_TH2:
+
+		SetDlgItemText(IDC_EDIT_SNR_TH2, szText);
+		//g_pDeringDlg->m_Dering_data.snr_gain1 = nValue;
+		break;
+	case IDC_SCROLLBAR_SNR_GAIN1:
+		if (nValue < g_pDeringDlg->m_Dering_data.snr_gain1) {
+			nValue = g_pDeringDlg->m_Dering_data.snr_gain2+1;
+			pScrollBar->SetScrollPos(nValue);
+			sprintf(szText, "%d", nValue);
+		}
+		g_pDeringDlg->m_Dering_data.snr_gain1 = nValue;
+		SetDlgItemText(IDC_EDIT_SNR_GAIN1, szText);
+		break;
+	case IDC_SCROLLBAR_SNR_GAIN2:
+		if (nValue >= g_pDeringDlg->m_Dering_data.snr_gain1) {
+			nValue = g_pDeringDlg->m_Dering_data.snr_gain1;
+			pScrollBar->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_gain1);
+			sprintf(szText, "%d", nValue);
+		}
+		g_pDeringDlg->m_Dering_data.snr_gain2 = nValue;
+		SetDlgItemText(IDC_EDIT_SNR_GAIN2, szText);
+		break;
+	}
+
+	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(g_pDeringDlg->m_Dering_data.snr_gain1,
+		g_pDeringDlg->m_Dering_data.snr_gain2,
+		g_pDeringDlg->m_Dering_data.snr_th1,
+		m_ScTh2.GetScrollPos());
+	ComputeXY();
+	DrawCurve();
+	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }

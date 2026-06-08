@@ -473,7 +473,7 @@ BOOL CDeringDlg::ImportXml(int nSelection)
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
 			system("adb root");
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			system("adb pull /mnt/vendor/prodnv/enhance/Dering.xml " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -482,7 +482,7 @@ BOOL CDeringDlg::ImportXml(int nSelection)
 				fclose(file);
 			}
 			else {
-				AfxMessageBox("Get TV NR XML Failed!");
+				AfxMessageBox("Get TV Dering XML Failed!");
 				return false;
 			}
 		}
@@ -525,9 +525,52 @@ void CDeringDlg::UpdateUI()
 }
 void CDeringDlg::OnBnClickedBtnNrImportvalue()
 {
-	if (ImportXml(100)) {
-		UpdateUI();
+
+	bool bRet = false;
+	if (!g_CFrmConnect->m_bTvConnect) {
+		CFileDialog dlg(TRUE, _T("xml"), _T("Dering.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dering Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+		if (IDOK != dlg.DoModal())
+		{
+			AfxMessageBox(_T("Load Dering Param Fail!"));
+			return;
+		}
+
+		USES_CONVERSION;
+		//m_docMemc.reset();
+
+		bRet = ImportXml(100);
 	}
+	else {
+		CMenu SubMenu;
+		SubMenu.CreatePopupMenu();
+
+		SubMenu.AppendMenu(MF_STRING, 100, "From File");
+		SubMenu.AppendMenu(MF_STRING, 101, "From Current TV");
+
+		POINT curPos;
+		::GetCursorPos(&curPos);
+
+		int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
+		CFileDialog dlgEx(TRUE, _T("xml"), _T("Dering.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dering Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+		switch (nSelection)
+		{
+		case 100:
+
+			if (IDOK != dlgEx.DoModal())
+			{
+				AfxMessageBox(_T("Load Dering Param Fail!"));
+				return;
+			}
+			bRet = ImportXml(100);
+			break;
+		case 101:
+
+			bRet = ImportXml(101);
+			break;
+		}
+
+	}
+	UpdateUI();
 }
 
 
@@ -550,7 +593,13 @@ BOOL CDeringDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 void CDeringDlg::OnBnClickedBtnNrExportvalue()
 {
 	m_dlgDreingSub.GetDlgItemValue();
-	ExportXml();
+	if (ExportXml()) {
+		AfxMessageBox("Export Dering XML Success!");
+	}
+	else {
+        AfxMessageBox("Export Dering XML Failed!");
+	}
+	
 }
 
 
@@ -566,4 +615,7 @@ void CDeringDlg::OnBnClickedBtbSetIndex()
 void CDeringDlg::OnCbnSelchangeComboDrSrc()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	int idx = m_cmbDrSrcIndex.GetCurSel();
+
+	SetDlgItemInt(IDC_EDIT_DR_SRC_INDEX, m_strDeringXmlData.map_item[idx].value);
 }

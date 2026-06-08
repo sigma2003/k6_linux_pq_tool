@@ -7,13 +7,31 @@
 
 
 // CDecontourDlg 对话框
-
+extern CFrmConnect* g_CFrmConnect;
 IMPLEMENT_DYNAMIC(CDecontourDlg, CDialog)
-
+int GetTh2(int gain1,int gain2,int th1,int slope)
+{ 
+    if (slope == 0) {
+        return 0;
+    }
+    int th2 = th1 + (gain1-gain2 ) / slope*64;
+        return th2;
+}
+int GetSlope(int gain1,int gain2,int th1,int th2)
+{ 
+    if (th1 == th2) {
+        return 0;
+    }
+    int slope = (64*(gain1 - gain2)) /(th2 - th1) ;
+        return slope;
+}
 CDecontourDlg::CDecontourDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_DECONTOUR, pParent)
 {
 	m_pXmlData = NULL;
+	memset(&m_strDctr, 6, sizeof(DCTR_DATA));
+    m_nTableIdx = 0;
+    m_nSourceIdx = 0;
 }
 
 CDecontourDlg::~CDecontourDlg()
@@ -23,9 +41,11 @@ CDecontourDlg::~CDecontourDlg()
 
 void CDecontourDlg::DoDataExchange(CDataExchange* pDX)
 {
-	CDialog::DoDataExchange(pDX);
+    CDialog::DoDataExchange(pDX);
 
-	DDX_Control(pDX, IDC_COMBO_CURVE_TYPE, m_cmbCurveType);
+    DDX_Control(pDX, IDC_COMBO_CURVE_TYPE, m_cmbCurveType);
+    DDX_Control(pDX, IDC_COMBO_NR_SRC, m_cmbSource);
+    DDX_Control(pDX, IDC_COMBO_NR_SRC_INDEX, m_cmbTableIdx);
 }
 
 
@@ -37,19 +57,34 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
 	ON_BN_CLICKED(IDC_BTN_APPLY_ALL, OnApplyAll)
 	ON_BN_CLICKED(IDC_BTN_APPLY_TO, OnApplyTo)
 	ON_BN_CLICKED(IDC_BTN_APPLY_CURRENT, OnApplyCurrent)
-	ON_NOTIFY(TCN_SELCHANGE, IDC_TAB_NR_NEW, OnSelchangeTabNrNew)
 	ON_BN_CLICKED(IDC_BTB_SET_INDEX, OnSetIndex)
 
 	ON_BN_CLICKED(IDC_BTN_NR_ImportValue, OnBTNNRImportValue)
 	ON_BN_CLICKED(IDC_BTN_NR_ExportValue, OnBTNNRExportValue)
 	ON_WM_HSCROLL()
+	ON_WM_PAINT()
+    ON_CBN_SELCHANGE(IDC_COMBO_CURVE_TYPE, &CDecontourDlg::OnCbnSelchangeComboCurveType)
+    ON_BN_CLICKED(IDC_CHECK_DCTR_ENABLE, &CDecontourDlg::OnBnClickedCheckDctrEnable)
+    ON_BN_CLICKED(IDC_CHECK_DBG, &CDecontourDlg::OnBnClickedCheckDbg)
+    ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC_INDEX, &CDecontourDlg::OnCbnSelchangeComboNrSrcIndex)
+    ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC, &CDecontourDlg::OnCbnSelchangeComboNrSrc)
 END_MESSAGE_MAP()
  void CDecontourDlg::OnSetValue() 
 {
+     UpdateDctrFromCurveConfig();
+     SetValue();
+
 }
  void CDecontourDlg::OnGetValue()
 {
-
+	 GetValue();
+     UpdateUI();
+     AfxMessageBox("Get CDecontourDlg parameter Successed!");
+}
+ void CDecontourDlg::UpdateUI()
+{ 
+     UpdateCurveConfig();
+     SetDlgItem();
 }
  void CDecontourDlg::OnReadXml()
 {
@@ -71,13 +106,11 @@ END_MESSAGE_MAP()
 {
 
 }
- void CDecontourDlg::OnSelchangeTabNrNew(NMHDR* pNMHDR, LRESULT* pResult)
-{
 
-}
  void CDecontourDlg::OnSetIndex()
 {
-
+     m_pXmlData->map_item[m_cmbSource.GetCurSel()].value =GetDlgItemInt(IDC_EDIT_SRC_INDEX);
+     
 }
  void CDecontourDlg::OnResumeNradjust()
 {
@@ -85,36 +118,105 @@ END_MESSAGE_MAP()
 }
  void CDecontourDlg::OnBTNNRExportValue()
 {
-
+     ExportXml();
 }
  void CDecontourDlg::OnBTNNRImportValue()
 {
-	 ImportXml(100);
+     bool bRet = false;
+     if (!g_CFrmConnect->m_bTvConnect) {
+         CFileDialog dlg(TRUE, _T("xml"), _T("Decontour.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Decontour Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+         if (IDOK != dlg.DoModal())
+         {
+             AfxMessageBox(_T("Load Decontour Param Fail!"));
+             return;
+         }
+
+         USES_CONVERSION;
+         //m_docMemc.reset();
+
+         bRet =  ImportXml(100);
+     }
+     else {
+         CMenu SubMenu;
+         SubMenu.CreatePopupMenu();
+
+         SubMenu.AppendMenu(MF_STRING, 100, "From File");
+         SubMenu.AppendMenu(MF_STRING, 101, "From Current TV");
+
+         POINT curPos;
+         ::GetCursorPos(&curPos);
+
+         int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
+         CFileDialog dlgEx(TRUE, _T("xml"), _T("Decontour.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Decontour Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+         switch (nSelection)
+         {
+         case 100:
+
+             if (IDOK != dlgEx.DoModal())
+             {
+                 AfxMessageBox(_T("Load Decontour Param Fail!"));
+                 return;
+             }
+             bRet= ImportXml(100);
+             break;
+         case 101:
+
+             bRet=  ImportXml(101);
+             break;
+         }
+    
+     }
+     if (bRet) {
+         for (int i = 0;i < m_pXmlData->decontour_num;i++) {
+             CString str;
+             str.Format(_T("%d"), i);
+             m_cmbTableIdx.AddString(str);
+         }
+         m_cmbTableIdx.SetCurSel(0);
+         for (int i = 0;i < m_pXmlData->map_num;i++) {
+             CString str;
+             str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);
+             m_cmbSource.AddString(str);
+         }
+         m_cmbSource.SetCurSel(0);
+         ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
+         UpdateUI();
+     }
+
+     //SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
 }
- void CDecontourDlg::ChangeTabSel(int nIndex)
- {
 
- }
- void CDecontourDlg::CreateSubDlg() 
- {
-
- }
  void CDecontourDlg::InitialValue()
  {
 
  }
  void CDecontourDlg::GetValue()
  {
+	 INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DECONTOUR, BSL_CMD_READ_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
 
+	 if (nRet != sizeof(DCTR_DATA))
+	 {
+		 AfxMessageBox("Read Decontour parameter Failed!");
+	 }
+	 else
+	 {
+
+		 AfxMessageBox("Read Decontour parameter Successed!");
+	 }
  }
  void CDecontourDlg::SetValue()
  {
-
+	 BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DECONTOUR, BSL_CMD_WRITE_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
+	 if (!bRet)
+	 {
+		 AfxMessageBox("Write Decontour parameter Failed!");
+	 }
+	 else
+	 {
+		 AfxMessageBox("Write Decontour parameter Successed!");
+	 }
  }
- void CDecontourDlg::SetDlgItem()
- {
 
- }
  void CDecontourDlg::ApplyToIndex(int srcIdx, int typeIdx)
  {
 
@@ -145,7 +247,7 @@ END_MESSAGE_MAP()
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
 			system("adb root");
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -169,7 +271,16 @@ END_MESSAGE_MAP()
  
  }
  BOOL CDecontourDlg::ExportXml()
+    
  {
+     CFileDialog dlg(FALSE, _T("xml"), _T("decontour.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("decontour Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+
+     if (IDOK != dlg.DoModal())
+     {
+         return FALSE;
+     }
+     mXmlHandler.WriteToFile(dlg.GetPathName());
+
 	 return true;
  }
 // CDecontourDlg 消息处理程序
@@ -179,16 +290,684 @@ BOOL CDecontourDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
-	// TODO:  在此添加额外的初始化
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollRange(0, 255);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_DIFF_GAIN))->SetScrollRange(0, 255);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_COR_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GRID_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_PIXL_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DTA_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_PXL_THR))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_LUMA))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_COR_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MMDIFF_COR_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_STB_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_CNT_MODE))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CNT_FLAG_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_VAR_THR))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_ITER))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_IDIFF_ACC_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GFLAT_CNT_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GLOW_CNT_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_FLAT_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GLOW_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GHIGH_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_MMDIFF))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LEVEL_IDX))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_AVG_BI_DIFF_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_SLOPE))->SetScrollRange(0, 255);
+
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_UBND))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_VAR_PEN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MAP_FLAT_TH))->SetScrollRange(0, 255);
+
+    m_cmbCurveType.AddString("mix_curve");
+    m_cmbCurveType.AddString("luma_curve");
+    m_cmbCurveType.AddString("global_curve");
+    m_cmbCurveType.AddString("iter_curve");
+    m_cmbCurveType.AddString("coring_curve");
+    m_cmbCurveType.AddString("grid_coring_curve");
+    m_cmbCurveType.AddString("grid_curve");
+    m_cmbCurveType.AddString("diff_adap_curve");
+    m_cmbCurveType.AddString("diff_mot_curve");
+    m_cmbCurveType.SetCurSel(0);
+	
+    SetDlgItem();
+
+
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }
+void CDecontourDlg::UpdateDctrFromCurveConfig()
+{
 
+    int nCurveType = m_cmbCurveType.GetCurSel();
+
+    // 获取当前配置组的引用，方便书写
+    // 假设 m_strCuvreConfig 是成员变量: CURVE_CONFIG m_strCuvreConfig[9];
+    auto& cfg = m_strCuvreConfig[nCurveType];
+    cfg.slope = GetSlope(cfg.gain1,cfg.gain2,cfg.th1,cfg.th2);
+    switch (nCurveType)
+    {
+    case 0: // mix_curve
+        m_strDctr.mix_gain1 = cfg.gain1;
+        m_strDctr.mix_gain2 = cfg.gain2;
+        m_strDctr.mix_slope = cfg.slope;
+        m_strDctr.mix_th1 = cfg.th1;
+        break;
+    case 1: // luma_curve
+        m_strDctr.luma_gain1 = cfg.gain1;
+        m_strDctr.luma_gain2 = cfg.gain2;
+        m_strDctr.luma_slope = cfg.slope;
+        m_strDctr.luma_th1 = cfg.th1;
+        break;
+    case 2: // global_curve
+        m_strDctr.global_gain1 = cfg.gain1;
+        m_strDctr.global_gain2 = cfg.gain2;
+        m_strDctr.global_slope = cfg.slope;
+        m_strDctr.global_th1 = cfg.th1;
+        break;
+    case 3: // iter_curve
+        m_strDctr.iter_gain1 = cfg.gain1;
+        m_strDctr.iter_gain2 = cfg.gain2;
+        m_strDctr.iter_slope = cfg.slope;
+        m_strDctr.iter_th1 = cfg.th1;
+        break;
+    case 4: // coring_curve
+        m_strDctr.coring_gain1 = cfg.gain1;
+        m_strDctr.coring_gain2 = cfg.gain2;
+        m_strDctr.coring_slope = cfg.slope;
+        m_strDctr.coring_th1 = cfg.th1;
+        break;
+    case 5: // grid_coring_curve
+        m_strDctr.grid_coring_gain1 = cfg.gain1;
+        m_strDctr.grid_coring_gain2 = cfg.gain2;
+        m_strDctr.grid_coring_slope = cfg.slope;
+        m_strDctr.grid_coring_th1 = cfg.th1;
+        break;
+    case 6: // grid_curve
+        m_strDctr.grid_gain1 = cfg.gain1;
+        m_strDctr.grid_gain2 = cfg.gain2;
+        m_strDctr.grid_slope = cfg.slope;
+        m_strDctr.grid_th1 = cfg.th1;
+        break;
+    case 7: // diff_adap_curve
+        m_strDctr.bi_diff_adap_gain1 = cfg.gain1;
+        m_strDctr.bi_diff_adap_gain2 = cfg.gain2;
+        m_strDctr.bi_diff_adap_slope = cfg.slope;
+        m_strDctr.bi_diff_adap_th1 = cfg.th1;
+        break;
+    case 8: // diff_mot_curve
+        m_strDctr.bi_diff_mot_gain1 = cfg.gain1;
+        m_strDctr.bi_diff_mot_gain2 = cfg.gain2;
+        m_strDctr.bi_diff_mot_slope = cfg.slope;
+        m_strDctr.bi_diff_mot_th1 = cfg.th1;
+        break;
+    default:
+        break;
+    }
+}
+
+void CDecontourDlg::UpdateCurveConfig() {
+    int nCurveType = m_cmbCurveType.GetCurSel();
+    for (int i = 0;i<9;i++) {
+        switch (i)
+        {
+        case 0:
+            m_strCuvreConfig[i].gain1 = m_strDctr.mix_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.mix_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.mix_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.mix_th1;
+            
+            break;
+        case 1:
+            m_strCuvreConfig[i].gain1 = m_strDctr.luma_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.luma_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.luma_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.luma_th1;
+            break;
+        case 2:
+            m_strCuvreConfig[i].gain1 = m_strDctr.global_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.global_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.global_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.global_th1;
+            break;
+        case 3:
+            m_strCuvreConfig[i].gain1 = m_strDctr.iter_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.iter_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.iter_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.iter_th1;
+            break;
+        case 4:
+            m_strCuvreConfig[i].gain1 = m_strDctr.coring_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.coring_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.coring_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.coring_th1;
+            break;
+        case 5:
+            m_strCuvreConfig[i].gain1 = m_strDctr.grid_coring_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.grid_coring_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.grid_coring_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.grid_coring_th1;
+            break;
+        case 6:
+            m_strCuvreConfig[i].gain1 = m_strDctr.grid_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.grid_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.grid_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.grid_th1;
+            break;
+        case 7:
+            m_strCuvreConfig[i].gain1 = m_strDctr.bi_diff_adap_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.bi_diff_adap_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.bi_diff_adap_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.bi_diff_adap_th1;
+            break;
+        case 8:
+            m_strCuvreConfig[i].gain1 = m_strDctr.bi_diff_mot_gain1;
+            m_strCuvreConfig[i].gain2 = m_strDctr.bi_diff_mot_gain2;
+            m_strCuvreConfig[i].slope = m_strDctr.bi_diff_mot_slope;
+            m_strCuvreConfig[i].th1 = m_strDctr.bi_diff_mot_th1;
+            break;
+        }
+        m_strCuvreConfig[i].th2 = GetTh2(m_strCuvreConfig[i].gain1, m_strCuvreConfig[i].gain2, m_strCuvreConfig[i].th1, m_strCuvreConfig[i].slope);
+    }
+
+}
+
+void CDecontourDlg::SetDlgItem()
+{
+
+    ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->SetCheck(m_strDctr.en);
+    ((CButton*)GetDlgItem(IDC_CHECK_DBG))->SetCheck(m_strDctr.dbg);
+
+    // 定义宏以简化代码：设置 Edit 控件文本并同步更新 ScrollBar 位置（可选）
+#define SET_EDIT_AND_SCROLL(id_edit, id_scroll, member) \
+        do { \
+            SetDlgItemInt(id_edit, m_strDctr.member); \
+            CScrollBar* pScroll = (CScrollBar*)GetDlgItem(id_scroll); \
+            if (pScroll) pScroll->SetScrollPos(m_strDctr.member); \
+        } while(0)
+
+    // 1. 基础与差异增益参数
+    SET_EDIT_AND_SCROLL(IDC_EDIT_LEVEL_IDX, IDC_SCROLLBAR_LEVEL_IDX, level_idx);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_INTP_DIFF_GAIN, IDC_SCROLLBAR_INTP_DIFF_GAIN, intp_diff_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_GRID_DIFF_GAIN, IDC_SCROLLBAR_GRID_DIFF_GAIN, grid_diff_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_PIXL_DIFF_GAIN, IDC_SCROLLBAR_PIXL_DIFF_GAIN, pixl_diff_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CTR_DIFF_GAIN, IDC_SCROLLBAR_CTR_DIFF_GAIN, ctr_diff_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_DTA_DIFF_GAIN, IDC_SCROLLBAR_DTA_DIFF_GAIN, dta_diff_gain);
+
+    // 2. 阈值与混合参数
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CTR_PXL_THR, IDC_SCROLLBAR_CTR_PXL_THR, ctr_pxl_thr);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CTR_VAR_THR, IDC_SCROLLBAR_CTR_VAR_THR, ctr_var_thr);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_MIX_TH1, IDC_SCROLLBAR_MED_MIX_TH1, med_mix_th1);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_MIX_TH2, IDC_SCROLLBAR_MED_MIX_TH2, med_mix_th2);
+
+    // 3. 迭代与平坦/发光检测
+    SET_EDIT_AND_SCROLL(IDC_EDIT_IDIFF_ACC_GAIN, IDC_SCROLLBAR_IDIFF_ACC_GAIN, idiff_acc_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_GFLAT_CNT_GAIN, IDC_SCROLLBAR_GFLAT_CNT_GAIN, gflat_cnt_gain);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_ITER, IDC_SCROLLBAR_MED_ITER, med_iter);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_FLAT_TH, IDC_SCROLLBAR_MED_FLAT_TH, med_flat_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_GLOW_TH, IDC_SCROLLBAR_MED_GLOW_TH, med_glow_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MED_GHIGH_TH, IDC_SCROLLBAR_MED_GHIGH_TH, med_ghigh_th);
+
+    // 4. Coring 与 Sobel 参数
+    SET_EDIT_AND_SCROLL(IDC_EDIT_INTP_COR_TH, IDC_SCROLLBAR_INTP_COR_TH, intp_cor_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MMDIFF_COR_TH, IDC_SCROLLBAR_MMDIFF_COR_TH, mmdiff_cor_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CORING_GAIN_MMDIFF, IDC_SCROLLBAR_CORING_GAIN_MMDIFF, coring_gain_mmdiff);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CORING_GAIN_LUMA, IDC_SCROLLBAR_CORING_GAIN_LUMA, coring_gain_luma);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_SOBEL_TH1, IDC_SCROLLBAR_SOBEL_TH1, sobel_th1);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_SOBEL_TH2, IDC_SCROLLBAR_SOBEL_TH2, sobel_th2);
+
+    // 5. 场景与边缘计数
+    SET_EDIT_AND_SCROLL(IDC_EDIT_SCN_STB_TH, IDC_SCROLLBAR_SCN_STB_TH, scn_stb_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_SCN_CNT_MODE, IDC_SCROLLBAR_SCN_CNT_MODE, scn_cnt_mode);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_EDGE_CNT_TH1, IDC_SCROLLBAR_EDGE_CNT_TH1, edge_cnt_th1);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_EDGE_CNT_TH2, IDC_SCROLLBAR_EDGE_CNT_TH2, edge_cnt_th2);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_GLOW_CNT_TH, IDC_SCROLLBAR_GLOW_CNT_TH, glow_cnt_th);
+
+    // 6. 双向差分与映射
+    SET_EDIT_AND_SCROLL(IDC_EDIT_AVG_BI_DIFF_TH, IDC_SCROLLBAR_AVG_BI_DIFF_TH, avg_bi_diff_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_BI_DIFF_UBND, IDC_SCROLLBAR_BI_DIFF_UBND, bi_diff_ubnd);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_BI_DIFF_MAP_GAIN1, IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1, bi_diff_map_gain1);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_BI_DIFF_MAP_GAIN2, IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2, bi_diff_map_gain2);
+
+    // 7. 其他参数
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CORING_VAR_PEN, IDC_SCROLLBAR_CORING_VAR_PEN, coring_var_pen);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_MAP_FLAT_TH, IDC_SCROLLBAR_MAP_FLAT_TH, map_flat_th);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CORING_SLOPE, IDC_SCROLLBAR_CORING_SLOPE, coring_slope);
+    SET_EDIT_AND_SCROLL(IDC_EDIT_CNT_FLAG_TH, IDC_SCROLLBAR_CNT_FLAG_TH, cnt_flat_th); // 注意：OnHScroll中映射的是 cnt_flat_th
+    SET_EDIT_AND_SCROLL(IDC_EDIT_DEC_TH1, IDC_SCROLLBAR_DEC_TH1, coring_th1);
+
+    SetDlgItemInt(IDC_EDIT_DEC_TH1, m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th1);
+    SetDlgItemInt(IDC_EDIT_DEC_TH2, m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th2);
+    SetDlgItemInt(IDC_EDIT_DEC_GAIN1, m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain1);
+    SetDlgItemInt(IDC_EDIT_DEC_GAIN2, m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2);
+    SetDlgItemInt(IDC_EDIT_DEC_SLOPE, m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN1))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain1);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN2))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH1))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th1);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH2))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th2);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
+
+#undef SET_EDIT_AND_SCROLL
+}
 
 void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	// TODO: 在此添加消息处理程序代码和/或调用默认值
+	int iPos = pScrollBar->GetScrollPos();
+	int iID = pScrollBar->GetDlgCtrlID();
 
-	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
+	switch (nSBCode)
+	{
+	case SB_LINERIGHT:
+	case SB_PAGERIGHT:
+		iPos += 1;
+		break;
+	case SB_LINELEFT:
+	case SB_PAGELEFT:
+		iPos -= 1;
+		break;
+	case SB_THUMBTRACK:
+		iPos = nPos;
+		break;
+	case SB_ENDSCROLL:
+		break;
+	default:
+		;
+	}
+	pScrollBar->SetScrollPos(iPos);
+    int nValue = pScrollBar->GetScrollPos();
+
+    // 更新对应的EDIT控件
+    UINT nEditID = 0;
+    switch (iID)
+    {
+    case IDC_SCROLLBAR_LEVEL_IDX:
+        nEditID = IDC_EDIT_LEVEL_IDX;
+        m_strDctr.level_idx = nValue;
+        break;
+    case IDC_SCROLLBAR_INTP_DIFF_GAIN:
+        nEditID = IDC_EDIT_INTP_DIFF_GAIN;
+        m_strDctr.intp_diff_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_GRID_DIFF_GAIN:
+        nEditID = IDC_EDIT_GRID_DIFF_GAIN;
+        m_strDctr.grid_diff_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_PIXL_DIFF_GAIN:
+        nEditID = IDC_EDIT_PIXL_DIFF_GAIN;
+        m_strDctr.pixl_diff_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_CTR_DIFF_GAIN:
+        nEditID = IDC_EDIT_CTR_DIFF_GAIN;
+        m_strDctr.ctr_diff_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_DTA_DIFF_GAIN:
+        nEditID = IDC_EDIT_DTA_DIFF_GAIN;
+        m_strDctr.dta_diff_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_CTR_PXL_THR:
+        nEditID = IDC_EDIT_CTR_PXL_THR;
+        m_strDctr.ctr_pxl_thr = nValue;
+        break;
+    case IDC_SCROLLBAR_CTR_VAR_THR:
+        nEditID = IDC_EDIT_CTR_VAR_THR;
+        m_strDctr.ctr_var_thr = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_MIX_TH1:
+        nEditID = IDC_EDIT_MED_MIX_TH1;
+        m_strDctr.med_mix_th1 = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_MIX_TH2:
+        nEditID = IDC_EDIT_MED_MIX_TH2;
+        m_strDctr.med_mix_th2 = nValue;
+        break;
+    case IDC_SCROLLBAR_IDIFF_ACC_GAIN:
+        nEditID = IDC_EDIT_IDIFF_ACC_GAIN;
+        m_strDctr.idiff_acc_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_GFLAT_CNT_GAIN:
+        nEditID = IDC_EDIT_GFLAT_CNT_GAIN;
+        m_strDctr.gflat_cnt_gain = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_ITER:
+        nEditID = IDC_EDIT_MED_ITER;
+        m_strDctr.med_iter = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_FLAT_TH:
+        nEditID = IDC_EDIT_MED_FLAT_TH;
+        m_strDctr.med_flat_th = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_GLOW_TH:
+        nEditID = IDC_EDIT_MED_GLOW_TH;
+        m_strDctr.med_glow_th = nValue;
+        break;
+    case IDC_SCROLLBAR_MED_GHIGH_TH:
+        nEditID = IDC_EDIT_MED_GHIGH_TH;
+        m_strDctr.med_ghigh_th = nValue;
+        break;
+    case IDC_SCROLLBAR_INTP_COR_TH:
+        nEditID = IDC_EDIT_INTP_COR_TH;
+        m_strDctr.intp_cor_th = nValue;
+        break;
+    case IDC_SCROLLBAR_MMDIFF_COR_TH:
+        nEditID = IDC_EDIT_MMDIFF_COR_TH;
+        m_strDctr.mmdiff_cor_th = nValue;
+        break;
+    case IDC_SCROLLBAR_CORING_GAIN_MMDIFF:
+        nEditID = IDC_EDIT_CORING_GAIN_MMDIFF;
+        m_strDctr.coring_gain_mmdiff = nValue;
+        break;
+    case IDC_SCROLLBAR_CORING_GAIN_LUMA:
+        nEditID = IDC_EDIT_CORING_GAIN_LUMA;
+        m_strDctr.coring_gain_luma = nValue;
+        break;
+    case IDC_SCROLLBAR_SOBEL_TH1:
+        nEditID = IDC_EDIT_SOBEL_TH1;
+        m_strDctr.sobel_th1 = nValue;
+        break;
+    case IDC_SCROLLBAR_SOBEL_TH2:
+        nEditID = IDC_EDIT_SOBEL_TH2;
+        m_strDctr.sobel_th2 = nValue;
+        break;
+    case IDC_SCROLLBAR_SCN_STB_TH:
+        nEditID = IDC_EDIT_SCN_STB_TH;
+        m_strDctr.scn_stb_th = nValue;
+        break;
+    case IDC_SCROLLBAR_SCN_CNT_MODE:
+        nEditID = IDC_EDIT_SCN_CNT_MODE;
+        m_strDctr.scn_cnt_mode = nValue;
+        break;
+    case IDC_SCROLLBAR_EDGE_CNT_TH1:
+        nEditID = IDC_EDIT_EDGE_CNT_TH1;
+        m_strDctr.edge_cnt_th1 = nValue;
+        break;
+    case IDC_SCROLLBAR_EDGE_CNT_TH2:
+        nEditID = IDC_EDIT_EDGE_CNT_TH2;
+        m_strDctr.edge_cnt_th2 = nValue;
+        break;
+    case IDC_SCROLLBAR_GLOW_CNT_TH:
+        nEditID = IDC_EDIT_GLOW_CNT_TH;
+        m_strDctr.glow_cnt_th = nValue;
+        break;
+    case IDC_SCROLLBAR_AVG_BI_DIFF_TH:
+        nEditID = IDC_EDIT_AVG_BI_DIFF_TH;
+        m_strDctr.avg_bi_diff_th = nValue;
+        break;
+    case IDC_SCROLLBAR_BI_DIFF_UBND:
+        nEditID = IDC_EDIT_BI_DIFF_UBND;
+        m_strDctr.bi_diff_ubnd = nValue;
+        break;
+    case IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1:
+        nEditID = IDC_EDIT_BI_DIFF_MAP_GAIN1;
+        m_strDctr.bi_diff_map_gain1 = nValue;
+        break;
+    case IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2:
+        nEditID = IDC_EDIT_BI_DIFF_MAP_GAIN2;
+        m_strDctr.bi_diff_map_gain2 = nValue;
+        break;
+    case IDC_SCROLLBAR_CORING_VAR_PEN:
+        nEditID = IDC_EDIT_CORING_VAR_PEN;
+        m_strDctr.coring_var_pen = nValue;
+        break;
+    case IDC_SCROLLBAR_MAP_FLAT_TH:
+        nEditID = IDC_EDIT_MAP_FLAT_TH;
+        m_strDctr.map_flat_th = nValue;
+        break;
+    case IDC_SCROLLBAR_CORING_SLOPE:
+        nEditID = IDC_EDIT_CORING_SLOPE;
+        m_strDctr.coring_slope = nValue;
+        break;
+    case IDC_SCROLLBAR_CNT_FLAG_TH:
+        nEditID = IDC_EDIT_CNT_FLAG_TH;
+        m_strDctr.cnt_flat_th = nValue;
+        break;
+    case IDC_SCROLLBAR_DEC_TH1:
+        nEditID = IDC_EDIT_DEC_TH1;
+
+        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th1 = nValue;
+        break;
+    case IDC_SCROLLBAR_DEC_TH2:
+        nEditID = IDC_EDIT_DEC_TH2;
+        m_strDctr.coring_var_pen = nValue;
+
+        break;
+    case IDC_SCROLLBAR_DEC_GAIN1:
+        nEditID = IDC_EDIT_DEC_GAIN1;
+        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain1 = nValue;
+        break;
+    case IDC_SCROLLBAR_DEC_GAIN2:
+        nEditID = IDC_EDIT_DEC_GAIN2;
+        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2 = nValue;
+        break;
+    case IDC_SCROLLBAR_DEC_SLOPE:
+        nEditID = IDC_EDIT_DEC_SLOPE;
+        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope = nValue;
+        break;
+    default:
+        return;
+    }
+	char szText[32];
+	sprintf(szText, "%d", nValue);
+    // 更新EDIT控件显示
+    if (nEditID) {
+        SetDlgItemText(nEditID, szText);
+    }
+
+
+    CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
+}
+
+void CDecontourDlg::OnPaint()
+{
+	CPaintDC dc(this); // device context for painting
+	// TODO: 在此处添加消息处理程序代码
+	// 不为绘图消息调用 CDialog::OnPaint()
+}
+
+
+void CDecontourDlg::OnCbnSelchangeComboCurveType()
+{
+    // TODO: 在此添加控件通知处理程序代码
+    UpdateCurveConfig();
+    SetDlgItem();
+    
+}
+
+
+void CDecontourDlg::OnBnClickedCheckDctrEnable()
+{
+
+    m_strDctr.en = ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->GetCheck();
+}
+
+
+void CDecontourDlg::OnBnClickedCheckDbg()
+{
+    m_strDctr.dbg = ((CButton*)GetDlgItem(IDC_CHECK_DBG))->GetCheck();
+}
+
+
+void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
+{
+    ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structDctr);
+    UpdateUI();
+}
+
+
+void CDecontourDlg::OnCbnSelchangeComboNrSrc()
+{
+    SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[m_cmbSource.GetCurSel()].value);
+}
+
+// ========== 转换函数 ==========
+
+/**
+ * 将 32 位硬件寄存器结构体 转换 为 8/16 位紧凑结构体
+ * @param dst 目标 DCTR_DATA 指针
+ * @param src 源 MODE_DCTR 指针
+ */
+void CDecontourDlg::ModeToDctr(DCTR_DATA* dst, const MODE_DCTR* src) {
+    // 前三个字段 level_idx, dbg, en 在 MODE_DCTR 中没有？假设从寄存器某处来，此处只映射同名或近似的
+    // 如果你的硬件没有这些字段，dst 中需要单独赋值，这里只映射存在的参数
+
+    dst->intp_diff_gain = (uint08_t)src->reg_dpy_dctr_intp_diff_gain;
+    dst->grid_diff_gain = (uint08_t)src->reg_dpy_dctr_grid_diff_gain;
+    dst->pixl_diff_gain = (uint08_t)src->reg_dpy_dctr_pixl_diff_gain;
+    dst->ctr_diff_gain = (uint08_t)src->reg_dpy_dctr_ctr_diff_gain;
+    dst->dta_diff_gain = (uint08_t)src->reg_dpy_dctr_dta_diff_gain;
+    dst->ctr_pxl_thr = (uint08_t)src->reg_dpy_dctr_ctr_pxl_thr;
+    dst->ctr_var_thr = (uint08_t)src->reg_dpy_dctr_ctr_var_thr;
+    dst->mix_th1 = (uint08_t)src->reg_dpy_dctr_mix_th1;
+    dst->mix_gain1 = (uint08_t)src->reg_dpy_dctr_mix_gain1;
+    dst->mix_gain2 = (uint08_t)src->reg_dpy_dctr_mix_gain2;
+    dst->luma_slope = (uint16_t)src->reg_dpy_dctr_luma_slope;
+    dst->mix_slope = (uint16_t)src->reg_dpy_dctr_mix_slope;
+    dst->luma_th1 = (uint08_t)src->reg_dpy_dctr_luma_th1;
+    dst->luma_gain1 = (uint08_t)src->reg_dpy_dctr_luma_gain1;
+    dst->luma_gain2 = (uint08_t)src->reg_dpy_dctr_luma_gain2;
+    dst->global_th1 = (uint08_t)src->reg_dpy_dctr_global_th1;
+    dst->global_gain1 = (uint08_t)src->reg_dpy_dctr_global_gain1;
+    dst->global_gain2 = (uint08_t)src->reg_dpy_dctr_global_gain2;
+    dst->global_slope = (uint16_t)src->reg_dpy_dctr_global_slope;
+    dst->iter_slope = (uint16_t)src->reg_dpy_dctr_iter_slope;
+    dst->iter_th1 = (uint08_t)src->reg_dpy_dctr_iter_th1;
+    dst->iter_gain1 = (uint08_t)src->reg_dpy_dctr_iter_gain1;
+    dst->iter_gain2 = (uint08_t)src->reg_dpy_dctr_iter_gain2;
+    dst->med_mix_th1 = (uint08_t)src->reg_dpy_dctr_med_mix_th1;
+    dst->med_mix_th2 = (uint08_t)src->reg_dpy_dctr_med_mix_th2;
+    dst->idiff_acc_gain = (uint08_t)src->reg_dpy_dctr_idiff_acc_gain;
+    dst->gflat_cnt_gain = (uint08_t)src->reg_dpy_dctr_gflat_cnt_gain;
+    dst->med_iter = (uint08_t)src->reg_dpy_dctr_med_iter;
+    dst->coring_th1 = (uint08_t)src->reg_dpy_dctr_coring_th1;
+    dst->coring_gain1 = (uint08_t)src->reg_dpy_dctr_coring_gain1;
+    dst->coring_gain2 = (uint08_t)src->reg_dpy_dctr_coring_gain2;
+    dst->med_flat_th = (uint08_t)src->reg_dpy_dctr_med_flat_th;
+    dst->med_glow_th = (uint08_t)src->reg_dpy_dctr_med_glow_th;
+    dst->med_ghigh_th = (uint08_t)src->reg_dpy_dctr_med_ghigh_th;
+    dst->intp_cor_th = (uint08_t)src->reg_dpy_dctr_intp_cor_th;
+    dst->mmdiff_cor_th = (uint08_t)src->reg_dpy_dctr_mmdiff_cor_th;
+    dst->coring_gain_mmdiff = (uint08_t)src->reg_dpy_dctr_coring_gain_mmdiff;
+    dst->coring_gain_luma = (uint08_t)src->reg_dpy_dctr_coring_gain_luma;
+    dst->coring_slope = (uint16_t)src->reg_dpy_dctr_coring_slope;
+    dst->grid_slope = (uint16_t)src->reg_dpy_dctr_grid_slope;
+    dst->grid_th1 = (uint08_t)src->reg_dpy_dctr_grid_th1;
+    dst->grid_gain1 = (uint08_t)src->reg_dpy_dctr_grid_gain1;
+    dst->grid_gain2 = (uint08_t)src->reg_dpy_dctr_grid_gain2;
+    dst->sobel_th1 = (uint08_t)src->reg_dpy_dctr_sobel_th1;
+    dst->sobel_th2 = (uint08_t)src->reg_dpy_dctr_sobel_th2;
+    dst->scn_stb_th = (uint16_t)src->reg_dpy_dctr_scn_stb_th;
+    dst->scn_cnt_mode = (uint08_t)src->reg_dpy_dctr_scn_cnt_mode;
+    dst->edge_cnt_th1 = (uint08_t)src->reg_dpy_dctr_edge_cnt_th1;
+    dst->edge_cnt_th2 = (uint08_t)src->reg_dpy_dctr_edge_cnt_th2;
+    dst->glow_cnt_th = (uint16_t)src->reg_dpy_dctr_glow_cnt_th;
+    dst->grid_coring_slope = (uint16_t)src->reg_dpy_dctr_grid_coring_slope;
+    dst->grid_coring_th1 = (uint08_t)src->reg_dpy_dctr_grid_coring_th1;
+    dst->grid_coring_gain1 = (uint08_t)src->reg_dpy_dctr_grid_coring_gain1;
+    dst->grid_coring_gain2 = (uint08_t)src->reg_dpy_dctr_grid_coring_gain2;
+    dst->cnt_flat_th = (uint08_t)src->reg_dpy_dctr_cnt_flat_th;
+    dst->map_flat_th = (uint08_t)src->reg_dpy_dctr_map_flat_th;
+    dst->avg_bi_diff_th = (uint08_t)src->reg_dpy_dctr_avg_bi_diff_th;
+    dst->bi_diff_ubnd = (uint08_t)src->reg_dpy_dctr_bi_diff_ubnd;
+    dst->bi_diff_adap_th1 = (uint08_t)src->reg_dpy_dctr_bi_diff_adap_th1;
+    dst->bi_diff_adap_gain1 = (uint08_t)src->reg_dpy_dctr_bi_diff_adap_gain1;
+    dst->bi_diff_adap_gain2 = (uint08_t)src->reg_dpy_dctr_bi_diff_adap_gain2;
+    dst->bi_diff_adap_slope = (uint16_t)src->reg_dpy_dctr_bi_diff_adap_slope;
+    dst->bi_diff_map_gain1 = (uint08_t)src->reg_dpy_dctr_bi_diff_map_gain1;
+    dst->bi_diff_map_gain2 = (uint08_t)src->reg_dpy_dctr_bi_diff_map_gain2;
+    dst->bi_diff_mot_th1 = (uint08_t)src->reg_dpy_dctr_bi_diff_mot_th1;
+    dst->bi_diff_mot_gain1 = (uint08_t)src->reg_dpy_dctr_bi_diff_mot_gain1;
+    dst->bi_diff_mot_gain2 = (uint08_t)src->reg_dpy_dctr_bi_diff_mot_gain2;
+    dst->bi_diff_mot_slope = (uint16_t)src->reg_dpy_dctr_bi_diff_mot_slope;
+    dst->coring_var_pen = (uint16_t)src->reg_dpy_dctr_coring_var_pen;
+}
+
+/**
+ * 将 8/16 位紧凑结构体 转换 为 32 位硬件寄存器结构体
+ * @param dst 目标 MODE_DCTR 指针
+ * @param src 源 DCTR_DATA 指针
+ */
+void CDecontourDlg::DctrToMode(MODE_DCTR* dst, const DCTR_DATA* src) {
+    dst->reg_dpy_dctr_intp_diff_gain = src->intp_diff_gain;
+    dst->reg_dpy_dctr_grid_diff_gain = src->grid_diff_gain;
+    dst->reg_dpy_dctr_pixl_diff_gain = src->pixl_diff_gain;
+    dst->reg_dpy_dctr_ctr_diff_gain = src->ctr_diff_gain;
+    dst->reg_dpy_dctr_dta_diff_gain = src->dta_diff_gain;
+    dst->reg_dpy_dctr_ctr_pxl_thr = src->ctr_pxl_thr;
+    dst->reg_dpy_dctr_ctr_var_thr = src->ctr_var_thr;
+    dst->reg_dpy_dctr_med_iter = src->med_iter;
+    dst->reg_dpy_dctr_mix_th1 = src->mix_th1;
+    dst->reg_dpy_dctr_mix_gain1 = src->mix_gain1;
+    dst->reg_dpy_dctr_mix_gain2 = src->mix_gain2;
+    dst->reg_dpy_dctr_mix_slope = src->mix_slope;
+    dst->reg_dpy_dctr_luma_th1 = src->luma_th1;
+    dst->reg_dpy_dctr_luma_gain1 = src->luma_gain1;
+    dst->reg_dpy_dctr_luma_gain2 = src->luma_gain2;
+    dst->reg_dpy_dctr_luma_slope = src->luma_slope;
+    dst->reg_dpy_dctr_global_th1 = src->global_th1;
+    dst->reg_dpy_dctr_global_gain1 = src->global_gain1;
+    dst->reg_dpy_dctr_global_gain2 = src->global_gain2;
+    dst->reg_dpy_dctr_global_slope = src->global_slope;
+    dst->reg_dpy_dctr_iter_th1 = src->iter_th1;
+    dst->reg_dpy_dctr_iter_gain1 = src->iter_gain1;
+    dst->reg_dpy_dctr_iter_gain2 = src->iter_gain2;
+    dst->reg_dpy_dctr_iter_slope = src->iter_slope;
+    dst->reg_dpy_dctr_idiff_acc_gain = src->idiff_acc_gain;
+    dst->reg_dpy_dctr_gflat_cnt_gain = src->gflat_cnt_gain;
+    dst->reg_dpy_dctr_glow_cnt_th = src->glow_cnt_th;
+    dst->reg_dpy_dctr_med_flat_th = src->med_flat_th;
+    dst->reg_dpy_dctr_med_glow_th = src->med_glow_th;
+    dst->reg_dpy_dctr_med_ghigh_th = src->med_ghigh_th;
+    dst->reg_dpy_dctr_coring_th1 = src->coring_th1;
+    dst->reg_dpy_dctr_coring_gain1 = src->coring_gain1;
+    dst->reg_dpy_dctr_coring_gain2 = src->coring_gain2;
+    dst->reg_dpy_dctr_coring_slope = src->coring_slope;
+    dst->reg_dpy_dctr_grid_coring_th1 = src->grid_coring_th1;
+    dst->reg_dpy_dctr_grid_coring_gain1 = src->grid_coring_gain1;
+    dst->reg_dpy_dctr_grid_coring_gain2 = src->grid_coring_gain2;
+    dst->reg_dpy_dctr_grid_coring_slope = src->grid_coring_slope;
+    dst->reg_dpy_dctr_coring_gain_mmdiff = src->coring_gain_mmdiff;
+    dst->reg_dpy_dctr_coring_gain_luma = src->coring_gain_luma;
+    dst->reg_dpy_dctr_intp_cor_th = src->intp_cor_th;
+    dst->reg_dpy_dctr_mmdiff_cor_th = src->mmdiff_cor_th;
+    dst->reg_dpy_dctr_grid_th1 = src->grid_th1;
+    dst->reg_dpy_dctr_grid_gain1 = src->grid_gain1;
+    dst->reg_dpy_dctr_grid_gain2 = src->grid_gain2;
+    dst->reg_dpy_dctr_grid_slope = src->grid_slope;
+    dst->reg_dpy_dctr_med_mix_th1 = src->med_mix_th1;
+    dst->reg_dpy_dctr_med_mix_th2 = src->med_mix_th2;
+    dst->reg_dpy_dctr_scn_stb_th = src->scn_stb_th;
+    dst->reg_dpy_dctr_scn_cnt_mode = src->scn_cnt_mode;
+    dst->reg_dpy_dctr_sobel_th1 = src->sobel_th1;
+    dst->reg_dpy_dctr_sobel_th2 = src->sobel_th2;
+    dst->reg_dpy_dctr_edge_cnt_th1 = src->edge_cnt_th1;
+    dst->reg_dpy_dctr_edge_cnt_th2 = src->edge_cnt_th2;
+    dst->reg_dpy_dctr_cnt_flat_th = src->cnt_flat_th;
+    dst->reg_dpy_dctr_map_flat_th = src->map_flat_th;
+    dst->reg_dpy_dctr_avg_bi_diff_th = src->avg_bi_diff_th;
+    dst->reg_dpy_dctr_bi_diff_ubnd = src->bi_diff_ubnd;
+    dst->reg_dpy_dctr_bi_diff_adap_th1 = src->bi_diff_adap_th1;
+    dst->reg_dpy_dctr_bi_diff_adap_gain1 = src->bi_diff_adap_gain1;
+    dst->reg_dpy_dctr_bi_diff_adap_gain2 = src->bi_diff_adap_gain2;
+    dst->reg_dpy_dctr_bi_diff_adap_slope = src->bi_diff_adap_slope;
+    dst->reg_dpy_dctr_bi_diff_mot_th1 = src->bi_diff_mot_th1;
+    dst->reg_dpy_dctr_bi_diff_mot_gain1 = src->bi_diff_mot_gain1;
+    dst->reg_dpy_dctr_bi_diff_mot_gain2 = src->bi_diff_mot_gain2;
+    dst->reg_dpy_dctr_bi_diff_mot_slope = src->bi_diff_mot_slope;
+    dst->reg_dpy_dctr_bi_diff_map_gain1 = src->bi_diff_map_gain1;
+    dst->reg_dpy_dctr_bi_diff_map_gain2 = src->bi_diff_map_gain2;
+    dst->reg_dpy_dctr_coring_var_pen = src->coring_var_pen;
 }

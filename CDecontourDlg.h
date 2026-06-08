@@ -75,7 +75,17 @@ typedef struct {//glod para
     uint08_t bi_diff_mot_gain2;
     uint16_t bi_diff_mot_slope;
     uint16_t coring_var_pen;
-}dctr_data;
+}DCTR_DATA, *LPDCTR_DATA;
+
+
+typedef struct { 
+    uint08_t th1;
+    uint08_t gain1;
+    uint08_t gain2;
+    uint08_t slope;
+    uint08_t th2;
+
+}CUVRE_CONFIG;
 
 class CDecontourDlg : public CDialog
 {
@@ -86,6 +96,8 @@ public:
 	virtual ~CDecontourDlg();
     CDecontourXml mXmlHandler;
 	LP_DEC_XML_DATA m_pXmlData;
+    DCTR_DATA m_strDctr;
+    CUVRE_CONFIG m_strCuvreConfig[9];
 // 对话框数据
 //#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DECONTOUR };
@@ -100,17 +112,15 @@ protected:
 	afx_msg void OnApplyAll();
 	afx_msg void OnApplyTo();
 	afx_msg void OnApplyCurrent();
-	afx_msg void OnSelchangeTabNrNew(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnSetIndex();
 	afx_msg void OnResumeNradjust();
 	afx_msg void OnBTNNRExportValue();
 	afx_msg void OnBTNNRImportValue();
 	DECLARE_MESSAGE_MAP()
 public:
-	CTabCtrl m_tabCurve;
+    CComboBox m_cmbCurveType;
 private:
-	void ChangeTabSel(int nIndex);
-	void CreateSubDlg();
+
 	void InitialValue();
 	void GetValue();
 	void SetValue();
@@ -119,8 +129,23 @@ private:
 	CString GetXmlPath();
 	BOOL ImportXml(int nSelection = 100);
 	BOOL ExportXml();
+    void UpdateDctrFromCurveConfig();
+    void DctrToMode(MODE_DCTR* dst, const DCTR_DATA* src);
+    void ModeToDctr(DCTR_DATA* dst, const MODE_DCTR* src);
+    void UpdateCurveConfig();
+    void UpdateUI();
 public:
 	virtual BOOL OnInitDialog();
-	CComboBox m_cmbCurveType;
+
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    afx_msg void OnPaint();
+    afx_msg void OnCbnSelchangeComboCurveType();
+    CComboBox m_cmbSource;
+    afx_msg void OnBnClickedCheckDctrEnable();
+    afx_msg void OnBnClickedCheckDbg();
+    CComboBox m_cmbTableIdx;
+    int m_nTableIdx;
+    int m_nSourceIdx;
+    afx_msg void OnCbnSelchangeComboNrSrcIndex();
+    afx_msg void OnCbnSelchangeComboNrSrc();
 };

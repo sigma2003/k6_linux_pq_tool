@@ -11,7 +11,24 @@
 // CMemcSubRegisterValueDlg 对话框
 extern CFrmConnect* g_CFrmConnect;
 IMPLEMENT_DYNAMIC(CMemcSubRegisterValueDlg, CDialog)
+#include <stdint.h>
 
+/**
+ * 从 32 位整数中提取指定位段
+ * @param value  原始值
+ * @param start  起始位（从 0 开始，低位）
+ * @param end    结束位（从 0 开始，高位）
+ * @return       提取结果（int）
+ */
+	int extract_bits(int value, int start, int end) {
+	int count = (end - start) + 1;          // 位宽
+	unsigned int mask;
+	if (count >= 32)
+		mask = 0xFFFFFFFF;                // 全1，避免移位溢出
+	else
+		mask = (1U << count) - 1;         // count 位全1
+	return (value >> start) & mask;
+}
 CMemcSubRegisterValueDlg::CMemcSubRegisterValueDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_MEMC_REGISTER_SET, pParent)
 {
@@ -26,7 +43,7 @@ CMemcSubRegisterValueDlg::CMemcSubRegisterValueDlg(CWnd* pParent /*=nullptr*/)
 		m_ValueCtrlIds[i] = IDC_STATIC_BIT_VALUE0 + i;
 		m_BitCtrlIds[i] = IDC_STATIC_BIT0 + i;
 	}
-	unDownList.Add("CRTC1");
+	//unDownList.Add("CRTC1");
 	unDownList.Add("IPPRE");
 	unDownList.Add("KMC_DM_TOP");
 	unDownList.Add("KMC_TOP");
@@ -146,7 +163,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcRegisterSave()
 					GetExeFilePath(g_szXmldic, "", MAX_PATH);
 					_tcscat(g_szXmldic, _T("\\template\\enhance\\memc.xml"));
 					CString g_strXmldic(g_szXmldic);
-					system("adb pull /mnt/vendor/enhance/memc.xml " + g_strXmldic);
+					system("adb pull /mnt/vendor/prodnv/enhance/MEMC.xml " + g_strXmldic);
 					if (FILE* file = fopen(g_szXmldic, "r")) {
 						fclose(file);
 					}
@@ -283,10 +300,8 @@ BOOL CMemcSubRegisterValueDlg::GetValueFromTV(DWORD addr, int start, int end, IN
 	INT32 dwWord = g_CFrmConnect->ReadRegByAddr(addr);
 	value = 0;
 	int count = 0;
+	value = extract_bits(dwWord,start, end);
 
-	for (int i = start;i <= end;i++) {
-		value += GET_BIT(dwWord, i)<<count++;
-	}
 	return TRUE;
 }
 BOOL CMemcSubRegisterValueDlg::SetValueToDut(DWORD addr, DWORD value)
@@ -726,6 +741,9 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcSetAllValue()
 						int bitEnd = paramnode.attribute("BitEnd").as_int();
 						int value = paramnode.attribute("DecValue").as_int();
 						DWORD addr = paramnode.attribute("Addr").as_int();
+						if (addr == 0x581001B0) {
+							AfxMessageBox("Addrsssss!");
+						}
 						DWORD retValue = getAddrValue(paramnode.attribute("Name").as_string(), addr, value);
 						SetValueToDut(addr, retValue);
 					}
@@ -836,6 +854,8 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue()
 	}
 	xml_node rootnode = m_docMemc.first_child();
 	xml_node next = rootnode.first_child();
+	ExtractParamInfo(rootnode);
+	/*
 	while (next != NULL)
 	{
 		if (strcmp(next.name(), "mode") == 0)
@@ -866,9 +886,13 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue()
 						int bitEnd = paramnode.attribute("BitEnd").as_int();
 						int value = paramnode.attribute("DecValue").as_int();
 						DWORD addr = paramnode.attribute("Addr").as_int();
-						DWORD retValue = getAddrValue(paramnode.attribute("Name").as_string(), addr, value);
+						//DWORD retValue = getAddrValue(paramnode.attribute("Name").as_string(), addr, value);
 						INT32 getValueInt = 0;
+						if (addr == 0x581001B0) {
+							AfxMessageBox("Addrsssss!");
+						}
 						GetValueFromTV(addr, bitStart, bitEnd, getValueInt);
+
 						paramnode.attribute("DecValue").set_value(getValueInt);
 						char hexText[32];
 						sprintf_s(hexText, "%X", getValueInt);
@@ -879,8 +903,8 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue()
 			}
 		}
 		next = next.next_sibling();
-	}
-	if (!g_CFrmConnect->m_bTvConnect)
+	}*/
+	if (g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Get all register value succes!");
 	}
@@ -889,3 +913,27 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcGetAllValue()
 
 
 
+void CMemcSubRegisterValueDlg::ExtractParamInfo(const pugi::xml_node& root) {
+	// 遍历所有的 mode 节点
+	for (pugi::xml_node mode : root.children("mode")) {
+		std::string modeName = mode.attribute("Name").as_string();
+
+		// 遍历 mode 下的所有 param 节点
+		for (pugi::xml_node param : mode.children("param")) {
+			ParamInfo info;
+			info.name = param.attribute("Name").as_string();
+			info.value = param.attribute("Value").as_string();
+			info.decValue = param.attribute("DecValue").as_int();
+			info.addr = param.attribute("Addr").as_uint();
+			info.bitStart = param.attribute("BitStart").as_int();
+			info.bitEnd = param.attribute("BitEnd").as_int();
+			int getValueInt = 0;
+
+			GetValueFromTV(info.addr, info.bitStart, info.bitEnd, getValueInt);
+			param.attribute("DecValue").set_value(getValueInt);
+			char hexText[32];
+			sprintf_s(hexText, "%X", getValueInt);
+			param.attribute("Value").set_value(hexText);
+		}
+	}
+}

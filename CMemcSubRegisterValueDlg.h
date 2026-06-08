@@ -6,7 +6,7 @@
 using namespace std;
 using namespace pugi;
 // CMemcSubRegisterValueDlg 对话框
-#define GET_BIT(num, pos) ((num >> pos) & 1)
+
 struct SearchInfo {
 	int index;
 	int modeIndex;
@@ -14,7 +14,14 @@ struct SearchInfo {
 	CString modeName;
 	CString params;
 };
-
+struct ParamInfo {
+	std::string name;
+	std::string value;
+	int decValue;
+	unsigned int addr;
+	int bitStart;
+	int bitEnd;
+};
 class CMemcSubRegisterValueDlg : public CDialog
 {
 	DECLARE_DYNAMIC(CMemcSubRegisterValueDlg)
@@ -55,6 +62,7 @@ public:
 	DWORD getAddrValue(CString name,DWORD addr,DWORD value);
 	void InitDocMemcXml();
 	void updateDocData();
+	void ExtractParamInfo(const pugi::xml_node& root);
 public:
 	xml_document m_docMemc;
 	char m_strXmlPath[256];

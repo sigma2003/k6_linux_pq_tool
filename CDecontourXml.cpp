@@ -428,9 +428,12 @@ int CDecontourXml::WriteToFile(const char* filename) {
     // 添加enhance节点
     pugi::xml_node enhance1 = root.append_child("enhance");
     enhance1.append_attribute("major_version") = "17";
+    CTime time = CTime::GetCurrentTime();
 
+    // 格式化输出
+    CString strTime = time.Format("%Y%m%d%H%M%S");
     pugi::xml_node enhance2 = root.append_child("enhance");
-    enhance2.append_attribute("version") = "2605150930";
+    enhance2.append_attribute("version") = strTime;
 
     pugi::xml_node enhance3 = root.append_child("enhance");
     enhance3.append_attribute("chip_version") = "UIS6761";

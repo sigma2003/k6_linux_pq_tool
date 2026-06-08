@@ -80,8 +80,7 @@ public:
 	CSliderCtrl m_sliderTh1;
 	CSliderCtrl m_sliderTh2;
 //	afx_msg void OnNMCustomdrawSliderSnrTh1(NMHDR* pNMHDR, LRESULT* pResult);
-	afx_msg void OnTRBNThumbPosChangingSliderSnrTh2(NMHDR* pNMHDR, LRESULT* pResult);
-	afx_msg void OnTRBNThumbPosChangingSliderSnrGain1(NMHDR* pNMHDR, LRESULT* pResult);
-	afx_msg void OnTRBNThumbPosChangingSliderSnrGain2(NMHDR* pNMHDR, LRESULT* pResult);
-	afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+
+	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+	CScrollBar m_ScTh2;
 };

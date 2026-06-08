@@ -10,11 +10,14 @@
 ::See the Unisoc General Software License, version 1.0 for more details.
 adb root
 adb remount
+
 timeout /nobreak /t 5
 adb shell setprop persist.vendor.sys.modem.diag ,vser
-timeout /nobreak /t 1
+timeout /nobreak /t 5
 adb shell cplogctl setlog wcn usb
 adb shell setprop persist.vendor.modem.log_dest 1
+adb shell setprop ro.boot.product.vendor.sku 1H01
 adb shell stop vendor.engpcclientlte
 adb shell start vendor.engpcclientlte
 adb pull /vendor/etc/enhance/ .\template\
+adb pull /mnt/vendor/prodnv/enhance/ .\template\

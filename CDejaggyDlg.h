@@ -2,6 +2,7 @@
 
 #include "CDejaggySub1.h"
 #include "CDejaggySub2.h"
+
 typedef struct { 
     int16_t slope_x0;
     int16_t slope_x1;
@@ -128,6 +129,8 @@ public:
     void SetValue();
     void GetValue();
     void UpdateUI(int tableIdx);
+    void ConvertDejaggyToArr(const DEJAGGY& srcDejaggy, DEJAGGY_ARR& dstArr);
+    void ConvertArrToDejaggy(const DEJAGGY_ARR& srcArr, DEJAGGY& dstDejaggy);
 // 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DJY };
@@ -139,6 +142,7 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	CTabCtrl m_tabDjy;
+ 
     virtual BOOL OnInitDialog();
 //    afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
     CButton m_btnEnable;
