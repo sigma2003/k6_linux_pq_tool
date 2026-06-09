@@ -2,6 +2,10 @@
 #include "afxdialogex.h"
 #include "C3DLutSubPageLumaBin.h"
 #include "C3DLutSubPageHueOffset.h"
+#include "C3DLutSubPageRGBCalibrationCfg.h"
+#include "C3DLutSubPageColorProtect.h"
+#include "C3DLutSubPageLoopHsvTuning.h"
+#include "C3DLutSubPageReadColorValue.h"
 
 // C3DLutPageTemplate 对话框
 
@@ -30,9 +34,11 @@ private:
 	C3DLutSubPageLumaBin m_tabSubPageLumaBin2;
 	C3DLutSubPageLumaBin m_tabSubPageLumaBin3;
 	C3DLutSubPageHueOffset m_tabSubPageHueOffset;
-	C3DLutSubPageLumaBin m_tabSubPageRGBCali;
-	C3DLutSubPageLumaBin m_tabSubPageSCPCfg;
-	C3DLutSubPageLumaBin m_tabSubPageLoopHSV;
+	C3DLutSubPageRGBCalibrationCfg m_tabSubPageRGBCali;
+	C3DLutSubPageColorProtect m_tabSubPageColorProtect;
+	C3DLutSubPageLoopHsvTuning m_tabSubPageLoopHsvTuning;
+	C3DLutSubPageReadColorValue m_tabSubPageReadColorValue;
+
 	std::vector<CDialogEx *> m_tabSubPageList;
 
 	void InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent);

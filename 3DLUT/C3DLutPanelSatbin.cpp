@@ -41,6 +41,7 @@ void C3DLutPanelSatbin::DoDataExchange(CDataExchange* pDX)
 
 BEGIN_MESSAGE_MAP(C3DLutPanelSatbin, CDialogEx)
 	ON_WM_DESTROY()
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT, &C3DLutPanelSatbin::OnClickedButton3dlutPanelSatbinToggleContent)
 END_MESSAGE_MAP()
 
 
@@ -51,6 +52,14 @@ BOOL C3DLutPanelSatbin::OnInitDialog()
 	CDialogEx::OnInitDialog();
 
 	// TODO:  在此添加额外的初始化
+	GetDlgItem(IDC_LIST_3DLUT_PANEL_SATBIN_ITEM_TABLE)->GetWindowRect(&tableInitRect);
+	ScreenToClient(&tableInitRect);
+
+	GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->GetWindowRect(&buttonInitRect);
+	ScreenToClient(&buttonInitRect);
+
+	GetDlgItem(IDC_STATIC_3DLUT_PANEL_SATBIN_ITEM_LINECHART)->GetWindowRect(&graphInitRect);
+	ScreenToClient(&graphInitRect);
 
 	/* 图形初始化 Begin */
 	m_pictureControlLineChart.SetXAxisMinValue(0);
@@ -112,14 +121,9 @@ BOOL C3DLutPanelSatbin::OnInitDialog()
 	m_listEditTable.SetCellValueChangedCallback(
 		[this](int row, int column, const CString& oldText, const CString& newText)
 		{
-			double oldValue = _ttof(oldText);
-			double newValue = _ttof(newText);
-
-			CString message;
-			message.Format(_T("单元格变化触发成功：行=%d，列=%d，旧值=%g，新值=%g"),
-				row, column, oldValue, newValue);
-			AfxMessageBox(message);
-		});
+			TablePointChanged(row, column, oldText, newText);
+		}
+	);
 	/* 表格初始化 End */
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
@@ -146,6 +150,18 @@ void C3DLutPanelSatbin::GraphPointChanged(int index, int x, int y)
 	m_listEditTable.SetCellValue(index, 2, tableVal, FALSE);
 }
 
+void C3DLutPanelSatbin::TablePointChanged(int row, int column, const CString& oldText, const CString& newText)
+{
+	const int scale = m_pictureControlLineChart.GetYAxisDisplayScale();
+
+	// int oldValue = int(_ttof(oldText) * GRAPH_Y_AXIS_SCALE);
+	int newValue = int(_ttof(newText) * scale);
+
+	XY3DLutChartPoint point = m_pictureControlLineChart.GetPoint(row);
+
+	m_pictureControlLineChart.SetPoint(row, point.x, newValue, false);
+}
+
 BOOL C3DLutPanelSatbin::PreTranslateMessage(MSG* pMsg)
 {
 	// TODO: 在此添加专用代码和/或调用基类
@@ -153,4 +169,46 @@ BOOL C3DLutPanelSatbin::PreTranslateMessage(MSG* pMsg)
 		return TRUE;
 	else
 		return CDialogEx::PreTranslateMessage(pMsg);
+}
+
+void C3DLutPanelSatbin::OnClickedButton3dlutPanelSatbinToggleContent()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	// m_pictureControlLineChart;
+	CRect rect;
+	GetClientRect(&rect);
+
+	BOOL tableVisible = m_listEditTable.IsWindowVisible();
+	if (tableVisible) {
+		m_listEditTable.ShowWindow(SW_HIDE);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowPos(nullptr, 0, 0,
+			buttonInitRect.Width(), buttonInitRect.Height(), SWP_NOZORDER | SWP_SHOWWINDOW);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowTextA(_T(">"));
+
+		m_pictureControlLineChart.SetWindowPos(nullptr, buttonInitRect.Width(), graphInitRect.top,
+			rect.Width() - buttonInitRect.Width(), graphInitRect.Height(),
+			SWP_NOZORDER | SWP_SHOWWINDOW);
+
+		m_pictureControlLineChart.Invalidate(TRUE);
+	}
+	else
+	{
+		m_listEditTable.ShowWindow(SW_SHOW);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowPos(nullptr, 
+			buttonInitRect.left, buttonInitRect.top,
+			buttonInitRect.Width(), buttonInitRect.Height(), 
+			SWP_NOZORDER | SWP_SHOWWINDOW);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowTextA(_T("<"));
+
+		m_pictureControlLineChart.SetWindowPos(nullptr, 
+			graphInitRect.left, graphInitRect.top,
+			graphInitRect.Width(), graphInitRect.Height(),
+			SWP_NOZORDER | SWP_SHOWWINDOW);
+
+		m_pictureControlLineChart.Invalidate(TRUE);
+	}
 }

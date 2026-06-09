@@ -366,15 +366,6 @@ void CLocalContrastDlg::SetLocalContrastParaDefault()
 void CLocalContrastDlg::OnClickedBtnSetValue()
 {
 	// TODO: 在此添加控件通知处理程序代码
-	if (DEBUG) {
-		CString diffMsg = LCUtil::DumpRegDiffFromLastChange(m_localContrastPara[m_localContrastTableIdx]);
-
-		CString logMsg;
-		logMsg.Format("Table Index:%d, Reg Diff: %s", m_localContrastTableIdx, diffMsg);
-
-		CAppLogger::WriteLine(logMsg);
-	}
-
 	if (g_bThreadRunning) {
 		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
@@ -556,6 +547,16 @@ void CLocalContrastDlg::OnClickedBtnNrExportvalue()
 /// 一次写入一个table
 /// </summary>
 void CLocalContrastDlg::SetValue() {
+
+	if (DEBUG) {
+		CString diffMsg = LCUtil::DumpRegDiffFromLastChange(m_localContrastPara[m_localContrastTableIdx]);
+
+		CString logMsg;
+		logMsg.Format("Table Index:%d, Set Value: %s", m_localContrastTableIdx, diffMsg);
+
+		CAppLogger::WriteLine(logMsg);
+	}
+
 	LocalContrastReg lcReg{};
 
 	UINT8 regLumaLevelSelected = m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected;
@@ -620,6 +621,15 @@ void CLocalContrastDlg::GetValue()
 		m_localContrastPara[m_localContrastTableIdx].reg_luma_level_selected = lcReg.reg_luma_level_selected;
 
 		m_localContrastPara[m_localContrastTableIdx].hw_para_mode[lcReg.reg_luma_level_selected - 1] = lcReg.hw_para_mode;
+	}
+
+	if (DEBUG) {
+		CString diffMsg = LCUtil::DumpRegDiffFromLastChange(m_localContrastPara[m_localContrastTableIdx]);
+
+		CString logMsg;
+		logMsg.Format("Table Index:%d, Get Value: %s", m_localContrastTableIdx, diffMsg);
+
+		CAppLogger::WriteLine(logMsg);
 	}
 
 	m_chromaProveDlg.UpdateUi();

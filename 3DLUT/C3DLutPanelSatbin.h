@@ -30,6 +30,8 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual BOOL OnInitDialog();
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
 
 	DECLARE_MESSAGE_MAP()
 private:
@@ -48,10 +50,14 @@ private:
 	// 打桩，注意删除
 	Lut3DHsv_32  m_lut3DHsvMock = {};
 
+	CRect tableInitRect;
+	CRect buttonInitRect;
+	CRect graphInitRect;
+
 	void GraphPointChanged(int index, int x, int y);
+	void TablePointChanged(int row, int column, const CString& oldText, const CString& newText);
 
 public:
-	virtual BOOL OnInitDialog();
-	afx_msg void OnDestroy();
-	virtual BOOL PreTranslateMessage(MSG* pMsg);
+	afx_msg void OnDestroy();	
+	afx_msg void OnClickedButton3dlutPanelSatbinToggleContent();
 };

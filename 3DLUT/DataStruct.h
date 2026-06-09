@@ -1,0 +1,90 @@
+#pragma once
+#include "basetsd.h"
+
+// Self Define ==========
+typedef struct lut_3d_hsv {
+	UINT32 info_lut[1024];
+}Lut3DHsv;
+
+typedef struct lut_3d_color_protect {
+	float hue_th1;
+	float hue_th2;
+	float sat_th1;
+	float sat_th2;
+	float luma_th1;
+	float luma_th2;
+	float sat_slope1;
+	float sat_slope2;
+	float luma_slope1;
+	float luma_slope2;
+}Lut3DColorProtect;
+
+typedef struct lut_3d_common {
+	INT32 calibration_enable;
+	INT32 hsv_enable;
+	INT32 protect_enable;
+} Lut3DCommom;
+
+typedef struct lut_3d_info{
+	Lut3DHsv hsv; // 这里为什么用整数，而不对应xml？
+	Lut3DColorProtect color_protect;
+	Lut3DCommom common;
+}Lut3DInfo;
+
+// Email Define ==========
+typedef struct dpy_3d_lut {
+	UINT16 r;
+	UINT16 g;
+	UINT16 b;
+}Dpy3DLut;
+
+typedef struct dpy_3d_lut_data_t {
+	Dpy3DLut lut0[512];
+	Dpy3DLut lut1[576];
+	Dpy3DLut lut2[576];
+	Dpy3DLut lut3[648];
+	Dpy3DLut lut4[576];
+	Dpy3DLut lut5[648];
+	Dpy3DLut lut6[648];
+	Dpy3DLut lut7[729];
+}Dpy3DLutData;
+
+// All ==========
+typedef struct lut_3d_main {
+	Dpy3DLutData lut_tables;
+	Lut3DInfo info;
+}Lut3DMain;
+
+
+/// <summary>
+/// HSV Tuning数据拆分
+/// </summary>
+typedef struct lut_3d_hsv_tuning_info {
+	INT32 hue_idx;
+	INT32 sat_idx;
+	INT32 luma_idx;
+	float hue_offset;
+	float sat;
+	float luma;
+	float sat_composated;
+}Lut3DHsvTuningInfo;
+
+typedef struct lut_3d_hsv_tuning {
+	Lut3DHsvTuningInfo tuning_info[1024];
+} Lut3DHsvTuning;
+
+/// <summary>
+/// Luma Bin 0~4, Hue Offset真实数据
+/// </summary>
+typedef struct lut_3d_hsv_item_data {
+	float dx;
+	float value;
+} Lut3DHsvItemData;
+
+typedef struct lut_3d_hsv_32 {
+	Lut3DHsvItemData data[32];
+} Lut3DHsv_32;
+
+
+// 图形Y轴缩放比例，用于显示小数
+#define GRAPH_Y_AXIS_SCALE 100

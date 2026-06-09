@@ -117,11 +117,18 @@ void C3DLutPanelSatbinScroll::Relayout()
 			satbinItem.toggleContent->SetWindowPos(nullptr, 0, y, contentRect.Width(), contentRect.Height(), SWP_NOZORDER);
 			satbinItem.toggleContent->ShowWindow(SW_SHOW);
 
+			// 按钮的文字
+			satbinItem.toggleBtn->SetWindowTextA(_T("Collapse"));
+
 			y += contentRect.Height();
 		}
 		else
-		{
+		{					
+			// 隐藏Panel
 			satbinItem.toggleContent->ShowWindow(SW_HIDE);
+
+			// 按钮的文字
+			satbinItem.toggleBtn->SetWindowTextA(_T("Expand"));
 		}
 	}
 
@@ -135,14 +142,27 @@ void C3DLutPanelSatbinScroll::UpdateScrollInfo(int verticalMax)
 	GetClientRect(&clientRect);
 	int viewHeight = clientRect.Height();
 
+	// Relayout 会按绝对坐标重排子窗口，需保留当前滚动位置并在重排后重新应用
+	const int savedPos = GetScrollPos(SB_VERT);
+
 	SCROLLINFO si = { 0 };
 	si.cbSize = sizeof(SCROLLINFO);
 	si.fMask = SIF_RANGE | SIF_PAGE | SIF_POS;
 	si.nMin = 0;
 	si.nMax = verticalMax - 1; //界面真实高度
-	si.nPage = viewHeight;  // 可视区域高度
-	si.nPos = 0;
+	si.nPage = viewHeight;     // 可视区域高度
+	// si.nPos = 0;            // 每次滚动条放置到顶部
+
+	// 保持之前滚动条位置
+	const int scrollMax = max(0, static_cast<int>(si.nMax) - static_cast<int>(si.nPage));
+	si.nPos = min(savedPos, scrollMax);
+
 	SetScrollInfo(SB_VERT, &si, TRUE);
+
+	if (si.nPos > 0)
+	{
+		ScrollWindow(0, -si.nPos);
+	}
 }
 
 
@@ -212,4 +232,73 @@ BOOL C3DLutPanelSatbinScroll::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
 	}
 
 	return CDialogEx::OnMouseWheel(nFlags, zDelta, pt);
+}
+
+BOOL C3DLutPanelSatbinScroll::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+	// TODO: 在此添加专用代码和/或调用基类
+	WORD wNotify = (WORD)HIWORD(wParam);
+	int nCtrlID = (int)LOWORD(wParam);
+
+	switch (wNotify)
+	{
+	case BN_CLICKED:
+		if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE0) {
+			TogglePanel(0);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE1)
+		{
+			TogglePanel(1);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE2)
+		{
+			TogglePanel(2);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE3)
+		{
+			TogglePanel(3);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE4)
+		{
+			TogglePanel(4);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE5)
+		{
+			TogglePanel(5);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE6)
+		{
+			TogglePanel(6);
+		}
+		else if (nCtrlID == IDC_BUTTON_3DLUT_PANEL_SATBIN_SCROLL_TOGGLE7)
+		{
+			TogglePanel(7);
+		}
+		break;
+	default:
+		break;
+	}
+
+	return CDialogEx::OnCommand(wParam, lParam);
+}
+
+void C3DLutPanelSatbinScroll::TogglePanel(int visiblePanelIdx)
+{
+	if (visiblePanelIdx < 0 || visiblePanelIdx > 7) {
+		return;
+	}
+
+	m_satbinList[visiblePanelIdx].expanded = !m_satbinList[visiblePanelIdx].expanded;
+
+	Relayout();
+}
+
+void C3DLutPanelSatbinScroll::TogglePanelAll(bool expandAll)
+{
+	for (int i = 0; i < m_satbinList.size(); i++)
+	{
+		m_satbinList[i].expanded = expandAll;
+	}
+
+	Relayout();
 }

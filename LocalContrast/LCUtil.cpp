@@ -140,10 +140,10 @@ CString LCUtil::DumpRegDiffFromLastChange(LocalContrastPara lcPara)
 
 CString LCUtil::DiffInteger(CString memberName, UINT32 valueOld, UINT32 valueNew)
 {
-	if (valueOld == valueNew)
-	{
-		return _T("");
-	}
+	//if (valueOld == valueNew)
+	//{
+	//	return _T("");
+	//}
 
 	CString msg;
 	msg.Format(_T("%s=%d,"), memberName, valueNew);

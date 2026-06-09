@@ -398,8 +398,10 @@ void C3DLutXYLineChart::SetPoint(int index, int x, int y, bool notify)
 		return;
 	}
 
-	m_points[index].x = ClampX(x);
-	m_points[index].y = ClampY(y);
+	//m_points[index].x = ClampX(x);
+	//m_points[index].y = ClampY(y);
+	m_points[index].x = x;
+	m_points[index].y = y;
 	if (notify)
 	{
 		NotifyPointChanged(index);

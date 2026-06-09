@@ -21,10 +21,11 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual BOOL OnInitDialog();
+	virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
 	DECLARE_MESSAGE_MAP()
-public:
-	virtual BOOL OnInitDialog();
+
 private:
 	struct SatbinItem {
 		CStatic* title;
@@ -64,9 +65,12 @@ private:
 
 	void Relayout();
 	void UpdateScrollInfo(int verticalMax);
+	void TogglePanel(int visiblePanelIdx);
 
 public:
 	afx_msg void OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	afx_msg void OnDestroy();
 	afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
+	
+	void TogglePanelAll(bool expandAll);
 };

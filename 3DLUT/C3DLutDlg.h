@@ -5,6 +5,8 @@
 #include "C3DLutPageTemplate.h"
 
 // C3DLutDlg 对话框
+#define OPERATION_TABLE_NUM 6
+#define LUT_TABLE_NUM 8
 
 class C3DLutDlg : public CDialogEx
 {
@@ -21,23 +23,22 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual BOOL OnInitDialog();
 
 	DECLARE_MESSAGE_MAP()
-public:
-	virtual BOOL OnInitDialog();
+public:	
 	afx_msg void OnSelchangeCombo3dlutLayoutMainType();
-private:	
-	CStatic m_pictureControlSwitch;
-	CComboBox m_comboBox;
-
-	C3DLutPageTemplate m_page3DLutAuto;
-	C3DLutPageTemplate m_page3DLutStandard;
-	C3DLutPageTemplate m_page3DLutEnhance;
-	C3DLutPageTemplate m_pageDCIDefault;
-	std::vector<C3DLutPageTemplate*> m_pageList;
-
-	void InitPictureControlSwitch(int idx, CString itemName, UINT nIDTemplate, C3DLutPageTemplate& switchContent);
-	void SwitchPage(int index);
-public:
 	afx_msg void OnDestroy();
+private:
+	// Operation区域Index
+	int m_nOperationTableIdx = 0;
+
+	// 界面下方占位符
+	CStatic m_pictureControlSwitch;
+
+	// 填充占位符
+	C3DLutPageTemplate m_page3DLutPageTemplate;
+
+	void OnInitOperation();
+	void OnInitPageTemplate();
 };
