@@ -165,7 +165,7 @@ void C3DLutPanelSatbin::TablePointChanged(int row, int column, const CString& ol
 BOOL C3DLutPanelSatbin::PreTranslateMessage(MSG* pMsg)
 {
 	// TODO: 在此添加专用代码和/或调用基类
-	if (pMsg->message == WM_KEYDOWN && pMsg->wParam == VK_ESCAPE || pMsg->wParam == VK_RETURN)
+	if (pMsg->message == WM_KEYDOWN && (pMsg->wParam == VK_ESCAPE || pMsg->wParam == VK_RETURN))
 		return TRUE;
 	else
 		return CDialogEx::PreTranslateMessage(pMsg);

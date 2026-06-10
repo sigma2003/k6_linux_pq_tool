@@ -74,7 +74,7 @@ typedef struct lut_3d_hsv_tuning {
 } Lut3DHsvTuning;
 
 /// <summary>
-/// Luma Bin 0~4, Hue Offset真实数据
+/// Luma Bin 0~3页签真实数据
 /// </summary>
 typedef struct lut_3d_hsv_item_data {
 	float dx;
@@ -85,6 +85,17 @@ typedef struct lut_3d_hsv_32 {
 	Lut3DHsvItemData data[32];
 } Lut3DHsv_32;
 
-
 // 图形Y轴缩放比例，用于显示小数
 #define GRAPH_Y_AXIS_SCALE 100
+
+/// <summary>
+/// Hue Offset页签数据，该图形是整数
+/// </summary>
+typedef struct lut_3d_hsv_item_data_offsethue {
+	int dx;
+	int value;
+} Lut3DHsvItemDataOffsetHue;
+
+typedef struct lut_3d_hsv_32_offset_hue {
+	Lut3DHsvItemDataOffsetHue data[32];
+} Lut3DHsvOffsetHue_32;

@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include "afxdialogex.h"
-
+#include "DataStruct.h"
 
 // C3DLutSubPageColorProtect 对话框
 
@@ -12,13 +12,22 @@ public:
 	C3DLutSubPageColorProtect(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~C3DLutSubPageColorProtect();
 
-// 对话框数据
+	// 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_3DLUT_SUBPAGE_COLOR_PROTECT };
 #endif
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual BOOL OnInitDialog();
 
 	DECLARE_MESSAGE_MAP()
+private:
+	Lut3DColorProtect* m_pLut3DColorProtect;
+	Lut3DColorProtect m_lut3DColorProtect_Mock = {};
+
+	void SetItemText(UINT nID, float value);
+
+public:
+
 };

@@ -1323,13 +1323,21 @@ void CLocalContrastDlg::OnClickedButtonNrWritexml()
 		_T("adb root") ,
 		_T("adb shell setenforce 0"),
 		_T("adb remount"),
-		pushXmlCmd,		
+		pushXmlCmd,
+		_T("adb shell sync"),
 		_T("adb shell setprop debug.localcontrast.xmlread 1"),
 		_T("adb shell sync")
 	};
 
 	for (int i = 0; i < sizeof(cmds) / sizeof(cmds[0]); i++)
 	{
+		if (DEBUG)
+		{
+			CString logMsg;
+			logMsg.Format(_T("Exec cmd: %s"), cmds[i]);
+			CAppLogger::WriteLine(logMsg);
+		}
+
 		int ret = system(cmds[i]);
 		if (ret != 0) {
 			CString msg;
