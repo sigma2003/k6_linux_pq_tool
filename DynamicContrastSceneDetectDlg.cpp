@@ -299,10 +299,12 @@ void CDynamicContrastSceneDetectDlg::OnSetValue()
 		AfxMessageBox("Please check TV is connected.", MB_ICONERROR);
 		return;
 	}
+	/* // Remove alpha reset before SetValue
 	else
-	{
+	{		
 		m_dlgSub2.ResetAlphaValue();
 	}
+	*/
 	SetValue();
 }
 
