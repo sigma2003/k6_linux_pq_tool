@@ -11103,7 +11103,6 @@ STYLE DS_SETFONT | WS_CHILD | WS_DISABLED
 FONT 9, "????", 0, 0, 0x0
 BEGIN
     GROUPBOX        "Operation",IDC_STATIC,7,7,289,51,BS_FLAT
-    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
     PUSHBUTTON      "Set Value",IDC_BTN_SET_VALUE,74,19,50,14
     PUSHBUTTON      "Get Value",IDC_BTN_GET_VALUE,74,39,50,14
     PUSHBUTTON      "Apply All Source",IDC_BTN_APPLY_ALL,130,19,63,14
@@ -11113,13 +11112,13 @@ BEGIN
     LTEXT           "Index",IDC_STATIC,313,39,19,8
     EDITTEXT        IDC_EDIT_SRC_INDEX,342,39,32,14,ES_AUTOHSCROLL | ES_NUMBER
     PUSHBUTTON      "Set Index",IDC_BTB_SET_INDEX,382,39,37,14
-    LTEXT           "Table Index ",IDC_STATIC,15,37,21,17,NOT WS_GROUP
-    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,36,39,31,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Table Index ",IDC_STATIC,20,21,49,17,NOT WS_GROUP
+    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,19,39,47,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON      "Apply Current to",IDC_BTN_APPLY_CURRENT,178,39,65,14
     LTEXT           "Source",IDC_STATIC,313,23,22,8
     PUSHBUTTON      "Import",IDC_BTN_NR_ImportValue,249,20,41,13
     PUSHBUTTON      "Export",IDC_BTN_NR_ExportValue,249,39,42,13
-    CONTROL         "",IDC_STATIC_CURVE_DECT,"Static",SS_BLACKFRAME,15,73,301,347
+    CONTROL         "",IDC_STATIC_CURVE_DECT,"Static",SS_BLACKFRAME,23,73,293,305
     COMBOBOX        IDC_COMBO_CURVE_TYPE,371,80,136,155,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     LTEXT           "Type",IDC_STATIC,338,82,17,8
     SCROLLBAR       IDC_SCROLLBAR_DEC_TH1,367,103,137,14
@@ -11247,6 +11246,8 @@ BEGIN
     LTEXT           "map_flat_th",IDC_STATIC,462,498,53,8
     SCROLLBAR       IDC_SCROLLBAR_MAP_FLAT_TH,518,498,40,11
     EDITTEXT        IDC_EDIT_MAP_FLAT_TH,564,498,26,14,ES_AUTOHSCROLL | WS_DISABLED
+    LTEXT           "255",IDC_STATIC,301,387,13,8
+    LTEXT           "255",IDC_STATIC,7,74,13,8
 END
 
 IDD_DIALOG_DECONTOUR_CURVE_ITEM DIALOGEX 0, 0, 538, 316
@@ -11268,7 +11269,6 @@ STYLE DS_SETFONT | WS_CHILD
 FONT 9, "????", 0, 0, 0x0
 BEGIN
     GROUPBOX        "Operation",IDC_STATIC,7,7,289,51,BS_FLAT
-    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
     PUSHBUTTON      "Set Value",IDC_BTN_SET_VALUE,74,19,50,14
     PUSHBUTTON      "Get Value",IDC_BTN_GET_VALUE,74,39,50,14
     PUSHBUTTON      "Apply All Source",IDC_BTN_APPLY_ALL,130,19,63,14
@@ -11278,8 +11278,8 @@ BEGIN
     LTEXT           "Index",IDC_STATIC,313,39,19,8
     EDITTEXT        IDC_EDIT_DR_SRC_INDEX,342,39,32,14,ES_AUTOHSCROLL | ES_NUMBER
     PUSHBUTTON      "Set Index",IDC_BTB_SET_INDEX,382,39,37,14
-    LTEXT           "Table Index ",IDC_STATIC,15,37,21,17,NOT WS_GROUP
-    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,36,39,31,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Table Index ",IDC_STATIC,16,22,49,12,NOT WS_GROUP
+    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,16,39,51,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON      "Apply Current to",IDC_BTN_APPLY_CURRENT,178,39,65,14
     CONTROL         "Tab1",IDC_TAB_DE_CURVE_NEW,"SysTabControl32",TCS_MULTILINE,7,75,553,545
     LTEXT           "Source",IDC_STATIC,313,23,22,8
@@ -11294,7 +11294,6 @@ STYLE DS_SETFONT | WS_CHILD
 FONT 9, "????", 0, 0, 0x0
 BEGIN
     GROUPBOX        "Operation",IDC_STATIC,7,7,289,51,BS_FLAT
-    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
     PUSHBUTTON      "Set Value",IDC_BTN_SET_VALUE,74,19,50,14
     PUSHBUTTON      "Get Value",IDC_BTN_GET_VALUE,74,39,50,14
     PUSHBUTTON      "Apply All Source",IDC_BTN_APPLY_ALL,130,19,63,14
@@ -11304,8 +11303,8 @@ BEGIN
     LTEXT           "Index",IDC_STATIC,313,39,19,8
     EDITTEXT        IDC_EDIT_NR_SRC_INDEX,342,39,32,14,ES_AUTOHSCROLL | ES_NUMBER
     PUSHBUTTON      "Set Index",IDC_BTB_SET_INDEX,382,39,37,14
-    LTEXT           "Table Index ",IDC_STATIC,15,37,21,17,NOT WS_GROUP
-    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,36,39,31,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Table Index ",IDC_STATIC,15,18,52,11,NOT WS_GROUP
+    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,16,39,51,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON      "Apply Current to",IDC_BTN_APPLY_CURRENT,178,39,65,14
     LTEXT           "Source",IDC_STATIC,313,23,22,8
     PUSHBUTTON      "Resume NR",IDC_RESUME_NRADJUST,199,19,44,14
@@ -11544,6 +11543,8 @@ BEGIN
     GROUPBOX        "LUT",IDC_STATIC,308,424,288,124
     GROUPBOX        "LR",IDC_STATIC,308,291,288,124
     GROUPBOX        "general",IDC_STATIC,20,292,274,124
+    LTEXT           "255",IDC_STATIC,291,281,13,8
+    LTEXT           "255",IDC_STATIC,7,99,13,8
 END
 
 IDD_DIALOG_LOCAL_CONTRAST DIALOGEX 0, 0, 827, 477
@@ -11578,7 +11579,6 @@ STYLE DS_SETFONT | WS_CHILD
 FONT 9, "????", 0, 0, 0x0
 BEGIN
     GROUPBOX        "Operation",IDC_STATIC,7,7,289,51,BS_FLAT
-    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
     PUSHBUTTON      "Set Value",IDC_BTN_SET_VALUE,74,19,50,14
     PUSHBUTTON      "Get Value",IDC_BTN_GET_VALUE,74,39,50,14
     PUSHBUTTON      "Apply All Source",IDC_BTN_APPLY_ALL,130,19,63,14
@@ -11598,6 +11598,7 @@ BEGIN
     PUSHBUTTON      "Export",IDC_BTN_NR_ExportValue,249,39,42,13
     PUSHBUTTON      "WriteXml",IDC_BUTTON_NR_WRITEXML,443,20,50,14,NOT WS_VISIBLE
     PUSHBUTTON      "ReadXml",IDC_BUTTON_NR_READXML,443,38,50,14,NOT WS_VISIBLE
+    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
 END
 
 IDD_DIALOG_DERING_CURVE DIALOGEX 0, 0, 613, 640
@@ -11879,7 +11880,6 @@ STYLE DS_SETFONT | WS_CHILD
 FONT 9, "????", 0, 0, 0x0
 BEGIN
     GROUPBOX        "Operation",IDC_STATIC,7,7,289,82,BS_FLAT
-    CONTROL         "Synchronize",IDC_CHECK_SYNC,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,15,21,55,10
     PUSHBUTTON      "Set Value",IDC_BTN_SET_VALUE,74,19,50,14
     PUSHBUTTON      "Get Value",IDC_BTN_GET_VALUE,74,39,50,14
     PUSHBUTTON      "Apply All Source",IDC_BTN_APPLY_ALL,130,19,63,14
@@ -11889,8 +11889,8 @@ BEGIN
     LTEXT           "Index",IDC_STATIC,313,39,19,8
     EDITTEXT        IDC_EDIT_DJY_INDEX_0,342,39,32,14,ES_AUTOHSCROLL | ES_NUMBER
     PUSHBUTTON      "Set Index",IDC_BTB_SET_INDEX,382,39,37,14
-    LTEXT           "Table Index ",IDC_STATIC,15,37,21,17,NOT WS_GROUP
-    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,36,39,31,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    LTEXT           "Table Index ",IDC_STATIC,17,23,51,8,NOT WS_GROUP
+    COMBOBOX        IDC_COMBO_NR_SRC_INDEX,16,39,51,200,CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
     PUSHBUTTON      "Apply Current to",IDC_BTN_APPLY_CURRENT,178,39,65,14
     CONTROL         "Tab1",IDC_TAB_DJY_CURVE_NEW,"SysTabControl32",TCS_MULTILINE,7,96,553,519
     LTEXT           "Source",IDC_STATIC,313,23,22,8
@@ -13568,8 +13568,9 @@ BEGIN
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
-    0, 0, 0, 0,
     0, 100, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
@@ -13723,7 +13724,6 @@ BEGIN
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
-    0, 0, 0, 0,
     0, 100, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
@@ -13748,8 +13748,239 @@ BEGIN
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
-    0, 0, 0, 0,
     0, 100, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
+    0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
@@ -13800,8 +14031,8 @@ BEGIN
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
-    0, 0, 0, 0,
     0, 100, 0, 0,
+    0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
@@ -13833,7 +14064,6 @@ END
 IDD_DIALOG_DJY AFX_DIALOG_LAYOUT
 BEGIN
     0,
-    0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,
     0, 0, 0, 0,

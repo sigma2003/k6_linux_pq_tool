@@ -1,5 +1,6 @@
 ﻿#pragma once
 #define XML_ITEM_MAX_VALUE 10
+#define X_MAXVAL 255
 #include "CDecontourXml.h"
 typedef unsigned char      uint08_t;
 typedef struct {//glod para
@@ -98,6 +99,18 @@ public:
 	LP_DEC_XML_DATA m_pXmlData;
     DCTR_DATA m_strDctr;
     CUVRE_CONFIG m_strCuvreConfig[9];
+
+
+
+    void  ComputeData();
+    void DrawCurve();
+    int ComputeSlope();
+    double TransferValue(BOOL bPointToValue, double value);
+    CPoint m_ptCurve[4];
+    CRect m_rectCur;
+    CPoint m_ptDropCur;
+    BYTE m_nSetPtSel;
+    BOOL m_bDropStart, m_bMovePt;
 // 对话框数据
 //#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_DECONTOUR };
@@ -127,6 +140,7 @@ private:
 	void SetDlgItem();
 	void ApplyToIndex(int srcIdx, int typeIdx);
 	CString GetXmlPath();
+
 	BOOL ImportXml(int nSelection = 100);
 	BOOL ExportXml();
     void UpdateDctrFromCurveConfig();
@@ -134,6 +148,9 @@ private:
     void ModeToDctr(DCTR_DATA* dst, const MODE_DCTR* src);
     void UpdateCurveConfig();
     void UpdateUI();
+
+
+
 public:
 	virtual BOOL OnInitDialog();
 

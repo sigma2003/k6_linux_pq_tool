@@ -220,6 +220,46 @@ typedef struct
 	UINT16 variance_th[16];
 } sigma_nr;
 
+typedef struct  {
+	int enable;
+	int mean_hist_gain;
+	int raw_hist_gain;
+	int noise_hist_gain[6];
+	int ctrl_mode;
+	int cur_hist_thd0;
+	int cur_hist_thd1;
+	int cur_hist_thd2;
+	int cur_hist_thd3;
+	int cur_hist_thd4;
+	int cur_hist_thd5;
+	int ref_hist_thd0;
+	int ref_hist_thd1;
+	int ref_hist_thd2;
+	int ref_hist_thd3;
+	int ref_hist_thd4;
+	int ref_hist_thd5;
+} noise_meter;
+
+typedef struct  {
+	int pxl_num_prop;
+	int cur_hist_thd0;
+	int cur_hist_thd1;
+	int cur_hist_thd2;
+	int cur_hist_thd3;
+	int cur_hist_thd4;
+	int cur_hist_thd5;
+	int ref_hist_thd0;
+	int ref_hist_thd1;
+	int ref_hist_thd2;
+	int ref_hist_thd3;
+	int ref_hist_thd4;
+	int ref_hist_thd5;
+	int less_const1_core;
+	int glb_ml_level;
+	int noise_level;
+	int less_const1_level;
+	int conf;
+}noise_meter_virtual;
 typedef struct
 {
 	UINT16 nr_mode[3][8];

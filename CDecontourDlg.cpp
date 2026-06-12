@@ -29,7 +29,8 @@ CDecontourDlg::CDecontourDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_DECONTOUR, pParent)
 {
 	m_pXmlData = NULL;
-	memset(&m_strDctr, 6, sizeof(DCTR_DATA));
+	memset(&m_strDctr, 0, sizeof(DCTR_DATA));
+    memset(&m_strCuvreConfig, 0, sizeof(m_strCuvreConfig));
     m_nTableIdx = 0;
     m_nSourceIdx = 0;
 }
@@ -79,12 +80,16 @@ END_MESSAGE_MAP()
 {
 	 GetValue();
      UpdateUI();
-     AfxMessageBox("Get CDecontourDlg parameter Successed!");
+    
 }
  void CDecontourDlg::UpdateUI()
-{ 
+{
      UpdateCurveConfig();
+     ComputeData();
+
+
      SetDlgItem();
+     DrawCurve();
 }
  void CDecontourDlg::OnReadXml()
 {
@@ -124,15 +129,7 @@ END_MESSAGE_MAP()
 {
      bool bRet = false;
      if (!g_CFrmConnect->m_bTvConnect) {
-         CFileDialog dlg(TRUE, _T("xml"), _T("Decontour.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Decontour Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
-         if (IDOK != dlg.DoModal())
-         {
-             AfxMessageBox(_T("Load Decontour Param Fail!"));
-             return;
-         }
 
-         USES_CONVERSION;
-         //m_docMemc.reset();
 
          bRet =  ImportXml(100);
      }
@@ -180,7 +177,9 @@ END_MESSAGE_MAP()
          }
          m_cmbSource.SetCurSel(0);
          ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
+
          UpdateUI();
+
      }
 
      //SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
@@ -280,7 +279,7 @@ END_MESSAGE_MAP()
          return FALSE;
      }
      mXmlHandler.WriteToFile(dlg.GetPathName());
-
+     AfxMessageBox("Export Decontour XML Successed!");
 	 return true;
  }
 // CDecontourDlg 消息处理程序
@@ -343,7 +342,7 @@ BOOL CDecontourDlg::OnInitDialog()
     m_cmbCurveType.AddString("diff_adap_curve");
     m_cmbCurveType.AddString("diff_mot_curve");
     m_cmbCurveType.SetCurSel(0);
-	
+
     SetDlgItem();
 
 
@@ -353,7 +352,8 @@ BOOL CDecontourDlg::OnInitDialog()
 }
 void CDecontourDlg::UpdateDctrFromCurveConfig()
 {
-
+    m_strDctr.en = ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->GetCheck();
+    m_strDctr.dbg = ((CButton*)GetDlgItem(IDC_CHECK_DBG))->GetCheck();
     int nCurveType = m_cmbCurveType.GetCurSel();
 
     // 获取当前配置组的引用，方便书写
@@ -742,8 +742,7 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
         break;
     case IDC_SCROLLBAR_DEC_TH2:
         nEditID = IDC_EDIT_DEC_TH2;
-        m_strDctr.coring_var_pen = nValue;
-
+       m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th2 = nValue;
         break;
     case IDC_SCROLLBAR_DEC_GAIN1:
         nEditID = IDC_EDIT_DEC_GAIN1;
@@ -753,10 +752,7 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
         nEditID = IDC_EDIT_DEC_GAIN2;
         m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2 = nValue;
         break;
-    case IDC_SCROLLBAR_DEC_SLOPE:
-        nEditID = IDC_EDIT_DEC_SLOPE;
-        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope = nValue;
-        break;
+
     default:
         return;
     }
@@ -766,7 +762,13 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     if (nEditID) {
         SetDlgItemText(nEditID, szText);
     }
-
+    m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope =  ComputeSlope();
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
+    sprintf(szText, "%d", m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
+    SetDlgItemText(IDC_EDIT_DEC_SLOPE, szText);
+    //UpdateUI();
+    ComputeData();
+    DrawCurve();
 
     CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }
@@ -776,6 +778,8 @@ void CDecontourDlg::OnPaint()
 	CPaintDC dc(this); // device context for painting
 	// TODO: 在此处添加消息处理程序代码
 	// 不为绘图消息调用 CDialog::OnPaint()
+    ComputeData();
+    DrawCurve();
 }
 
 
@@ -783,8 +787,9 @@ void CDecontourDlg::OnCbnSelchangeComboCurveType()
 {
     // TODO: 在此添加控件通知处理程序代码
     UpdateCurveConfig();
+    ComputeData();
     SetDlgItem();
-    
+    DrawCurve();
 }
 
 
@@ -970,4 +975,181 @@ void CDecontourDlg::DctrToMode(MODE_DCTR* dst, const DCTR_DATA* src) {
     dst->reg_dpy_dctr_bi_diff_map_gain1 = src->bi_diff_map_gain1;
     dst->reg_dpy_dctr_bi_diff_map_gain2 = src->bi_diff_map_gain2;
     dst->reg_dpy_dctr_coring_var_pen = src->coring_var_pen;
+}
+double CDecontourDlg::TransferValue(BOOL bPointToValue, double value)
+{
+    if (bPointToValue)
+    {
+        if (value <= X_MAXVAL * 2 / 3)//reduce
+        {
+            value = value * 3 / 4;
+        }
+        else//enlarge
+        {
+            value = value - (X_MAXVAL * 2 / 3);
+            value = (X_MAXVAL / 2) + (value * 3 / 2);
+        }
+    }
+    else
+    {
+        if (value <= X_MAXVAL / 2)//enlarge
+        {
+            value = value * 4 / 3;
+        }
+        else//reduce
+        {
+            value = value - ((X_MAXVAL + 1) / 2);
+            value = (X_MAXVAL * 2 / 3) + value * 2 / 3;
+        }
+    }
+
+    return value;
+}
+void CDecontourDlg::DrawCurve()
+{
+    CRect rectPoint;
+    CPoint pt;
+    DPOINT dptValue;
+    int i, j, penStyle, penThin, brushSize, tmpValue;
+    double thrVal = 0, facVal = 0;
+    COLORREF penColor;
+    CMemDCEx MemDC(GetDlgItem(IDC_STATIC_CURVE_DECT), GetSysColor(COLOR_ACTIVEBORDER));
+    MemDC.SetCoord(0, 0, X_MAXVAL, X_MAXVAL);
+    double yValue[4];
+    for (i = 0; i < 4; i++)
+    {
+        if (m_nSetPtSel == i)
+        {
+            if (m_bMovePt)
+            {
+                pt.x = abs(m_ptDropCur.x - m_rectCur.left);
+                pt.y = abs(m_ptDropCur.y - m_rectCur.top);
+                dptValue = MemDC.PointToValue(pt);
+                dptValue.y = TransferValue(TRUE, dptValue.y);
+                m_ptCurve[i].y = dptValue.y;
+                if (i == 0) {
+
+                }
+                if (i > 0)
+                    m_ptCurve[i].x = dptValue.x;
+
+                if (i == 1 || i == 0)
+                {
+                    m_ptCurve[1].y = m_ptCurve[0].y = dptValue.y;
+                }
+                if (i == 2 || i == 3)
+                {
+                    m_ptCurve[6].y = m_ptCurve[5].y = dptValue.y;
+
+
+                }
+
+                //m_pDlgTNR[m_nTNRTabSel].CalcSlope(pTNRSet);
+            }
+            else
+            {
+                dptValue.x = (double)m_ptCurve[i].x;
+                dptValue.y = (double)m_ptCurve[i].y;
+                pt = MemDC.ValueToPoint(dptValue.x, TransferValue(FALSE, dptValue.y));
+            }
+
+            pt.Offset(-50, -20);
+            if (pt.x < 0) pt.x = 0;
+            else if (pt.x + 100 > MemDC.m_rect.right) pt.x = MemDC.m_rect.right - 100;
+            if (pt.y < 0) pt.y = 0;
+            else if (pt.y + 15 > MemDC.m_rect.bottom) pt.x = MemDC.m_rect.bottom - 15;
+
+            TCHAR szText[30] = _T("");
+            CMemDCEx magMemDC(GetDlgItem(IDC_STATIC_CURVE_DECT), CONST_COLOR_Y, CRect(pt, CSize(100, 15)));
+            magMemDC.SetAutoBltBack(FALSE);
+            magMemDC.SelectObject(GetStockObject(DEFAULT_GUI_FONT));
+            if (i == 0)
+                sprintf_s(szText, _T("X=%d,Y%d=%d"), 0, i, (DWORD)dptValue.y);
+            else
+                sprintf_s(szText, _T("X%d=%d,Y%d=%d"), i - 1, (DWORD)dptValue.x, i, (DWORD)dptValue.y);
+            magMemDC.DrawColorText(szText, magMemDC.m_rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE, 0);
+
+            BLENDFUNCTION blend;
+            blend.BlendOp = AC_SRC_OVER;
+            blend.BlendFlags = 0;
+            blend.SourceConstantAlpha = 160;
+            blend.AlphaFormat = 0;
+
+            AlphaBlend(MemDC.m_hDC, magMemDC.m_rect.left, magMemDC.m_rect.top, magMemDC.m_rect.Width(), magMemDC.m_rect.Height(),
+                magMemDC.m_hDC, magMemDC.m_rect.left, magMemDC.m_rect.top, magMemDC.m_rect.Width(), magMemDC.m_rect.Height(), blend);
+        }
+    }
+    {
+        penStyle = PS_SOLID;
+        penThin = 2;
+        brushSize = 3;
+
+        penColor = RGB(145, 44, 238);
+        for (j = 0; j < 4; j++)
+        {
+            yValue[j] = TransferValue(FALSE, m_ptCurve[j].y);
+
+        }
+        MemDC.DrawValueColorLine(m_ptCurve[0].x, yValue[0], m_ptCurve[1].x, yValue[1], penStyle, penThin, penColor);
+        MemDC.DrawValueColorLine(m_ptCurve[1].x, yValue[1], m_ptCurve[2].x, yValue[2], penStyle, penThin, penColor);
+        MemDC.DrawValueColorLine(m_ptCurve[2].x, yValue[2], m_ptCurve[3].x, yValue[3], penStyle, penThin, penColor);
+
+
+
+        MemDC.DrawValueColorLine(m_ptCurve[1].x, 0, m_ptCurve[1].x, yValue[1], PS_DOT, 1, 0);
+
+        MemDC.DrawValueColorLine(m_ptCurve[2].x, 0, m_ptCurve[2].x, yValue[2], PS_DOT, 1, 0);
+
+        MemDC.DrawValueColorLine(0, yValue[2], m_ptCurve[2].x, yValue[2], PS_DOT, 1, 0);
+
+
+        MemDC.DrawValueColorLine(m_ptCurve[3].x, 0, m_ptCurve[3].x, yValue[3], PS_DOT, 1, 0);
+
+        MemDC.DrawValueColorLine(0, yValue[3], m_ptCurve[3].x, yValue[3], PS_DOT, 1, 0);
+
+
+        //MemDC.DrawValueColorLine(pTNRSet->x[3], 0, pTNRSet->x[3], yValue[3], PS_DOT, 1, 0);
+
+        //MemDC.DrawValueColorLine(pTNRSet->x[4], 0, pTNRSet->x[4], yValue[4], PS_DOT, 1, 0);
+        //MemDC.DrawValueColorLine(0, yValue[4], pTNRSet->x[4], yValue[4], PS_DOT, 1, 0);
+        for (j = 0; j < 4; j++)
+        {
+            pt = MemDC.ValueToPoint(m_ptCurve[j].x, yValue[j]);
+            if (m_ptCurve[j].x == 0)
+                rectPoint = CRect(pt.x, pt.y - brushSize, pt.x + brushSize, pt.y + brushSize);
+            else if (yValue[j] == X_MAXVAL)
+                rectPoint = CRect(pt.x - brushSize, pt.y, pt.x + brushSize, pt.y + brushSize);
+            else
+                rectPoint = CRect(pt.x - (brushSize - 1), pt.y - (brushSize - 1), pt.x + (brushSize - 1), pt.y + (brushSize - 1));
+
+            MemDC.FillRectColor(rectPoint, penColor);
+
+        }
+
+
+    }
+}
+void  CDecontourDlg::ComputeData() {
+
+    int x0 = m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th1;
+    int x1 = m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th2;
+    int y0 = m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain1;
+    int y1 = m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2;
+    m_ptCurve[0].x = 0;
+    m_ptCurve[0].y = y0;
+    m_ptCurve[1].x = x0;
+    m_ptCurve[1].y = y0;
+    m_ptCurve[2].x = x1;
+    m_ptCurve[2].y = y1;
+    m_ptCurve[3].x = 255;
+    m_ptCurve[3].y = y1;
+
+}
+int CDecontourDlg::ComputeSlope() {
+    
+    int x0 = m_ptCurve[2].x-m_ptCurve[1].x;
+    int y0 = m_ptCurve[1].y-m_ptCurve[2].y;
+    if (x0 == 0)
+        return 0;
+    return   (y0 * 64) / x0;
 }

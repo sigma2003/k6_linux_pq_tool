@@ -6,7 +6,19 @@
 //#include "afxdialogex.h"
 #include "CMnrDlg.h"
 
+int getKValue(int x0, int x1, int y0, int y1,int index) {
+	if ((x1 - x0 )!= 0) {
+		if (index >= 0 && index < 2) {
+			return (((y1 - y0)) * 128) / (x1 - x0);
+		}
+		else {
+			return (((y1 - y0)) * 256) / (x1 - x0);
+		}
 
+	}else {
+        return 0;
+	}
+}
 // CMnrDlg 对话框
 extern CFrmConnect* g_CFrmConnect;
 IMPLEMENT_DYNAMIC(CMnrDlg, CDialog)
@@ -14,13 +26,227 @@ IMPLEMENT_DYNAMIC(CMnrDlg, CDialog)
 CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_MNR, pParent)
 {
-	memset(&m_structMNRCur, 0, sizeof(MNR));
-	m_pCurveParams = &m_structMNRCur.sg2idx;
-	m_pCbCruvParams = &m_structMNRCur.para[0];
+	
 
 	InitWinStrLutCtrlIds();
+	// 声明变量
 
 
+	// 逐个字段赋值
+	m_structMNRCur.mnr_en = 1;
+	m_structMNRCur.strength = 15;
+	m_structMNRCur.demo_en = 0;
+	m_structMNRCur.demo_mode = 1;
+	m_structMNRCur.demo_pos = 360;
+	m_structMNRCur.debug_mode_en = 0;
+	m_structMNRCur.debug_mode = 0;
+	m_structMNRCur.ls_str = 16;
+	m_structMNRCur.exmt_range = 1;
+	m_structMNRCur.det_range = 3;
+	m_structMNRCur.ls_grad_ratio = 160;
+	m_structMNRCur.flt_out_lmt = 32;
+
+	// grad_s
+	m_structMNRCur.grad_s.gain = 32;
+	m_structMNRCur.grad_s.core = 0;
+
+	// grad_l
+	m_structMNRCur.grad_l.gain = 16;
+	m_structMNRCur.grad_l.core = 0;
+
+	// sg
+	m_structMNRCur.sg.gain = 32;
+	m_structMNRCur.sg.core = 0;
+
+	// sg2idx
+	m_structMNRCur.sg2idx.map_x[0] = 0;
+	m_structMNRCur.sg2idx.map_x[1] = 4;
+	m_structMNRCur.sg2idx.map_x[2] = 16;
+	m_structMNRCur.sg2idx.map_x[3] = 37;
+	m_structMNRCur.sg2idx.map_x[4] = 64;
+	m_structMNRCur.sg2idx.map_k[0] = 64;
+	m_structMNRCur.sg2idx.map_k[1] = 85;
+	m_structMNRCur.sg2idx.map_k[2] = 128;
+	m_structMNRCur.sg2idx.map_k[3] = 0;
+	m_structMNRCur.sg2idx.map_y[0] = 0;
+	m_structMNRCur.sg2idx.map_y[1] = 2;
+	m_structMNRCur.sg2idx.map_y[2] = 10;
+	m_structMNRCur.sg2idx.map_y[3] = 31;
+	m_structMNRCur.sg2idx.map_y[4] = 31;
+	m_structMNRCur.sg2idx.map_min = 0;
+	m_structMNRCur.sg2idx.map_max = 31;
+
+	// lg
+	m_structMNRCur.lg.gain = 16;
+	m_structMNRCur.lg.core = 0;
+
+	// lg2idx
+	m_structMNRCur.lg2idx.map_x[0] = 1;
+	m_structMNRCur.lg2idx.map_x[1] = 4;
+	m_structMNRCur.lg2idx.map_x[2] = 13;
+	m_structMNRCur.lg2idx.map_x[3] = 26;
+	m_structMNRCur.lg2idx.map_x[4] = 37;
+	m_structMNRCur.lg2idx.map_k[0] = 43;
+	m_structMNRCur.lg2idx.map_k[1] = 85;
+	m_structMNRCur.lg2idx.map_k[2] = 128;
+	m_structMNRCur.lg2idx.map_k[3] = 128;
+	m_structMNRCur.lg2idx.map_y[0] = 0;
+	m_structMNRCur.lg2idx.map_y[1] = 1;
+	m_structMNRCur.lg2idx.map_y[2] = 7;
+	m_structMNRCur.lg2idx.map_y[3] = 20;
+	m_structMNRCur.lg2idx.map_y[4] = 31;
+	m_structMNRCur.lg2idx.map_min = 0;
+	m_structMNRCur.lg2idx.map_max = 31;
+
+	// grad2wt
+	m_structMNRCur.grad2wt.map_x[0] = 1;
+	m_structMNRCur.grad2wt.map_x[1] = 17;
+	m_structMNRCur.grad2wt.map_x[2] = 33;
+	m_structMNRCur.grad2wt.map_x[3] = 49;
+	m_structMNRCur.grad2wt.map_x[4] = 64;
+	m_structMNRCur.grad2wt.map_k[0] = -256;
+	m_structMNRCur.grad2wt.map_k[1] = -128;
+	m_structMNRCur.grad2wt.map_k[2] = -64;
+	m_structMNRCur.grad2wt.map_k[3] = -51;
+	m_structMNRCur.grad2wt.map_y[0] = 31;
+	m_structMNRCur.grad2wt.map_y[1] = 15;
+	m_structMNRCur.grad2wt.map_y[2] = 7;
+	m_structMNRCur.grad2wt.map_y[3] = 3;
+	m_structMNRCur.grad2wt.map_y[4] = 0;
+	m_structMNRCur.grad2wt.map_min = 0;
+	m_structMNRCur.grad2wt.map_max = 31;
+
+	// dir_str
+	m_structMNRCur.dir_str.map_x[0] = 7;
+	m_structMNRCur.dir_str.map_x[1] = 15;
+	m_structMNRCur.dir_str.map_x[2] = 33;
+	m_structMNRCur.dir_str.map_x[3] = 49;
+	m_structMNRCur.dir_str.map_x[4] = 64;
+	m_structMNRCur.dir_str.map_k[0] = 32;
+	m_structMNRCur.dir_str.map_k[1] = 85;
+	m_structMNRCur.dir_str.map_k[2] = 128;
+	m_structMNRCur.dir_str.map_k[3] = 0;
+	m_structMNRCur.dir_str.map_y[0] = 0;
+	m_structMNRCur.dir_str.map_y[1] = 1;
+	m_structMNRCur.dir_str.map_y[2] = 7;
+	m_structMNRCur.dir_str.map_y[3] = 15;
+	m_structMNRCur.dir_str.map_y[4] = 15;
+	m_structMNRCur.dir_str.map_min = 0;
+	m_structMNRCur.dir_str.map_max = 15;
+
+	// LR参数
+	m_structMNRCur.lr_en = 1;
+	m_structMNRCur.lr_dstb_thd0 = 8;
+	m_structMNRCur.lr_dstb_thd1 = 16;
+	m_structMNRCur.lr_dstb_thd2 = 24;
+	m_structMNRCur.lr_grad_core = 3;
+	m_structMNRCur.lr_grad_thd0 = 7;
+	m_structMNRCur.lr_grad_thd1 = 30;
+	m_structMNRCur.lr_grad_thd2 = 40;
+	m_structMNRCur.lr_sml_min0 = 0;
+	m_structMNRCur.lr_sml_min1 = 1;
+	m_structMNRCur.lr_sml_max0 = 15;
+	m_structMNRCur.lr_grad_x_gain = 160;
+	m_structMNRCur.lr_grad_y_gain = 128;
+
+	// lr_map_lut
+	m_structMNRCur.lr_map_lut[0] = 0;
+	m_structMNRCur.lr_map_lut[1] = 1;
+	m_structMNRCur.lr_map_lut[2] = 2;
+	m_structMNRCur.lr_map_lut[3] = 3;
+	m_structMNRCur.lr_map_lut[4] = 4;
+	m_structMNRCur.lr_map_lut[5] = 4;
+	m_structMNRCur.lr_map_lut[6] = 4;
+	m_structMNRCur.lr_map_lut[7] = 4;
+
+	// winstr_map_lut
+	m_structMNRCur.winstr_map_lut[0][0] = 2;
+	m_structMNRCur.winstr_map_lut[0][1] = 0;
+	m_structMNRCur.winstr_map_lut[0][2] = 0;
+	m_structMNRCur.winstr_map_lut[0][3] = 0;
+	m_structMNRCur.winstr_map_lut[0][4] = 0;
+	m_structMNRCur.winstr_map_lut[0][5] = 0;
+	m_structMNRCur.winstr_map_lut[0][6] = 0;
+	m_structMNRCur.winstr_map_lut[0][7] = 0;
+
+	m_structMNRCur.winstr_map_lut[1][0] = 6;
+	m_structMNRCur.winstr_map_lut[1][1] = 8;
+	m_structMNRCur.winstr_map_lut[1][2] = 6;
+	m_structMNRCur.winstr_map_lut[1][3] = 2;
+	m_structMNRCur.winstr_map_lut[1][4] = 0;
+	m_structMNRCur.winstr_map_lut[1][5] = 0;
+	m_structMNRCur.winstr_map_lut[1][6] = 0;
+	m_structMNRCur.winstr_map_lut[1][7] = 0;
+
+	m_structMNRCur.winstr_map_lut[2][0] = 10;
+	m_structMNRCur.winstr_map_lut[2][1] = 14;
+	m_structMNRCur.winstr_map_lut[2][2] = 10;
+	m_structMNRCur.winstr_map_lut[2][3] = 5;
+	m_structMNRCur.winstr_map_lut[2][4] = 1;
+	m_structMNRCur.winstr_map_lut[2][5] = 0;
+	m_structMNRCur.winstr_map_lut[2][6] = 0;
+	m_structMNRCur.winstr_map_lut[2][7] = 0;
+
+	m_structMNRCur.winstr_map_lut[3][0] = 12;
+	m_structMNRCur.winstr_map_lut[3][1] = 14;
+	m_structMNRCur.winstr_map_lut[3][2] = 14;
+	m_structMNRCur.winstr_map_lut[3][3] = 11;
+	m_structMNRCur.winstr_map_lut[3][4] = 8;
+	m_structMNRCur.winstr_map_lut[3][5] = 4;
+	m_structMNRCur.winstr_map_lut[3][6] = 1;
+	m_structMNRCur.winstr_map_lut[3][7] = 0;
+
+	// 细节参数
+	m_structMNRCur.detail_ptt_en = 1;
+	m_structMNRCur.detail_type = 255;
+	m_structMNRCur.hline_cnt = 8;
+	m_structMNRCur.hline_grad_thd = 10;
+	m_structMNRCur.hline_pxl_thd = 4;
+	m_structMNRCur.vline_cnt = 7;
+	m_structMNRCur.vline_cnt1 = 0;
+	m_structMNRCur.vline_grad_min = 16;
+	m_structMNRCur.vline_grad_max = 32;
+	m_structMNRCur.vline_pxl_thd = 4;
+	m_structMNRCur.vline_hit_thd = 3;
+	m_structMNRCur.vline_pxl_low_thd = 0;
+	m_structMNRCur.vline_pxl_high_thd = 0;
+	m_structMNRCur.vline_cnt_thd = 0;
+	m_structMNRCur.uv_update_en = 0;
+
+	// para数组
+	m_structMNRCur.para[0].cb_stt_idx = 0;
+	m_structMNRCur.para[0].cb_end_idx = 0;
+	m_structMNRCur.para[0].cr_stt_idx = 0;
+	m_structMNRCur.para[0].cr_end_idx = 0;
+	m_structMNRCur.para[0].uv_bld_str = 0;
+	m_structMNRCur.para[0].uv_ls_en = 0;
+	m_structMNRCur.para[0].uv_lr_en = 0;
+
+	m_structMNRCur.para[1].cb_stt_idx = 0;
+	m_structMNRCur.para[1].cb_end_idx = 0;
+	m_structMNRCur.para[1].cr_stt_idx = 0;
+	m_structMNRCur.para[1].cr_end_idx = 0;
+	m_structMNRCur.para[1].uv_bld_str = 0;
+	m_structMNRCur.para[1].uv_ls_en = 0;
+	m_structMNRCur.para[1].uv_lr_en = 0;
+
+	m_structMNRCur.para[2].cb_stt_idx = 0;
+	m_structMNRCur.para[2].cb_end_idx = 0;
+	m_structMNRCur.para[2].cr_stt_idx = 0;
+	m_structMNRCur.para[2].cr_end_idx = 0;
+	m_structMNRCur.para[2].uv_bld_str = 0;
+	m_structMNRCur.para[2].uv_ls_en = 0;
+	m_structMNRCur.para[2].uv_lr_en = 0;
+
+	m_structMNRCur.para[3].cb_stt_idx = 0;
+	m_structMNRCur.para[3].cb_end_idx = 0;
+	m_structMNRCur.para[3].cr_stt_idx = 0;
+	m_structMNRCur.para[3].cr_end_idx = 0;
+	m_structMNRCur.para[3].uv_bld_str = 0;
+	m_structMNRCur.para[3].uv_ls_en = 0;
+	m_structMNRCur.para[3].uv_lr_en = 0;
+	m_pCurveParams = &m_structMNRCur.sg2idx;
+	m_pCbCruvParams = &m_structMNRCur.para[0];
 }
 void CMnrDlg::InitWinStrLutCtrlIds()
 {
@@ -96,23 +322,23 @@ BEGIN_MESSAGE_MAP(CMnrDlg, CDialog)
 END_MESSAGE_MAP()
 void CMnrDlg::InitCtrl() {
 
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X0))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X1))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X2))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X3))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X4))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y0))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y1))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y2))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y3))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y4))->SetScrollRange(m_pCurveParams->map_min, m_pCurveParams->map_max);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K0))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K1))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K2))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_GAIN))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_CORE))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_MAP_MIN))->SetScrollRange(-65535, 65535);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_MAP_MAX))->SetScrollRange(-65535, 65535);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X0))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X3))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X4))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y0))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y1))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y3))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_Y4))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K0))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K1))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_K2))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_GAIN))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_CORE))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_MAP_MIN))->SetScrollRange(-1024, 1024);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_MAP_MAX))->SetScrollRange(-1024, 1024);
 
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X0))->SetScrollPos(m_pCurveParams->map_x[0]);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_X1))->SetScrollPos(m_pCurveParams->map_x[1]);
@@ -174,12 +400,14 @@ void CMnrDlg::InitCtrl() {
 }
 
 void CMnrDlg::UpdateUI() {
+	ComputeData();
+	ComputeSlope();
 	InitCtrl();
 	InitGernal();
 	InitCbCruv();
 	InitLut();
     InitLR();
-	ComputeData();
+
 }
 
 void CMnrDlg::InitGernal() {
@@ -756,8 +984,10 @@ void CMnrDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		default:
 			break;
 		}
-		ComputeData();
+		//ComputeSlope();
+		//ComputeData();
 		DrawCurve();
+		UpdateUI();
 	}
 
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
@@ -807,7 +1037,10 @@ void CMnrDlg::OnCbnSelchangeComboCurveType()
 	else if (m_nCurCurveIndex == 3) {
 		m_pCurveParams = &m_structMNRCur.dir_str;
 	}
-	
+	UpdateUI();
+	ComputeData();
+    DrawCurve();
+
 }
 double CMnrDlg::TransferValue(BOOL bPointToValue, double value)
 {
@@ -840,7 +1073,7 @@ double CMnrDlg::TransferValue(BOOL bPointToValue, double value)
 }
 void  CMnrDlg::ComputeData() {
 	m_ptCurve[0].x = 0;
-    m_ptCurve[0].y = m_pCurveParams->map_y[1];
+    m_ptCurve[0].y = m_pCurveParams->map_y[0];
     m_ptCurve[1].x = m_pCurveParams->map_x[0];
     m_ptCurve[1].y = m_pCurveParams->map_y[0];
     m_ptCurve[2].x = m_pCurveParams->map_x[1];
@@ -854,7 +1087,14 @@ void  CMnrDlg::ComputeData() {
 	m_ptCurve[6].x = 255;
     m_ptCurve[6].y = m_pCurveParams->map_y[4];
 
+
 	
+}
+void CMnrDlg::ComputeSlope() {
+	m_pCurveParams->map_k[0] = getKValue(m_pCurveParams->map_x[0], m_pCurveParams->map_x[1], m_pCurveParams->map_y[0], m_pCurveParams->map_y[1], m_cmbCurveType.GetCurSel());
+	m_pCurveParams->map_k[1] = getKValue(m_pCurveParams->map_x[1], m_pCurveParams->map_x[2], m_pCurveParams->map_y[1], m_pCurveParams->map_y[2], m_cmbCurveType.GetCurSel());
+	m_pCurveParams->map_k[2] = getKValue(m_pCurveParams->map_x[2], m_pCurveParams->map_x[3], m_pCurveParams->map_y[2], m_pCurveParams->map_y[3], m_cmbCurveType.GetCurSel());
+	m_pCurveParams->map_k[3] = getKValue(m_pCurveParams->map_x[3], m_pCurveParams->map_x[4], m_pCurveParams->map_y[3], m_pCurveParams->map_y[4], m_cmbCurveType.GetCurSel());
 }
 
 void CMnrDlg::OnPaint()
@@ -919,13 +1159,13 @@ void CMnrDlg::DrawCurve()
 			else if (pt.y + 15 > MemDC.m_rect.bottom) pt.x = MemDC.m_rect.bottom - 15;
 
 			TCHAR szText[30] = _T("");
-			CMemDCEx magMemDC(GetDlgItem(IDC_DJY_2STAGE_CURVE), CONST_COLOR_Y, CRect(pt, CSize(100, 15)));
+			CMemDCEx magMemDC(GetDlgItem(IDC_MNR_CURVE), CONST_COLOR_Y, CRect(pt, CSize(100, 15)));
 			magMemDC.SetAutoBltBack(FALSE);
 			magMemDC.SelectObject(GetStockObject(DEFAULT_GUI_FONT));
 			if (i == 0)
-				sprintf_s(szText, _T("X=%d,Fac%d=%d"), 0, i, (DWORD)dptValue.y);
+				sprintf_s(szText, _T("X=%d,Y%d=%d"), 0, i, (DWORD)dptValue.y);
 			else
-				sprintf_s(szText, _T("Thr%d=%d,Fac%d=%d"), i - 1, (DWORD)dptValue.x, i, (DWORD)dptValue.y);
+				sprintf_s(szText, _T("X%d=%d,Y%d=%d"), i - 1, (DWORD)dptValue.x, i, (DWORD)dptValue.y);
 			magMemDC.DrawColorText(szText, magMemDC.m_rect, DT_CENTER | DT_VCENTER | DT_SINGLELINE, 0);
 
 			BLENDFUNCTION blend;
@@ -972,6 +1212,9 @@ void CMnrDlg::DrawCurve()
 
 		MemDC.DrawValueColorLine(0, yValue[4], m_ptCurve[4].x, yValue[4], PS_DOT, 1, 0);
 
+		MemDC.DrawValueColorLine(m_ptCurve[5].x, 0, m_ptCurve[5].x, yValue[5], PS_DOT, 1, 0);
+
+		MemDC.DrawValueColorLine(0, yValue[5], m_ptCurve[5].x, yValue[5], PS_DOT, 1, 0);
 		//MemDC.DrawValueColorLine(pTNRSet->x[3], 0, pTNRSet->x[3], yValue[3], PS_DOT, 1, 0);
 
 		//MemDC.DrawValueColorLine(pTNRSet->x[4], 0, pTNRSet->x[4], yValue[4], PS_DOT, 1, 0);

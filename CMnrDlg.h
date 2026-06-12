@@ -1,6 +1,6 @@
 ﻿#pragma once
 //#include "afxdialogex.h"
-#define X_MAXVAL 1024
+#define X_MAXVAL 255
 struct gain_core {
 	unsigned int gain;
 	unsigned int core;
@@ -105,6 +105,7 @@ public:
 	void InitVline();
 	void InitWinStrLutCtrlIds();
 	void DrawCurve();
+	void ComputeSlope();
 
 	CPoint m_ptCurve[7];
 	CRect m_rectCur;
