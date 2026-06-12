@@ -39,6 +39,7 @@ CXYLineChart::CXYLineChart()
 	, m_xMinValue(0)
 	, m_xMaxValue(100)
 	, m_xStep(10)
+	, m_enableExtensionLine(false)
 {
 }
 
@@ -108,8 +109,8 @@ void CXYLineChart::Draw(CDC* pDC, const CRect& clientRect)
 			pDC->MoveTo(chartRect.left, y);
 			pDC->LineTo(chartRect.right, y);
 
-			CString label;
-			label.Format(_T("%d"), value);
+			const CString label = FormatYDisplayValue(value);
+
 			// Y 刻度文字：绘图区左外侧，右对齐
 			pDC->DrawText(label, CRect(rect.left + 6, y - 8, chartRect.left - 8, y + 8),
 				DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
@@ -182,7 +183,21 @@ void CXYLineChart::Draw(CDC* pDC, const CRect& clientRect)
 		// 折线
 		CPen linePen(PS_SOLID, 2, RGB(0, 120, 120));
 		pDC->SelectObject(&linePen);
-		pDC->Polyline(pixels.data(), static_cast<int>(pixels.size()));
+
+		if (!m_enableExtensionLine) {
+			// 只绘制节点间的折线 			
+			pDC->Polyline(pixels.data(), static_cast<int>(pixels.size()));
+		}
+		else
+		{
+			// 节点边界，向左右延长线
+			std::vector<CPoint> linePixels;
+			linePixels.reserve(pixels.size() + 2);
+			linePixels.emplace_back(chartRect.left, pixels.front().y);
+			linePixels.insert(linePixels.end(), pixels.begin(), pixels.end());
+			linePixels.emplace_back(chartRect.right, pixels.back().y);
+			pDC->Polyline(linePixels.data(), static_cast<int>(linePixels.size()));
+		}
 
 		// 数据点颜色
 		CBrush pointBrush(RGB(255, 255, 255));
@@ -232,8 +247,9 @@ void CXYLineChart::Draw(CDC* pDC, const CRect& clientRect)
 			pDC->Ellipse(highlightRect);
 			pDC->SelectObject(pOldHighlightBrush);
 
+			const CString yDisplay = FormatYDisplayValue(selected.y);
 			CString valueText;
-			valueText.Format(_T("X=%d, Y=%d"), selected.x, selected.y);
+			valueText.Format(_T("X=%d, Y=%s"), selected.x, static_cast<LPCTSTR>(yDisplay));
 
 			// 坐标气泡：默认在数据点右上方，超出 chartRect 时向内平移
 			CRect textRect(selectedPoint.x + 10, selectedPoint.y - 26,
@@ -473,6 +489,96 @@ int CXYLineChart::GetYAxisStep() const
 	return m_yStep;
 }
 
+// SetYAxisDisplayScale：Y 轴显示倍数（内部值 / scale = 显示小数）
+void CXYLineChart::SetYAxisDisplayScale(int scale)
+{
+	m_yDisplayScale = scale >= 1 ? scale : 1;
+}
+
+// GetYAxisDisplayScale：获取 Y 轴显示倍数
+int CXYLineChart::GetYAxisDisplayScale() const
+{
+	return m_yDisplayScale;
+}
+
+// GetYDisplayDecimals：由显示倍数推导小数位数
+int CXYLineChart::GetYDisplayDecimals() const
+{
+	if (m_yDisplayScale <= 1)
+	{
+		return 0;
+	}
+
+	int decimals = 0;
+	for (int scale = m_yDisplayScale; scale > 1; scale /= 10)
+	{
+		++decimals;
+	}
+	return decimals;
+}
+
+// BuildYDisplayFormat：生成 Y 显示用 Format 字符串
+CString CXYLineChart::BuildYDisplayFormat() const
+{
+	CString format;
+	format.Format(_T("%%.%df"), GetYDisplayDecimals());
+	return format;
+}
+
+// FormatYDisplayValue：内部 Y 值转为显示字符串
+CString CXYLineChart::FormatYDisplayValue(int internalY) const
+{
+	CString label;
+	if (m_yDisplayScale <= 1)
+	{
+		label.Format(_T("%d"), internalY);
+	}
+	else
+	{
+		const double displayValue = static_cast<double>(internalY) / m_yDisplayScale;
+		label.Format(BuildYDisplayFormat(), displayValue);
+	}
+	return label;
+}
+
+// ParseYDisplayValue：显示字符串转为内部 Y 值
+int CXYLineChart::ParseYDisplayValue(LPCTSTR displayText, bool* ok) const
+{
+	if (ok != nullptr)
+	{
+		*ok = false;
+	}
+
+	if (displayText == nullptr || displayText[0] == _T('\0'))
+	{
+		return 0;
+	}
+
+	if (m_yDisplayScale <= 1)
+	{
+		if (ok != nullptr)
+		{
+			*ok = true;
+		}
+		return _ttoi(displayText);
+	}
+
+	TCHAR* endPtr = nullptr;
+	const double displayValue = _tcstod(displayText, &endPtr);
+	if (endPtr == displayText)
+	{
+		return 0;
+	}
+
+	if (ok != nullptr)
+	{
+		*ok = true;
+	}
+
+	// 四舍五入
+	return static_cast<int>(displayValue * m_yDisplayScale + (displayValue >= 0.0 ? 0.5 : -0.5));
+}
+
 // SetXAxisMinValue：设置 X 轴最小值，并校正最大值与所有数据点
 void CXYLineChart::SetXAxisMinValue(int value)
 {
@@ -650,4 +756,14 @@ int CXYLineChart::HitTestPoint(const CRect& chartRect, CPoint point) const
 	}
 
 	return -1;
+}
+
+void CXYLineChart::SetEnableExtensionLine(bool enable)
+{
+	m_enableExtensionLine = enable;
+}
+
+bool CXYLineChart::GetEnableExtensionLine()
+{
+	return m_enableExtensionLine;
 }

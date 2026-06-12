@@ -120,6 +120,17 @@ int CXYChartStatic::GetYAxisStep() const
 	return m_chart.GetYAxisStep();
 }
 
+void CXYChartStatic::SetYAxisDisplayScale(int scale)
+{
+	m_chart.SetYAxisDisplayScale(scale);
+	Invalidate(FALSE);
+}
+
+int CXYChartStatic::GetYAxisDisplayScale() const
+{
+	return m_chart.GetYAxisDisplayScale();
+}
+
 void CXYChartStatic::SetXAxisMinValue(int value)
 {
 	m_chart.SetXAxisMinValue(value);
@@ -219,4 +230,14 @@ void CXYChartStatic::OnMouseMove(UINT nFlags, CPoint point)
 	}
 
 	CStatic::OnMouseMove(nFlags, point);
+}
+
+void CXYChartStatic::SetEnableExtensionLine(bool enable)
+{
+	m_chart.SetEnableExtensionLine(enable);
+}
+
+bool CXYChartStatic::GetEnableExtensionLine()
+{
+	return m_chart.GetEnableExtensionLine();
 }

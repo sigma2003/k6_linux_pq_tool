@@ -32,6 +32,11 @@ public:
 	int GetXAxisMinValue() const;
 	int GetXAxisMaxValue() const;
 	int GetXAxisStep() const;
+	void SetYAxisDisplayScale(int scale);
+	int GetYAxisDisplayScale() const;
+
+	void SetEnableExtensionLine(bool enable);
+	bool GetEnableExtensionLine();
 
 protected:
 	virtual void PreSubclassWindow();

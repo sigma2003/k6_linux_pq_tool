@@ -12,6 +12,9 @@
 #define BIT_5_MIN 0
 #define BIT_5_MAX 31
 
+// 绘图专用
+#define INT_ONE 1024
+
 namespace LocalContrastChromaProve {
 	void GraphPointConstrain(int dragIndex, int proposedX, int proposedY, std::vector<XYChartPoint>& points);
 }
@@ -46,10 +49,23 @@ private:
 	// LC主对话框
 	ILCDlgDelegate* m_lcDlgDelegate = nullptr;
 
+	/* 绘图常量 */
+	const int chromaX0 = 200;
+	const int chromaX1 = 500;
+	const int chromaS1 = 1;
+	const int chromaGainMin = 100;
+	const int chromaGainMax = 500;
+
+	// Chroma图形缩放倍数
+	const int m_chromaGraphScale = 100;
+
 	UINT16 CalcChromaProveS0();
+	void UpdateX();
 	void UpdateS0();
 	void GraphPointChanged(int index, int x, int y);
 	void UpdateRegLumaLevel();
+
+	int CalcGraphY(int y);
 
 public:
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);

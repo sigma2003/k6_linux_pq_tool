@@ -8,7 +8,36 @@
 
 namespace LocalContrastChromaProve {
 
+	double RatioMapping(int t, int chromaX0, int chromaX1, int chromaGainMin, int chromaGainMax, int chromaS1)
+	{
+		double gainOut = 0;
+
+		if (t <= chromaX0)
+		{
+			gainOut = chromaGainMin;
+		}
+		else if (t <= chromaX1)
+		{
+			gainOut = chromaGainMin + 1.0 * chromaS1 * (chromaGainMax - chromaGainMin) * (t - chromaX0) / (chromaX1 - chromaX0);
+		}
+		else
+		{
+			gainOut = chromaGainMax;
+		}
+
+		if (gainOut < chromaGainMin) {
+			gainOut = chromaGainMin;
+		}
+		else if (gainOut > chromaGainMax)
+		{
+			gainOut = chromaGainMax;
+		}
+
+		return gainOut + INT_ONE;
+	}
+
 	void GraphPointConstrain(int dragIndex, int proposedX, int proposedY, std::vector<XYChartPoint>& points) {
+
 		if (dragIndex < 0 || dragIndex >= static_cast<int>(points.size()))
 		{
 			return;
@@ -29,7 +58,7 @@ namespace LocalContrastChromaProve {
 			return;
 		}
 
-		// 0<= lc_chroma_prove_x0 < lc_chroma_prove_x1 <= 1023
+		// 0<= lc_chroma_prove_x0 < lc_chroma_prove_x1 <= 1024
 		if (x0 >= x1)
 		{
 			if (dragIndex == 0)
@@ -45,9 +74,9 @@ namespace LocalContrastChromaProve {
 		{
 			x0 = 0;
 		}
-		if (x1 > 1023)
+		if (x1 > 1024)
 		{
-			x1 = 1023;
+			x1 = 1024;
 		}
 
 		points[0].x = x0;
@@ -93,15 +122,22 @@ BOOL CLocalContrastChromaProveDlg::OnInitDialog()
 
 	/* 图形相关设置 */
 	m_curveChromaProve.SetXAxisMinValue(BIT_10_MIN);
-	m_curveChromaProve.SetXAxisMaxValue(BIT_10_MAX);
+	m_curveChromaProve.SetXAxisMaxValue(INT_ONE);
 	m_curveChromaProve.SetXAxisStep(256);
 
 	m_curveChromaProve.SetYAxisMinValue(0);
-	m_curveChromaProve.SetYAxisMaxValue(1023 * 2);
-	m_curveChromaProve.SetYAxisStep(1023);
+	m_curveChromaProve.SetYAxisMaxValue(200);
+	m_curveChromaProve.SetYAxisStep(25);
 
-	std::vector<XYChartPoint> pts = { {200, 0}, {400, 1023} };
+	m_curveChromaProve.SetYAxisDisplayScale(m_chromaGraphScale);
+
+	int defaultY0 = CalcGraphY(chromaX0);
+	int defaultY1 = CalcGraphY(chromaX1);
+	std::vector<XYChartPoint> pts = { {chromaX0, defaultY0}, {chromaX1, defaultY1 } };
 	m_curveChromaProve.SetData(pts);
+
+	// 启用延长线
+	m_curveChromaProve.SetEnableExtensionLine(true);
 
 	// 注册数据点约束回调
 	m_curveChromaProve.SetOnPointDragConstrain(LocalContrastChromaProve::GraphPointConstrain);
@@ -181,17 +217,8 @@ void CLocalContrastChromaProveDlg::UpdateUi() {
 	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_CHROMA_GAIN_MAX))->SetReadOnly(TRUE);
 	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_CHROMA_GAIN_MAX, m_pLocalContrastPara->hw_para_common.lc_chroma_gain_max);
 
-	// 滚动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetScrollPos(m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x0, TRUE);
-	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetReadOnly(TRUE);
-	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X0, m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x0);
-
-	// 滚动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetScrollPos(m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1, TRUE);
-	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetReadOnly(TRUE);
-	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X1, m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1);
+	// 滑动条，X0和X1
+	UpdateX();
 
 	// 滚动条，S0
 	UpdateS0();
@@ -296,7 +323,7 @@ void CLocalContrastChromaProveDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar
 	case IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0:
 		LIMIT_RANGE(iPos, BIT_10_MIN, BIT_10_MAX);
 		SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0, iPos);
-		if (m_pLocalContrastPara->reg_luma_level_selected >= 1 && m_pLocalContrastPara->reg_luma_level_selected <= 3) 
+		if (m_pLocalContrastPara->reg_luma_level_selected >= 1 && m_pLocalContrastPara->reg_luma_level_selected <= 3)
 		{
 			m_pLocalContrastPara->hw_para_mode[m_pLocalContrastPara->reg_luma_level_selected - 1].reg_luma_level = iPos;
 		}
@@ -435,7 +462,27 @@ UINT16 CLocalContrastChromaProveDlg::CalcChromaProveS0()
 {
 	UINT16 x0 = m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x0;
 	UINT16 x1 = m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1;
+
+	// lc_chroma_prove_s = MIN(1023, int (2^15 /( chroma_prove_x1- chroma_prove_x0)))
 	return min(1023, 32768 / (x1 - x0));
+}
+
+/// <summary>
+/// 只更新X0和X1
+/// </summary>
+void CLocalContrastChromaProveDlg::UpdateX()
+{
+	// 滚动条
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetScrollPos(m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x0, TRUE);
+	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X0))->SetReadOnly(TRUE);
+	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X0, m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x0);
+
+	// 滚动条
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetScrollRange(BIT_10_MIN, BIT_10_MAX, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetScrollPos(m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1, TRUE);
+	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X1))->SetReadOnly(TRUE);
+	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_CHROMA_PROVE_X1, m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1);
 }
 
 /// <summary>
@@ -513,11 +560,11 @@ void CLocalContrastChromaProveDlg::GraphPointChanged(int index, int x, int y) {
 		// X1
 		m_pLocalContrastPara->hw_para_common.reg_chroma_prove_x1 = x;
 	}
+	UpdateX();
 
 	// S0
 	m_pLocalContrastPara->hw_para_common.reg_chroma_prove_s0 = CalcChromaProveS0();
-
-	UpdateUi();
+	UpdateS0();
 }
 
 /// <summary>
@@ -570,4 +617,11 @@ void CLocalContrastChromaProveDlg::UpdateRegLumaLevel()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->EnableWindow(TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_REG_LUMA_LEVEL0))->SetScrollPos(levelValue, TRUE);
 	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_REG_LUMA_LEVEL0, levelValue);
+}
+
+int CLocalContrastChromaProveDlg::CalcGraphY(int x)
+{
+	double y = LocalContrastChromaProve::RatioMapping(x, chromaX0, chromaX1, chromaGainMin, chromaGainMax, chromaS1);
+
+	return round(1.0 * y * m_chromaGraphScale / INT_ONE);
 }

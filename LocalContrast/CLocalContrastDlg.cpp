@@ -249,7 +249,7 @@ void CLocalContrastDlg::SetLocalContrastParaDefault()
 		pCurLocalContrast->hw_para_common.lc_chroma_gain_max = 512;
 		// 图形
 		pCurLocalContrast->hw_para_common.reg_chroma_prove_x0 = 200;
-		pCurLocalContrast->hw_para_common.reg_chroma_prove_x1 = 400;
+		pCurLocalContrast->hw_para_common.reg_chroma_prove_x1 = 500;
 		pCurLocalContrast->hw_para_common.reg_chroma_prove_s0 = 163;
 		pCurLocalContrast->hw_para_common.reg_chroma_prove_s1 = 1;
 

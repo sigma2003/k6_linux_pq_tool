@@ -83,3 +83,9 @@ ipch/
 *.tlh
 *.tmp
 *.tmp_proj
+
+.claude/
+.graphify_detect.json
+.graphify_python
+CLAUDE.md
+graphify-out/

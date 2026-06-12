@@ -309,7 +309,7 @@ void CLocalContrastPureLumaDlg::UpdateUi()
 	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_BRIGHT_TH, m_pLocalContrastPara->sw_para_common.Bright_Th);
 
 	// 滑动条
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_DARK_ALPHA))->SetScrollRange(NUM_256, NUM_512, TRUE);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_DARK_ALPHA))->SetScrollRange(NUM_0, NUM_256, TRUE);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LOCAL_CONTRAST_DARK_ALPHA))->SetScrollPos(m_pLocalContrastPara->sw_para_common.Dark_Alpha, TRUE);
 	((CEdit*)GetDlgItem(IDC_EDIT_LOCAL_CONTRAST_DARK_ALPHA))->SetReadOnly(TRUE);
 	SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_DARK_ALPHA, m_pLocalContrastPara->sw_para_common.Dark_Alpha);
@@ -611,7 +611,7 @@ void CLocalContrastPureLumaDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* p
 		break;
 
 	case IDC_SCROLLBAR_LOCAL_CONTRAST_DARK_ALPHA:
-		LIMIT_RANGE(iPos, NUM_256, NUM_512);
+		LIMIT_RANGE(iPos, NUM_0, NUM_256);
 		SetDlgItemInt(IDC_EDIT_LOCAL_CONTRAST_DARK_ALPHA, iPos);
 		m_pLocalContrastPara->sw_para_common.Dark_Alpha = iPos;
 		break;

@@ -44,6 +44,10 @@ public:
 	int GetYAxisMinValue() const;
 	int GetYAxisMaxValue() const;
 	int GetYAxisStep() const;
+	void SetYAxisDisplayScale(int scale);
+	int GetYAxisDisplayScale() const;
+	CString FormatYDisplayValue(int internalY) const;
+	int ParseYDisplayValue(LPCTSTR displayText, bool* ok) const;
 
 	void SetXAxisMinValue(int value);
 	void SetXAxisMaxValue(int value);
@@ -51,6 +55,9 @@ public:
 	int GetXAxisMinValue() const;
 	int GetXAxisMaxValue() const;
 	int GetXAxisStep() const;
+
+	void SetEnableExtensionLine(bool enable);
+	bool GetEnableExtensionLine();
 
 private:
 	static const int HitRadius = 10;
@@ -67,6 +74,8 @@ private:
 	void ClampAllPoints();
 	void NotifyPointChanged(int index);
 	int HitTestPoint(const CRect& chartRect, CPoint point) const;
+	int GetYDisplayDecimals() const;
+	CString BuildYDisplayFormat() const;
 
 	std::vector<XYChartPoint> m_points;
 	std::vector<XYChartPoint> m_initialPoints;
@@ -77,7 +86,11 @@ private:
 	int m_yMinValue;
 	int m_yMaxValue;
 	int m_yStep;
+	int m_yDisplayScale;
 	int m_xMinValue;
 	int m_xMaxValue;
 	int m_xStep;
+
+	// 左右数据点延长线
+	bool m_enableExtensionLine;
 };
