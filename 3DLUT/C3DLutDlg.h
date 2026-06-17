@@ -4,9 +4,31 @@
 #include "afxdialogex.h"
 #include "C3DLutPageTemplate.h"
 
+#include "pugixml.hpp"
+#include "pugiconfig.hpp"
+using namespace pugi;
+
 // C3DLutDlg 对话框
+
+// 界面左上方Operation下拉框元素数量
 #define OPERATION_TABLE_NUM 6
+
+// 界面右上方Bind Source下拉框元素数量
+#define LUT_SOURCE_NUM 10
+
+// 界面右侧Lut Table表格数量
 #define LUT_TABLE_NUM 8
+
+typedef struct tagLut3DBindSource {
+	CString name;
+	int tableIndex;
+} Lut3DBindSource;
+
+typedef struct tagLut3DXmlMeta {
+	UINT32 nMajorVersion;
+	UINT32 version;
+	CString chipVersion;
+} Lut3DXmlMeta;
 
 class C3DLutDlg : public CDialogEx
 {
@@ -26,19 +48,44 @@ protected:
 	virtual BOOL OnInitDialog();
 
 	DECLARE_MESSAGE_MAP()
-public:	
+
+public:
 	afx_msg void OnSelchangeCombo3dlutLayoutMainType();
 	afx_msg void OnDestroy();
-private:
-	// Operation区域Index
-	int m_nOperationTableIdx = 0;
+	afx_msg void OnClickedButton3dlutLayoutMainImport();
 
-	// 界面下方占位符
+private:
+	// 子界面占位符
 	CStatic m_pictureControlSwitch;
 
-	// 填充占位符
+	// 子界面对象
 	C3DLutPageTemplate m_page3DLutPageTemplate;
+
+	// 内存数据结构，与 Operation区域的Index 对应
+	Lut3DMain m_lut3DMainData[OPERATION_TABLE_NUM] = {};
+
+	// 导入XML附属信息
+	Lut3DXmlMeta m_lutXmlMeta = {};
+
+	// Bind Source数组
+	Lut3DBindSource m_bindSource[LUT_SOURCE_NUM] = {
+		{ _T("DTV_SD"), 0 },
+		{ _T("DTV_HD"), 0 },
+		{ _T("DTV_UHD"), 0 },
+		{ _T("HDMI_SD"), 0 },
+		{ _T("HDMI_HD"), 0 },
+		{ _T("HDMI_UHD"), 0 },
+		{ _T("DVI"), 0 },
+		{ _T("JPEG"), 0 },
+		{ _T("NETWORK"), 0 },
+		{ _T("HDR"), 0 }
+	};
 
 	void OnInitOperation();
 	void OnInitPageTemplate();
+
+	BOOL ImportXml(int nSelection = 100);
+	void DecontructXmlLutTable(int tableIdx, int lutTableIdx, xml_node& lutTableXmlNode);
+
+
 };

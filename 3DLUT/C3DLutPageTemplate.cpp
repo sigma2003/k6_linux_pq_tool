@@ -5,7 +5,7 @@
 #include "../ColorAdjustTool.h"
 #include "afxdialogex.h"
 #include "C3DLutPageTemplate.h"
-
+#include "GlobalDataOf3DLut.h"
 
 // C3DLutPageTemplate 对话框
 
@@ -13,8 +13,11 @@ IMPLEMENT_DYNAMIC(C3DLutPageTemplate, CDialogEx)
 
 C3DLutPageTemplate::C3DLutPageTemplate(CWnd* pParent /*=nullptr*/)
 	: CDialogEx(IDD_DIALOG_3DLUT_PAGE_TEMPLATE, pParent)
+	, m_tabSubPageLumaBin0(0)
+	, m_tabSubPageLumaBin1(1)
+	, m_tabSubPageLumaBin2(2)
+	, m_tabSubPageLumaBin3(3)
 {
-
 }
 
 C3DLutPageTemplate::~C3DLutPageTemplate()
@@ -25,12 +28,14 @@ void C3DLutPageTemplate::DoDataExchange(CDataExchange* pDX)
 {
 	CDialogEx::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_TAB_3DLUT_PAGE_TEMPLATE_TAB, m_tabCtrlSubPage);
+	DDX_Control(pDX, IDC_LIST_3DLUT_PAGE_TEMPLATE_RIGHT_TABLE, m_lutTable);
 }
 
 
 BEGIN_MESSAGE_MAP(C3DLutPageTemplate, CDialogEx)
 	ON_NOTIFY(TCN_SELCHANGE, IDC_TAB_3DLUT_PAGE_TEMPLATE_TAB, &C3DLutPageTemplate::OnSelchangeTab3dlutPageTemplateTab)
 	ON_WM_DESTROY()
+	ON_CBN_SELCHANGE(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX, &C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex)
 END_MESSAGE_MAP()
 
 void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent) {
@@ -53,6 +58,25 @@ void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTempla
 	m_tabSubPageList.push_back(&tabContent);
 }
 
+void C3DLutPageTemplate::InitComboItem()
+{
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX);
+	for (int i = 0; i < m_nLutTableCnt; i++) {
+		CString comboName;
+		comboName.Format(_T("Lut Table%d"), i);
+		pCombo->AddString(comboName);
+	}
+
+	pCombo->SetCurSel(0);
+}
+
+void C3DLutPageTemplate::InitCheckBoxItem()
+{
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGECALI))->SetCheck(m_pLut3DMainData->info.common.calibration_enable);
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGEHSV))->SetCheck(m_pLut3DMainData->info.common.hsv_enable);
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGESKIN))->SetCheck(m_pLut3DMainData->info.common.protect_enable);
+}
+
 BOOL C3DLutPageTemplate::OnInitDialog()
 {
 	CDialogEx::OnInitDialog();
@@ -67,7 +91,32 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	InitTabItem(6, _T("Color Protect"), IDD_DIALOG_3DLUT_SUBPAGE_COLOR_PROTECT, m_tabSubPageColorProtect);
 	InitTabItem(7, _T("Loop HSV Tuning"), IDD_DIALOG_3DLUT_SUBPAGE_LOOP_HSV_TUNING, m_tabSubPageLoopHsvTuning);
 	InitTabItem(8, _T("Read Color Value"), IDD_DIALOG_3DLUT_SUBPAGE_READ_COLOR_VALUE, m_tabSubPageReadColorValue);
-	
+
+	InitComboItem();
+
+	InitCheckBoxItem();
+
+	// TODO: 功能待明确，暂时禁用
+	// 右上
+	GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
+
+	// 左下
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING)->EnableWindow(FALSE);
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING)->EnableWindow(FALSE);
+
+	// 右下
+	GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB)->EnableWindow(FALSE);
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE); 
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(FALSE);
+
+	// 3个子对话框
+	m_tabSubPageRGBCali.EnableWindow(FALSE);
+	m_tabSubPageLoopHsvTuning.EnableWindow(FALSE);
+	m_tabSubPageReadColorValue.EnableWindow(FALSE);
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }
@@ -96,4 +145,211 @@ void C3DLutPageTemplate::OnDestroy()
 	m_tabSubPageList.clear();
 
 	m_tabCtrlSubPage.DeleteAllItems();
+}
+
+void C3DLutPageTemplate::UpdateLutTable()
+{
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX);
+	int tableIdx = pCombo->GetCurSel();
+
+	if (tableIdx < 0 || tableIdx >= m_nLutTableCnt)
+	{
+		return;
+	}
+
+	Dpy3DLut* pDpy3DLutArr[] = { m_pLut3DMainData->lut_tables.lut0 ,
+		m_pLut3DMainData->lut_tables.lut1,
+		m_pLut3DMainData->lut_tables.lut2 ,
+		m_pLut3DMainData->lut_tables.lut3 ,
+		m_pLut3DMainData->lut_tables.lut4 ,
+		m_pLut3DMainData->lut_tables.lut5 ,
+		m_pLut3DMainData->lut_tables.lut6 ,
+		m_pLut3DMainData->lut_tables.lut7
+	};
+
+	size_t nDpy3DLutArr[] = { _countof(m_pLut3DMainData->lut_tables.lut0),
+		_countof(m_pLut3DMainData->lut_tables.lut1),
+		_countof(m_pLut3DMainData->lut_tables.lut2),
+		_countof(m_pLut3DMainData->lut_tables.lut3),
+		_countof(m_pLut3DMainData->lut_tables.lut4),
+		_countof(m_pLut3DMainData->lut_tables.lut5),
+		_countof(m_pLut3DMainData->lut_tables.lut6),
+		_countof(m_pLut3DMainData->lut_tables.lut7)
+	};
+
+	Dpy3DLut* pLutTable = pDpy3DLutArr[tableIdx];
+	size_t nLutTableLen = nDpy3DLutArr[tableIdx];
+
+	std::vector<std::vector<CString>> tableBody;
+	for (int i = 0; i < nLutTableLen; i++) {
+		CString rowIdx;
+		CString colR;
+		CString colG;
+		CString colB;
+
+		rowIdx.Format(_T("%d"), i);
+		colR.Format(_T("%d"), pLutTable[i].r);
+		colG.Format(_T("%d"), pLutTable[i].g);
+		colB.Format(_T("%d"), pLutTable[i].b);
+
+		tableBody.push_back({ rowIdx, colR, colG, colB });
+	}
+
+	m_lutTable.SetTableData(
+		std::vector<CString>{_T(""), _T("R"), _T("G"), _T("B")},
+		tableBody
+	);
+}
+
+void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	UpdateLutTable();
+}
+
+void C3DLutPageTemplate::SetMemory(Lut3DMain* pLut3DMainData, bool setDefaultData)
+{
+	m_pLut3DMainData = pLut3DMainData;
+
+	// 拆分&设置Luma Bin 0~3 / Hue Offset数据
+	Bit32ToInfo();
+	SetCalibrationInfo();
+
+	// 设置Color Protect数据
+	m_tabSubPageColorProtect.SetData(m_pLut3DMainData->info.color_protect);
+}
+
+void C3DLutPageTemplate::UpdateUi()
+{
+	// 更新右侧Lut Table
+	UpdateLutTable();
+
+	// 更新左侧Tab页签		
+	m_tabSubPageLumaBin0.UpdateUi();
+	m_tabSubPageLumaBin1.UpdateUi();
+	m_tabSubPageLumaBin2.UpdateUi();
+	m_tabSubPageLumaBin3.UpdateUi();
+
+	m_tabSubPageHueOffset.UpdateUi();
+
+	m_tabSubPageColorProtect.UpdateUi();
+}
+
+void C3DLutPageTemplate::Bit32ToInfo()
+{
+	int hueIdx = 0;
+	int satIdx = 0;
+	int lumIdx = 0;
+
+	for (int infoIdx = 1; infoIdx < 1025; infoIdx++)
+	{
+		m_pLut3DMainData->info.tuning_info[infoIdx - 1].hue_idx = hueIdx;
+		m_pLut3DMainData->info.tuning_info[infoIdx - 1].sat_idx = satIdx;
+		m_pLut3DMainData->info.tuning_info[infoIdx - 1].luma_idx = lumIdx;
+
+		lumIdx++;
+		if (lumIdx % 4 == 0)
+		{
+			lumIdx = 0;
+		}
+
+		if (infoIdx % 32 == 0)
+		{
+			hueIdx++;
+		}
+
+		if (infoIdx % 4 == 0)
+		{
+			satIdx++;
+			if (satIdx == 8)
+			{
+				satIdx = 0;
+			}
+		}
+	}
+}
+
+void C3DLutPageTemplate::SetCalibrationInfo()
+{
+	float step = GlobalDataOf3DLut::GetInstance().GetStepHueOffset();
+
+	// Hue Offset界面操作是整数
+	Lut3DHsvItemDataOffsetHue dataHueOffset[32];
+
+	// Luma和Satbin界面操作是小数
+	Lut3DHsvItemData dataLuma[4][32];
+	Lut3DHsvItemData dataSatbin[4][8][32];
+
+	for (int i = 0; i < _countof(m_pLut3DMainData->info.tuning_info); i++)
+	{
+		Lut3DHsvTuningInfo info = m_pLut3DMainData->info.tuning_info[i];
+		int hueIdx = info.hue_idx;
+		int satIdx = info.sat_idx;
+		int lumIdx = info.luma_idx;
+
+		dataSatbin[lumIdx][satIdx][hueIdx].dx = hueIdx;
+		dataSatbin[lumIdx][satIdx][hueIdx].value = info.sat;
+
+		if (satIdx == 0)
+		{
+			dataLuma[lumIdx][hueIdx].dx = hueIdx;
+			dataLuma[lumIdx][hueIdx].value = info.luma;
+		}
+
+		if (i % 32 == 0)
+		{
+			dataHueOffset[hueIdx].dx = hueIdx;
+			dataHueOffset[hueIdx].value = int(info.hue_offset / step);
+		}
+	}
+
+	m_tabSubPageLumaBin0.SetDataLuma(&dataLuma[0][0], 32);
+	m_tabSubPageLumaBin1.SetDataLuma(&dataLuma[1][0], 32);
+	m_tabSubPageLumaBin2.SetDataLuma(&dataLuma[2][0], 32);
+	m_tabSubPageLumaBin3.SetDataLuma(&dataLuma[3][0], 32);
+
+	m_tabSubPageLumaBin0.SetDataSatbin(&dataSatbin[0][0][0], 8, 32);
+	m_tabSubPageLumaBin1.SetDataSatbin(&dataSatbin[1][0][0], 8, 32);
+	m_tabSubPageLumaBin2.SetDataSatbin(&dataSatbin[2][0][0], 8, 32);
+	m_tabSubPageLumaBin3.SetDataSatbin(&dataSatbin[3][0][0], 8, 32);
+
+	m_tabSubPageHueOffset.SetData(dataHueOffset, 32);
+}
+
+BOOL C3DLutPageTemplate::OnCommand(WPARAM wParam, LPARAM lParam)
+{
+	// TODO: 在此添加专用代码和/或调用基类
+	WORD wNotify = (WORD)HIWORD(wParam);
+	int nCtrlID = (int)LOWORD(wParam);
+
+	switch (wNotify)
+	{
+	case BN_CLICKED: // 点击CheckBox
+		if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGECALI)
+		{
+			m_pLut3DMainData->info.common.calibration_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+		}
+		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGEHSV)
+		{
+			m_pLut3DMainData->info.common.hsv_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+		}
+		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGESKIN)
+		{
+			m_pLut3DMainData->info.common.protect_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+		}
+		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_LUMALOCK)
+		{
+			BOOL enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+			GlobalDataOf3DLut::GetInstance().SetTopLumaLock(enable);
+		}
+		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_HUELOCK)
+		{
+			BOOL enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+			GlobalDataOf3DLut::GetInstance().SetTopHueLock(enable);
+		}
+		break;
+	default:
+		break;
+	}
+	return CDialogEx::OnCommand(wParam, lParam);
 }

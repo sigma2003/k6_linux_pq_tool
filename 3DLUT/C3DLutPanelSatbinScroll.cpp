@@ -11,10 +11,26 @@
 
 IMPLEMENT_DYNAMIC(C3DLutPanelSatbinScroll, CDialogEx)
 
-C3DLutPanelSatbinScroll::C3DLutPanelSatbinScroll(CWnd* pParent /*=nullptr*/)
+C3DLutPanelSatbinScroll::C3DLutPanelSatbinScroll(int nLumaBinIdx, CWnd* pParent /*=nullptr*/)
 	: CDialogEx(IDD_DIALOG_3DLUT_PANEL_SATBIN_SCROLL, pParent)
+	, m_nLumaBinIdx(nLumaBinIdx)
+	, m_panelSatbin0(nLumaBinIdx, 0)
+	, m_panelSatbin1(nLumaBinIdx, 1)
+	, m_panelSatbin2(nLumaBinIdx, 2)
+	, m_panelSatbin3(nLumaBinIdx, 3)
+	, m_panelSatbin4(nLumaBinIdx, 4)
+	, m_panelSatbin5(nLumaBinIdx, 5)
+	, m_panelSatbin6(nLumaBinIdx, 6)
+	, m_panelSatbin7(nLumaBinIdx, 7)
 {
-
+	m_satbinList.push_back({ &m_title0, &m_btnToggleTitle0, &m_panelSatbin0, true });
+	m_satbinList.push_back({ &m_title1, &m_btnToggleTitle1, &m_panelSatbin1, true });
+	m_satbinList.push_back({ &m_title2, &m_btnToggleTitle2, &m_panelSatbin2, true });
+	m_satbinList.push_back({ &m_title3, &m_btnToggleTitle3, &m_panelSatbin3, true });
+	m_satbinList.push_back({ &m_title4, &m_btnToggleTitle4, &m_panelSatbin4, true });
+	m_satbinList.push_back({ &m_title5, &m_btnToggleTitle5, &m_panelSatbin5, true });
+	m_satbinList.push_back({ &m_title6, &m_btnToggleTitle6, &m_panelSatbin6, true });
+	m_satbinList.push_back({ &m_title7, &m_btnToggleTitle7, &m_panelSatbin7, true });
 }
 
 C3DLutPanelSatbinScroll::~C3DLutPanelSatbinScroll()
@@ -66,15 +82,6 @@ BOOL C3DLutPanelSatbinScroll::OnInitDialog()
 	m_panelSatbin6.Create(IDD_DIALOG_3DLUT_PANEL_SATBIN_ITEM, this);
 	m_panelSatbin7.Create(IDD_DIALOG_3DLUT_PANEL_SATBIN_ITEM, this);
 
-	m_satbinList.push_back({ &m_title0, &m_btnToggleTitle0, &m_panelSatbin0, true });
-	m_satbinList.push_back({ &m_title1, &m_btnToggleTitle1, &m_panelSatbin1, true });
-	m_satbinList.push_back({ &m_title2, &m_btnToggleTitle2, &m_panelSatbin2, true });
-	m_satbinList.push_back({ &m_title3, &m_btnToggleTitle3, &m_panelSatbin3, true });
-	m_satbinList.push_back({ &m_title4, &m_btnToggleTitle4, &m_panelSatbin4, true });
-	m_satbinList.push_back({ &m_title5, &m_btnToggleTitle5, &m_panelSatbin5, true });
-	m_satbinList.push_back({ &m_title6, &m_btnToggleTitle6, &m_panelSatbin6, true });
-	m_satbinList.push_back({ &m_title7, &m_btnToggleTitle7, &m_panelSatbin7, true });
-
 	Relayout();
 
 	return TRUE;  // return TRUE unless you set the focus to a control
@@ -123,7 +130,7 @@ void C3DLutPanelSatbinScroll::Relayout()
 			y += contentRect.Height();
 		}
 		else
-		{					
+		{
 			// 隐藏Panel
 			satbinItem.toggleContent->ShowWindow(SW_HIDE);
 
@@ -301,4 +308,26 @@ void C3DLutPanelSatbinScroll::TogglePanelAll(bool expandAll)
 	}
 
 	Relayout();
+}
+
+void C3DLutPanelSatbinScroll::SetData(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond)
+{
+	if (sizeFirst != 8 || sizeSecond != 32)
+	{
+		return;
+	}
+
+	for (int i = 0; i < sizeFirst; i++)
+	{
+		Lut3DHsvItemData* pData = dataSatbin + i * sizeSecond;
+		m_satbinList[i].toggleContent->SetData(pData, sizeSecond);
+	}
+}
+
+void C3DLutPanelSatbinScroll::UpdateUi()
+{
+	for (int i = 0; i < m_satbinList.size(); i++)
+	{
+		m_satbinList[i].toggleContent->UpdateUi();
+	}
 }

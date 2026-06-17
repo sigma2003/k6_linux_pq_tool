@@ -23,11 +23,11 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 private:
-	Lut3DColorProtect* m_pLut3DColorProtect;
-	Lut3DColorProtect m_lut3DColorProtect_Mock = {};
+	Lut3DColorProtect m_lut3DColorProtect = {};
 
 	void SetItemText(UINT nID, float value);
 
 public:
-
+	void SetData(Lut3DColorProtect data);
+	void UpdateUi();
 };

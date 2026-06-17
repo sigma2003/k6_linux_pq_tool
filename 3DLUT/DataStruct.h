@@ -1,10 +1,29 @@
 #pragma once
 #include "basetsd.h"
 
-// Self Define ==========
-typedef struct lut_3d_hsv {
-	UINT32 info_lut[1024];
-}Lut3DHsv;
+/// <summary>
+/// HSV整数
+/// </summary>
+//typedef struct lut_3d_hsv {
+//	UINT32 info_lut[1024];
+//}Lut3DHsv;
+
+/// <summary>
+/// HSV Tuning数据拆分
+/// </summary>
+typedef struct lut_3d_hsv_tuning_info {
+	INT32 hue_idx;
+	INT32 sat_idx;
+	INT32 luma_idx;
+	float hue_offset;
+	float sat;
+	float luma;
+	float sat_composated;
+}Lut3DHsvTuningInfo;
+
+//typedef struct lut_3d_hsv_tuning {
+//	Lut3DHsvTuningInfo tuning_info[1024];
+//} Lut3DHsvTuning;
 
 typedef struct lut_3d_color_protect {
 	float hue_th1;
@@ -26,7 +45,8 @@ typedef struct lut_3d_common {
 } Lut3DCommom;
 
 typedef struct lut_3d_info{
-	Lut3DHsv hsv; // 这里为什么用整数，而不对应xml？
+	UINT32 hsv[1024];
+	Lut3DHsvTuningInfo tuning_info[1024];
 	Lut3DColorProtect color_protect;
 	Lut3DCommom common;
 }Lut3DInfo;
@@ -55,24 +75,6 @@ typedef struct lut_3d_main {
 	Lut3DInfo info;
 }Lut3DMain;
 
-
-/// <summary>
-/// HSV Tuning数据拆分
-/// </summary>
-typedef struct lut_3d_hsv_tuning_info {
-	INT32 hue_idx;
-	INT32 sat_idx;
-	INT32 luma_idx;
-	float hue_offset;
-	float sat;
-	float luma;
-	float sat_composated;
-}Lut3DHsvTuningInfo;
-
-typedef struct lut_3d_hsv_tuning {
-	Lut3DHsvTuningInfo tuning_info[1024];
-} Lut3DHsvTuning;
-
 /// <summary>
 /// Luma Bin 0~3页签真实数据
 /// </summary>
@@ -85,9 +87,6 @@ typedef struct lut_3d_hsv_32 {
 	Lut3DHsvItemData data[32];
 } Lut3DHsv_32;
 
-// 图形Y轴缩放比例，用于显示小数
-#define GRAPH_Y_AXIS_SCALE 100
-
 /// <summary>
 /// Hue Offset页签数据，该图形是整数
 /// </summary>
@@ -99,3 +98,5 @@ typedef struct lut_3d_hsv_item_data_offsethue {
 typedef struct lut_3d_hsv_32_offset_hue {
 	Lut3DHsvItemDataOffsetHue data[32];
 } Lut3DHsvOffsetHue_32;
+
+

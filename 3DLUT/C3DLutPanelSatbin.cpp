@@ -10,21 +10,30 @@
 namespace C3DLutPanelSatbinNS {
 	void GraphPointConstrain(int dragIndex, int proposedX, int proposedY, std::vector<XY3DLutChartPoint>& points)
 	{
-		points[dragIndex].y = proposedY;
+		BOOL hueLockEnable = GlobalDataOf3DLut::GetInstance().GetTopHueLock();
+		if (hueLockEnable) {
+			// 当前图形数据点锁定，一起移动
+			int yDiff = proposedY - points[dragIndex].y;
+			for (int i = 0; i < points.size(); i++)
+			{
+				points[i].y += yDiff;
+			}
+		}
+		else
+		{
+			points[dragIndex].y = proposedY;
+		}
 	}
 }
 // C3DLutPanelSatbin 对话框
 
 IMPLEMENT_DYNAMIC(C3DLutPanelSatbin, CDialogEx)
 
-C3DLutPanelSatbin::C3DLutPanelSatbin(CWnd* pParent /*=nullptr*/)
+C3DLutPanelSatbin::C3DLutPanelSatbin(int nLumaBinIdx, int nSatBinIdx, CWnd* pParent /*=nullptr*/)
 	: CDialogEx(IDD_DIALOG_3DLUT_PANEL_SATBIN_ITEM, pParent)
+	, m_nLumaBinIdx(nLumaBinIdx)
+	, m_nSatBinIdx(nSatBinIdx)
 {
-	m_pLut3DHsv = &m_lut3DHsvMock;
-	for (int i = 0; i < 32; i++) {
-		m_lut3DHsvMock.data[i].dx = i;
-		m_lut3DHsvMock.data[i].value = 2.0;
-	}
 }
 
 C3DLutPanelSatbin::~C3DLutPanelSatbin()
@@ -69,22 +78,10 @@ BOOL C3DLutPanelSatbin::OnInitDialog()
 	m_pictureControlLineChart.SetYAxisMinValue(0);
 	m_pictureControlLineChart.SetYAxisMaxValue(400);
 	m_pictureControlLineChart.SetYAxisStep(100);
-	m_pictureControlLineChart.SetYAxisDisplayScale(GRAPH_Y_AXIS_SCALE);
 
-	const int xOffset = 10;
-	const int xGap = 11;
-	std::vector<XY3DLutChartPoint> pts = {};
-	for (int i = 0; i < m_nLut3DHsvLength; i++) {
-		pts.push_back({ i * xGap + xOffset,int(m_pLut3DHsv->data[i].value * GRAPH_Y_AXIS_SCALE) });
-	}
-	m_pictureControlLineChart.SetData(pts);
+	m_pictureControlLineChart.SetYAxisDisplayScale(m_nYAxisDisplayScale);
 
-	for (int i = 0; i < m_nLut3DHsvLength; i++)
-	{
-		CString label;
-		label.Format(_T("%d"), int(m_pLut3DHsv->data[i].dx));
-		m_pictureControlLineChart.SetPointLabel(i, label);
-	}
+	UpdateGraph();
 
 	// 注册数据点约束回调
 	m_pictureControlLineChart.SetOnPointDragConstrain(C3DLutPanelSatbinNS::GraphPointConstrain);
@@ -99,23 +96,7 @@ BOOL C3DLutPanelSatbin::OnInitDialog()
 	/* 图形初始化 End */
 
 	/* 表格初始化 Begin */
-	std::vector<std::vector<CString>> tableBody;
-	for (int i = 0; i < m_nLut3DHsvLength; i++) {
-		CString rowIdx;
-		CString rowColX;
-		CString rowColY;
-
-		rowIdx.Format(_T("%d"), i);
-		rowColX.Format(_T("%d"), i * xGap + xOffset);
-		rowColY.Format(_T("%.2f"), (m_pLut3DHsv->data[i].value));
-
-		tableBody.push_back({ rowIdx, rowColX, rowColY });
-	}
-
-	m_listEditTable.SetTableData(
-		std::vector<CString>{_T(""), _T("index"), _T("sat bin")},
-		tableBody
-	);
+	UpdateTable();
 
 	m_listEditTable.SetEditableColumn(2);
 	m_listEditTable.SetCellValueChangedCallback(
@@ -125,6 +106,71 @@ BOOL C3DLutPanelSatbin::OnInitDialog()
 		}
 	);
 	/* 表格初始化 End */
+
+	/* 跨Tab联动 Begin */
+	GlobalDataOf3DLut::GetInstance().RegisterGraphSatbinChangeCallBack([this](int nData, int diff) {
+		//CString msg;
+		//msg.Format(_T("Called, luma:%d, sat:%d, nData:%d, diff:%d"), m_nLumaBinIdx, m_nSatBinIdx, nData, diff);
+		//CAppLogger::WriteLine(msg);
+
+		BOOL dataLock = GlobalDataOf3DLut::GetInstance().GetTopHueLock();
+
+		int scale = m_pictureControlLineChart.GetYAxisDisplayScale();
+		float diffFloat = diff * 1.0 / scale;
+
+		if (dataLock)
+		{
+			for (int i = 0; i < 32; i++)
+			{
+				// 更新内存数据
+				m_dataSatbin[i].value += diffFloat;
+
+				// 更新图形数据
+				int newValue = int(m_dataSatbin[i].value * scale);
+				XY3DLutChartPoint point = m_pictureControlLineChart.GetPoint(i);
+				m_pictureControlLineChart.SetPoint(i, point.x, newValue, false);
+
+				// 更新表格数据
+				CString tableVal;
+				tableVal.Format(_T("%.2f"), m_dataSatbin[i].value);
+				m_listEditTable.SetCellValue(i, 2, tableVal, FALSE);
+			}
+		}
+		else {
+			// 更新内存数据
+			m_dataSatbin[nData].value += diffFloat;
+
+			// 更新图形数据
+			int newValue = int(m_dataSatbin[nData].value * scale);
+			XY3DLutChartPoint point = m_pictureControlLineChart.GetPoint(nData);
+			m_pictureControlLineChart.SetPoint(nData, point.x, newValue, false);
+
+			// 更新表格数据
+			CString tableVal;
+			tableVal.Format(_T("%.2f"), m_dataSatbin[nData].value);
+			m_listEditTable.SetCellValue(nData, 2, tableVal, FALSE);
+		}
+		});
+	/* 跨Tab联动 End */
+
+	/* 左侧表格隐藏 Begin */
+	{
+		CRect rect;
+		GetClientRect(&rect);
+
+		m_listEditTable.ShowWindow(SW_HIDE);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowPos(nullptr, 0, 0,
+			buttonInitRect.Width(), buttonInitRect.Height(), SWP_NOZORDER | SWP_SHOWWINDOW);
+
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowTextA(_T(">"));
+
+		m_pictureControlLineChart.SetWindowPos(nullptr, buttonInitRect.Width(), graphInitRect.top,
+			rect.Width() - buttonInitRect.Width(), graphInitRect.Height(),
+			SWP_NOZORDER | SWP_SHOWWINDOW);
+	}
+	/* 左侧表格隐藏 End */
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }
@@ -134,31 +180,53 @@ void C3DLutPanelSatbin::OnDestroy()
 	CDialogEx::OnDestroy();
 
 	// TODO: 在此处添加消息处理程序代码
+	GlobalDataOf3DLut::GetInstance().ClearGraphSatbinCallBack();
 }
 
 void C3DLutPanelSatbin::GraphPointChanged(int index, int x, int y)
 {
+	float oldVal = m_dataSatbin[index].value;
+
 	const int scale = m_pictureControlLineChart.GetYAxisDisplayScale();
 
-	// 更新内存数据结构
-	m_pLut3DHsv->data[index].value = float(y * 1.0 / scale);
+	vector<XY3DLutChartPoint> points = m_pictureControlLineChart.GetData();
+	for (int i = 0; i < points.size(); i++)
+	{
+		// 更新内存数据
+		m_dataSatbin[i].value = points[i].y * 1.0 / scale;
 
-	// 表格数据
-	CString tableVal;
-	tableVal.Format(_T("%.2f"), m_pLut3DHsv->data[index].value);
-	// index对应表格的行
-	m_listEditTable.SetCellValue(index, 2, tableVal, FALSE);
+		// 更新表格数据
+		CString tableVal;
+		tableVal.Format(_T("%.2f"), m_dataSatbin[i].value);
+		m_listEditTable.SetCellValue(i, 2, tableVal, FALSE);
+	}
+
+	BOOL notify = GlobalDataOf3DLut::GetInstance().GetTopLumaLock();
+	if (notify) {
+		int oldValInt = int(round(oldVal * scale));
+		int newValInt = y;
+		int diff = newValInt - oldValInt;
+
+		//CString msg;
+		//msg.Format(_T("Trigger, oldVal: %d, newVal: %d"), oldValInt, newValInt);
+		//CAppLogger::WriteLine(msg);
+
+		GlobalDataOf3DLut::GetInstance().NotifyGraphSatbinChange(m_nLumaBinIdx, m_nSatBinIdx, index, diff);
+	}
 }
 
 void C3DLutPanelSatbin::TablePointChanged(int row, int column, const CString& oldText, const CString& newText)
 {
+	float newVal = _ttof(newText);
+
+	// 更新内存数据
+	m_dataSatbin[row].value = newVal;
+
+	// 更新图形数据
 	const int scale = m_pictureControlLineChart.GetYAxisDisplayScale();
-
-	// int oldValue = int(_ttof(oldText) * GRAPH_Y_AXIS_SCALE);
-	int newValue = int(_ttof(newText) * scale);
-
+	int newValue = int(newVal * scale);
+	// row对应图形数据索引
 	XY3DLutChartPoint point = m_pictureControlLineChart.GetPoint(row);
-
 	m_pictureControlLineChart.SetPoint(row, point.x, newValue, false);
 }
 
@@ -174,7 +242,6 @@ BOOL C3DLutPanelSatbin::PreTranslateMessage(MSG* pMsg)
 void C3DLutPanelSatbin::OnClickedButton3dlutPanelSatbinToggleContent()
 {
 	// TODO: 在此添加控件通知处理程序代码
-	// m_pictureControlLineChart;
 	CRect rect;
 	GetClientRect(&rect);
 
@@ -197,18 +264,77 @@ void C3DLutPanelSatbin::OnClickedButton3dlutPanelSatbinToggleContent()
 	{
 		m_listEditTable.ShowWindow(SW_SHOW);
 
-		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowPos(nullptr, 
+		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowPos(nullptr,
 			buttonInitRect.left, buttonInitRect.top,
-			buttonInitRect.Width(), buttonInitRect.Height(), 
+			buttonInitRect.Width(), buttonInitRect.Height(),
 			SWP_NOZORDER | SWP_SHOWWINDOW);
 
 		GetDlgItem(IDC_BUTTON_3DLUT_PANEL_SATBIN_TOGGLE_CONTENT)->SetWindowTextA(_T("<"));
 
-		m_pictureControlLineChart.SetWindowPos(nullptr, 
+		m_pictureControlLineChart.SetWindowPos(nullptr,
 			graphInitRect.left, graphInitRect.top,
 			graphInitRect.Width(), graphInitRect.Height(),
 			SWP_NOZORDER | SWP_SHOWWINDOW);
 
 		m_pictureControlLineChart.Invalidate(TRUE);
 	}
+}
+
+void C3DLutPanelSatbin::SetData(Lut3DHsvItemData* dataSatbin, int size)
+{
+	if (size != 32)
+	{
+		return;
+	}
+
+	memcpy(m_dataSatbin, dataSatbin, size * sizeof(Lut3DHsvItemData));
+}
+
+void C3DLutPanelSatbin::UpdateGraph()
+{
+	const int xOffset = 10;
+	const int xGap = 11;
+
+	std::vector<XY3DLutChartPoint> pts = {};
+	for (int i = 0; i < 32; i++) {
+		pts.push_back({ i * xGap + xOffset,int(m_dataSatbin[i].value * m_nYAxisDisplayScale) });
+	}
+	m_pictureControlLineChart.SetData(pts);
+
+	for (int i = 0; i < 32; i++)
+	{
+		CString label;
+		label.Format(_T("%d"), int(m_dataSatbin[i].dx));
+		m_pictureControlLineChart.SetPointLabel(i, label);
+	}
+}
+
+void C3DLutPanelSatbin::UpdateTable()
+{
+	const int xOffset = 10;
+	const int xGap = 11;
+
+	std::vector<std::vector<CString>> tableBody;
+	for (int i = 0; i < 32; i++) {
+		CString rowIdx;
+		CString rowColX;
+		CString rowColY;
+
+		rowIdx.Format(_T("%d"), i);
+		rowColX.Format(_T("%d"), i * xGap + xOffset);
+		rowColY.Format(_T("%.2f"), (m_dataSatbin[i].value));
+
+		tableBody.push_back({ rowIdx, rowColX, rowColY });
+	}
+
+	m_listEditTable.SetTableData(
+		std::vector<CString>{_T(""), _T("index"), _T("sat bin")},
+		tableBody
+	);
+}
+
+void C3DLutPanelSatbin::UpdateUi()
+{
+	UpdateGraph();
+	UpdateTable();
 }

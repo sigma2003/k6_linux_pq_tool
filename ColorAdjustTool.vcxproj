@@ -164,6 +164,7 @@
     <ClCompile Include="3DLUT\C3DLutControlEditTable.cpp" />
     <ClCompile Include="3DLUT\C3DLutControlLineChart.cpp" />
     <ClCompile Include="3DLUT\C3DLutDlg.cpp" />
+    <ClCompile Include="3DLUT\GlobalDataOf3DLut.cpp" />
     <ClCompile Include="3DLUT\C3DLutPageTemplate.cpp" />
     <ClCompile Include="3DLUT\C3DLutPanelLuma.cpp" />
     <ClCompile Include="3DLUT\C3DLutPanelSatbin.cpp" />
@@ -394,6 +395,7 @@
     <ClInclude Include="3DLUT\C3DLutControlEditTable.h" />
     <ClInclude Include="3DLUT\C3DLutControlLineChart.h" />
     <ClInclude Include="3DLUT\C3DLutDlg.h" />
+    <ClInclude Include="3DLUT\GlobalDataOf3DLut.h" />
     <ClInclude Include="3DLUT\C3DLutPageTemplate.h" />
     <ClInclude Include="3DLUT\C3DLutPanelLuma.h" />
     <ClInclude Include="3DLUT\C3DLutPanelSatbin.h" />
@@ -406,7 +408,6 @@
     <ClInclude Include="3DLUT\C3DLutSubPageRGBCalibrationCfg.h" />
     <ClInclude Include="3DLUT\C3DLutXYLineChart.h" />
     <ClInclude Include="3DLUT\DataStruct.h" />
-    <ClInclude Include="3DLUT\I3DLutDeleage.h" />
     <ClInclude Include="AdiAnalyzeDlg.h" />
     <ClInclude Include="AIPQDlg.h" />
     <ClInclude Include="AisrDlg.h" />

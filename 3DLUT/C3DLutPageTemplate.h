@@ -24,6 +24,8 @@ public:
 
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
+	virtual BOOL OnInitDialog();
+	virtual BOOL OnCommand(WPARAM wParam, LPARAM lParam);
 
 	DECLARE_MESSAGE_MAP()
 private:
@@ -41,9 +43,28 @@ private:
 
 	std::vector<CDialogEx *> m_tabSubPageList;
 
+	// 右侧表格控件
+	C3DLutControlEditTable m_lutTable;
+
+	// 内存数据结构地址
+	Lut3DMain* m_pLut3DMainData;
+
+	// 右侧lut table数量
+	int m_nLutTableCnt = 8;
+	
 	void InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent);
-public:
-	virtual BOOL OnInitDialog();
+	void InitComboItem();
+	void InitCheckBoxItem();
+
+	void UpdateLutTable();		
+public:	
 	afx_msg void OnSelchangeTab3dlutPageTemplateTab(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDestroy();
+	afx_msg void OnSelchangeCombo3dlutPageTemplateTableIndex();
+
+	void SetMemory(Lut3DMain* pLut3DMainData, bool setDefaultData = false);
+	void UpdateUi();
+
+	void Bit32ToInfo();
+	void SetCalibrationInfo();	
 };

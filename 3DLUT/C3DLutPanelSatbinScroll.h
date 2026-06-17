@@ -11,7 +11,7 @@ class C3DLutPanelSatbinScroll : public CDialogEx
 	DECLARE_DYNAMIC(C3DLutPanelSatbinScroll)
 
 public:
-	C3DLutPanelSatbinScroll(CWnd* pParent = nullptr);   // 标准构造函数
+	C3DLutPanelSatbinScroll(int nLumaBinIdx, CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~C3DLutPanelSatbinScroll();
 
 // 对话框数据
@@ -27,6 +27,8 @@ protected:
 	DECLARE_MESSAGE_MAP()
 
 private:
+	int m_nLumaBinIdx;
+
 	struct SatbinItem {
 		CStatic* title;
 		CButton* toggleBtn;
@@ -73,4 +75,6 @@ public:
 	afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
 	
 	void TogglePanelAll(bool expandAll);
+	void SetData(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond);
+	void UpdateUi();
 };
