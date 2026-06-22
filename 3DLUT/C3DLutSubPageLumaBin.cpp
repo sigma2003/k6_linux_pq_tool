@@ -130,3 +130,13 @@ void C3DLutSubPageLumaBin::UpdateUi()
 	m_panelLuma.UpdateUi();
 	m_satbinScroll.UpdateUi();
 }
+
+void C3DLutSubPageLumaBin::GetDataLuma(Lut3DHsvItemData* dataLuma, int size)
+{
+	m_panelLuma.GetData(dataLuma, size);
+}
+
+void C3DLutSubPageLumaBin::GetDataSatbin(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond)
+{
+	m_satbinScroll.GetData(dataSatbin, sizeFirst, sizeSecond);
+}

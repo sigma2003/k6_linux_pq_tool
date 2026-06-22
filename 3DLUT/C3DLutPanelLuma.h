@@ -44,4 +44,6 @@ public:
 
 	void SetData(Lut3DHsvItemData* dataLuma, int size);
 	void UpdateUi();
+
+	void GetData(Lut3DHsvItemData* dataLuma, int size);
 };

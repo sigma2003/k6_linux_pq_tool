@@ -53,5 +53,7 @@ public:
 	afx_msg void OnClickedCheck3dlutSubpageHueoffsetHuelock();
 
 	void SetData(Lut3DHsvItemDataOffsetHue* dataOffsetHue, int size);
-	void UpdateUi();	
+	void UpdateUi();
+
+	void GetData(Lut3DHsvItemDataOffsetHue* dataOffsetHue, int size);
 };

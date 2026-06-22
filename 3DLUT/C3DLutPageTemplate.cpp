@@ -61,6 +61,8 @@ void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTempla
 void C3DLutPageTemplate::InitComboItem()
 {
 	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX);
+	pCombo->ResetContent();
+
 	for (int i = 0; i < m_nLutTableCnt; i++) {
 		CString comboName;
 		comboName.Format(_T("Lut Table%d"), i);
@@ -72,9 +74,9 @@ void C3DLutPageTemplate::InitComboItem()
 
 void C3DLutPageTemplate::InitCheckBoxItem()
 {
-	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGECALI))->SetCheck(m_pLut3DMainData->info.common.calibration_enable);
-	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGEHSV))->SetCheck(m_pLut3DMainData->info.common.hsv_enable);
-	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGESKIN))->SetCheck(m_pLut3DMainData->info.common.protect_enable);
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGECALI))->SetCheck(m_lut3DMainData.info.common.calibration_enable);
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGEHSV))->SetCheck(m_lut3DMainData.info.common.hsv_enable);
+	((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGESKIN))->SetCheck(m_lut3DMainData.info.common.protect_enable);
 }
 
 BOOL C3DLutPageTemplate::OnInitDialog()
@@ -109,7 +111,7 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	// 右下
 	GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB)->EnableWindow(FALSE);
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE); 
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE);
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(FALSE);
 
 	// 3个子对话框
@@ -157,24 +159,24 @@ void C3DLutPageTemplate::UpdateLutTable()
 		return;
 	}
 
-	Dpy3DLut* pDpy3DLutArr[] = { m_pLut3DMainData->lut_tables.lut0 ,
-		m_pLut3DMainData->lut_tables.lut1,
-		m_pLut3DMainData->lut_tables.lut2 ,
-		m_pLut3DMainData->lut_tables.lut3 ,
-		m_pLut3DMainData->lut_tables.lut4 ,
-		m_pLut3DMainData->lut_tables.lut5 ,
-		m_pLut3DMainData->lut_tables.lut6 ,
-		m_pLut3DMainData->lut_tables.lut7
+	Dpy3DLut* pDpy3DLutArr[] = { m_lut3DMainData.lut_tables.lut0 ,
+		m_lut3DMainData.lut_tables.lut1,
+		m_lut3DMainData.lut_tables.lut2 ,
+		m_lut3DMainData.lut_tables.lut3 ,
+		m_lut3DMainData.lut_tables.lut4 ,
+		m_lut3DMainData.lut_tables.lut5 ,
+		m_lut3DMainData.lut_tables.lut6 ,
+		m_lut3DMainData.lut_tables.lut7
 	};
 
-	size_t nDpy3DLutArr[] = { _countof(m_pLut3DMainData->lut_tables.lut0),
-		_countof(m_pLut3DMainData->lut_tables.lut1),
-		_countof(m_pLut3DMainData->lut_tables.lut2),
-		_countof(m_pLut3DMainData->lut_tables.lut3),
-		_countof(m_pLut3DMainData->lut_tables.lut4),
-		_countof(m_pLut3DMainData->lut_tables.lut5),
-		_countof(m_pLut3DMainData->lut_tables.lut6),
-		_countof(m_pLut3DMainData->lut_tables.lut7)
+	size_t nDpy3DLutArr[] = { _countof(m_lut3DMainData.lut_tables.lut0),
+		_countof(m_lut3DMainData.lut_tables.lut1),
+		_countof(m_lut3DMainData.lut_tables.lut2),
+		_countof(m_lut3DMainData.lut_tables.lut3),
+		_countof(m_lut3DMainData.lut_tables.lut4),
+		_countof(m_lut3DMainData.lut_tables.lut5),
+		_countof(m_lut3DMainData.lut_tables.lut6),
+		_countof(m_lut3DMainData.lut_tables.lut7)
 	};
 
 	Dpy3DLut* pLutTable = pDpy3DLutArr[tableIdx];
@@ -207,16 +209,16 @@ void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex()
 	UpdateLutTable();
 }
 
-void C3DLutPageTemplate::SetMemory(Lut3DMain* pLut3DMainData, bool setDefaultData)
+void C3DLutPageTemplate::SetMemory(Lut3DMain* pLut3DMainData)
 {
-	m_pLut3DMainData = pLut3DMainData;
+	memcpy(&m_lut3DMainData, pLut3DMainData, sizeof(Lut3DMain));
 
 	// 拆分&设置Luma Bin 0~3 / Hue Offset数据
 	Bit32ToInfo();
 	SetCalibrationInfo();
 
 	// 设置Color Protect数据
-	m_tabSubPageColorProtect.SetData(m_pLut3DMainData->info.color_protect);
+	m_tabSubPageColorProtect.SetData(m_lut3DMainData.info.color_protect);
 }
 
 void C3DLutPageTemplate::UpdateUi()
@@ -231,8 +233,10 @@ void C3DLutPageTemplate::UpdateUi()
 	m_tabSubPageLumaBin3.UpdateUi();
 
 	m_tabSubPageHueOffset.UpdateUi();
-
 	m_tabSubPageColorProtect.UpdateUi();
+
+	// 更新上方CheckBox
+	InitCheckBoxItem();
 }
 
 void C3DLutPageTemplate::Bit32ToInfo()
@@ -243,9 +247,9 @@ void C3DLutPageTemplate::Bit32ToInfo()
 
 	for (int infoIdx = 1; infoIdx < 1025; infoIdx++)
 	{
-		m_pLut3DMainData->info.tuning_info[infoIdx - 1].hue_idx = hueIdx;
-		m_pLut3DMainData->info.tuning_info[infoIdx - 1].sat_idx = satIdx;
-		m_pLut3DMainData->info.tuning_info[infoIdx - 1].luma_idx = lumIdx;
+		m_lut3DMainData.info.tuning_info[infoIdx - 1].hue_idx = hueIdx;
+		m_lut3DMainData.info.tuning_info[infoIdx - 1].sat_idx = satIdx;
+		m_lut3DMainData.info.tuning_info[infoIdx - 1].luma_idx = lumIdx;
 
 		lumIdx++;
 		if (lumIdx % 4 == 0)
@@ -280,9 +284,9 @@ void C3DLutPageTemplate::SetCalibrationInfo()
 	Lut3DHsvItemData dataLuma[4][32];
 	Lut3DHsvItemData dataSatbin[4][8][32];
 
-	for (int i = 0; i < _countof(m_pLut3DMainData->info.tuning_info); i++)
+	for (int i = 0; i < _countof(m_lut3DMainData.info.tuning_info); i++)
 	{
-		Lut3DHsvTuningInfo info = m_pLut3DMainData->info.tuning_info[i];
+		Lut3DHsvTuningInfo info = m_lut3DMainData.info.tuning_info[i];
 		int hueIdx = info.hue_idx;
 		int satIdx = info.sat_idx;
 		int lumIdx = info.luma_idx;
@@ -327,15 +331,15 @@ BOOL C3DLutPageTemplate::OnCommand(WPARAM wParam, LPARAM lParam)
 	case BN_CLICKED: // 点击CheckBox
 		if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGECALI)
 		{
-			m_pLut3DMainData->info.common.calibration_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+			m_lut3DMainData.info.common.calibration_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
 		}
 		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGEHSV)
 		{
-			m_pLut3DMainData->info.common.hsv_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+			m_lut3DMainData.info.common.hsv_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
 		}
 		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_MERGESKIN)
 		{
-			m_pLut3DMainData->info.common.protect_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
+			m_lut3DMainData.info.common.protect_enable = ((CButton*)GetDlgItem(nCtrlID))->GetCheck();
 		}
 		else if (nCtrlID == IDC_CHECK_3DLUT_PAGE_TEMPLATE_LUMALOCK)
 		{
@@ -352,4 +356,97 @@ BOOL C3DLutPageTemplate::OnCommand(WPARAM wParam, LPARAM lParam)
 		break;
 	}
 	return CDialogEx::OnCommand(wParam, lParam);
+}
+
+void C3DLutPageTemplate::GetMemory(Lut3DMain* pLut3DMainData)
+{
+	/*
+	info:
+	{
+		hsv: [1024]
+		tuning_info: [1024]
+		color_protect: {hue_th1, hue_th2, ...}
+		common: {calibration_enable, hsv_enable, protect_enable}
+	}
+	lut_tables: [长度不一样] * 8
+	*/
+
+	// 获取info.tuning_info
+	GetCalibrationInfo();
+	InfoToBit32();
+
+	// 获取info.color_protect
+	m_lut3DMainData.info.color_protect = m_tabSubPageColorProtect.GetData();
+
+	// 获取info.common, 界面与当前内存值m_lut3DMainData一致
+
+	// 获取lut_tables，界面只读，并未更新该数据
+
+	// 赋值
+	memcpy(pLut3DMainData, &m_lut3DMainData, sizeof(Lut3DMain));
+}
+
+void C3DLutPageTemplate::InfoToBit32()
+{
+	// 计算HSV, 暂未找到使用场景
+}
+
+void C3DLutPageTemplate::GetCalibrationInfo()
+{
+	float step = GlobalDataOf3DLut::GetInstance().GetStepHueOffset();
+
+	// Hue Offset界面操作是整数
+	Lut3DHsvItemDataOffsetHue dataHueOffset[32];
+
+	// Luma和Satbin界面操作是小数
+	Lut3DHsvItemData dataLuma[4][32];
+	Lut3DHsvItemData dataSatbin[4][8][32];
+
+	m_tabSubPageLumaBin0.GetDataLuma(&dataLuma[0][0], 32);
+	m_tabSubPageLumaBin1.GetDataLuma(&dataLuma[1][0], 32);
+	m_tabSubPageLumaBin2.GetDataLuma(&dataLuma[2][0], 32);
+	m_tabSubPageLumaBin3.GetDataLuma(&dataLuma[3][0], 32);
+
+	m_tabSubPageLumaBin0.GetDataSatbin(&dataSatbin[0][0][0], 8, 32);
+	m_tabSubPageLumaBin1.GetDataSatbin(&dataSatbin[1][0][0], 8, 32);
+	m_tabSubPageLumaBin2.GetDataSatbin(&dataSatbin[2][0][0], 8, 32);
+	m_tabSubPageLumaBin3.GetDataSatbin(&dataSatbin[3][0][0], 8, 32);
+
+	m_tabSubPageHueOffset.GetData(dataHueOffset, 32);
+
+	int hueIdx = 0;
+	int satIdx = 0;
+	int lumIdx = 0;
+
+	for (int i = 1; i < _countof(m_lut3DMainData.info.tuning_info) + 1; i++)
+	{
+		Lut3DHsvTuningInfo* info = &m_lut3DMainData.info.tuning_info[i - 1];
+		info->hue_idx = hueIdx;
+		info->sat_idx = satIdx;
+		info->luma_idx = lumIdx;
+
+		info->hue_offset = dataHueOffset[hueIdx].value * step;
+		info->sat = round(dataSatbin[lumIdx][satIdx][hueIdx].value * 100) / 100; // 保留两位小数
+		info->luma = dataLuma[lumIdx][hueIdx].value;
+
+		lumIdx++;
+		if (lumIdx % 4 == 0)
+		{
+			lumIdx = 0;
+		}
+
+		if (i % 32 == 0)
+		{
+			hueIdx++;
+		}
+
+		if (i % 4 == 0)
+		{
+			satIdx++;
+			if (satIdx == 8)
+			{
+				satIdx = 0;
+			}
+		}
+	}
 }

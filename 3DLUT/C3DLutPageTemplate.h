@@ -46,8 +46,8 @@ private:
 	// 右侧表格控件
 	C3DLutControlEditTable m_lutTable;
 
-	// 内存数据结构地址
-	Lut3DMain* m_pLut3DMainData;
+	// 内存数据结构
+	Lut3DMain m_lut3DMainData = {};
 
 	// 右侧lut table数量
 	int m_nLutTableCnt = 8;
@@ -56,15 +56,18 @@ private:
 	void InitComboItem();
 	void InitCheckBoxItem();
 
-	void UpdateLutTable();		
+	void UpdateLutTable();
 public:	
 	afx_msg void OnSelchangeTab3dlutPageTemplateTab(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDestroy();
 	afx_msg void OnSelchangeCombo3dlutPageTemplateTableIndex();
 
-	void SetMemory(Lut3DMain* pLut3DMainData, bool setDefaultData = false);
+	void SetMemory(Lut3DMain* pLut3DMainData);
 	void UpdateUi();
-
 	void Bit32ToInfo();
 	void SetCalibrationInfo();	
+
+	void GetMemory(Lut3DMain* pLut3DMainData);
+	void InfoToBit32();
+	void GetCalibrationInfo();
 };

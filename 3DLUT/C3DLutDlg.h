@@ -53,6 +53,14 @@ public:
 	afx_msg void OnSelchangeCombo3dlutLayoutMainType();
 	afx_msg void OnDestroy();
 	afx_msg void OnClickedButton3dlutLayoutMainImport();
+	afx_msg void OnClickedButton3dlutLayoutMainExport();
+	afx_msg void OnSelchangeCombo3dlutLayoutMainSource();
+	afx_msg void OnClickedButton3dlutLayoutMainSetIndex();
+	afx_msg void OnClickedButton3dlutLayoutMainApplyAll();
+	afx_msg void OnClickedButton3dlutLayoutMainApplyTo();
+	afx_msg void OnClickedButton3dlutLayoutMainSetValue();
+	afx_msg void OnClickedButton3dlutLayoutMainGetValue();
+	afx_msg void OnClickedButton3dlutLayoutMainWriteXml();
 
 private:
 	// 子界面占位符
@@ -81,11 +89,20 @@ private:
 		{ _T("HDR"), 0 }
 	};
 
+	// Bind Source下拉框选择id
+	int m_3dLutSourceIdx = 0;
+
 	void OnInitOperation();
 	void OnInitPageTemplate();
+	void OnInitBindSource();
 
 	BOOL ImportXml(int nSelection = 100);
 	void DecontructXmlLutTable(int tableIdx, int lutTableIdx, xml_node& lutTableXmlNode);
 
+	BOOL ExportXml();
+	BOOL SaveXmlToLocal(CString pathName);
+	void ContructXmlParamNodeOfLutTable(Dpy3DLut* lutTableData, size_t lutTableDataLen, xml_node& lutTableNode);
 
+	void SetValue();
+	void GetValue();
 };

@@ -63,4 +63,6 @@ public:
 
 	void SetData(Lut3DHsvItemData* dataSatbin, int size);
 	void UpdateUi();
+
+	void GetData(Lut3DHsvItemData* dataSatbin, int size);
 };

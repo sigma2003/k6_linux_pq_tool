@@ -67,6 +67,7 @@ typedef struct dpy_3d_lut_data_t {
 	Dpy3DLut lut5[648];
 	Dpy3DLut lut6[648];
 	Dpy3DLut lut7[729];
+	UINT16 reserved; // 写入寄存器需被4整除
 }Dpy3DLutData;
 
 // All ==========

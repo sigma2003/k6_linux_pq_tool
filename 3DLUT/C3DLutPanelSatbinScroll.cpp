@@ -172,7 +172,6 @@ void C3DLutPanelSatbinScroll::UpdateScrollInfo(int verticalMax)
 	}
 }
 
-
 void C3DLutPanelSatbinScroll::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
 	SCROLLINFO scrollinfo;
@@ -214,6 +213,7 @@ void C3DLutPanelSatbinScroll::OnVScroll(UINT nSBCode, UINT nPos, CScrollBar* pSc
 	ScrollWindow(0, oldPos - scrollinfo.nPos);
 	SetScrollInfo(SB_VERT, &scrollinfo, SIF_ALL);
 }
+
 void C3DLutPanelSatbinScroll::OnDestroy()
 {
 	CDialogEx::OnDestroy();
@@ -222,7 +222,7 @@ void C3DLutPanelSatbinScroll::OnDestroy()
 	for (SatbinItem satbinItem : m_satbinList) {
 		satbinItem.toggleContent->DestroyWindow();
 	}
-	m_satbinList.clear();
+	// m_satbinList.clear(); // 复用列表，不必清空
 }
 
 BOOL C3DLutPanelSatbinScroll::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
@@ -329,5 +329,19 @@ void C3DLutPanelSatbinScroll::UpdateUi()
 	for (int i = 0; i < m_satbinList.size(); i++)
 	{
 		m_satbinList[i].toggleContent->UpdateUi();
+	}
+}
+
+void C3DLutPanelSatbinScroll::GetData(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond)
+{
+	if (sizeFirst != 8 || sizeSecond != 32)
+	{
+		return;
+	}
+
+	for (int i = 0; i < sizeFirst; i++)
+	{
+		Lut3DHsvItemData* pData = dataSatbin + i * sizeSecond;
+		m_satbinList[i].toggleContent->GetData(pData, sizeSecond);
 	}
 }

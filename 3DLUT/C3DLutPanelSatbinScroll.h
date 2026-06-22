@@ -77,4 +77,6 @@ public:
 	void TogglePanelAll(bool expandAll);
 	void SetData(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond);
 	void UpdateUi();
+
+	void GetData(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond);
 };

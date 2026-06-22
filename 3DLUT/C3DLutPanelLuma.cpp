@@ -131,3 +131,13 @@ void C3DLutPanelLuma::UpdateUi()
 		m_lineChart.SetPointLabel(i, label);
 	}
 }
+
+void C3DLutPanelLuma::GetData(Lut3DHsvItemData* dataLuma, int size)
+{
+	if (size != 32)
+	{
+		return;
+	}
+
+	memcpy(dataLuma, m_dataLuma, size * sizeof(Lut3DHsvItemData));
+}

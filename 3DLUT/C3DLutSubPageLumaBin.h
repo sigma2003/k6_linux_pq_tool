@@ -43,4 +43,7 @@ public:
 	void SetDataLuma(Lut3DHsvItemData* dataLuma, int size);
 	void SetDataSatbin(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond);
 	void UpdateUi();
+
+	void GetDataLuma(Lut3DHsvItemData* dataLuma, int size);
+	void GetDataSatbin(Lut3DHsvItemData* dataSatbin, int sizeFirst, int sizeSecond);
 };

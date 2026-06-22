@@ -348,3 +348,13 @@ void C3DLutSubPageHueOffset::OnClickedCheck3dlutSubpageHueoffsetHuelock()
 	BOOL bChecked = ((CButton*)GetDlgItem(IDC_CHECK_3DLUT_SUBPAGE_HUEOFFSET_HUELOCK))->GetCheck();
 	GlobalDataOf3DLut::GetInstance().SetTabHueLockOfHueOffset(bChecked);
 }
+
+void C3DLutSubPageHueOffset::GetData(Lut3DHsvItemDataOffsetHue* dataOffsetHue, int size)
+{
+	if (size != 32)
+	{
+		return;
+	}
+
+	memcpy(dataOffsetHue, m_lut3DHsvOffsetHue, size * sizeof(Lut3DHsvItemDataOffsetHue));
+}

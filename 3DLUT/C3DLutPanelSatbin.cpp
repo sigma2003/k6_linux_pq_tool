@@ -338,3 +338,13 @@ void C3DLutPanelSatbin::UpdateUi()
 	UpdateGraph();
 	UpdateTable();
 }
+
+void C3DLutPanelSatbin::GetData(Lut3DHsvItemData* dataSatbin, int size)
+{
+	if (size != 32)
+	{
+		return;
+	}
+
+	memcpy(dataSatbin, m_dataSatbin, size * sizeof(Lut3DHsvItemData));
+}
