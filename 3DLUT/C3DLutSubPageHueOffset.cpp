@@ -110,6 +110,23 @@ BOOL C3DLutSubPageHueOffset::OnInitDialog()
 	SetDlgItemInt(IDC_EDIT_3DLUT_SUBPAGE_HUEOFFSET_HUEMAX, m_lineChart.GetYAxisMaxValue(), TRUE);
 	SetDlgItemText(IDC_EDIT_3DLUT_SUBPAGE_HUEOFFSET_STEP, _T("0.5"));
 
+	/* 默认折叠表格 Begin */
+	CRect rect;
+	GetClientRect(&rect);
+
+	m_listEditTable.ShowWindow(SW_HIDE);
+	((CButton*)GetDlgItem(IDC_BUTTON_3DLUT_SUBPAGE_HUEOFFSET_EXPAND))->SetWindowTextA(_T(">"));
+
+	GetDlgItem(IDC_BUTTON_3DLUT_SUBPAGE_HUEOFFSET_EXPAND)->SetWindowPos(nullptr, 0, buttonInitRect.top,
+		buttonInitRect.Width(), buttonInitRect.Height(),
+		SWP_NOZORDER | SWP_SHOWWINDOW);
+
+	GetDlgItem(IDC_STATIC_3DLUT_SUBPAGE_HUEOFFSET_PICTURE_CONTROL)->SetWindowPos(nullptr, buttonInitRect.Width(), graphInitRect.top,
+		rect.Width() - buttonInitRect.Width(), graphInitRect.Height(), SWP_NOZORDER | SWP_SHOWWINDOW);
+
+	m_lineChart.Invalidate(TRUE);
+	/* 默认折叠表格 End */
+
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }

@@ -36,6 +36,8 @@ BEGIN_MESSAGE_MAP(C3DLutPageTemplate, CDialogEx)
 	ON_NOTIFY(TCN_SELCHANGE, IDC_TAB_3DLUT_PAGE_TEMPLATE_TAB, &C3DLutPageTemplate::OnSelchangeTab3dlutPageTemplateTab)
 	ON_WM_DESTROY()
 	ON_CBN_SELCHANGE(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX, &C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning)
 END_MESSAGE_MAP()
 
 void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent) {
@@ -105,8 +107,8 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
 
 	// 左下
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING)->EnableWindow(FALSE);
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING)->EnableWindow(FALSE);
 
 	// 右下
 	GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
@@ -449,4 +451,109 @@ void C3DLutPageTemplate::GetCalibrationInfo()
 			}
 		}
 	}
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CFileDialog dlg(FALSE, _T("txt"), _T("TuningInfo.txt"),
+		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
+		_T("Tuning Info Files (*.txt)|*.txt||"), this);
+
+	if (IDOK != dlg.DoModal())
+	{
+		return;
+	}
+
+	CString pathName = dlg.GetPathName();
+
+	// 获取数据
+	GetCalibrationInfo();
+
+	// 写入文件
+	CStdioFile file;
+	if (file.Open(pathName, CFile::modeCreate | CFile::modeWrite | CFile::typeText))
+	{
+		for (int i = 0; i < _countof(m_lut3DMainData.info.tuning_info); i++)
+		{
+			CString lineStr;
+
+			lineStr.Format(_T("%d %d %d %.4f %.4f %.4f\n"), m_lut3DMainData.info.tuning_info[i].hue_idx,
+				m_lut3DMainData.info.tuning_info[i].sat_idx,
+				m_lut3DMainData.info.tuning_info[i].luma_idx,
+				m_lut3DMainData.info.tuning_info[i].hue_offset,
+				m_lut3DMainData.info.tuning_info[i].sat,
+				m_lut3DMainData.info.tuning_info[i].luma);
+
+			file.WriteString(lineStr);
+		}
+
+		file.Close();
+	}
+
+	AfxMessageBox("Export TuningInfo.txt Succeeded!", MB_ICONINFORMATION);
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CFileDialog dlg(TRUE, _T("txt"), NULL, OFN_FILEMUSTEXIST, _T("Tuning Info Files (*.txt)|*.txt||"), this);
+	if (IDOK != dlg.DoModal())
+	{
+		return;
+	}
+	// 临时保存txt内容
+	Lut3DHsvTuningInfo tuning_info[1024];
+
+	CString strFilePath = dlg.GetPathName();
+	CStdioFile file;
+	if (file.Open(strFilePath, CFile::modeRead | CFile::typeText))
+	{
+		CString lineStr;
+		int i = 0;
+		while (file.ReadString(lineStr))
+		{
+			int n1, n2, n3;
+			float f1, f2, f3;
+
+			int nResult = _stscanf_s(lineStr, _T("%d %d %d %f %f %f"), &n1, &n2, &n3, &f1, &f2, &f3);
+			if (nResult != 6)
+			{
+				CString msg;
+				msg.Format(_T("Import TuningInfo.txt Failed. Bad format: %s"), lineStr);
+				AfxMessageBox(msg);
+				return;
+			}
+
+			if (i >= _countof(tuning_info))
+			{
+				CString msg;
+				msg.Format(_T("Import TuningInfo.txt Failed. Lenght of TuningInfo.txt should be %d, current value is %d"),
+					_countof(tuning_info),
+					i);
+				AfxMessageBox(msg);
+			}
+
+			tuning_info[i].hue_idx = n1;
+			tuning_info[i].sat_idx = n2;
+			tuning_info[i].luma_idx = n3;
+			tuning_info[i].hue_offset = f1;
+			tuning_info[i].sat = f2;
+			tuning_info[i].luma = f3;
+
+			i++;
+		}
+		file.Close();
+
+		// txt内容复制到正式内存
+		memcpy(m_lut3DMainData.info.tuning_info, tuning_info, sizeof(tuning_info));
+
+		// 设置数据
+		SetCalibrationInfo();
+		
+		// 刷新界面
+		UpdateUi();
+	}
+
+	AfxMessageBox("Import TuningInfo.txt Succeeded!", MB_ICONINFORMATION);
 }

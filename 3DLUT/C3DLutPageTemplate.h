@@ -61,6 +61,8 @@ public:
 	afx_msg void OnSelchangeTab3dlutPageTemplateTab(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDestroy();
 	afx_msg void OnSelchangeCombo3dlutPageTemplateTableIndex();
+	afx_msg void OnClickedButton3dlutPageTemplateExporttuning();
+	afx_msg void OnClickedButton3dlutPageTemplateImporttuning();
 
 	void SetMemory(Lut3DMain* pLut3DMainData);
 	void UpdateUi();
