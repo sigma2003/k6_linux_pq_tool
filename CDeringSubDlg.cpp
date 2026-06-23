@@ -452,7 +452,7 @@ void CDeringSubDlg::OnDeltaposSpinVarrSnrRsh(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.varr_snr_rsh < 255) {
 			g_pDeringDlg->m_Dering_data.varr_snr_rsh++;
@@ -474,7 +474,7 @@ void CDeringSubDlg::OnDeltaposSpinConrMax(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.conr_max < 255) {
 			g_pDeringDlg->m_Dering_data.conr_max++;
@@ -496,7 +496,7 @@ void CDeringSubDlg::OnDeltaposSpinLumaAfa(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.luma_afa < 255) {
 			g_pDeringDlg->m_Dering_data.luma_afa++;
@@ -518,7 +518,7 @@ void CDeringSubDlg::OnDeltaposSpinLumaSlp(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.luma_slp < 255) {
 			g_pDeringDlg->m_Dering_data.luma_slp++;
@@ -540,7 +540,7 @@ void CDeringSubDlg::OnDeltaposSpinLumaMax(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.luma_max < 255) {
 			g_pDeringDlg->m_Dering_data.luma_max++;
@@ -562,7 +562,7 @@ void CDeringSubDlg::OnDeltaposSpinLumaCor(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.luma_cor < 255) {
 			g_pDeringDlg->m_Dering_data.luma_cor++;
@@ -584,7 +584,7 @@ void CDeringSubDlg::OnDeltaposSpinEdgeGain0(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.edge_gain0 < 255) {
 			g_pDeringDlg->m_Dering_data.edge_gain0++;
@@ -606,7 +606,7 @@ void CDeringSubDlg::OnDeltaposSpinEdgeGain1(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.edge_gain1 < 255) {
 			g_pDeringDlg->m_Dering_data.edge_gain1++;
@@ -628,7 +628,7 @@ void CDeringSubDlg::OnDeltaposSpinEdgeGain2(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.edge_gain2 < 255) {
 			g_pDeringDlg->m_Dering_data.edge_gain2++;
@@ -651,7 +651,7 @@ void CDeringSubDlg::OnDeltaposSpinEdgeRsh(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.edge_rsh < 255) {
 			g_pDeringDlg->m_Dering_data.edge_rsh++;
@@ -673,7 +673,7 @@ void CDeringSubDlg::OnDeltaposSpinEdgeMax(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.edge_max < 255) {
 			g_pDeringDlg->m_Dering_data.edge_max++;
@@ -695,7 +695,7 @@ void CDeringSubDlg::OnDeltaposSpinCsatCor(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.csat_cor < 255) {
 			g_pDeringDlg->m_Dering_data.csat_cor++;
@@ -717,7 +717,7 @@ void CDeringSubDlg::OnDeltaposSpinCsatGain(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.csat_gain < 255) {
 			g_pDeringDlg->m_Dering_data.csat_gain++;
@@ -739,7 +739,7 @@ void CDeringSubDlg::OnDeltaposSpinCsatMax(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.csat_max < 255) {
 			g_pDeringDlg->m_Dering_data.csat_max++;
@@ -761,7 +761,7 @@ void CDeringSubDlg::OnDeltaposSpinConfig(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.penalty_config < 255) {
 			g_pDeringDlg->m_Dering_data.penalty_config++;
@@ -805,7 +805,7 @@ void CDeringSubDlg::OnDeltaposSpinAlphaDbg(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.alpha_dbg < 255) {
 			g_pDeringDlg->m_Dering_data.alpha_dbg++;
@@ -827,7 +827,7 @@ void CDeringSubDlg::OnDeltaposSpinAlphaDbgTh(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.alpha_dbg_th < 255) {
 			g_pDeringDlg->m_Dering_data.alpha_dbg_th++;
@@ -849,7 +849,7 @@ void CDeringSubDlg::OnDeltaposSpinSnrSel(NMHDR* pNMHDR, LRESULT* pResult)
 	LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
 	// TODO: 在此添加控件通知处理程序代码
 	*pResult = 0;
-	if (pNMUpDown->iDelta > 0)
+	if (pNMUpDown->iDelta < 0)
 	{
 		if (g_pDeringDlg->m_Dering_data.snr_sel < 255) {
 			g_pDeringDlg->m_Dering_data.snr_sel++;

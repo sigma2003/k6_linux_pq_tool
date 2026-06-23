@@ -14,7 +14,7 @@ int GetTh2(int gain1,int gain2,int th1,int slope)
     if (slope == 0) {
         return 0;
     }
-    int th2 = th1 + (gain1-gain2 ) / slope*64;
+    int th2 = th1 + ((gain1-gain2 )*64) / slope;
         return th2;
 }
 int GetSlope(int gain1,int gain2,int th1,int th2)
@@ -47,6 +47,7 @@ void CDecontourDlg::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_COMBO_CURVE_TYPE, m_cmbCurveType);
     DDX_Control(pDX, IDC_COMBO_NR_SRC, m_cmbSource);
     DDX_Control(pDX, IDC_COMBO_NR_SRC_INDEX, m_cmbTableIdx);
+    DDX_Control(pDX, IDC_COMBO_DPY_DCTR_DBG, m_cmbDpyDctrDbg);
 }
 
 
@@ -66,9 +67,10 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
 	ON_WM_PAINT()
     ON_CBN_SELCHANGE(IDC_COMBO_CURVE_TYPE, &CDecontourDlg::OnCbnSelchangeComboCurveType)
     ON_BN_CLICKED(IDC_CHECK_DCTR_ENABLE, &CDecontourDlg::OnBnClickedCheckDctrEnable)
-    ON_BN_CLICKED(IDC_CHECK_DBG, &CDecontourDlg::OnBnClickedCheckDbg)
+    
     ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC_INDEX, &CDecontourDlg::OnCbnSelchangeComboNrSrcIndex)
     ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC, &CDecontourDlg::OnCbnSelchangeComboNrSrc)
+    ON_CBN_SELCHANGE(IDC_COMBO_DPY_DCTR_DBG, &CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg)
 END_MESSAGE_MAP()
  void CDecontourDlg::OnSetValue() 
 {
@@ -79,15 +81,15 @@ END_MESSAGE_MAP()
  void CDecontourDlg::OnGetValue()
 {
 	 GetValue();
+     UpdateCurveConfig();
      UpdateUI();
-    
+
+     
 }
  void CDecontourDlg::UpdateUI()
 {
-     UpdateCurveConfig();
+
      ComputeData();
-
-
      SetDlgItem();
      DrawCurve();
 }
@@ -179,6 +181,8 @@ END_MESSAGE_MAP()
          ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
 
          UpdateUI();
+
+   
 
      }
 
@@ -293,35 +297,35 @@ BOOL CDecontourDlg::OnInitDialog()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH2))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN1))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN2))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollRange(0, 255);
-    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollRange(-4096, 4095);
+    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_DIFF_GAIN))->SetScrollRange(0, 15);
     ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_COR_TH))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GRID_DIFF_GAIN))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_PIXL_DIFF_GAIN))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_DIFF_GAIN))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DTA_DIFF_GAIN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GRID_DIFF_GAIN))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_PIXL_DIFF_GAIN))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_DIFF_GAIN))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DTA_DIFF_GAIN))->SetScrollRange(0, 15);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_PXL_THR))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_LUMA))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_LUMA))->SetScrollRange(0, 15);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_COR_TH))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MMDIFF_COR_TH))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH1))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH2))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_STB_TH))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_CNT_MODE))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_STB_TH))->SetScrollRange(0, 65535);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_CNT_MODE))->SetScrollRange(0, 3);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH1))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH2))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CNT_FLAG_TH))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2))->SetScrollRange(0, 15);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_VAR_THR))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_ITER))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_IDIFF_ACC_GAIN))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GFLAT_CNT_GAIN))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GLOW_CNT_TH))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_ITER))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_IDIFF_ACC_GAIN))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GFLAT_CNT_GAIN))->SetScrollRange(0, 15);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GLOW_CNT_TH))->SetScrollRange(0, 8191);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_FLAT_TH))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GLOW_TH))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GHIGH_TH))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_MMDIFF))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_MMDIFF))->SetScrollRange(0, 15);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH1))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH2))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LEVEL_IDX))->SetScrollRange(0, 255);
@@ -329,7 +333,7 @@ BOOL CDecontourDlg::OnInitDialog()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_SLOPE))->SetScrollRange(0, 255);
 
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_UBND))->SetScrollRange(0, 255);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_VAR_PEN))->SetScrollRange(0, 255);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_VAR_PEN))->SetScrollRange(0, 1023);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MAP_FLAT_TH))->SetScrollRange(0, 255);
 
     m_cmbCurveType.AddString("mix_curve");
@@ -342,7 +346,19 @@ BOOL CDecontourDlg::OnInitDialog()
     m_cmbCurveType.AddString("diff_adap_curve");
     m_cmbCurveType.AddString("diff_mot_curve");
     m_cmbCurveType.SetCurSel(0);
-
+    m_cmbDpyDctrDbg.AddString(_T("dbg disable"));
+    m_cmbDpyDctrDbg.AddString(_T("mix alpha"));           // Index 0 (or 1) -> Value 1
+    m_cmbDpyDctrDbg.AddString(_T("interpolation result")); // Index 1 (or 2) -> Value 2
+    m_cmbDpyDctrDbg.AddString(_T("down scaler result"));   // Index 2 (or 3) -> Value 3
+    m_cmbDpyDctrDbg.AddString(_T("coring input"));         // Index 3 (or 4) -> Value 4
+    m_cmbDpyDctrDbg.AddString(_T("coring output"));        // Index 4 (or 5) -> Value 5
+    m_cmbDpyDctrDbg.AddString(_T("intp_diff_gain"));       // Index 5 (or 6) -> Value 6
+    m_cmbDpyDctrDbg.AddString(_T("grid_diff_gain"));       // Index 6 (or 7) -> Value 7
+    m_cmbDpyDctrDbg.AddString(_T("judg_diff_gain"));       // Index 7 (or 8) -> Value 8
+    m_cmbDpyDctrDbg.AddString(_T("blk_intp_penalty"));     // Index 8 (or 9) -> Value 9
+    m_cmbDpyDctrDbg.AddString(_T("flat region"));          // Index 9 (or 10) -> Value 10
+    m_cmbDpyDctrDbg.AddString(_T("internal motion detection")); // Index 10 (or 11) -> Value 11
+    m_cmbDpyDctrDbg.SetCurSel(0);
     SetDlgItem();
 
 
@@ -353,7 +369,7 @@ BOOL CDecontourDlg::OnInitDialog()
 void CDecontourDlg::UpdateDctrFromCurveConfig()
 {
     m_strDctr.en = ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->GetCheck();
-    m_strDctr.dbg = ((CButton*)GetDlgItem(IDC_CHECK_DBG))->GetCheck();
+    m_strDctr.dbg = m_cmbDpyDctrDbg.GetCurSel();
     int nCurveType = m_cmbCurveType.GetCurSel();
 
     // 获取当前配置组的引用，方便书写
@@ -491,7 +507,7 @@ void CDecontourDlg::SetDlgItem()
 {
 
     ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->SetCheck(m_strDctr.en);
-    ((CButton*)GetDlgItem(IDC_CHECK_DBG))->SetCheck(m_strDctr.dbg);
+    m_cmbDpyDctrDbg.SetCurSel(m_strDctr.dbg);
 
     // 定义宏以简化代码：设置 Edit 控件文本并同步更新 ScrollBar 位置（可选）
 #define SET_EDIT_AND_SCROLL(id_edit, id_scroll, member) \
@@ -567,28 +583,60 @@ void CDecontourDlg::SetDlgItem()
 
 void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
-	int iPos = pScrollBar->GetScrollPos();
-	int iID = pScrollBar->GetDlgCtrlID();
+    int iID = pScrollBar->GetDlgCtrlID();
 
-	switch (nSBCode)
-	{
-	case SB_LINERIGHT:
-	case SB_PAGERIGHT:
-		iPos += 1;
-		break;
-	case SB_LINELEFT:
-	case SB_PAGELEFT:
-		iPos -= 1;
-		break;
-	case SB_THUMBTRACK:
-		iPos = nPos;
-		break;
-	case SB_ENDSCROLL:
-		break;
-	default:
-		;
-	}
-	pScrollBar->SetScrollPos(iPos);
+    // 获取当前滚动范围和位置
+    SCROLLINFO si = { 0 };
+    si.cbSize = sizeof(SCROLLINFO);
+    si.fMask = SIF_TRACKPOS | SIF_POS | SIF_RANGE;
+    pScrollBar->GetScrollInfo(&si);
+
+    int iPos = si.nPos;          // 当前位置
+    int iMin = si.nMin;          // 最小值
+    int iMax = si.nMax;          // 最大值
+    int iStep = 1;               // 步进值（可以根据需要调整）
+    int iPageStep = 10;          // 页步进值（可以根据需要调整）
+
+    switch (nSBCode)
+    {
+    case SB_LINERIGHT:           // 点击右箭头，步进+1
+        iPos += iStep;
+        break;
+
+    case SB_LINELEFT:            // 点击左箭头，步进-1
+        iPos -= iStep;
+        break;
+
+    case SB_PAGERIGHT:           // 点击滑块右侧空白，页步进+
+        iPos += iPageStep;
+        break;
+
+    case SB_PAGELEFT:            // 点击滑块左侧空白，页步进-
+        iPos -= iPageStep;
+        break;
+
+    case SB_THUMBTRACK:          // 拖拽滑块，使用SCROLLINFO中的跟踪位置
+        // 关键修复：使用si.nTrackPos而不是nPos，避免short溢出问题
+        iPos = si.nTrackPos;
+        break;
+
+    case SB_THUMBPOSITION:       // 拖拽结束，使用最终位置
+        iPos = si.nPos;
+        break;
+
+    case SB_ENDSCROLL:           // 滚动结束，不处理
+        return;
+
+    default:
+        break;
+    }
+
+    // 边界检查，确保位置在有效范围内
+
+    // 设置新的滚动位置
+    pScrollBar->SetScrollPos(iPos);
+
+    // 获取设置后的实际位置（可选，用于调试）
     int nValue = pScrollBar->GetScrollPos();
 
     // 更新对应的EDIT控件
@@ -738,18 +786,26 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     case IDC_SCROLLBAR_DEC_TH1:
         nEditID = IDC_EDIT_DEC_TH1;
 
+       
+  
         m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th1 = nValue;
         break;
     case IDC_SCROLLBAR_DEC_TH2:
         nEditID = IDC_EDIT_DEC_TH2;
+
+
        m_strCuvreConfig[m_cmbCurveType.GetCurSel()].th2 = nValue;
         break;
     case IDC_SCROLLBAR_DEC_GAIN1:
         nEditID = IDC_EDIT_DEC_GAIN1;
+
+
         m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain1 = nValue;
         break;
     case IDC_SCROLLBAR_DEC_GAIN2:
         nEditID = IDC_EDIT_DEC_GAIN2;
+
+    
         m_strCuvreConfig[m_cmbCurveType.GetCurSel()].gain2 = nValue;
         break;
 
@@ -766,7 +822,7 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
     sprintf(szText, "%d", m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
     SetDlgItemText(IDC_EDIT_DEC_SLOPE, szText);
-    //UpdateUI();
+    UpdateUI();
     ComputeData();
     DrawCurve();
 
@@ -810,6 +866,8 @@ void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
 {
     ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structDctr);
     UpdateUI();
+
+
 }
 
 
@@ -1151,5 +1209,13 @@ int CDecontourDlg::ComputeSlope() {
     int y0 = m_ptCurve[1].y-m_ptCurve[2].y;
     if (x0 == 0)
         return 0;
-    return   (y0 * 64) / x0;
+    int t = (y0 * 64) / x0;
+    return   t;
+}
+
+
+void CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg()
+{
+    // TODO: 在此添加控件通知处理程序代码
+    m_strDctr.dbg = m_cmbDpyDctrDbg.GetCurSel();
 }

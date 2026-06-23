@@ -528,15 +528,6 @@ void CDeringDlg::OnBnClickedBtnNrImportvalue()
 
 	bool bRet = false;
 	if (!g_CFrmConnect->m_bTvConnect) {
-		CFileDialog dlg(TRUE, _T("xml"), _T("Dering.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dering Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
-		if (IDOK != dlg.DoModal())
-		{
-			AfxMessageBox(_T("Load Dering Param Fail!"));
-			return;
-		}
-
-		USES_CONVERSION;
-		//m_docMemc.reset();
 
 		bRet = ImportXml(100);
 	}

@@ -201,6 +201,7 @@ void CNoiseReductionDlg::GetValue()
 		m_dlgNRSub3[i].GetValue();
 	}
 	m_nNRTabSel = NRTabSelTemp;
+	m_dlgNoiseMeter.GetValue();
 }
 
 void CNoiseReductionDlg::InitialValue()
@@ -239,6 +240,7 @@ void CNoiseReductionDlg::SetValue()
 		m_dlgNRSub3[i].SetValue(ID_ALL, 0);
 	}
 	m_nNRTabSel = NRTabSelTemp;
+	m_dlgNoiseMeter.SetValue();
 }
 
 void CNoiseReductionDlg::SetDlgItem()

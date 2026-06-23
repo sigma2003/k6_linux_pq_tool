@@ -83,7 +83,7 @@ typedef struct {
     uint08_t th1;
     uint08_t gain1;
     uint08_t gain2;
-    uint08_t slope;
+    short slope;
     uint08_t th2;
 
 }CUVRE_CONFIG;
@@ -165,4 +165,6 @@ public:
     int m_nSourceIdx;
     afx_msg void OnCbnSelchangeComboNrSrcIndex();
     afx_msg void OnCbnSelchangeComboNrSrc();
+    CComboBox m_cmbDpyDctrDbg;
+    afx_msg void OnCbnSelchangeComboDpyDctrDbg();
 };

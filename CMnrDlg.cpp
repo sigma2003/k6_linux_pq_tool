@@ -47,12 +47,12 @@ CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	m_structMNRCur.flt_out_lmt = 32;
 
 	// grad_s
-	m_structMNRCur.grad_s.gain = 32;
-	m_structMNRCur.grad_s.core = 0;
+	m_structMNRCur.grad_s.gain = 8;
+	m_structMNRCur.grad_s.core = 32;
 
 	// grad_l
-	m_structMNRCur.grad_l.gain = 16;
-	m_structMNRCur.grad_l.core = 0;
+	m_structMNRCur.grad_l.gain = 8;
+	m_structMNRCur.grad_l.core = 120;
 
 	// sg
 	m_structMNRCur.sg.gain = 32;
@@ -203,30 +203,30 @@ CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	m_structMNRCur.hline_grad_thd = 10;
 	m_structMNRCur.hline_pxl_thd = 4;
 	m_structMNRCur.vline_cnt = 7;
-	m_structMNRCur.vline_cnt1 = 0;
+	m_structMNRCur.vline_cnt1 = 3;
 	m_structMNRCur.vline_grad_min = 16;
 	m_structMNRCur.vline_grad_max = 32;
 	m_structMNRCur.vline_pxl_thd = 4;
 	m_structMNRCur.vline_hit_thd = 3;
-	m_structMNRCur.vline_pxl_low_thd = 0;
-	m_structMNRCur.vline_pxl_high_thd = 0;
-	m_structMNRCur.vline_cnt_thd = 0;
+	m_structMNRCur.vline_pxl_low_thd = 24;
+	m_structMNRCur.vline_pxl_high_thd =64;
+	m_structMNRCur.vline_cnt_thd = 3;
 	m_structMNRCur.uv_update_en = 0;
 
 	// para数组
-	m_structMNRCur.para[0].cb_stt_idx = 0;
-	m_structMNRCur.para[0].cb_end_idx = 0;
-	m_structMNRCur.para[0].cr_stt_idx = 0;
-	m_structMNRCur.para[0].cr_end_idx = 0;
-	m_structMNRCur.para[0].uv_bld_str = 0;
-	m_structMNRCur.para[0].uv_ls_en = 0;
+	m_structMNRCur.para[0].cb_stt_idx = 127;
+	m_structMNRCur.para[0].cb_end_idx = 130;
+	m_structMNRCur.para[0].cr_stt_idx = 127;
+	m_structMNRCur.para[0].cr_end_idx = 130;
+	m_structMNRCur.para[0].uv_bld_str = 8;
+	m_structMNRCur.para[0].uv_ls_en = 1;
 	m_structMNRCur.para[0].uv_lr_en = 0;
 
 	m_structMNRCur.para[1].cb_stt_idx = 0;
 	m_structMNRCur.para[1].cb_end_idx = 0;
 	m_structMNRCur.para[1].cr_stt_idx = 0;
 	m_structMNRCur.para[1].cr_end_idx = 0;
-	m_structMNRCur.para[1].uv_bld_str = 0;
+	m_structMNRCur.para[1].uv_bld_str = 8;
 	m_structMNRCur.para[1].uv_ls_en = 0;
 	m_structMNRCur.para[1].uv_lr_en = 0;
 
@@ -234,7 +234,7 @@ CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	m_structMNRCur.para[2].cb_end_idx = 0;
 	m_structMNRCur.para[2].cr_stt_idx = 0;
 	m_structMNRCur.para[2].cr_end_idx = 0;
-	m_structMNRCur.para[2].uv_bld_str = 0;
+	m_structMNRCur.para[2].uv_bld_str = 8;
 	m_structMNRCur.para[2].uv_ls_en = 0;
 	m_structMNRCur.para[2].uv_lr_en = 0;
 
@@ -242,7 +242,7 @@ CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	m_structMNRCur.para[3].cb_end_idx = 0;
 	m_structMNRCur.para[3].cr_stt_idx = 0;
 	m_structMNRCur.para[3].cr_end_idx = 0;
-	m_structMNRCur.para[3].uv_bld_str = 0;
+	m_structMNRCur.para[3].uv_bld_str = 8;
 	m_structMNRCur.para[3].uv_ls_en = 0;
 	m_structMNRCur.para[3].uv_lr_en = 0;
 	m_pCurveParams = &m_structMNRCur.sg2idx;

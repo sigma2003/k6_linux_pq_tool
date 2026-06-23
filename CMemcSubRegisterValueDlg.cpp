@@ -43,7 +43,8 @@ CMemcSubRegisterValueDlg::CMemcSubRegisterValueDlg(CWnd* pParent /*=nullptr*/)
 		m_ValueCtrlIds[i] = IDC_STATIC_BIT_VALUE0 + i;
 		m_BitCtrlIds[i] = IDC_STATIC_BIT0 + i;
 	}
-	//unDownList.Add("CRTC1");
+	unDownList.Add("CRTC1111111");
+	/*unDownList.Add("CRTC1");
 	unDownList.Add("IPPRE");
 	unDownList.Add("KMC_DM_TOP");
 	unDownList.Add("KMC_TOP");
@@ -51,7 +52,7 @@ CMemcSubRegisterValueDlg::CMemcSubRegisterValueDlg(CWnd* pParent /*=nullptr*/)
 	unDownList.Add("KME_DM_TOP2");
 	unDownList.Add("KME_TOP");
 	unDownList.Add("Kphase");
-	unDownList.Add("KPOST_TOP");
+	unDownList.Add("KPOST_TOP");*/
 }
 
 CMemcSubRegisterValueDlg::~CMemcSubRegisterValueDlg()

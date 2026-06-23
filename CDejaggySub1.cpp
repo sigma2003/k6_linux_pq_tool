@@ -162,7 +162,7 @@ void CDejaggySub1::OnMouseMove(UINT nFlags, CPoint point)
 	// TODO: 在此添加消息处理程序代码和/或调用默认值
 	if (m_rectCur.PtInRect(point) && m_bDropStart)
 	{
-		if (!CheckRange(point))
+		if (CheckRange(point))
 		{
 			m_bMovePt = TRUE;
 			m_ptDropCur = point;
@@ -179,7 +179,7 @@ void CDejaggySub1::OnLButtonDown(UINT nFlags, CPoint point)
 	if (m_rectCur.PtInRect(point) && CheckIsPoint(point))
 	{
 		GetDlgItem(IDC_DJY_2STAGE_CURVE)->SetFocus();
-		m_bDropStart = TRUE;
+		//m_bDropStart = TRUE;
 		DrawDJYMapCurve();
 	}
 

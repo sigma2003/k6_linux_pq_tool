@@ -1,7 +1,23 @@
 ﻿#pragma once
 
 // NoiseMeterDlg 对话框
-
+typedef struct nm_para {
+    int enable;                 // 模块使能：0-关闭，1-开启
+    int meat_mt_gain;           // 图像细节增益（肉眼看）
+    int raw_mt_gain;            // 原始数据细节增益
+    int noise_gain[6];          // 噪声增益，针对不同频段或等级，共6级
+    int ctrl_mode;              // 控制模式：0-手动，1-自动
+    int cur_flat_thd[6];        // 当前帧平坦区阈值，6级
+    int ref_flat_thd[6];        // 参考帧平坦区阈值，6级
+    int v_pxl_num_prop;         // 像素数量属性/垂直方向像素数量比例
+    int v_cur_flat_thd[6];      // 垂直方向当前帧平坦区阈值，6级
+    int v_ref_flat_thd[6];      // 垂直方向参考帧平坦区阈值，6级
+    int v_less_const_core;      // 垂直方向弱约束核心参数
+    //int v_glb_mt_level;         // 垂直方向全局运动等级
+    //int v_noise_level;          // 垂直方向噪声等级
+    //int v_less_const_level;     // 垂直方向弱约束等级
+    //int v_conf;                 // 垂直方向配置参数
+} NM_CONFIG,*LPNM_CONFIG;
 class NoiseMeterDlg : public CDialog
 {
 	DECLARE_DYNAMIC(NoiseMeterDlg)
@@ -9,7 +25,11 @@ class NoiseMeterDlg : public CDialog
 public:
 	NoiseMeterDlg(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~NoiseMeterDlg();
-
+    NM_CONFIG m_strNmConfig;
+    void UpdateUI();
+    void  SetValue();
+    void GetValue();
+    void GetUIData();
 // 对话框数据
 	//#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_NR_NEW_SUB4 };
@@ -21,4 +41,6 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	afx_msg void OnBnClickedCheck1();
+    void InitNmConfig();
+    virtual BOOL OnInitDialog();
 };
