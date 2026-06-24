@@ -2,10 +2,12 @@
 //
 
 #include "stdafx.h"
+#include "math.h"
 #include "../ColorAdjustTool.h"
 #include "afxdialogex.h"
 #include "C3DLutPageTemplate.h"
 #include "GlobalDataOf3DLut.h"
+#include "Lut3DUtil.h"
 
 // C3DLutPageTemplate 对话框
 
@@ -38,6 +40,9 @@ BEGIN_MESSAGE_MAP(C3DLutPageTemplate, CDialogEx)
 	ON_CBN_SELCHANGE(IDC_COMBO_3DLUT_PAGE_TEMPLATE_TABLE_INDEX, &C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex)
 	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning)
 	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImportrgb)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExportrgb)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali)
 END_MESSAGE_MAP()
 
 void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent) {
@@ -111,13 +116,13 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING)->EnableWindow(FALSE);
 
 	// 右下
-	GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB)->EnableWindow(FALSE);
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE);
-	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE);
+	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(FALSE);
 
 	// 3个子对话框
-	m_tabSubPageRGBCali.EnableWindow(FALSE);
+	//m_tabSubPageRGBCali.EnableWindow(FALSE);
 	m_tabSubPageLoopHsvTuning.EnableWindow(FALSE);
 	m_tabSubPageReadColorValue.EnableWindow(FALSE);
 
@@ -491,7 +496,7 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning()
 		file.Close();
 	}
 
-	AfxMessageBox("Export TuningInfo.txt Succeeded!", MB_ICONINFORMATION);
+	AfxMessageBox("Export Tuning Info Succeeded!", MB_ICONINFORMATION);
 }
 
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
@@ -550,10 +555,119 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
 
 		// 设置数据
 		SetCalibrationInfo();
-		
+
 		// 刷新界面
 		UpdateUi();
 	}
 
 	AfxMessageBox("Import TuningInfo.txt Succeeded!", MB_ICONINFORMATION);
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExportrgb()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CFileDialog dlg(FALSE, _T("csv"), _T("RgbMeasureInfo.csv"),
+		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
+		_T("RGB Measure Files (*.csv)|*.csv||"), this);
+
+	if (IDOK != dlg.DoModal())
+	{
+		return;
+	}
+
+	CString pathName = dlg.GetPathName();
+
+	// 写入文件
+	CStdioFile file;
+	if (file.Open(pathName, CFile::modeCreate | CFile::modeWrite | CFile::typeText))
+	{
+		file.WriteString(_T("r,g,b,x,y,lv\n"));
+
+		for (int i = 0; i < m_nMeasureResultListCount; i++)
+		{
+			ULONG r, g, b;
+			getRGBFromI(m_measureResultList[i].color, r, g, b);
+
+			CString line;
+			line.Format(_T("%lu,%lu,%lu,%.4f,%.4f,%.4f\n"), r, g, b,
+				m_measureResultList[i].x, m_measureResultList[i].y, m_measureResultList[i].lv);
+
+			file.WriteString(line);
+		}
+		file.Close();
+	}
+
+	AfxMessageBox("Export RGB Measure Succeeded!", MB_ICONINFORMATION);
+}
+
+void C3DLutPageTemplate::getRGBFromI(ULONG inRGB, ULONG& outR, ULONG& outG, ULONG& outB)
+{
+	outB = (inRGB >> 16) & 255;
+	outG = (inRGB >> 8) & 255;
+	outR = inRGB & 255;
+}
+
+ULONG C3DLutPageTemplate::getIFromRGB(ULONG red, ULONG green, ULONG blue)
+{
+	return (blue << 16) + (green << 8) + red;
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImportrgb()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CFileDialog dlg(TRUE, _T("csv"), NULL, OFN_FILEMUSTEXIST, _T("RGB Measure Files (*.csv)|*.csv||"), this);
+	if (IDOK != dlg.DoModal())
+	{
+		return;
+	}
+
+	CString strFilePath = dlg.GetPathName();
+
+	memset(m_measureResultList, 0, sizeof(m_measureResultList));
+	m_nMeasureResultListIndex = 0; // 接收索引置为0
+
+	CStdioFile file;
+	if (file.Open(strFilePath, CFile::modeRead | CFile::typeText))
+	{
+		CString lineStr;
+		int idx = -1;
+		while (file.ReadString(lineStr))
+		{
+			if (idx == -1)
+			{
+				// 忽略表头
+				idx++;
+				continue;
+			}
+
+			ULONG red, green, blue;
+			float x, y, lv;
+			int nResult = _stscanf_s(lineStr, _T("%lu,%lu,%lu,%f,%f,%f"), &red, &green, &blue, &x, &y, &lv);
+
+			m_measureResultList[idx].index = idx;
+			m_measureResultList[idx].color = getIFromRGB(red, green, blue);
+			m_measureResultList[idx].x = x;
+			m_measureResultList[idx].y = y;
+			m_measureResultList[idx].lv = lv;
+
+			idx++;
+		}
+
+		file.Close();
+
+		// 数据个数
+		m_nMeasureResultListCount = idx;
+
+		// 设置RGB Calibration Cfg的Sample Level
+		int sampleValue = int(round(pow(m_nMeasureResultListCount - 4, 1.0 / 3)));
+		m_tabSubPageRGBCali.SetDataSampleValue(sampleValue);
+	}
+
+	AfxMessageBox("Import RGB Measure Succeeded!", MB_ICONINFORMATION);
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali()
+{
+	// TODO: 在此添加控件通知处理程序代码
+
 }

@@ -11,6 +11,7 @@ class C3DLutControlEditTable :
 
 public:
 	using CellValueChangedCallback = std::function<void(int row, int column, const CString& oldText, const CString& newText)>;
+	using CellValueChangingCallback = std::function<bool(int row, int column, const CString& oldText, CString& newText)>;
 
 	C3DLutControlEditTable();
 	virtual ~C3DLutControlEditTable();
@@ -19,9 +20,11 @@ public:
 	void GetTableData(std::vector<CString>& headers, std::vector<std::vector<CString>>& data);
 	std::vector<std::vector<CString>> GetData();
 	void SetEditableColumn(int column);
+	void SetEditableColumns(const std::vector<int>& columns);
 	int GetEditableColumn() const;
 	void SetCellValue(int row, int column, LPCTSTR value, bool notify = false);
-	CString GetCellValue(int row, int column);	
+	CString GetCellValue(int row, int column);
+	void SetCellValueChangingCallback(CellValueChangingCallback callback);
 	void SetCellValueChangedCallback(CellValueChangedCallback callback);
 
 protected:
@@ -48,7 +51,10 @@ private:
 	void QueueCellValueChanged(int row, int column, const CString& oldText, const CString& newText);
 	void FirePendingCellValueChanged();
 	bool IsEditing() const;
+	bool IsEditableColumn(int column) const;
 	bool IsValidCellIndex(int row, int column) const;
+	bool TryNormalizeEditableCellText(int row, int column, const CString& oldText, const CString& inputText,
+		CString& outputText) const;
 	void EnsureDataSize(int row);
 	CString QueryCellText(int row, int column) const;
 	void WriteCellToView(int row, int column, const CString& text);
@@ -57,7 +63,7 @@ private:
 	CSpinButtonCtrl m_cellSpin;
 	std::vector<CString> m_headers;
 	std::vector<std::vector<CString>> m_data;
-	int m_editableColumn;
+	std::vector<int> m_editableColumns;
 	int m_editRow;
 	int m_editColumn;
 	bool m_isCommittingEdit;
@@ -67,6 +73,7 @@ private:
 	int m_pendingColumn;
 	CString m_pendingOldText;
 	CString m_pendingNewText;
+	CellValueChangingCallback m_cellValueChangingCallback;
 	CellValueChangedCallback m_cellValueChangedCallback;
 };
 

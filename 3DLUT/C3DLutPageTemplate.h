@@ -9,6 +9,9 @@
 
 // C3DLutPageTemplate 对话框
 
+// 4917 = 4 + 17 * 17 * 17
+#define MEASURE_RESV_ITEM_LEN 4917
+
 class C3DLutPageTemplate : public CDialogEx
 {
 	DECLARE_DYNAMIC(C3DLutPageTemplate)
@@ -46,23 +49,40 @@ private:
 	// 右侧表格控件
 	C3DLutControlEditTable m_lutTable;
 
-	// 内存数据结构
+	// 内存数据
 	Lut3DMain m_lut3DMainData = {};
 
 	// 右侧lut table数量
 	int m_nLutTableCnt = 8;
+
+	// RGB Measure内存数据
+	MeasureRecvItem m_measureResultList[MEASURE_RESV_ITEM_LEN] = {};
+
+	// RGB Measure内存数据有效长度
+	int m_nMeasureResultListCount = 0;
+
+	// RGB Measure接收内存数据的索引
+	int m_nMeasureResultListIndex = 0;
 	
 	void InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent);
 	void InitComboItem();
 	void InitCheckBoxItem();
 
 	void UpdateLutTable();
+
+	void getRGBFromI(ULONG inColor, ULONG& r, ULONG& g, ULONG& b);
+	ULONG getIFromRGB(ULONG red, ULONG green, ULONG blue);
+
 public:	
 	afx_msg void OnSelchangeTab3dlutPageTemplateTab(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDestroy();
 	afx_msg void OnSelchangeCombo3dlutPageTemplateTableIndex();
 	afx_msg void OnClickedButton3dlutPageTemplateExporttuning();
 	afx_msg void OnClickedButton3dlutPageTemplateImporttuning();
+
+	afx_msg void OnClickedButton3dlutPageTemplateImportrgb();
+	afx_msg void OnClickedButton3dlutPageTemplateExportrgb();
+	afx_msg void OnClickedButton3dlutPageTemplateCali();
 
 	void SetMemory(Lut3DMain* pLut3DMainData);
 	void UpdateUi();
@@ -71,5 +91,5 @@ public:
 
 	void GetMemory(Lut3DMain* pLut3DMainData);
 	void InfoToBit32();
-	void GetCalibrationInfo();
+	void GetCalibrationInfo();	
 };

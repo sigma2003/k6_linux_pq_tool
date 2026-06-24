@@ -171,3 +171,12 @@ void C3DLutSubPageColorProtect::OnKillfocusEdit3dlutSubpageColorProtectLumaSlope
 	// TODO: 在此添加控件通知处理程序代码
 	FormatInput(IDC_EDIT_3DLUT_SUBPAGE_COLOR_PROTECT_LUMA_SLOPE2, 1, m_lut3DColorProtect.luma_slope1);
 }
+
+BOOL C3DLutSubPageColorProtect::PreTranslateMessage(MSG* pMsg)
+{
+	// TODO: 在此添加专用代码和/或调用基类
+	if (pMsg->message == WM_KEYDOWN && (pMsg->wParam == VK_ESCAPE || pMsg->wParam == VK_RETURN))
+		return TRUE;
+	else
+		return CDialogEx::PreTranslateMessage(pMsg);
+}

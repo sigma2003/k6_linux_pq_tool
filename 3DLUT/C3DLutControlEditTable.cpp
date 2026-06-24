@@ -33,8 +33,7 @@ namespace
 IMPLEMENT_DYNAMIC(C3DLutControlEditTable, CListCtrl)
 
 C3DLutControlEditTable::C3DLutControlEditTable()
-	: m_editableColumn(-1)
-	, m_editRow(-1)
+	: m_editRow(-1)
 	, m_editColumn(-1)
 	, m_isCommittingEdit(false)
 	, m_hasPendingCellValueChanged(false)
@@ -152,12 +151,17 @@ void C3DLutControlEditTable::SetCellValue(int row, int column, LPCTSTR value, bo
 	}
 
 	CString newText = value != nullptr ? value : _T("");
-	if (column == m_editableColumn)
+	const CString oldText = QueryCellText(row, column);
+	if (IsEditableColumn(column))
 	{
-		newText = NormalizeEditableCellText(newText);
+		CString normalizedText;
+		if (!TryNormalizeEditableCellText(row, column, oldText, newText, normalizedText))
+		{
+			return;
+		}
+		newText = normalizedText;
 	}
 
-	const CString oldText = QueryCellText(row, column);
 	EnsureDataSize(row);
 	m_data[row][column] = newText;
 	WriteCellToView(row, column, newText);
@@ -189,12 +193,38 @@ CString C3DLutControlEditTable::GetCellValue(int row, int column)
 void C3DLutControlEditTable::SetEditableColumn(int column)
 {
 	CommitEditCell();
-	m_editableColumn = column;
+	m_editableColumns.clear();
+	if (column >= 0)
+	{
+		m_editableColumns.push_back(column);
+	}
+}
+
+void C3DLutControlEditTable::SetEditableColumns(const std::vector<int>& columns)
+{
+	CommitEditCell();
+	m_editableColumns.clear();
+
+	for (size_t index = 0; index < columns.size(); ++index)
+	{
+		const int column = columns[index];
+		if (column < 0 || IsEditableColumn(column))
+		{
+			continue;
+		}
+
+		m_editableColumns.push_back(column);
+	}
 }
 
 int C3DLutControlEditTable::GetEditableColumn() const
 {
-	return m_editableColumn;
+	return m_editableColumns.empty() ? -1 : m_editableColumns[0];
+}
+
+void C3DLutControlEditTable::SetCellValueChangingCallback(CellValueChangingCallback callback)
+{
+	m_cellValueChangingCallback = callback;
 }
 
 void C3DLutControlEditTable::SetCellValueChangedCallback(CellValueChangedCallback callback)
@@ -272,7 +302,7 @@ void C3DLutControlEditTable::UpdateColumnWidths()
 
 void C3DLutControlEditTable::BeginEditCell(int row, int column)
 {
-	if (column != m_editableColumn || row < 0 || column < 0 || column >= static_cast<int>(m_headers.size()))
+	if (!IsEditableColumn(column) || row < 0 || column < 0 || column >= static_cast<int>(m_headers.size()))
 	{
 		return;
 	}
@@ -310,9 +340,18 @@ void C3DLutControlEditTable::CommitEditCell()
 
 	CString text;
 	m_cellEdit.GetWindowText(text);
-	if (column == m_editableColumn)
+	if (IsEditableColumn(column))
 	{
-		text = NormalizeEditableCellText(text);
+		CString normalizedText;
+		if (!TryNormalizeEditableCellText(row, column, oldText, text, normalizedText))
+		{
+			m_cellEdit.SetWindowText(oldText);
+			WriteCellToView(row, column, oldText);
+			HideEditControls();
+			m_isCommittingEdit = false;
+			return;
+		}
+		text = normalizedText;
 	}
 
 	EnsureDataSize(row);
@@ -393,6 +432,32 @@ bool C3DLutControlEditTable::IsEditing() const
 	return m_editRow >= 0 && m_editColumn >= 0;
 }
 
+bool C3DLutControlEditTable::IsEditableColumn(int column) const
+{
+	for (size_t index = 0; index < m_editableColumns.size(); ++index)
+	{
+		if (m_editableColumns[index] == column)
+		{
+			return true;
+		}
+	}
+
+	return false;
+}
+
+bool C3DLutControlEditTable::TryNormalizeEditableCellText(int row, int column, const CString& oldText,
+	const CString& inputText, CString& outputText) const
+{
+	outputText = inputText;
+	if (m_cellValueChangingCallback)
+	{
+		return m_cellValueChangingCallback(row, column, oldText, outputText);
+	}
+
+	outputText = NormalizeEditableCellText(inputText);
+	return true;
+}
+
 void C3DLutControlEditTable::OnLButtonDblClk(UINT nFlags, CPoint point)
 {
 	LVHITTESTINFO hitInfo = {};
@@ -441,7 +506,16 @@ void C3DLutControlEditTable::OnDeltaposSpinCell(NMHDR* pNMHDR, LRESULT* pResult)
 	//	value = 0.0;
 	//}
 
-	text = FormatCellNumericText(value);
+	text.Format(_T("%.15f"), value);
+	text.TrimRight(_T('0'));
+	text.TrimRight(_T('.'));
+	CString normalizedText;
+	if (!TryNormalizeEditableCellText(m_editRow, m_editColumn, QueryCellText(m_editRow, m_editColumn), text, normalizedText))
+	{
+		*pResult = 1;
+		return;
+	}
+	text = normalizedText;
 	m_cellEdit.SetWindowText(text);
 	m_cellEdit.SetSel(0, -1);
 	m_cellEdit.SetFocus();

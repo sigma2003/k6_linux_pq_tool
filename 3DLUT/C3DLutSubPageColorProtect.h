@@ -20,6 +20,7 @@ public:
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
 	virtual BOOL OnInitDialog();
+	virtual BOOL PreTranslateMessage(MSG* pMsg);
 
 	DECLARE_MESSAGE_MAP()
 private:
@@ -43,5 +44,5 @@ public:
 
 	void SetData(Lut3DColorProtect data);
 	void UpdateUi();
-	Lut3DColorProtect GetData();
+	Lut3DColorProtect GetData();	
 };

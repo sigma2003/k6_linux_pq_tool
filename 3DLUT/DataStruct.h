@@ -44,7 +44,7 @@ typedef struct lut_3d_common {
 	INT32 protect_enable;
 } Lut3DCommom;
 
-typedef struct lut_3d_info{
+typedef struct lut_3d_info {
 	UINT32 hsv[1024];
 	Lut3DHsvTuningInfo tuning_info[1024];
 	Lut3DColorProtect color_protect;
@@ -84,10 +84,6 @@ typedef struct lut_3d_hsv_item_data {
 	float value;
 } Lut3DHsvItemData;
 
-typedef struct lut_3d_hsv_32 {
-	Lut3DHsvItemData data[32];
-} Lut3DHsv_32;
-
 /// <summary>
 /// Hue Offset页签数据，该图形是整数
 /// </summary>
@@ -96,8 +92,65 @@ typedef struct lut_3d_hsv_item_data_offsethue {
 	int value;
 } Lut3DHsvItemDataOffsetHue;
 
-typedef struct lut_3d_hsv_32_offset_hue {
-	Lut3DHsvItemDataOffsetHue data[32];
-} Lut3DHsvOffsetHue_32;
+/// <summary>
+/// RGB Measure
+/// </summary>
+typedef struct measure_recv_item {
+	UINT index;
+	ULONG color;
+	float x;
+	float y;
+	float lv;
+} MeasureRecvItem;
 
+typedef struct rgb_cali_data_in {
+	double target_red_x;
+	double target_red_y;
+	double target_green_x;
+	double target_green_y;
+	double target_blue_x;
+	double target_blue_y;
+	double target_white_x;
+	double target_white_y;
+	float target_gamma;
+	int sample_level;
+
+	int output_LUT_lvl;
+	int calib_mode;
+	int fast_mode_cp_num;
+	float JNCD_thr;
+	float CT_thr;
+	float target_CT;
+	float alpha;
+
+	int check_flag;
+
+	int coef00;
+	int coef01;
+	int coef02;
+	int coef10;
+	int coef11;
+	int coef12;
+	int coef20;
+	int coef21;
+	int coef22;
+} RgbCaliDataIn;
+
+typedef struct color_space
+{
+	RgbCaliDataIn rgbCaliDataIn;
+	int colorSpace;
+} ColorSpace;
+
+typedef struct rgb_int_t
+{
+	int r;
+	int g;
+	int b;
+} RgbIntT;
+
+typedef struct check_point
+{
+	RgbIntT	check_color[1024];
+} CheckPoint;
 
