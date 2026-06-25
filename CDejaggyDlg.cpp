@@ -129,7 +129,7 @@ BOOL CDejaggyDlg::ImportXml(int nSelection)
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
-			_tcscat(xmlPath, _T("\\enhance\\dejaggy.xml"));
+			_tcscat(xmlPath, _T("\\enhance\\Dejaggy.xml"));
 			if (FILE* file = fopen(xmlPath, "r")) {
 				fclose(file);
 			}

@@ -179,7 +179,7 @@ END_MESSAGE_MAP()
          }
          m_cmbSource.SetCurSel(0);
          ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
-
+         UpdateCurveConfig();
          UpdateUI();
 
    
@@ -247,25 +247,25 @@ END_MESSAGE_MAP()
 			//获取当前PC的配置
 			char g_szXmldic[MAX_PATH];
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
-			_tcscat(g_szXmldic, _T("\\template"));
+			_tcscat(g_szXmldic, _T("template\\"));
 			CString g_strXmldic(g_szXmldic);
 			system("adb root");
 			system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
-			_tcscat(xmlPath, _T("\\enhance\\decontour.xml"));
+			_tcscat(xmlPath, _T("enhance\\Decontour.xml"));
 			if (FILE* file = fopen(xmlPath, "r")) {
 				fclose(file);
 			}
 			else {
-				AfxMessageBox("Get TV decontour XML Failed!");
-				return false;
+				//AfxMessageBox("Get TV decontour XML Failed!");
+				//return false;
 			}
 		}
 		break;
 	}
-
+    //E:\GIT\PQ_TV\pq-tool-phone\Doc\Debug\template\enhance\Decontour.xml
 	if (mXmlHandler.ReadFromFile(xmlPath) < 0) {
 		return false;
 	}

@@ -14,22 +14,22 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
     </Filter>
     <Filter Include="MemMgr">
-      <UniqueIdentifier>{d8240251-7e40-42ce-b7e7-795789123ab4}</UniqueIdentifier>
+      <UniqueIdentifier>{1a767f14-93d7-4e04-9751-65f1c19eaf55}</UniqueIdentifier>
     </Filter>
     <Filter Include="Utils">
-      <UniqueIdentifier>{4e5637d1-5af7-4e6b-95b7-dcbd7756e1b0}</UniqueIdentifier>
+      <UniqueIdentifier>{e106ad62-02d8-4399-94ab-2fa85a700c8f}</UniqueIdentifier>
     </Filter>
     <Filter Include="ErrorToString">
-      <UniqueIdentifier>{c5acdfd2-6e82-4227-b309-710f816b3641}</UniqueIdentifier>
+      <UniqueIdentifier>{6d369a83-c84b-4bba-ba0e-be07333b767d}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration">
-      <UniqueIdentifier>{e824a10d-db8e-4cbd-a32e-29417cbd7261}</UniqueIdentifier>
+      <UniqueIdentifier>{4edea1e5-8053-4ffb-b85a-008243e4ceac}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration\Base">
-      <UniqueIdentifier>{5c4452a9-3169-4dbb-88a9-09eca09a7c2f}</UniqueIdentifier>
+      <UniqueIdentifier>{af6e5c0b-5571-4478-ab45-f835f5037d2c}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration\External">
-      <UniqueIdentifier>{97ad21d1-9369-4801-a62f-f8d0b2784f8e}</UniqueIdentifier>
+      <UniqueIdentifier>{3d9dd6e3-b1e5-4cf1-992b-cee4bbdaf5d0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -66,25 +66,7 @@
     <ClCompile Include="..\..\..\Common\ErrorToString\ErrorToString.cpp">
       <Filter>ErrorToString</Filter>
     </ClCompile>
-    <ClCompile Include="ColorCaliAutoTest.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
     <ClCompile Include="GammaCalibration.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="GammaFitting.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="HsvRgbLutConvert.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="LutCali.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="MeasureProc.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="WhitePointCali.cpp">
       <Filter>Calibration</Filter>
     </ClCompile>
     <ClCompile Include="BaseOpr.cpp">
@@ -107,6 +89,7 @@
     <None Include="res\PQKernel.rc2">
       <Filter>资源文件</Filter>
     </None>
+    <None Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PQKernel.h">
@@ -151,25 +134,7 @@
     <ClInclude Include="..\..\..\Common\ErrorToString\ErrorToString.h">
       <Filter>ErrorToString</Filter>
     </ClInclude>
-    <ClInclude Include="ColorCaliAutoTest.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
     <ClInclude Include="GammaCalibration.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="GammaFitting.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="HsvRgbLutConvert.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="LutCali.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="MeasureProc.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="WhitePointCali.h">
       <Filter>Calibration</Filter>
     </ClInclude>
     <ClInclude Include="BaseOpr.h">
@@ -204,8 +169,5 @@
     <ResourceCompile Include="PQKernel.rc">
       <Filter>资源文件</Filter>
     </ResourceCompile>
-  </ItemGroup>
-  <ItemGroup>
-    <Text Include="ReadMe.txt" />
   </ItemGroup>
 </Project>

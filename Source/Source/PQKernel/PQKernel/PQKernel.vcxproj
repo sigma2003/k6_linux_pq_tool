@@ -1,5 +1,5 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" ToolsVersion="12.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
       <Configuration>Debug</Configuration>
@@ -11,6 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
     <ProjectGuid>{FE6FC99C-0A10-475C-9118-9CEA72A1FDD8}</ProjectGuid>
     <RootNamespace>PQKernel</RootNamespace>
     <Keyword>MFCDLLProj</Keyword>
@@ -18,14 +19,14 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v120</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>Unicode</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v120</PlatformToolset>
+    <PlatformToolset>v143</PlatformToolset>
     <UseOfMfc>Static</UseOfMfc>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -40,7 +41,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <_ProjectFileVersion>12.0.21005.1</_ProjectFileVersion>
+    <_ProjectFileVersion>17.0.34031.279</_ProjectFileVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
@@ -67,6 +68,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level4</WarningLevel>
       <DebugInformationFormat>EditAndContinue</DebugInformationFormat>
+      <CallingConvention>Cdecl</CallingConvention>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -74,8 +76,8 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;Lut.lib;PhaseCheck.lib;AWB_CCT_DE_cal_dll.lib;color_calibration_auto_test_dll.lib;numerical_gamma_correction_dll.lib;regression_dll.lib;HSV_RGB_3D_LUT_conversion_dll.lib;AGC_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>../../../../PQTuneTool/Bin/$(ProjectName)D.dll</OutputFile>
+      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;PhaseCheck.lib;regression_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>../../../../Doc/Debug/$(ProjectName)D.dll</OutputFile>
       <AdditionalLibraryDirectories>../../../Common/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>.\PQKernelD.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -99,6 +101,7 @@
       <PrecompiledHeader>Use</PrecompiledHeader>
       <WarningLevel>Level4</WarningLevel>
       <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <CallingConvention>Cdecl</CallingConvention>
     </ClCompile>
     <ResourceCompile>
       <PreprocessorDefinitions>NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
@@ -106,8 +109,8 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>color_calibration_auto_test_dll.lib;PhoneCommand.lib;CAManager.lib;Lut.lib;PhaseCheck.lib;AWB_CCT_DE_cal_dll.lib;numerical_gamma_correction_dll.lib;regression_dll.lib;HSV_RGB_3D_LUT_conversion_dll.lib;AGC_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <OutputFile>../../../../PQTuneTool/Bin/$(ProjectName).dll</OutputFile>
+      <AdditionalDependencies>PhoneCommand.lib;CAManager.lib;PhaseCheck.lib;regression_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <OutputFile>../../../../Doc/Release/$(ProjectName).dll</OutputFile>
       <AdditionalLibraryDirectories>../../../Common/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>.\PQKernel.def</ModuleDefinitionFile>
       <GenerateDebugInformation>true</GenerateDebugInformation>
@@ -119,6 +122,21 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="..\..\..\Common\ErrorToString\ErrorToString.cpp" />
+    <ClCompile Include="..\..\..\Common\MemMgr\dlmalloc.c">
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+      </PrecompiledHeader>
+      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+      </PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="..\..\..\Common\MemMgr\MemoryMgr.cpp" />
+    <ClCompile Include="..\..\..\Common\Thread\Thread.cpp" />
+    <ClCompile Include="..\..\..\Common\Utils\Utils.cpp" />
+    <ClCompile Include="BaseOpr.cpp" />
+    <ClCompile Include="DutOpr.cpp" />
+    <ClCompile Include="GammaCalibration.cpp" />
+    <ClCompile Include="LogImp.cpp" />
+    <ClCompile Include="OptionHelpper.cpp" />
     <ClCompile Include="PQKernel.cpp" />
     <ClCompile Include="PQKernelImp.cpp" />
     <ClCompile Include="PQOprObserver.cpp" />
@@ -127,34 +145,31 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="..\..\..\Common\MemMgr\dlmalloc.c">
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
-      </PrecompiledHeader>
-      <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
-      </PrecompiledHeader>
-    </ClCompile>
-    <ClCompile Include="..\..\..\Common\MemMgr\MemoryMgr.cpp" />
-    <ClCompile Include="DutOpr.cpp" />
-    <ClCompile Include="OptionHelpper.cpp" />
-    <ClCompile Include="..\..\..\Common\Utils\Utils.cpp" />
-    <ClCompile Include="..\..\..\Common\ErrorToString\ErrorToString.cpp" />
-    <ClCompile Include="ColorCaliAutoTest.cpp" />
-    <ClCompile Include="GammaCalibration.cpp" />
-    <ClCompile Include="GammaFitting.cpp" />
-    <ClCompile Include="HsvRgbLutConvert.cpp" />
-    <ClCompile Include="LutCali.cpp" />
-    <ClCompile Include="MeasureProc.cpp" />
-    <ClCompile Include="WhitePointCali.cpp" />
-    <ClCompile Include="BaseOpr.cpp" />
-    <ClCompile Include="LogImp.cpp" />
-    <ClCompile Include="..\..\..\Common\Thread\Thread.cpp" />
   </ItemGroup>
   <ItemGroup>
     <None Include="PQKernel.def" />
     <None Include="PQKernelD.def" />
+    <None Include="ReadMe.txt" />
     <None Include="res\PQKernel.rc2" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\..\..\Common\ErrorToString\ErrorToString.h" />
+    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll.h" />
+    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll_data.h" />
+    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll.h" />
+    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll_data.h" />
+    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll.h" />
+    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll_data.h" />
+    <ClInclude Include="..\..\..\Common\Include\PhaseCheckExport.h" />
+    <ClInclude Include="..\..\..\Common\MemMgr\dlmalloc.h" />
+    <ClInclude Include="..\..\..\Common\MemMgr\MemoryMgr.h" />
+    <ClInclude Include="..\..\..\Common\Thread\Thread.h" />
+    <ClInclude Include="..\..\..\Common\Utils\Utils.h" />
+    <ClInclude Include="BaseOpr.h" />
+    <ClInclude Include="DutOpr.h" />
+    <ClInclude Include="GammaCalibration.h" />
+    <ClInclude Include="LogImp.h" />
+    <ClInclude Include="OptionHelpper.h" />
     <ClInclude Include="PQKernel.h" />
     <ClInclude Include="PQKernelImp.h" />
     <ClInclude Include="PQOprObserver.h" />
@@ -162,35 +177,15 @@
     <ClInclude Include="Resource.h" />
     <ClInclude Include="stdafx.h" />
     <ClInclude Include="targetver.h" />
-    <ClInclude Include="..\..\..\Common\MemMgr\dlmalloc.h" />
-    <ClInclude Include="..\..\..\Common\MemMgr\MemoryMgr.h" />
-    <ClInclude Include="DutOpr.h" />
-    <ClInclude Include="OptionHelpper.h" />
-    <ClInclude Include="..\..\..\Common\Include\PhaseCheckExport.h" />
-    <ClInclude Include="..\..\..\Common\Utils\Utils.h" />
-    <ClInclude Include="..\..\..\Common\ErrorToString\ErrorToString.h" />
-    <ClInclude Include="ColorCaliAutoTest.h" />
-    <ClInclude Include="GammaCalibration.h" />
-    <ClInclude Include="GammaFitting.h" />
-    <ClInclude Include="HsvRgbLutConvert.h" />
-    <ClInclude Include="LutCali.h" />
-    <ClInclude Include="MeasureProc.h" />
-    <ClInclude Include="WhitePointCali.h" />
-    <ClInclude Include="BaseOpr.h" />
-    <ClInclude Include="LogImp.h" />
-    <ClInclude Include="..\..\..\Common\Thread\Thread.h" />
-    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll.h" />
-    <ClInclude Include="..\..\..\Common\Include\auto_gamut_calibration_dll_data.h" />
-    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll.h" />
-    <ClInclude Include="..\..\..\Common\Include\hsv_rgb_lut_conversion_dll_data.h" />
-    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll.h" />
-    <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll_data.h" />
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PQKernel.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="ReadMe.txt" />
+    <ProjectReference Include="..\..\CAManager\CAManager\CAManager.vcxproj">
+      <Project>{ded3cc2d-a344-4d3e-997b-8cad97b810fc}</Project>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
