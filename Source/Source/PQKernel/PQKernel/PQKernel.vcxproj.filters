@@ -78,6 +78,12 @@
     <ClCompile Include="..\..\..\Common\Thread\Thread.cpp">
       <Filter>Calibration\Base</Filter>
     </ClCompile>
+    <ClCompile Include="MeasureProc.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
+    <ClCompile Include="HsvRgbLutConvert.cpp">
+      <Filter>Calibration</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="PQKernel.def">
@@ -163,6 +169,12 @@
     </ClInclude>
     <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll_data.h">
       <Filter>Calibration\External</Filter>
+    </ClInclude>
+    <ClInclude Include="MeasureProc.h">
+      <Filter>Calibration</Filter>
+    </ClInclude>
+    <ClInclude Include="HsvRgbLutConvert.h">
+      <Filter>Calibration</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

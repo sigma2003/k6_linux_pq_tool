@@ -527,6 +527,13 @@ typedef enum CMD_PKT_TYPE
 	
 }pkt_type_s;
 
+typedef enum tagCaliType
+{
+	E_GAMMA_CALI = 0,
+	E_MEASURE,
+	E_CALI_LAST
+}CALI_TYPE;
+
 #define TYPE_LUMA	0
 #define TYPE_CHROMA	1
 #define TYPE_ALL	2

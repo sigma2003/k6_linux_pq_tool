@@ -24,6 +24,13 @@ public:
 	virtual ~CGammaCalibration(void);
 	void Cali(int eCaliType, DWORD dwGray, float* pdx, float* pdy, float* pdY, long*lT);
 
+	virtual void SetPonit(DWORD* pPionts, DWORD dwPointCount);
+
+protected:
+
+    CGrayArray m_grayArray;
+
+
 private:
 	CGammaDataT		m_agGammaData;
     LUT_CALI_PARAM  m_stCaliParam;

@@ -77,14 +77,14 @@ enum EUI_PROCESS_ID
     eUI_PROGRESS_LAST
 };
 
-typedef void (__stdcall *IUI_Transfer_Data)(WPARAM wparam, LPARAM lparam, EUI_DATA_ID eUIDataID,LPVOID pUserData);
-typedef void (__stdcall *IUI_Update_Progress)(UINT nProgress, EUI_PROCESS_ID eUIProcessID, LPVOID pUserData);
-typedef void (__stdcall *IUI_Output_Text)(LPCTSTR lpszStr, EUI_TEXT_ID eUITextID, LPVOID pUserData);
+typedef void (__stdcall *IUI_Transfer_Data)(WPARAM wparam, LPARAM lparam, UINT nCookie, EUI_DATA_ID eUIDataID,LPVOID pUserData);
+typedef void (__stdcall *IUI_Update_Progress)(UINT nProgress, UINT nCookie, EUI_PROCESS_ID eUIProcessID, LPVOID pUserData);
+typedef void (__stdcall *IUI_Output_Text)(LPCTSTR lpszStr, UINT nCookie, EUI_TEXT_ID eUITextID, LPVOID pUserData);
 
 
-typedef void (*PY_TRANSFER_DATA)(LPBYTE buf, UINT len, UINT eUIDataID);
-typedef void (*PY_UPDATE_PROGRESS)(UINT nProgress, UINT eUIProcessID);
-typedef void (*PY_OUTPUT_TEXT)(LPCTSTR lpszStr, UINT eUITextID);
+typedef void (*PY_TRANSFER_DATA)(LPBYTE buf, UINT len, UINT nCookie, UINT eUIDataID);
+typedef void (*PY_UPDATE_PROGRESS)(UINT nProgress, UINT nCookie, UINT eUIProcessID);
+typedef void (*PY_OUTPUT_TEXT)(LPCTSTR lpszStr, UINT nCookie, UINT eUITextID);
 
 struct IUIInterface
 {
@@ -237,6 +237,7 @@ typedef struct _COLORCALI_TEST_DATA_T
 enum CALI_TYPE
 {
     E_GAMMA_CALI         = 0,
+    E_MEASURE,
 };
 
 enum LUT_TYPE
@@ -251,7 +252,7 @@ class IPQKernel
 {
 public:  
     virtual~IPQKernel() = 0;
-    //virtual void    RegisterUIInterface(IUIInterface *pUIInterface) = 0;
+    virtual void    RegisterUIInterface(IUIInterface *pUIInterface) = 0;
     virtual UINT    Initialize(LPVOID pDutArgument, BOOL bConnectCa = TRUE) = 0;
     virtual UINT    InitializeCa(UINT uPortType = 0, int nCaType = 0) = 0;
     virtual UINT    InitializeDut(LPVOID pDutArgument) = 0;
@@ -285,6 +286,10 @@ public:
     virtual BOOL    ReadAmbientLight(BUF_INFO* pRcv) = 0;
     //Calibration
     virtual void    Cali(int eCaliType, DWORD dwGray, float* pdx, float* pdy, float* pdY, long*lT) = 0;
+
+    virtual void    SetPonit(CALI_TYPE eCaliType, DWORD* pPionts, DWORD dwPointCount) = 0;
+    virtual BOOL    StartCali(CALI_TYPE eCaliType, LPVOID lpPara = NULL) = 0;
+    virtual void    StopCali(CALI_TYPE eCaliType) = 0;
 
     virtual void Uninitialize() = 0;
 	virtual void	UninitializeCa() = 0;

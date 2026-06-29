@@ -41,6 +41,20 @@ typedef bool (_cdecl *pfWriteTuningXML) (INT, INT, LPVOID);
 typedef bool (_cdecl *pfCali) (INT,DWORD, float*, float*, float*, long*); 
 typedef void (_cdecl *pfkeystoeSwTop) (LPVOID, LPVOID);
 
+/* 3DLUT BEGIN */
+typedef void (*PY_TRANSFER_DATA)(LPBYTE buf, UINT len, UINT nCookie, UINT eUIDataID);
+typedef void (*PY_UPDATE_PROGRESS)(UINT nProgress, UINT nCookie, UINT eUIProcessID);
+typedef void (*PY_OUTPUT_TEXT)(LPCTSTR lpszStr, UINT nCookie, UINT eUITextID);
+
+typedef bool(_cdecl* pfRegisterUIInterface)(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData);
+typedef void (_cdecl* pfSetPonit)(int nType, LPVOID lpPoints, int nCount);
+typedef bool(_cdecl* pfStartCali)(int nType, LPVOID lpPara);
+typedef void(_cdecl* pfStopCali)(int nType);
+
+typedef void(_cdecl* pfCalibrateHsvRgbLutN6pro)(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
+typedef void(_cdecl* pfCalibrateHsvRgb)(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);
+
+/* 3DLUT END*/
 
 #define ASCII_READ_DELAY	10
 #define ASCII_WRITE_DELAY	20
@@ -176,6 +190,14 @@ public:
 	pfkeystoeSwTop m_pfkeystoeSwTop;
 	BOOL m_bIRQ;
 
+	pfRegisterUIInterface m_pfRegisterUIInterface;
+	pfSetPonit m_pfSetPonit;
+	pfStartCali m_pfStartCali;
+	pfStopCali m_pfStopCali;
+
+	pfCalibrateHsvRgbLutN6pro m_pfCalibrateHsvRgbLutN6pro;
+	pfCalibrateHsvRgb m_pfCalibrateHsvRgb;
+
 	BOOL ConnectTV(DWORD ConnectionType, DWORD Port, DWORD Baudrate, DWORD SocketIP, DWORD SocketPort);
 	BOOL DisConnectTV();
 	BOOL GetDutInfo(DUT_INFO* pRcv);
@@ -188,4 +210,12 @@ public:
 	DWORD ReadMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit);
 	DWORD ReadByteMaskByAddr(DWORD ulAddress, int nStartBit, int nEndBit);
 	DWORD ReadByteMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit);
+
+	BOOL RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData);
+	VOID SetPoint(int nType, LPVOID lpPoints, int nCount);
+	BOOL StartCali(int nType, LPVOID lpPara);
+	VOID StopCali(int nType);
+
+	VOID CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);
+	VOID CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
 };

@@ -88,3 +88,17 @@ BOOL CGammaCalibration::measureGray(CA_MSR_RET_T &stMsrResult,DWORD dwGray)
 	m_pObserver->m_pDutOprHelper->Log(szInfo);
 	return TRUE;
 }
+
+void CGammaCalibration::SetPonit(DWORD* pPionts, DWORD dwPointCount)
+{
+	m_grayArray.RemoveAll();
+	if (pPionts)
+	{
+		for (unsigned int i = 0; i < dwPointCount; ++i)
+		{
+			DWORD dwGray = *(DWORD*)(pPionts + i);
+			m_grayArray.Add(dwGray);
+		}
+	}
+}
+

@@ -43,7 +43,7 @@ typedef struct
 
 DLL_EXPORT void Initialize();
 DLL_EXPORT void UnInitialize();
-//DLL_EXPORT bool RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData);
+DLL_EXPORT bool RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData);
 DLL_EXPORT bool ConnectDut(LPVOID pDutArgument);
 DLL_EXPORT bool ConnectCa(int nCaType);
 DLL_EXPORT void DisConnectDut();
@@ -59,7 +59,9 @@ DLL_EXPORT BOOL	WriteRegByAddr(DWORD dwRegAddr,DWORD dwRegData);
 // calibration
 DLL_EXPORT void Cali(int eCaliType, DWORD dwGray, float* pdx, float* pdy, float* pdY, long*lT);
 //DLL_EXPORT void keystoeSwTop(LPVOID cfg_keystone, LPVOID reg_out);
+DLL_EXPORT void SetPonit(int nType, LPVOID lpPoints, int nCount);
+DLL_EXPORT bool StartCali(int nType, LPVOID lpPara);
+DLL_EXPORT void StopCali(int nType);
 
-
-
-
+DLL_EXPORT void CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
+DLL_EXPORT void CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);

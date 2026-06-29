@@ -23,7 +23,7 @@ class CPQKernelImp : public IPQKernel
 public:
 	CPQKernelImp(void);
 	virtual ~CPQKernelImp(void);
-	//virtual void	RegisterUIInterface(IUIInterface *pUIInterface);
+	virtual void	RegisterUIInterface(IUIInterface* pUIInterface);
 	//virtual UINT	Initialize(LPVOID pDutArgument, BOOL bRcvThread, LPCVOID pReceiver);
 	virtual UINT	Initialize(LPVOID pDutArgument, BOOL bConnectCa = TRUE);
     virtual UINT    InitializeCa(UINT uPortType = 0, int nCaType = E_CA_310);
@@ -59,6 +59,9 @@ public:
 
 	//Calibration 
 	virtual void Cali(int eCaliType, DWORD dwGray, float* pdx, float* pdy, float* pdY, long*lT);
+	virtual void	SetPonit(CALI_TYPE eCaliType, DWORD* pPionts, DWORD dwPointCount);
+	virtual BOOL	StartCali(CALI_TYPE eCaliType, LPVOID lpPara = NULL);
+	virtual void	StopCali(CALI_TYPE eCaliType);
 
 	virtual void	Uninitialize();
 
@@ -75,6 +78,7 @@ private:
 	volatile BOOL	m_bStopOpr;
 
 	CGammaCalibration	m_cGammaCali;
+    CMeasureProc		m_clMeasureProc;
 
 	CMemoryMgr		m_cMemMgr;
 	CPQOprObserver	m_cObserver;

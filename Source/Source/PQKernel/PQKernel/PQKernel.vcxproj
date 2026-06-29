@@ -76,7 +76,7 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;PhaseCheck.lib;regression_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;PhaseCheck.lib;regression_dll.lib;HSV_RGB_3D_LUT_conversion_dll.lib;AGC_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>../../../../Doc/Debug/$(ProjectName)D.dll</OutputFile>
       <AdditionalLibraryDirectories>../../../Common/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>.\PQKernelD.def</ModuleDefinitionFile>
@@ -135,7 +135,9 @@
     <ClCompile Include="BaseOpr.cpp" />
     <ClCompile Include="DutOpr.cpp" />
     <ClCompile Include="GammaCalibration.cpp" />
+    <ClCompile Include="HsvRgbLutConvert.cpp" />
     <ClCompile Include="LogImp.cpp" />
+    <ClCompile Include="MeasureProc.cpp" />
     <ClCompile Include="OptionHelpper.cpp" />
     <ClCompile Include="PQKernel.cpp" />
     <ClCompile Include="PQKernelImp.cpp" />
@@ -168,7 +170,9 @@
     <ClInclude Include="BaseOpr.h" />
     <ClInclude Include="DutOpr.h" />
     <ClInclude Include="GammaCalibration.h" />
+    <ClInclude Include="HsvRgbLutConvert.h" />
     <ClInclude Include="LogImp.h" />
+    <ClInclude Include="MeasureProc.h" />
     <ClInclude Include="OptionHelpper.h" />
     <ClInclude Include="PQKernel.h" />
     <ClInclude Include="PQKernelImp.h" />

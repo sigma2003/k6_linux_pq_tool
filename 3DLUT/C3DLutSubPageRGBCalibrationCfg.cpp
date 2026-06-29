@@ -627,18 +627,24 @@ void C3DLutSubPageRGBCalibrationCfg::GetDataCheckPoint(CheckPoint* pCheckPoint)
 	}
 }
 
-int C3DLutSubPageRGBCalibrationCfg::GetColorSpace()
+int C3DLutSubPageRGBCalibrationCfg::GetDataColorSpace()
 {
 	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
 	return comboColorSpaceIdx;
 }
 
-void C3DLutSubPageRGBCalibrationCfg::SetDataSampleValue(int sampleValue)
+void C3DLutSubPageRGBCalibrationCfg::SetDataSampleLevel(int sampleValue)
 {
 	CString sampleValueStr;
 	sampleValueStr.Format(_T("%d"), sampleValue);
 
 	m_editTable.SetCellValue(0, 1, sampleValueStr);
+}
+
+int C3DLutSubPageRGBCalibrationCfg::GetDataSampleLevel()
+{
+	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
+	return m_rgbCaliDataInArr[comboColorSpaceIdx].sample_level;
 }
 
 void C3DLutSubPageRGBCalibrationCfg::UpdateTableCoef()
@@ -684,8 +690,60 @@ void C3DLutSubPageRGBCalibrationCfg::UpdateTableCoef()
 	m_editTableCoef.SetCellValueChangedCallback(
 		[this](int row, int column, const CString& oldText, const CString& newText)
 		{
+			int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
 
+			/* 第一列是列头，索引从1开始 */
+
+			// 第一行
+			if (row == 0 && column == 1)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef00);
+			}
+			else if (row == 0 && column == 2)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef01);
+			}
+			else if (row == 0 && column == 3)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef02);
+			}
+			// 第二行
+			else if (row == 1 && column == 1)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef10);
+			}
+			else if (row == 1 && column == 2)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef11);
+			}
+			else if (row == 1 && column == 3)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef12);
+			}
+			// 第三行
+			else if (row == 2 && column == 1)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef20);
+			}
+			else if (row == 2 && column == 2)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef21);
+			}
+			else if (row == 2 && column == 3)
+			{
+				AssignInt(INT_MIN, newText, m_rgbCaliDataInArr[comboColorSpaceIdx].coef22);
+			}
+			else
+			{
+				// Do Nothing
+			}
 		}
 	);
-
 }
+
+int C3DLutSubPageRGBCalibrationCfg::GetDataCalibrationMode()
+{
+	int comboCaliModeIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_MODE))->GetCurSel();
+	return comboCaliModeIdx;
+}
+

@@ -28,6 +28,7 @@ public:
     //void Text_Output(EUI_TEXT_ID eUITextID, LPCTSTR lpszFmt, ... )
 public:
 	BOOL			m_bCAInitOK;
+	DWORD			m_dwCookie;
 	CDutOpr*		m_pDutOprHelper;
 	ICAManager*		m_pCAOprHelper;
 	IUIInterface*   m_pfUIOprHelper;

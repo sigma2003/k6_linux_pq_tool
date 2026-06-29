@@ -5237,10 +5237,19 @@ void DebugLogPrint(LPCTSTR szFmt, ...)
 {
 	if (g_bIsShowDebugLog)
 	{
+		CTime now = CTime::GetCurrentTime();
+		CString strTime = now.Format(_T("%Y-%m-%d %H:%M:%S"));
+
+		CString strNewFmt;
+		strNewFmt.Format(_T("[%s] %s"), (LPCTSTR)strTime, szFmt);
+
 		va_list argList;
 		va_start(argList, szFmt);
-		_vsntprintf(g_szDebugLogTemp, DEBUG_LOG_BUF_LEN, szFmt, argList);
+		_vsntprintf(g_szDebugLogTemp, DEBUG_LOG_BUF_LEN, strNewFmt, argList);
 		va_end(argList);
+
+		g_szDebugLogTemp[DEBUG_LOG_BUF_LEN - 1] = _T('\0');
+
 		if (IsWindow(g_pdlgDebugLog->GetSafeHwnd()))
 			g_pdlgDebugLog->SetDlgItemText(IDC_EDIT_RECIVE, g_szDebugLogTemp);
 	}

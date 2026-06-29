@@ -17,6 +17,7 @@
 CPQOprObserver::CPQOprObserver(void)
 {
 	m_bCAInitOK		= FALSE;
+    m_dwCookie      = 0;
 	m_pDutOprHelper = NULL;
 	m_pCAOprHelper	= NULL;
 	m_pfUIOprHelper = NULL;
@@ -35,11 +36,11 @@ void CPQOprObserver::Transfer_Data(WPARAM wparam, LPARAM lparam, EUI_DATA_ID eUI
     if (m_pfUIOprHelper->pPyTransferData)
     {
         OutputDebugString(_T("Transfer_Data"));
-        m_pfUIOprHelper->pPyTransferData((LPBYTE)wparam, (UINT)lparam, eUIDataID);
+        m_pfUIOprHelper->pPyTransferData((LPBYTE)wparam, (UINT)lparam, m_dwCookie, eUIDataID);
     }
     else if (m_pfUIOprHelper->pIUI_Transfer_Data)
 	{
-		m_pfUIOprHelper->pIUI_Transfer_Data(wparam, lparam, eUIDataID, m_pfUIOprHelper->pUserData);
+		m_pfUIOprHelper->pIUI_Transfer_Data(wparam, lparam, m_dwCookie, eUIDataID, m_pfUIOprHelper->pUserData);
 	}
 }
 void CPQOprObserver::Progress_Update(UINT nProgress,EUI_PROCESS_ID eUIProcessID)
@@ -51,11 +52,11 @@ void CPQOprObserver::Progress_Update(UINT nProgress,EUI_PROCESS_ID eUIProcessID)
 
     if (m_pfUIOprHelper->pPyUpdateProgress)
     {
-        m_pfUIOprHelper->pPyUpdateProgress(nProgress, eUIProcessID);
+        m_pfUIOprHelper->pPyUpdateProgress(nProgress, m_dwCookie, eUIProcessID);
     }
     else if (m_pfUIOprHelper->pIUI_Update_Progress)
 	{
-		m_pfUIOprHelper->pIUI_Update_Progress(nProgress, eUIProcessID, m_pfUIOprHelper->pUserData);
+		m_pfUIOprHelper->pIUI_Update_Progress(nProgress, m_dwCookie, eUIProcessID, m_pfUIOprHelper->pUserData);
 	}
 }
 
@@ -68,10 +69,10 @@ void CPQOprObserver::Text_Output(LPCTSTR lpszStr, EUI_TEXT_ID eUITextID)
 
     if (m_pfUIOprHelper->pPyOutputText)
     {
-        m_pfUIOprHelper->pPyOutputText(lpszStr, eUITextID);
+        m_pfUIOprHelper->pPyOutputText(lpszStr, m_dwCookie, eUITextID);
     }
     else if (m_pfUIOprHelper->pIUI_Output_Text)
 	{
-		m_pfUIOprHelper->pIUI_Output_Text(lpszStr, eUITextID, m_pfUIOprHelper->pUserData);
+		m_pfUIOprHelper->pIUI_Output_Text(lpszStr, m_dwCookie, eUITextID, m_pfUIOprHelper->pUserData);
     }
 }

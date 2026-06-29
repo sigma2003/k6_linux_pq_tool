@@ -156,22 +156,77 @@ BOOL CFrmConnect::LoadPQKernelLib()
 		return FALSE;
 	}
 
-	m_pfCali = (pfCali)GetProcAddress(pKernel,"Cali");
+	m_pfCali = (pfCali)GetProcAddress(pKernel, "Cali");
 	if (!m_pfCali)
 	{
 		CString strErr;
-		strErr.Format(_T("Cannot load Cali function (%s),ErrorCode=0x%X."),szPath,GetLastError());
+		strErr.Format(_T("Cannot load Cali function (%s),ErrorCode=0x%X."), szPath, GetLastError());
 		AfxMessageBox(strErr);
 		return FALSE;
 	}
-// 	m_pfkeystoeSwTop = (pfkeystoeSwTop)GetProcAddress(pKernel,"keystoeSwTop");
-// 	if (!m_pfkeystoeSwTop)
-// 	{
-// 		CString strErr;
-// 		strErr.Format(_T("Cannot load keystoeSwTop function (%s),ErrorCode=0x%X."),szPath,GetLastError());
-// 		AfxMessageBox(strErr);
-// 		return FALSE;
-// 	}
+	// 	m_pfkeystoeSwTop = (pfkeystoeSwTop)GetProcAddress(pKernel,"keystoeSwTop");
+	// 	if (!m_pfkeystoeSwTop)
+	// 	{
+	// 		CString strErr;
+	// 		strErr.Format(_T("Cannot load keystoeSwTop function (%s),ErrorCode=0x%X."),szPath,GetLastError());
+	// 		AfxMessageBox(strErr);
+	// 		return FALSE;
+	// 	}
+
+	m_pfRegisterUIInterface = (pfRegisterUIInterface)GetProcAddress(pKernel, "RegisterUIInterface");
+	if (!m_pfRegisterUIInterface)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load RegisterUIInterface function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
+	m_pfSetPonit = (pfSetPonit)GetProcAddress(pKernel, "SetPonit");
+	if (!m_pfSetPonit)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load SetPonit function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
+	m_pfStartCali = (pfStartCali)GetProcAddress(pKernel, "StartCali");
+	if (!m_pfSetPonit)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load StartCali function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
+	m_pfStopCali = (pfStopCali)GetProcAddress(pKernel, "StopCali");
+	if (!m_pfSetPonit)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load StopCali function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
+	m_pfCalibrateHsvRgbLutN6pro = (pfCalibrateHsvRgbLutN6pro)GetProcAddress(pKernel, "CalibrateHsvRgbLutN6pro");
+	if (!m_pfCalibrateHsvRgbLutN6pro)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load CalibrateHsvRgbLutN6pro function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
+	m_pfCalibrateHsvRgb = (pfCalibrateHsvRgb)GetProcAddress(pKernel, "CalibrateHsvRgb");
+	if (!m_pfCalibrateHsvRgb)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load CalibrateHsvRgb function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
+
 	return TRUE;
 }
 
@@ -304,4 +359,42 @@ DWORD CFrmConnect::ReadByteMaskByAddrInverse(DWORD ulAddress, int nStartBit, int
 	dwMask = (dwMask >> nStartBit) << nStartBit;
 	dwMask = ((dwMask << (7-nEndBit))& 0x000000ff) >> (7-nEndBit);
 	return ReadByteByAddr(ulAddress)&(~dwMask);
+}
+
+BOOL CFrmConnect::RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData)
+{
+	DebugLogPrint("RegisterUIInterface(0x%08x, 0x%08x, 0x%08x)\r\n", pPyOutputText, pPyUpdateProgress, pPyTransferData);
+	BOOL bRet = m_pfRegisterUIInterface(pPyOutputText, pPyUpdateProgress, pPyTransferData);
+	return bRet;
+}
+
+VOID CFrmConnect::SetPoint(int nType, LPVOID lpPoints, int nCount)
+{
+	DebugLogPrint("SetPoint(%d, 0x%08x, %d)\r\n", nType, lpPoints, nCount);
+	m_pfSetPonit(nType, lpPoints, nCount);
+}
+
+BOOL CFrmConnect::StartCali(int nType, LPVOID lpPara)
+{
+	DebugLogPrint("StartCali(%d, 0x%08x)\r\n", nType, lpPara);
+	BOOL bRet = m_pfStartCali(nType, lpPara);
+	return bRet;
+}
+
+VOID CFrmConnect::StopCali(int nType)
+{
+	DebugLogPrint("StopCali(%d)\r\n", nType);
+	m_pfStopCali(nType);
+}
+
+VOID CFrmConnect::CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut)
+{
+	DebugLogPrint("CalibrateHsvRgb(0x%08x, %d, 0x%08x, 0x%08x, 0x%08x)\r\n", pMeasureBuf, nMeasureCount, pTargetBuf, pCheckBuf, pDataOut);
+	m_pfCalibrateHsvRgb(pMeasureBuf, nMeasureCount, pTargetBuf, pCheckBuf, pDataOut);
+}
+
+VOID CFrmConnect::CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut)
+{
+	DebugLogPrint("CalibrateHsvRgbLutN6pro(0x%08x, 0x%08x, 0x%08x, 0x%08x, 0x%08x)\r\n", pFlag, pHSV, pCali, pSCP, pLut);
+	m_pfCalibrateHsvRgbLutN6pro(pFlag, pHSV, pCali, pSCP, pLut);
 }

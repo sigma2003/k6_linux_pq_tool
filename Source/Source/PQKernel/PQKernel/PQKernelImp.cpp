@@ -169,11 +169,11 @@ BOOL CPQKernelImp::SetPattern(DWORD dwGray)
     return m_cDutOpr.SetPattern(dwGray);
 }
 
-//void CPQKernelImp::RegisterUIInterface(IUIInterface *pUIInterface)
-//{
-//    m_pfUIInterface = pUIInterface;
-//    m_cObserver.m_pfUIOprHelper = m_pfUIInterface;
-//}
+void CPQKernelImp::RegisterUIInterface(IUIInterface* pUIInterface)
+{
+    m_pfUIInterface = pUIInterface;
+    m_cObserver.m_pfUIOprHelper = m_pfUIInterface;
+}
 
 BOOL CPQKernelImp::ReadRegByAddr(DWORD dwRegAddr,DWORD* pRegData)
 {
@@ -417,4 +417,40 @@ void CPQKernelImp::Cali(int eCaliType, DWORD dwGray, float* pdx, float* pdy, flo
     }
 }
 
+void CPQKernelImp::SetPonit(CALI_TYPE eCaliType, DWORD* pPionts, DWORD dwPointCount)
+{
+    switch (eCaliType)
+    {
+    case E_MEASURE:
+        m_clMeasureProc.SetPonit(pPionts, dwPointCount);
+        break;
+    default:
+        break;
+    }
+}
 
+BOOL CPQKernelImp::StartCali(CALI_TYPE eCaliType, LPVOID lpPara/* = NULL*/)
+{
+    BOOL bRet = FALSE;
+    switch (eCaliType)
+    {
+    case E_MEASURE:
+        bRet = m_clMeasureProc.StartImp();
+        break;
+    default:
+        break;
+    }
+    return bRet;
+}
+
+void CPQKernelImp::StopCali(CALI_TYPE eCaliType)
+{
+    switch (eCaliType)
+    {
+    case E_MEASURE:
+        m_clMeasureProc.StopImp();
+        break;
+    default:
+        break;
+    }
+}

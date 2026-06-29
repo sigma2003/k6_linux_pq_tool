@@ -20,17 +20,18 @@
 #include "PQKernelImp.h"
 #include "GammaFitting.h"
 #include "KeyStone.h"
+#include "HsvRgbLutConvert.h"
 
 //TO-DO include (de)compress header
 //#include "XXXX.h"
 
 IPQKernel    *pKernel       = NULL;
-//IUIInterface *pUIInterface  = NULL;
+IUIInterface *pUIInterface  = NULL;
 
 void Initialize()
 {
     pKernel         = new CPQKernelImp();
-    //pUIInterface    = new IUIInterface();
+    pUIInterface    = new IUIInterface();
 }
 
 void UnInitialize()
@@ -40,25 +41,25 @@ void UnInitialize()
         delete pKernel;
     }
 
-    //if (pUIInterface != NULL)
-    //{
-    //    delete pUIInterface;
-    //}
+    if (pUIInterface != NULL)
+    {
+        delete pUIInterface;
+    }
 }
 
 //bool RegisterUIInterface(IUI_Output_Text fOutputText/*, IUI_Update_Progress fUpdateProgress, IUI_Transfer_Data fReceiveData*/, LPVOID pUserData)
-//bool RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData)
-//{
-//    if (pUIInterface != NULL)
-//    {
-//        pUIInterface->pPyOutputText     = pPyOutputText;
-//        pUIInterface->pPyUpdateProgress = pPyUpdateProgress;
-//        pUIInterface->pPyTransferData   = pPyTransferData;
-//        pKernel->RegisterUIInterface(pUIInterface);
-//        return true;
-//    }
-//    return false;
-//}
+bool RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData)
+{
+    if (pUIInterface != NULL)
+    {
+        pUIInterface->pPyOutputText = pPyOutputText;
+        pUIInterface->pPyUpdateProgress = pPyUpdateProgress;
+        pUIInterface->pPyTransferData = pPyTransferData;
+        pKernel->RegisterUIInterface(pUIInterface);
+        return true;
+    }
+    return false;
+}
 
 bool ConnectDut(LPVOID pDutArgument)
 {
@@ -98,9 +99,27 @@ bool GetDutInfo(LPVOID pDutInfo)
 // 	KeyStone.keystoeSwTop(cfg_keystone, reg_out);
 // }
 
+void SetPonit(int nType, LPVOID lpPoints, int nCount)
+{
+    pKernel->SetPonit((CALI_TYPE)nType, (DWORD*)lpPoints, nCount);
+}
+
 void Cali(int nType, DWORD dwGray, float* pdx, float* pdy, float* pdY, long*lT)
 {
 	pKernel->Cali(nType,dwGray,pdx,pdy,pdY,lT);
+}
+
+bool StartCali(int nType, LPVOID lpPara)
+{
+    if (pKernel->StartCali((CALI_TYPE)nType, lpPara))
+        return true;
+
+    return false;
+}
+
+void StopCali(int nType)
+{
+    pKernel->StopCali((CALI_TYPE)nType);
 }
 
 BOOL ReadRegByAddr(DWORD dwRegAddr, DWORD* pRegData)
@@ -251,3 +270,13 @@ bool WriteTuningXML(int nPQModule, int nCmdPktType, LPVOID lpFilePath)
     return bRet;
 }
 
+void CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut)
+{
+	CHsvRgbLutConvert convert;
+	convert.ConvertHsvRgbLutN6PRO(pFlag, pHSV, pCali, pSCP, pLut);
+}
+void CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut)
+{
+    CHsvRgbLutConvert convert;
+    convert.CalibrateHsvRgb(pMeasureBuf, nMeasureCount, pTargetBuf, pCheckBuf, pDataOut);
+}

@@ -82,7 +82,9 @@ public:
 
 	void GetDataRgbCaliDataIn(RgbCaliDataIn* pRgbCaliDataIn);
 	void GetDataCheckPoint(CheckPoint* pCheckPoint);
-	int GetColorSpace();
+	int GetDataColorSpace();
+	int GetDataCalibrationMode();
+	int GetDataSampleLevel();
 
-	void SetDataSampleValue(int sampleValue);
+	void SetDataSampleLevel(int sampleValue);
 };

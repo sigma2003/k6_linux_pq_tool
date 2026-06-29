@@ -154,3 +154,45 @@ typedef struct check_point
 	RgbIntT	check_color[1024];
 } CheckPoint;
 
+
+typedef struct flag_merge
+{
+	int flag_merge_calibration;
+	int flag_merge_hsv_tuning;
+	int flag_merge_skin_protection;
+}FlagMerge;
+
+// 4917 = 4 + 17 * 17 * 17
+#define MEASURE_RESV_ITEM_LEN 4917
+
+/// <summary>
+/// 线程参数
+/// </summary>
+typedef struct hsv_calibration_thread_param {
+	MeasureRecvItem measureResultList[MEASURE_RESV_ITEM_LEN];
+	int measureResultListCount;
+	RgbCaliDataIn rgbCaliDataIn;
+	Lut3DHsvTuningInfo tuning_info[1024];
+	Lut3DColorProtect color_protect;
+	CheckPoint checkPoint;
+	FlagMerge flagMerge;
+
+	// 用于发送消息
+	HWND hWnd;
+}HsvCalibrationThreadParam;
+
+typedef struct rgb_cali_data_out {
+	float cali_r;
+	float cali_g;
+	float cali_b;
+}RgbCaliDataOut;
+
+// 4913 = 17 * 17 * 17
+#define RGB_LUT_DATA_LENGTH 4913
+
+typedef struct data_3d_lut_n6pro
+{
+	short r[RGB_LUT_DATA_LENGTH];
+	short g[RGB_LUT_DATA_LENGTH];
+	short b[RGB_LUT_DATA_LENGTH];
+}Data3DLutN6pro;
