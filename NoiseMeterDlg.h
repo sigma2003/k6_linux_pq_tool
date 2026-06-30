@@ -26,10 +26,12 @@ public:
 	NoiseMeterDlg(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~NoiseMeterDlg();
     NM_CONFIG m_strNmConfig;
+    NM_CONFIG m_strNmConfigXml[3][6];
     void UpdateUI();
     void  SetValue();
     void GetValue();
     void GetUIData();
+    void SetXmlData();
 // 对话框数据
 	//#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_NR_NEW_SUB4 };
@@ -43,4 +45,47 @@ public:
 	afx_msg void OnBnClickedCheck1();
     void InitNmConfig();
     virtual BOOL OnInitDialog();
+    afx_msg void OnDeltaposSpinFunc(NMHDR* pNMHDR, LRESULT* pResult);
+    /*afx_msg void OnDeltaposSpinCtrlMode(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinMeanMtGain(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRawMtGain(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain0(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain1(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain2(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain3(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain4(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinGain5(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd0(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd1(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd2(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd3(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd4(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmCurThd5(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd0(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd1(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd2(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd3(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd4(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinNmRefThd5(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd0(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd1(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd2(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd3(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd4(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCurThd5(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd0(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd1(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd2(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd3(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd4(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinRefThd5(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinLessCore(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinAlphaInit(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinZAlphaInit(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinSlpS(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinCSlpS(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinZSlpS(NMHDR* pNMHDR, LRESULT* pResult);
+    afx_msg void OnDeltaposSpinZCSlpS(NMHDR* pNMHDR, LRESULT* pResult);*/
+    CComboBox m_ctrlCombox;
+    afx_msg void OnCbnSelchangeComboLevelBox();
 };

@@ -4,15 +4,19 @@
 #include "stdafx.h"
 #include "ColorAdjustTool.h"
 #include "NoiseMeterDlg.h"
-
+#include "NoiseReductionDlg.h"
 
 // NoiseMeterDlg 对话框
 
 IMPLEMENT_DYNAMIC(NoiseMeterDlg, CDialog)
+NoiseMeterDlg* g_pNoiseMeterDlg;
+extern CNoiseReductionDlg* g_pNoiseReduction; //NR_TAB_SEL_NR
 extern CFrmConnect* g_CFrmConnect;
 NoiseMeterDlg::NoiseMeterDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(NoiseMeterDlg::IDD, pParent)
 {
+    g_pNoiseMeterDlg = this;
+    memset(&m_strNmConfigXml, 0, sizeof(NM_CONFIG)*3*6);
     InitNmConfig();
 }
 void NoiseMeterDlg::InitNmConfig()
@@ -82,7 +86,7 @@ void NoiseMeterDlg::GetUIData()
     // 如果 IDC_EDIT_NM_CTRL_MODE 是 ComboBox，请使用 GetCurSel()，如果是 Edit 则使用 GetDlgItemInt
     m_strNmConfig.ctrl_mode = GetDlgItemInt(IDC_EDIT_NM_CTRL_MODE);
     m_strNmConfig.meat_mt_gain = GetDlgItemInt(IDC_EDIT_MEAN_MT_GAIN);
-
+    m_strNmConfig.raw_mt_gain = GetDlgItemInt(IDC_EDIT_RAW_MT_GAIN);
     // raw_mt_gain 在 UpdateUI 中未出现，如果界面上有对应的 Edit 控件（例如 IDC_EDIT_RAW_MT_GAIN），请取消注释并修改 ID
     // m_strNmConfig.raw_mt_gain = GetDlgItemInt(IDC_EDIT_RAW_MT_GAIN);
 
@@ -131,13 +135,18 @@ void NoiseMeterDlg::GetUIData()
     // 其他未在 UpdateUI 中显示但结构体中存在的字段，如果界面上有对应控件，请在此添加
     // 例如:
     // m_strNmConfig.enable = ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->GetCheck();
-    // m_strNmConfig.v_pxl_num_prop = GetDlgItemInt(IDC_EDIT_V_PXL_NUM_PROP);
-    // m_strNmConfig.v_less_const_core = GetDlgItemInt(IDC_EDIT_V_LESS_CONST_CORE);
+     //m_strNmConfig.v_pxl_num_prop = GetDlgItemInt(IDC_EDIT_V_PXL_NUM_PROP);
+     m_strNmConfig.v_less_const_core = GetDlgItemInt(IDC_EDIT_LESS_CORE);
+     int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+     int modeIdx = m_ctrlCombox.GetCurSel();
+     memcpy(&m_strNmConfigXml[modeIdx][tableIdx], &m_strNmConfig, sizeof(NM_CONFIG));
 }
 void NoiseMeterDlg::UpdateUI()
 {
     SetDlgItemInt(IDC_EDIT_NM_CTRL_MODE, m_strNmConfig.ctrl_mode);
-    SetDlgItemInt(IDC_EDIT_MEAN_MT_GAIN, m_strNmConfig.ctrl_mode);
+    SetDlgItemInt(IDC_EDIT_MEAN_MT_GAIN, m_strNmConfig.meat_mt_gain);
+    SetDlgItemInt(IDC_EDIT_RAW_MT_GAIN, m_strNmConfig.raw_mt_gain);
+    SetDlgItemInt(IDC_EDIT_LESS_CORE, m_strNmConfig.v_less_const_core);
     SetDlgItemInt(IDC_EDIT_GAIN0, m_strNmConfig.noise_gain[0]);
     SetDlgItemInt(IDC_EDIT_GAIN1, m_strNmConfig.noise_gain[1]);
     SetDlgItemInt(IDC_EDIT_GAIN2, m_strNmConfig.noise_gain[2]);
@@ -183,11 +192,54 @@ void NoiseMeterDlg::UpdateUI()
 void NoiseMeterDlg::DoDataExchange(CDataExchange* pDX)
 {
 	CDialog::DoDataExchange(pDX);
+    DDX_Control(pDX, IDC_COMBO_LEVEL_BOX, m_ctrlCombox);
+
 }
 
 
 BEGIN_MESSAGE_MAP(NoiseMeterDlg, CDialog)
 	ON_BN_CLICKED(IDC_CHECK_NM_EN, &NoiseMeterDlg::OnBnClickedCheck1)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CTRL_MODE, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_MEAN_MT_GAIN, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_RAW_MT_GAIN, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN0, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN1, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN2, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN3, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN4, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_GAIN5, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD0, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD1, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD2, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD3, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD4, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_CUR_THD5, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD0, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD1, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD2, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD3, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD4, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_NM_REF_THD5, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD0, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD1, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD2, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD3, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD4, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CUR_THD5, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD0, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD1, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD2, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD3, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD4, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_REF_THD5, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_LESS_CORE, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_ALPHA_INIT, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_Z_ALPHA_INIT, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_SLP_S, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_C_SLP_S, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_Z_SLP_S, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_Z_C_SLP_S, &NoiseMeterDlg::OnDeltaposSpinFunc)
+    ON_CBN_SELCHANGE(IDC_COMBO_LEVEL_BOX, &NoiseMeterDlg::OnCbnSelchangeComboLevelBox)
 END_MESSAGE_MAP()
 
 
@@ -196,7 +248,7 @@ END_MESSAGE_MAP()
 
 void NoiseMeterDlg::OnBnClickedCheck1()
 {
-	// TODO: 在此添加控件通知处理程序代码
+    m_strNmConfig.enable = IsDlgButtonChecked(IDC_CHECK_NM_EN);
 }
 void NoiseMeterDlg::GetValue()
 {
@@ -238,7 +290,644 @@ BOOL NoiseMeterDlg::OnInitDialog()
     CDialog::OnInitDialog();
 
     // TODO:  在此添加额外的初始化
+    m_ctrlCombox.AddString("weak");
+    m_ctrlCombox.AddString("medium");
+    m_ctrlCombox.AddString("strong");
     UpdateUI();
     return TRUE;  // return TRUE unless you set the focus to a control
     // 异常: OCX 属性页应返回 FALSE
+}
+void NoiseMeterDlg::SetXmlData() {
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    memcpy(&m_strNmConfig, &m_strNmConfigXml[modeIdx][tableIdx],sizeof(NM_CONFIG));
+    UpdateUI();
+}
+void NoiseMeterDlg::OnDeltaposSpinFunc(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+
+    // pNMUpDown->iDelta: 负数表示向下点击（减少），正数表示向上点击（增加）
+    // 通常 Spin 控件步长为 1，所以 delta 通常为 -1 或 1
+
+    int nDelta = pNMUpDown->iDelta;
+    int nCurVal = 0;
+    int nNewVal = 0;
+    UINT nEditID = 0; // 对应的 Edit 控件 ID
+
+    // 获取触发事件的 Spin 控件 ID
+    UINT nSpinID = pNMUpDown->hdr.idFrom;
+
+    switch (nSpinID)
+    {
+    case IDC_SPIN_CTRL_MODE:
+        nEditID = IDC_EDIT_NM_CTRL_MODE;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        // 可选：添加范围限制，例如 0-3
+        // if (nNewVal < 0) nNewVal = 0; if (nNewVal > 3) nNewVal = 3;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ctrl_mode = nNewVal;
+        break;
+
+    case IDC_SPIN_MEAN_MT_GAIN: // 注意：UpdateUI 中此 Edit 对应 meat_mt_gain
+        nEditID = IDC_EDIT_MEAN_MT_GAIN;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        if (nNewVal < 0) nNewVal = 0; // 示例：最小值限制
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.meat_mt_gain = nNewVal;
+        break;
+
+    case IDC_SPIN_RAW_MT_GAIN:
+        // 假设有一个 IDC_EDIT_RAW_MT_GAIN，如果没有请在资源中添加或复用其他逻辑
+        // 此处假设存在该 Edit 控件
+        nEditID = IDC_EDIT_RAW_MT_GAIN;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        if (nNewVal < 0) nNewVal = 0;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.raw_mt_gain = nNewVal;
+        break;
+
+        // --- Noise Gain Array [0-5] ---
+    case IDC_SPIN_GAIN0:
+        nEditID = IDC_EDIT_GAIN0;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[0] = nNewVal;
+        break;
+    case IDC_SPIN_GAIN1:
+        nEditID = IDC_EDIT_GAIN1;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[1] = nNewVal;
+        break;
+    case IDC_SPIN_GAIN2:
+        nEditID = IDC_EDIT_GAIN2;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[2] = nNewVal;
+        break;
+    case IDC_SPIN_GAIN3:
+        nEditID = IDC_EDIT_GAIN3;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[3] = nNewVal;
+        break;
+    case IDC_SPIN_GAIN4:
+        nEditID = IDC_EDIT_GAIN4;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[4] = nNewVal;
+        break;
+    case IDC_SPIN_GAIN5:
+        nEditID = IDC_EDIT_GAIN5;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.noise_gain[5] = nNewVal;
+        break;
+
+        // --- Cur Flat Thd Array [0-5] ---
+    case IDC_SPIN_NM_CUR_THD0:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD0;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[0] = nNewVal;
+        break;
+    case IDC_SPIN_NM_CUR_THD1:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD1;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[1] = nNewVal;
+        break;
+    case IDC_SPIN_NM_CUR_THD2:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD2;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[2] = nNewVal;
+        break;
+    case IDC_SPIN_NM_CUR_THD3:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD3;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[3] = nNewVal;
+        break;
+    case IDC_SPIN_NM_CUR_THD4:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD4;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[4] = nNewVal;
+        break;
+    case IDC_SPIN_NM_CUR_THD5:
+        nEditID = IDC_EDIT_NM_CUR_FLAG_THD5;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.cur_flat_thd[5] = nNewVal;
+        break;
+
+        // --- Ref Flat Thd Array [0-5] ---
+    case IDC_SPIN_NM_REF_THD0:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD0;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[0] = nNewVal;
+        break;
+    case IDC_SPIN_NM_REF_THD1:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD1;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[1] = nNewVal;
+        break;
+    case IDC_SPIN_NM_REF_THD2:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD2;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[2] = nNewVal;
+        break;
+    case IDC_SPIN_NM_REF_THD3:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD3;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[3] = nNewVal;
+        break;
+    case IDC_SPIN_NM_REF_THD4:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD4;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[4] = nNewVal;
+        break;
+    case IDC_SPIN_NM_REF_THD5:
+        nEditID = IDC_EDIT_NM_REF_FLAG_THD5;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.ref_flat_thd[5] = nNewVal;
+        break;
+
+        // --- V Cur Thd Array [0-5] ---
+    case IDC_SPIN_CUR_THD0:
+        nEditID = IDC_EDIT_CUR_THD0;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[0] = nNewVal;
+        break;
+    case IDC_SPIN_CUR_THD1:
+        nEditID = IDC_EDIT_CUR_THD1;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[1] = nNewVal;
+        break;
+    case IDC_SPIN_CUR_THD2:
+        nEditID = IDC_EDIT_CUR_THD2;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[2] = nNewVal;
+        break;
+    case IDC_SPIN_CUR_THD3:
+        nEditID = IDC_EDIT_CUR_THD3;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[3] = nNewVal;
+        break;
+    case IDC_SPIN_CUR_THD4:
+        nEditID = IDC_EDIT_CUR_THD4;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[4] = nNewVal;
+        break;
+    case IDC_SPIN_CUR_THD5:
+        nEditID = IDC_EDIT_CUR_THD5;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_cur_flat_thd[5] = nNewVal;
+        break;
+
+        // --- V Ref Thd Array [0-5] ---
+    case IDC_SPIN_REF_THD0:
+        nEditID = IDC_EDIT_REF_TH0;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[0] = nNewVal;
+        break;
+    case IDC_SPIN_REF_THD1:
+        nEditID = IDC_EDIT_REF_TH1;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[1] = nNewVal;
+        break;
+    case IDC_SPIN_REF_THD2:
+        nEditID = IDC_EDIT_REF_TH2;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[2] = nNewVal;
+        break;
+    case IDC_SPIN_REF_THD3:
+        nEditID = IDC_EDIT_REF_TH3;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[3] = nNewVal;
+        break;
+    case IDC_SPIN_REF_THD4:
+        nEditID = IDC_EDIT_REF_TH4;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[4] = nNewVal;
+        break;
+    case IDC_SPIN_REF_THD5:
+        nEditID = IDC_EDIT_REF_TH5;
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_ref_flat_thd[5] = nNewVal;
+        break;
+
+         // --- Other Params ---
+    case IDC_SPIN_LESS_CORE:
+        nEditID = IDC_EDIT_LESS_CORE; // 假设 Edit ID
+        nCurVal = GetDlgItemInt(nEditID);
+        nNewVal = nCurVal + nDelta;
+        SetDlgItemInt(nEditID, nNewVal);
+        m_strNmConfig.v_less_const_core = nNewVal;
+        break;
+
+        // 以下参数在 NM_CONFIG 结构体中未定义，如果结构体中有对应字段请取消注释并修改
+     /*
+        case IDC_SPIN_ALPHA_INIT:
+            // m_strNmConfig.alpha_init += nDelta;
+            break;
+        case IDC_SPIN_Z_ALPHA_INIT:
+            // m_strNmConfig.z_alpha_init += nDelta;
+            break;
+        case IDC_SPIN_SLP_S:
+            // m_strNmConfig.slp_s += nDelta;
+            break;
+        case IDC_SPIN_C_SLP_S:
+            // m_strNmConfig.c_slp_s += nDelta;
+            break;
+        case IDC_SPIN_Z_SLP_S:
+            // m_strNmConfig.z_slp_s += nDelta;
+            break;
+        case IDC_SPIN_Z_C_SLP_S:
+            // m_strNmConfig.z_c_slp_s += nDelta;
+            break;
+        */
+
+    default:
+        break;
+    }
+
+    *pResult = 0;
+}
+/*
+void NoiseMeterDlg::OnDeltaposSpinCtrlMode(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinMeanMtGain(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinRawMtGain(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain0(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain1(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain2(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain3(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain4(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinGain5(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd0(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd1(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd2(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd3(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd4(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmCurThd5(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd0(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd1(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd2(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd3(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd4(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinNmRefThd5(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd0(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd1(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd2(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd3(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd4(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCurThd5(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinRefThd0(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinRefThd1(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinRefThd2(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinRefThd3(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+
+
+
+void NoiseMeterDlg::OnDeltaposSpinRefThd5(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinLessCore(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinAlphaInit(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinZAlphaInit(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinSlpS(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinCSlpS(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinZSlpS(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+
+
+void NoiseMeterDlg::OnDeltaposSpinZCSlpS(NMHDR* pNMHDR, LRESULT* pResult)
+{
+    LPNMUPDOWN pNMUpDown = reinterpret_cast<LPNMUPDOWN>(pNMHDR);
+    // TODO: 在此添加控件通知处理程序代码
+    *pResult = 0;
+}
+*/
+
+
+void NoiseMeterDlg::OnCbnSelchangeComboLevelBox()
+{
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    memcpy(&m_strNmConfig, &m_strNmConfigXml[modeIdx][tableIdx], sizeof(NM_CONFIG));
+    UpdateUI();
 }

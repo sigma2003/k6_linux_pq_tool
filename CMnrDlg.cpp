@@ -5,7 +5,9 @@
 #include "ColorAdjustTool.h"
 //#include "afxdialogex.h"
 #include "CMnrDlg.h"
-
+#include "pugixml.hpp"
+#include "pugiconfig.hpp"
+using namespace pugi;
 int getKValue(int x0, int x1, int y0, int y1,int index) {
 	if ((x1 - x0 )!= 0) {
 		if (index >= 0 && index < 2) {
@@ -309,6 +311,7 @@ void CMnrDlg::DoDataExchange(CDataExchange* pDX)
 	CDialog::DoDataExchange(pDX);
 	DDX_Control(pDX, IDC_COMBO_CURVE_TYPE, m_cmbCurveType);
 	DDX_Control(pDX, IDC_COMBO_CB_INDEX, m_cmbCbCruvIndex);
+	DDX_Control(pDX, IDC_COMBO_NR_SRC_INDEX, m_cmbMnrSRC_Index);
 }
 
 
@@ -319,6 +322,9 @@ BEGIN_MESSAGE_MAP(CMnrDlg, CDialog)
 	ON_CBN_SELCHANGE(IDC_COMBO_CB_INDEX, &CMnrDlg::OnCbnSelchangeComboCbIndex)
 	ON_CBN_SELCHANGE(IDC_COMBO_CURVE_TYPE, &CMnrDlg::OnCbnSelchangeComboCurveType)
 	ON_WM_PAINT()
+	ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC_INDEX, &CMnrDlg::OnCbnSelchangeComboNrSrcIndex)
+	ON_BN_CLICKED(IDC_BTN_NR_ImportValue, &CMnrDlg::OnBnClickedBtnNrImportvalue)
+	ON_BN_CLICKED(IDC_BTN_NR_ExportValue, &CMnrDlg::OnBnClickedBtnNrExportvalue)
 END_MESSAGE_MAP()
 void CMnrDlg::InitCtrl() {
 
@@ -1007,7 +1013,13 @@ BOOL CMnrDlg::OnInitDialog()
 	m_cmbCbCruvIndex.AddString("2");
 	m_cmbCbCruvIndex.AddString("3");
 	m_cmbCbCruvIndex.SetCurSel(0);
-
+	m_cmbMnrSRC_Index.AddString("0");
+	m_cmbMnrSRC_Index.AddString("1");
+	m_cmbMnrSRC_Index.AddString("2");
+	m_cmbMnrSRC_Index.AddString("3");
+	m_cmbMnrSRC_Index.AddString("4");
+	m_cmbMnrSRC_Index.AddString("5");
+	m_cmbMnrSRC_Index.SetCurSel(0);
 	UpdateUI();
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
@@ -1234,5 +1246,882 @@ void CMnrDlg::DrawCurve()
 		}
 
 
+	}
+}
+CString CMnrDlg::GetXmlPath() {
+	CFileDialog dlg(TRUE, _T("xml"), NULL, OFN_FILEMUSTEXIST, _T("NR Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+	if (IDOK != dlg.DoModal())
+	{
+		return "";
+	}
+	return dlg.GetPathName();
+}
+bool CMnrDlg::ImportXml(int nSelection) {
+	char xmlPath[MAX_PATH] = "";
+	switch (nSelection)
+	{
+	case 100:
+		strcpy(xmlPath, GetXmlPath());
+		break;
+	case 101:
+		if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+		{
+			//获取当前PC的配置
+			char g_szXmldic[MAX_PATH];
+			GetExeFilePath(g_szXmldic, "", MAX_PATH);
+			_tcscat(g_szXmldic, _T("\\template"));
+			CString g_strXmldic(g_szXmldic);
+			system("adb root");
+			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+#ifdef K6
+			system("adb pull /mnt/vendor/prodnv/enhance/NR.xml " + g_strXmldic);
+#endif // K6
+
+
+			//检测文件是否存在
+			strcpy(xmlPath, g_szXmldic);
+			_tcscat(xmlPath, _T("\\enhance\\NR.xml"));
+			if (FILE* file = fopen(xmlPath, "r")) {
+				fclose(file);
+			}
+			else {
+				AfxMessageBox("Get TV NR XML Failed!");
+				return false;
+			}
+		}
+		break;
+	}
+
+	USES_CONVERSION;
+
+	if (!m_importXmlDoc.load_file(xmlPath)) { //加载xml文件
+		return false;
+	}
+
+	//root
+	xml_node root = m_importXmlDoc.child("root");
+
+
+	for (int tabidx = 0; tabidx < MAP_SRCINDEX_MAX_NUM; tabidx++)
+	{
+		xml_node tab = root.find_child_by_attribute("table", "Name", tablist[tabidx].c_str());
+		xml_node mnr = tab.find_child_by_attribute("mode", "Name", "mnr");
+		xml_node para = tab.find_child_by_attribute("data", "type", "para");
+		xml_node config = para.first_child();
+
+		xml_node paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].mnr_en = atoi(paramnode.attribute("DecValue").value());//mnr_en
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].demo_en = atoi(paramnode.attribute("DecValue").value());//mnr_demo_en
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].debug_mode = atoi(paramnode.attribute("DecValue").value());//mnr_demo_en
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].debug_mode_en = atoi(paramnode.attribute("DecValue").value());//mnr_demo_en
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].debug_mode = atoi(paramnode.attribute("DecValue").value());//mnr_demo_en
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].ls_str = atoi(paramnode.attribute("DecValue").value());//dm_ls_str
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].exmt_range = atoi(paramnode.attribute("DecValue").value());//dm_exmt_range
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].det_range = atoi(paramnode.attribute("DecValue").value());//dm_det_range
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].flt_out_lmt = atoi(paramnode.attribute("DecValue").value());//dm_flt_out_lmt
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].demo_pos = atoi(paramnode.attribute("DecValue").value());//mnr_demo_pos
+
+		paramnode = config.next_sibling();
+		m_structMNRXml[tabidx].ls_grad_ratio = atoi(paramnode.attribute("DecValue").value());//dm_ls_grad_ratio
+
+		/*
+						<data type="curve">
+		*/
+
+		xml_node curve = tab.find_child_by_attribute("data", "type", "curve");
+		xml_node config_curve = curve.first_child();
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg.gain = atoi(paramnode.attribute("DecValue").value());//dm_sg_gain
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg.core = atoi(paramnode.attribute("DecValue").value());//dm_sg_core
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_x[0] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_x_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_x[1] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_x_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_x[2] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_x_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_x[3] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_x_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_x[4] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_x_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_k[0] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_k_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_k[1] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_k_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_k[2] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_k_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_k[3] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_k_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_y[0] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_y_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_y[1] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_y_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_y[2] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_y_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_y[3] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_y_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_y[4] = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_y_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_min = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_min
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].sg2idx.map_max = atoi(paramnode.attribute("DecValue").value());//dm_sg2idx_map_max
+
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg.gain = atoi(paramnode.attribute("DecValue").value());//dm_lg_gain
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg.core = atoi(paramnode.attribute("DecValue").value());//dm_lg_core
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_x[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_x[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_x[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_x[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_x[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_k[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_k[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_k[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_k[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_y[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_y[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_y[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_y[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_y[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_min = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_min
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].lg2idx.map_max = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_max
+
+
+//----------------------------------------grad2wt-----------------------------------------------------------------------------------
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_x[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_x[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_x[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_x[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_x[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_k[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_k[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_k[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_k[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_y[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_y[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_y[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_y[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_y[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_min = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_min
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].grad2wt.map_max = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_max
+
+
+//------------------------------------dir_str------------------------------------------------------------------------
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_x[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_x[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_x[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_x[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_x[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_x_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_k[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_k[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_k[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_k[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_k_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_y[0] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_0
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_y[1] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_1
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_y[2] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_2
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_y[3] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_3
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_y[4] = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_y_4
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_min = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_min
+
+		paramnode = config_curve.next_sibling();
+		m_structMNRXml[tabidx].dir_str.map_max = atoi(paramnode.attribute("DecValue").value());//dm_lg2idx_map_max
+
+		
+		/*
+						<data type="lr">
+					<param name="dm_lr_en" DecValue="1"/>
+					<param name="dm_lr_grad_core" DecValue="3"/>
+					<param name="dm_lr_sml_min0" DecValue="0"/>
+					<param name="dm_lr_sml_min1" DecValue="1"/>
+					<param name="dm_lr_sml_max0" DecValue="15"/>
+					<param name="dm_lr_grad_x_gain" DecValue="160"/>
+					<param name="dm_lr_grad_y_gain" DecValue="128"/>
+					<param name="dm_lr_dstb_thd0" DecValue="8"/>
+					<param name="dm_lr_dstb_thd1" DecValue="16"/>
+					<param name="dm_lr_dstb_thd2" DecValue="24"/>
+					<param name="dm_lr_grad_thd0" DecValue="7"/>
+					<param name="dm_lr_grad_thd1" DecValue="30"/>
+					<param name="dm_lr_grad_thd2" DecValue="40"/>
+					<param name="dm_lr_map_lut_0" DecValue="0"/>
+					<param name="dm_lr_map_lut_1" DecValue="1"/>
+					<param name="dm_lr_map_lut_2" DecValue="2"/>
+					<param name="dm_lr_map_lut_3" DecValue="3"/>
+					<param name="dm_lr_map_lut_4" DecValue="4"/>
+					<param name="dm_lr_map_lut_5" DecValue="4"/>
+					<param name="dm_lr_map_lut_6" DecValue="4"/>
+					<param name="dm_lr_map_lut_7" DecValue="4"/>
+					
+				</data>
+		*/
+
+		xml_node lr = tab.find_child_by_attribute("data", "type", "lr");
+		xml_node config_lr = lr.first_child();
+
+		paramnode = config_lr.next_sibling();
+		m_structMNRXml[tabidx].lr_en = atoi(paramnode.attribute("DecValue").value());//dm_lr_en
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_core = atoi(paramnode.attribute("DecValue").value());//dm_lr_grad_core
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_core = atoi(paramnode.attribute("DecValue").value());//dm_lr_grad_core
+
+		// ... (前文已获取 dm_lr_en 和 dm_lr_grad_core)
+
+// dm_lr_sml_min0
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_sml_min0 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_sml_min1
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_sml_min1 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_sml_max0
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_sml_max0 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_grad_x_gain
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_x_gain = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_grad_y_gain
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_y_gain = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_dstb_thd0
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_dstb_thd0 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_dstb_thd1
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_dstb_thd1 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_dstb_thd2
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_dstb_thd2 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_grad_thd0
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_thd0 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_grad_thd1
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_thd1 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_grad_thd2
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_grad_thd2 = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_0
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[0] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_1
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[1] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_2
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[2] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_3
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[3] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_4
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[4] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_5
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[5] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_6
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[6] = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_lr_map_lut_7
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].lr_map_lut[7] = atoi(paramnode.attribute("DecValue").value());
+
+		/*
+						<data type="line_para">
+					<param name="dm_detail_ptt_en" DecValue="1"/>
+					<param name="dm_detail_type" DecValue="255"/>
+					<param name="dm_hline_cnt" DecValue="8"/>
+					<param name="dm_hline_grad_thd" DecValue="10"/>
+					<param name="dm_hline_pxl_thd" DecValue="4"/>
+					<param name="dm_vline_cnt" DecValue="7"/>
+					<param name="dm_vline_grad_min" DecValue="16"/>
+					<param name="dm_vline_grad_max" DecValue="32"/>
+					<param name="dm_vline_pxl_thd" DecValue="4"/>
+					<param name="dm_vline_hit_thd" DecValue="3"/>
+				</data>
+		*/
+
+		xml_node line = tab.find_child_by_attribute("data", "type", "line_para");
+		xml_node config_line = line.first_child();
+
+		paramnode = config_lr.next_sibling();
+		m_structMNRXml[tabidx].lr_en = atoi(paramnode.attribute("DecValue").value());//dm_detail_ptt_en
+
+		// dm_detail_type
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].detail_type = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_hline_cnt
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].hline_cnt = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_hline_grad_thd
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].hline_grad_thd = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_hline_pxl_thd
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].hline_pxl_thd = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_vline_cnt
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].vline_cnt = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_vline_grad_min
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].vline_grad_min = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_vline_grad_max
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].vline_grad_max = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_vline_pxl_thd
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].vline_pxl_thd = atoi(paramnode.attribute("DecValue").value());
+
+		// dm_vline_hit_thd
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].vline_hit_thd = atoi(paramnode.attribute("DecValue").value());
+
+		xml_node winstr = tab.find_child_by_attribute("data", "type", "winstr");
+		xml_node config_winstr = winstr.first_child();
+
+		paramnode = config_winstr.next_sibling();
+
+		m_structMNRXml[tabidx].winstr_map_lut[0][0] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][1] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][2] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][3] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][4] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][5] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][6] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[0][7] = atoi(paramnode.attribute("DecValue").value());
+
+		// --- Row 1: dm_winstr_map_lut_1_0 to _1_7 ---
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][0] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][1] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][2] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][3] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][4] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][5] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][6] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[1][7] = atoi(paramnode.attribute("DecValue").value());
+
+		// --- Row 2: dm_winstr_map_lut_2_0 to _2_7 ---
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][0] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][1] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][2] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][3] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][4] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][5] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][6] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[2][7] = atoi(paramnode.attribute("DecValue").value());
+
+		// --- Row 3: dm_winstr_map_lut_3_0 to _3_7 ---
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][0] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][1] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][2] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][3] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][4] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][5] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][6] = atoi(paramnode.attribute("DecValue").value());
+
+		paramnode = paramnode.next_sibling();
+		m_structMNRXml[tabidx].winstr_map_lut[3][7] = atoi(paramnode.attribute("DecValue").value());
+	}
+}
+bool CMnrDlg::ExportXml()
+{
+	// 1. 获取当前 UI 数据到内存结构体
+	GetUIData();
+
+	// 2. 选择保存路径
+	CFileDialog dlg(FALSE, _T("xml"), _T("NR_Export.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("NR Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+	if (IDOK != dlg.DoModal())
+	{
+		return false;
+	}
+	CString savePath = dlg.GetPathName();
+
+
+	bool bLoadedExisting = false;
+
+	int nExportIdx = m_cmbMnrSRC_Index.GetCurSel(); 
+
+	memcpy(&m_structMNRXml[nExportIdx], &m_structMNRCur, sizeof(MNR));
+
+	xml_node root = m_importXmlDoc.child("root");
+
+	// 遍历所有 Table 进行写入
+	for (int tabidx = 0; tabidx < MAP_SRCINDEX_MAX_NUM; tabidx++)
+	{
+		// 创建 table 节点
+
+		// 假设 tablist 是一个全局或成员变量，包含 Table 名称，如 "tab_idx_0"
+		// 如果 tablist 不可见，使用默认命名
+		char tableName[64];
+		sprintf(tableName, "tab_idx_%d", tabidx);
+		xml_node tab = root.find_child_by_attribute("table", "Name", tableName);
+
+		xml_node mnr = tab.find_child_by_attribute("mode", "Name", "mnr");
+		tab.remove_child(mnr);
+		// --- 1. Para Data ---
+
+
+
+		xml_node config = mnr.append_child("config");
+		config.append_attribute("mode") = "all";
+
+		xml_node datapara = config.append_child("data");
+		datapara.append_attribute("type") = "para";
+
+		// 辅助 Lambda 用于添加参数
+		auto addParam = [&](const char* name, int value) {
+			xml_node p = datapara.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+
+		// 写入 Para 参数 (顺序需与 ImportXml 一致)
+		addParam("dm_mnr_en", m_structMNRXml[tabidx].mnr_en);
+		addParam("dm_demo_en", m_structMNRXml[tabidx].demo_en);
+		addParam("dm_debug_mode", m_structMNRXml[tabidx].debug_mode); // 注意：Import 中有重复赋值，这里取最新或合理值
+		addParam("dm_debug_mode_en", m_structMNRXml[tabidx].debug_mode_en);
+		addParam("dm_ls_str", m_structMNRXml[tabidx].ls_str);
+		addParam("dm_exmt_range", m_structMNRXml[tabidx].exmt_range);
+		addParam("dm_det_range", m_structMNRXml[tabidx].det_range);
+		addParam("dm_flt_out_lmt", m_structMNRXml[tabidx].flt_out_lmt);
+		addParam("dm_demo_pos", m_structMNRXml[tabidx].demo_pos);
+		addParam("dm_ls_grad_ratio", m_structMNRXml[tabidx].ls_grad_ratio);
+
+		// --- 2. Curve Data ---
+		xml_node curveMode = config.append_child("data");
+		curveMode.append_attribute("type") = "curve";
+		// 辅助 Lambda 用于添加 Curve 参数
+		auto addCurveParam = [&](const char* name, int value) {
+			xml_node p = curveMode.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+
+		// SG
+		addCurveParam("dm_sg_gain", m_structMNRXml[tabidx].sg.gain);
+		addCurveParam("dm_sg_core", m_structMNRXml[tabidx].sg.core);
+
+		// SG2IDX
+		addCurveParam("dm_sg2idx_map_x_0", m_structMNRXml[tabidx].sg2idx.map_x[0]);
+		addCurveParam("dm_sg2idx_map_x_1", m_structMNRXml[tabidx].sg2idx.map_x[1]);
+		addCurveParam("dm_sg2idx_map_x_2", m_structMNRXml[tabidx].sg2idx.map_x[2]);
+		addCurveParam("dm_sg2idx_map_x_3", m_structMNRXml[tabidx].sg2idx.map_x[3]);
+		addCurveParam("dm_sg2idx_map_x_4", m_structMNRXml[tabidx].sg2idx.map_x[4]);
+		addCurveParam("dm_sg2idx_map_k_0", m_structMNRXml[tabidx].sg2idx.map_k[0]);
+		addCurveParam("dm_sg2idx_map_k_1", m_structMNRXml[tabidx].sg2idx.map_k[1]);
+		addCurveParam("dm_sg2idx_map_k_2", m_structMNRXml[tabidx].sg2idx.map_k[2]);
+		addCurveParam("dm_sg2idx_map_k_3", m_structMNRXml[tabidx].sg2idx.map_k[3]);
+		addCurveParam("dm_sg2idx_map_y_0", m_structMNRXml[tabidx].sg2idx.map_y[0]);
+		addCurveParam("dm_sg2idx_map_y_1", m_structMNRXml[tabidx].sg2idx.map_y[1]);
+		addCurveParam("dm_sg2idx_map_y_2", m_structMNRXml[tabidx].sg2idx.map_y[2]);
+		addCurveParam("dm_sg2idx_map_y_3", m_structMNRXml[tabidx].sg2idx.map_y[3]);
+		addCurveParam("dm_sg2idx_map_y_4", m_structMNRXml[tabidx].sg2idx.map_y[4]);
+		addCurveParam("dm_sg2idx_map_min", m_structMNRXml[tabidx].sg2idx.map_min);
+		addCurveParam("dm_sg2idx_map_max", m_structMNRXml[tabidx].sg2idx.map_max);
+
+		// LG
+		addCurveParam("dm_lg_gain", m_structMNRXml[tabidx].lg.gain);
+		addCurveParam("dm_lg_core", m_structMNRXml[tabidx].lg.core);
+
+		// LG2IDX
+		addCurveParam("dm_lg2idx_map_x_0", m_structMNRXml[tabidx].lg2idx.map_x[0]);
+		addCurveParam("dm_lg2idx_map_x_1", m_structMNRXml[tabidx].lg2idx.map_x[1]);
+		addCurveParam("dm_lg2idx_map_x_2", m_structMNRXml[tabidx].lg2idx.map_x[2]);
+		addCurveParam("dm_lg2idx_map_x_3", m_structMNRXml[tabidx].lg2idx.map_x[3]);
+		addCurveParam("dm_lg2idx_map_x_4", m_structMNRXml[tabidx].lg2idx.map_x[4]);
+		addCurveParam("dm_lg2idx_map_k_0", m_structMNRXml[tabidx].lg2idx.map_k[0]);
+		addCurveParam("dm_lg2idx_map_k_1", m_structMNRXml[tabidx].lg2idx.map_k[1]);
+		addCurveParam("dm_lg2idx_map_k_2", m_structMNRXml[tabidx].lg2idx.map_k[2]);
+		addCurveParam("dm_lg2idx_map_k_3", m_structMNRXml[tabidx].lg2idx.map_k[3]);
+		addCurveParam("dm_lg2idx_map_y_0", m_structMNRXml[tabidx].lg2idx.map_y[0]);
+		addCurveParam("dm_lg2idx_map_y_1", m_structMNRXml[tabidx].lg2idx.map_y[1]);
+		addCurveParam("dm_lg2idx_map_y_2", m_structMNRXml[tabidx].lg2idx.map_y[2]);
+		addCurveParam("dm_lg2idx_map_y_3", m_structMNRXml[tabidx].lg2idx.map_y[3]);
+		addCurveParam("dm_lg2idx_map_y_4", m_structMNRXml[tabidx].lg2idx.map_y[4]);
+		addCurveParam("dm_lg2idx_map_min", m_structMNRXml[tabidx].lg2idx.map_min);
+		addCurveParam("dm_lg2idx_map_max", m_structMNRXml[tabidx].lg2idx.map_max);
+
+		// GRAD2WT
+		addCurveParam("dm_grad2wt_map_x_0", m_structMNRXml[tabidx].grad2wt.map_x[0]);
+		addCurveParam("dm_grad2wt_map_x_1", m_structMNRXml[tabidx].grad2wt.map_x[1]);
+		addCurveParam("dm_grad2wt_map_x_2", m_structMNRXml[tabidx].grad2wt.map_x[2]);
+		addCurveParam("dm_grad2wt_map_x_3", m_structMNRXml[tabidx].grad2wt.map_x[3]);
+		addCurveParam("dm_grad2wt_map_x_4", m_structMNRXml[tabidx].grad2wt.map_x[4]);
+		addCurveParam("dm_grad2wt_map_k_0", m_structMNRXml[tabidx].grad2wt.map_k[0]);
+		addCurveParam("dm_grad2wt_map_k_1", m_structMNRXml[tabidx].grad2wt.map_k[1]);
+		addCurveParam("dm_grad2wt_map_k_2", m_structMNRXml[tabidx].grad2wt.map_k[2]);
+		addCurveParam("dm_grad2wt_map_k_3", m_structMNRXml[tabidx].grad2wt.map_k[3]);
+		addCurveParam("dm_grad2wt_map_y_0", m_structMNRXml[tabidx].grad2wt.map_y[0]);
+		addCurveParam("dm_grad2wt_map_y_1", m_structMNRXml[tabidx].grad2wt.map_y[1]);
+		addCurveParam("dm_grad2wt_map_y_2", m_structMNRXml[tabidx].grad2wt.map_y[2]);
+		addCurveParam("dm_grad2wt_map_y_3", m_structMNRXml[tabidx].grad2wt.map_y[3]);
+		addCurveParam("dm_grad2wt_map_y_4", m_structMNRXml[tabidx].grad2wt.map_y[4]);
+		addCurveParam("dm_grad2wt_map_min", m_structMNRXml[tabidx].grad2wt.map_min);
+		addCurveParam("dm_grad2wt_map_max", m_structMNRXml[tabidx].grad2wt.map_max);
+
+		// DIR_STR
+		addCurveParam("dm_dir_str_map_x_0", m_structMNRXml[tabidx].dir_str.map_x[0]);
+		addCurveParam("dm_dir_str_map_x_1", m_structMNRXml[tabidx].dir_str.map_x[1]);
+		addCurveParam("dm_dir_str_map_x_2", m_structMNRXml[tabidx].dir_str.map_x[2]);
+		addCurveParam("dm_dir_str_map_x_3", m_structMNRXml[tabidx].dir_str.map_x[3]);
+		addCurveParam("dm_dir_str_map_x_4", m_structMNRXml[tabidx].dir_str.map_x[4]);
+		addCurveParam("dm_dir_str_map_k_0", m_structMNRXml[tabidx].dir_str.map_k[0]);
+		addCurveParam("dm_dir_str_map_k_1", m_structMNRXml[tabidx].dir_str.map_k[1]);
+		addCurveParam("dm_dir_str_map_k_2", m_structMNRXml[tabidx].dir_str.map_k[2]);
+		addCurveParam("dm_dir_str_map_k_3", m_structMNRXml[tabidx].dir_str.map_k[3]);
+		addCurveParam("dm_dir_str_map_y_0", m_structMNRXml[tabidx].dir_str.map_y[0]);
+		addCurveParam("dm_dir_str_map_y_1", m_structMNRXml[tabidx].dir_str.map_y[1]);
+		addCurveParam("dm_dir_str_map_y_2", m_structMNRXml[tabidx].dir_str.map_y[2]);
+		addCurveParam("dm_dir_str_map_y_3", m_structMNRXml[tabidx].dir_str.map_y[3]);
+		addCurveParam("dm_dir_str_map_y_4", m_structMNRXml[tabidx].dir_str.map_y[4]);
+		addCurveParam("dm_dir_str_map_min", m_structMNRXml[tabidx].dir_str.map_min);
+		addCurveParam("dm_dir_str_map_max", m_structMNRXml[tabidx].dir_str.map_max);
+
+		// --- 3. LR Data ---
+
+		xml_node dataLR = config.append_child("data");
+		dataLR.append_attribute("type") = "lr";
+		auto addLRParam = [&](const char* name, int value) {
+			xml_node p = dataLR.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+
+		addLRParam("dm_lr_en", m_structMNRXml[tabidx].lr_en);
+		addLRParam("dm_lr_grad_core", m_structMNRXml[tabidx].lr_grad_core);
+		addLRParam("dm_lr_sml_min0", m_structMNRXml[tabidx].lr_sml_min0);
+		addLRParam("dm_lr_sml_min1", m_structMNRXml[tabidx].lr_sml_min1);
+		addLRParam("dm_lr_sml_max0", m_structMNRXml[tabidx].lr_sml_max0);
+		addLRParam("dm_lr_grad_x_gain", m_structMNRXml[tabidx].lr_grad_x_gain);
+		addLRParam("dm_lr_grad_y_gain", m_structMNRXml[tabidx].lr_grad_y_gain);
+		addLRParam("dm_lr_dstb_thd0", m_structMNRXml[tabidx].lr_dstb_thd0);
+		addLRParam("dm_lr_dstb_thd1", m_structMNRXml[tabidx].lr_dstb_thd1);
+		addLRParam("dm_lr_dstb_thd2", m_structMNRXml[tabidx].lr_dstb_thd2);
+		addLRParam("dm_lr_grad_thd0", m_structMNRXml[tabidx].lr_grad_thd0);
+		addLRParam("dm_lr_grad_thd1", m_structMNRXml[tabidx].lr_grad_thd1);
+		addLRParam("dm_lr_grad_thd2", m_structMNRXml[tabidx].lr_grad_thd2);
+
+		for (int i = 0; i < 8; i++) {
+			char lutName[32];
+			sprintf(lutName, "dm_lr_map_lut_%d", i);
+			addLRParam(lutName, m_structMNRXml[tabidx].lr_map_lut[i]);
+		}
+
+		// --- 4. Line Para Data ---
+
+
+		xml_node line_para = config.append_child("data");
+		line_para.append_attribute("type") = "line_para";
+		auto addLineParam = [&](const char* name, int value) {
+			xml_node p = line_para.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+
+		addLineParam("dm_detail_ptt_en", m_structMNRXml[tabidx].detail_ptt_en);
+		addLineParam("dm_detail_type", m_structMNRXml[tabidx].detail_type);
+		addLineParam("dm_hline_cnt", m_structMNRXml[tabidx].hline_cnt);
+		addLineParam("dm_hline_grad_thd", m_structMNRXml[tabidx].hline_grad_thd);
+		addLineParam("dm_hline_pxl_thd", m_structMNRXml[tabidx].hline_pxl_thd);
+		addLineParam("dm_vline_cnt", m_structMNRXml[tabidx].vline_cnt);
+		addLineParam("dm_vline_grad_min", m_structMNRXml[tabidx].vline_grad_min);
+		addLineParam("dm_vline_grad_max", m_structMNRXml[tabidx].vline_grad_max);
+		addLineParam("dm_vline_pxl_thd", m_structMNRXml[tabidx].vline_pxl_thd);
+		addLineParam("dm_vline_hit_thd", m_structMNRXml[tabidx].vline_hit_thd);
+		// 注意：ImportXml 中 line_para 只解析到这里，如果有更多字段请补充
+
+		// --- 5. Winstr Data ---
+		xml_node dataWinstr = config.append_child("data");
+		dataWinstr.append_attribute("type") = "winstr";
+;
+
+		auto addWinstrParam = [&](const char* name, int value) {
+			xml_node p = dataWinstr.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+
+		for (int row = 0; row < 4; row++) {
+			for (int col = 0; col < 8; col++) {
+				char winstrName[32];
+				sprintf(winstrName, "dm_winstr_map_lut_%d_%d", row, col);
+				addWinstrParam(winstrName, m_structMNRXml[tabidx].winstr_map_lut[row][col]);
+			}
+		}
+	}
+
+	// 4. 保存文件
+	if (m_importXmlDoc.save_file(savePath.GetString()))
+	{
+		AfxMessageBox(_T("Export MNR XML Successed!"));
+		return true;
+	}
+	else
+	{
+		AfxMessageBox(_T("Export MNR XML Failed!"));
+		return false;
+	}
+}
+
+
+void CMnrDlg::OnCbnSelchangeComboNrSrcIndex()
+{
+	// TODO: 在此添加控件通知处理程序代码
+}
+
+
+void CMnrDlg::OnBnClickedBtnNrImportvalue()
+{
+	BOOL bRet = FALSE;
+	if (g_CFrmConnect->m_bTvConnect) {
+		CMenu SubMenu;
+		SubMenu.CreatePopupMenu();
+
+		SubMenu.AppendMenu(MF_STRING, 100, "From File");
+		SubMenu.AppendMenu(MF_STRING, 101, "From Current TV");
+
+		POINT curPos;
+		::GetCursorPos(&curPos);
+
+		int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
+		bRet = ImportXml(nSelection);
+	}
+	else
+	{
+		bRet = ImportXml(100);
+	}
+    if (bRet)
+    {
+
+        UpdateUI();
+    }
+
+}
+
+
+void CMnrDlg::OnBnClickedBtnNrExportvalue()
+{
+	bool ret = ExportXml();
+	if (ret) {
+		AfxMessageBox("Export MNR Data to xml Success!");
+	}
+	else {
+		AfxMessageBox("Export MNR Data to xml failed!");
 	}
 }

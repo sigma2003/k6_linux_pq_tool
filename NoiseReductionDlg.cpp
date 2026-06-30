@@ -274,6 +274,8 @@ void CNoiseReductionDlg::SetDlgItem()
 		g_pNRSub3->m_pDlgSNR[g_pNRSub3->m_nSNRTabSel].SetDlgItem(ID_ALL);
 		Invalidate();
 	}
+	m_dlgNoiseMeter.m_ctrlCombox.SetCurSel(0);
+	m_dlgNoiseMeter.SetXmlData();
 }
 
 BOOL CNoiseReductionDlg::OnInitDialog() 
@@ -626,7 +628,7 @@ BOOL CNoiseReductionDlg::ExportXml()
     {
         return FALSE;
     }
-
+	m_dlgNoiseMeter.GetUIData();
 	//xml	
 	xml_document doc;
 	//declaration
@@ -1084,6 +1086,75 @@ BOOL CNoiseReductionDlg::ExportXml()
 		xml_node motion_th_6= variance_th.append_child("param");
 		motion_th_6.append_attribute("Name") = "motion_th_6";
 		motion_th_6.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[6][tabidx];
+
+		xml_node noise_meter = tab_node.append_child("mode");
+		sigmanr.append_attribute("Name") = "nm";
+		for (INT modeidx = 0; modeidx < 3; modeidx++)
+		{
+			xml_node config = sigmanr.append_child("config");
+			config.append_attribute("mode") = strengthlist[modeidx].c_str();
+
+			xml_node enable = config.append_child("param");
+			enable.append_attribute("Name") = "nm_en";
+			enable.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable;
+
+			xml_node ctr_mode = config.append_child("param");
+			ctr_mode.append_attribute("Name") = "nm_ctrl_mode";
+			ctr_mode.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable;
+
+			xml_node mt_gain = config.append_child("param");
+			mt_gain.append_attribute("Name") = "nm_mean_mt_gain";
+			mt_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].meat_mt_gain;
+
+			xml_node raw_gain = config.append_child("param");
+			raw_gain.append_attribute("Name") = "nm_raw_mt_gain";
+			raw_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].raw_mt_gain;
+
+			for (int i = 0;i < 6;i++) {
+				CString str = "";
+				str.Format("nm_noise_gain_%d", i);
+				xml_node nm_noise_gain0 = config.append_child("param");
+				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[i];
+			}
+
+			for (int i = 0;i < 6;i++) {
+				CString str = "";
+				str.Format("nm_cur_flat_thd%d", i);
+				xml_node nm_noise_gain0 = config.append_child("param");
+				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[i];
+			}
+
+			for (int i = 0;i < 6;i++) {
+				CString str = "";
+				str.Format("nm_ref_flat_thd%d", i);
+				xml_node nm_noise_gain0 = config.append_child("param");
+				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[i];
+			}
+
+			xml_node v_nm_pxl_num_prop = config.append_child("param");
+			v_nm_pxl_num_prop.append_attribute("Name") = "v_nm_pxl_num_prop";
+			v_nm_pxl_num_prop.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_pxl_num_prop;
+			for (int i = 0;i < 6;i++) {
+				CString str = "";
+				str.Format("v_nm_cur_flat_thd%d", i);
+				xml_node nm_noise_gain0 = config.append_child("param");
+				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[i];
+			}
+			for (int i = 0;i < 6;i++) {
+				CString str = "";
+				str.Format("v_nm_ref_flat_thd%d", i);
+				xml_node nm_noise_gain0 = config.append_child("param");
+				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[i];
+			}
+			xml_node v_nm_less_contst_core = config.append_child("param");
+			raw_gain.append_attribute("Name") = "v_nm_less_contst_core";
+			raw_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core;
+		}
 	}
     //Save Xml file
     doc.save_file(dlg.GetPathName());	
@@ -1117,6 +1188,10 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 			CString g_strXmldic(g_szXmldic);
 			system("adb root");
 			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+#ifdef K6
+			system("adb pull /mnt/vendor/prodnv/enhance/NR.xml " + g_strXmldic);
+#endif // K6
+
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -1176,15 +1251,15 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 	xml_node tab;
 	
-	for(int tabidx = 0; tabidx< MAP_SRCINDEX_MAX_NUM; tabidx++)
+	for (int tabidx = 0; tabidx < MAP_SRCINDEX_MAX_NUM; tabidx++)
 	{
-		xml_node tab = root.find_child_by_attribute("table","Name",tablist[tabidx].c_str());
+		xml_node tab = root.find_child_by_attribute("table", "Name", tablist[tabidx].c_str());
 
 		//nr
 		xml_node nritem = tab.first_child();
 
 		xml_node config = nritem.first_child();
-		for(int modeidx=0; modeidx < 3; modeidx++)
+		for (int modeidx = 0; modeidx < 3; modeidx++)
 		{
 			xml_node paramnode = config.first_child();
 			m_dlgNRSub1.m_pDlgNR[modeidx].m_NRSet[tabidx].nTNR_L_S = atoi(paramnode.attribute("DecValue").value());//luma_tnr_strength
@@ -1210,21 +1285,21 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 			paramnode = paramnode.next_sibling();
 			m_dlgNRSub1.m_pDlgNRMpeg[modeidx].m_MpegNRSet[tabidx].nM_NR_S = atoi(paramnode.attribute("DecValue").value());//mosquito_nr_strength
 
-			if(modeidx <=1 ) config = config.next_sibling();
+			if (modeidx <= 1) config = config.next_sibling();
 		}
 
 		//tnr tnr_snr tnrc tnrz tnrzc
-		
-		for(int tnridx = 0; tnridx < 5; tnridx++)
+
+		for (int tnridx = 0; tnridx < 5; tnridx++)
 		{
-			xml_node tnritem = tab.find_child_by_attribute("mode","Name",tnrlist[tnridx].c_str());
+			xml_node tnritem = tab.find_child_by_attribute("mode", "Name", tnrlist[tnridx].c_str());
 
 			xml_node config = tnritem.first_child();
 
 			xml_node paramnode = config.child("param");
 			m_dlgNRSub2[tnridx].m_bTNRMapEnable[tabidx] = atoi(paramnode.attribute("DecValue").value());//tnrxxx_map_en
 
-			for(int modeidx = 0; modeidx < 3; modeidx++)
+			for (int modeidx = 0; modeidx < 3; modeidx++)
 			{
 				config = config.next_sibling();
 
@@ -1245,69 +1320,69 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[0] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[1] = atoi(paramnode.attribute("DecValue").value());//slp_1
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[2] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[3] = atoi(paramnode.attribute("DecValue").value());
 
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[4] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[5] = atoi(paramnode.attribute("DecValue").value());
 
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[0] = atoi(paramnode.attribute("DecValue").value());//fac_0
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[1] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[2] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[3] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[4] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[5] = atoi(paramnode.attribute("DecValue").value());
 			}
 		}
 
 		//snr1 snr2
-		
-		for(int snridx = 0; snridx < 2; snridx++)
+
+		for (int snridx = 0; snridx < 2; snridx++)
 		{
-			xml_node snritem = tab.find_child_by_attribute("mode","Name",snrlist[snridx].c_str());
-			
+			xml_node snritem = tab.find_child_by_attribute("mode", "Name", snrlist[snridx].c_str());
+
 			xml_node config = snritem.first_child();
 
 			xml_node paramnode = config.child("param");
 
-			if(snridx == 0) m_dlgNRSub3[0].m_bSNR1ByPass[tabidx] = atoi(paramnode.attribute("snr_bypass").value());
-			if(snridx == 1) m_dlgNRSub3[1].m_bSNR2ByPass[tabidx] = atoi(paramnode.attribute("snr_bypass").value());
+			if (snridx == 0) m_dlgNRSub3[0].m_bSNR1ByPass[tabidx] = atoi(paramnode.attribute("snr_bypass").value());
+			if (snridx == 1) m_dlgNRSub3[1].m_bSNR2ByPass[tabidx] = atoi(paramnode.attribute("snr_bypass").value());
 
 
-			for(int modeidx = 0; modeidx < 3; modeidx++)
-			{ 
+			for (int modeidx = 0; modeidx < 3; modeidx++)
+			{
 				config = config.next_sibling();
-				
+
 				//luma
-				xml_node channel = config.first_child(); 
+				xml_node channel = config.first_child();
 
 				paramnode = channel.first_child();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_sel = atoi(paramnode.attribute("DecValue").value());
 
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_chk_middle_pxl = atoi(paramnode.attribute("DecValue").value());//chk_middle_pxl
-				
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_th[0] = atoi(paramnode.attribute("DecValue").value());//th_1
 
@@ -1322,23 +1397,23 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 
 				//chroma
-				channel = channel.next_sibling(); 
-				
+				channel = channel.next_sibling();
+
 				paramnode = channel.first_child();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_sel = atoi(paramnode.attribute("DecValue").value());//snr_sel
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_chk_middle_pxl = atoi(paramnode.attribute("DecValue").value());//chk_middle_pxl
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_th[0] = atoi(paramnode.attribute("DecValue").value());//th_1
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_gain[0] = atoi(paramnode.attribute("DecValue").value());//gain_1
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_gain[1] = atoi(paramnode.attribute("DecValue").value());
-					
+
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_slope = atoi(paramnode.attribute("DecValue").value());//slope
 			}
@@ -1347,8 +1422,8 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 		}
 
 		//SigmaNr
-		xml_node sigmanr = tab.find_child_by_attribute("mode","Name","sigma_nr");
-		
+		xml_node sigmanr = tab.find_child_by_attribute("mode", "Name", "sigma_nr");
+
 		config = sigmanr.first_child();
 
 		xml_node paramnode = config.first_child();
@@ -1381,9 +1456,9 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 			g_pSigamaNR->m_nRegionData[modeidx][tabidx].bVRefScale = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
 
 			paramnode = paramnode.next_sibling();
-			if(modeidx == 0) g_pSigamaNR->m_nPostTNRGain[tabidx].bWeak = atoi(paramnode.attribute("DecValue").value());
-			else if(modeidx == 1) g_pSigamaNR->m_nPostTNRGain[tabidx].bNormal = atoi(paramnode.attribute("DecValue").value());
-			else if(modeidx == 2) g_pSigamaNR->m_nPostTNRGain[tabidx].bStrong = atoi(paramnode.attribute("DecValue").value());
+			if (modeidx == 0) g_pSigamaNR->m_nPostTNRGain[tabidx].bWeak = atoi(paramnode.attribute("DecValue").value());
+			else if (modeidx == 1) g_pSigamaNR->m_nPostTNRGain[tabidx].bNormal = atoi(paramnode.attribute("DecValue").value());
+			else if (modeidx == 2) g_pSigamaNR->m_nPostTNRGain[tabidx].bStrong = atoi(paramnode.attribute("DecValue").value());
 		}
 
 		//complexity_level
@@ -1433,19 +1508,19 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 		paramnode = variance_upper_bound.first_child();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bWeak[0] = atoi(paramnode.attribute("DecValue").value());//weak_1
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bWeak[1] = atoi(paramnode.attribute("DecValue").value());//weak_2
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bNormal[0] = atoi(paramnode.attribute("DecValue").value());//normal_1
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bNormal[1] = atoi(paramnode.attribute("DecValue").value());//normal_2
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bStrong[0] = atoi(paramnode.attribute("DecValue").value());//strong_1
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVarianceUpperBound[tabidx].bStrong[1] = atoi(paramnode.attribute("DecValue").value());//strong_2
 
@@ -1460,46 +1535,165 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[0][tabidx] = atoi(paramnode.attribute("DecValue").value());//variance_th_0
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[1][tabidx] = atoi(paramnode.attribute("DecValue").value());//variance_th_1
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[2][tabidx] = atoi(paramnode.attribute("DecValue").value());//variance_th_2
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[3][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[4][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[5][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nVariance_TH[6][tabidx] = atoi(paramnode.attribute("DecValue").value());
 
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[0][tabidx] = atoi(paramnode.attribute("DecValue").value());//motion_th_0
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[1][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[2][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[3][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[4][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[5][tabidx] = atoi(paramnode.attribute("DecValue").value());
-		
+
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_nMotion_TH[6][tabidx] = atoi(paramnode.attribute("DecValue").value());//motion_th_6
-	}	
+
+
+
+		xml_node noise_meter_node = tab.find_child_by_attribute("mode", "Name", "nm");
+		config = noise_meter_node.first_child();
+		for (INT modeidx = 0; modeidx < 3; modeidx++)
+		{
+			config = config.next_sibling();  
+
+			paramnode = config.first_child();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable = atoi(paramnode.attribute("DecValue").value());//nm_en
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ctrl_mode = atoi(paramnode.attribute("DecValue").value());//nm_ctrl_mode
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].meat_mt_gain = atoi(paramnode.attribute("DecValue").value());//meat_mt_gain
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].raw_mt_gain = atoi(paramnode.attribute("DecValue").value());//raw_mt_gain
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[0] = atoi(paramnode.attribute("DecValue").value());//noise_gain
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[1] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[2] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[3] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[4] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[5] = atoi(paramnode.attribute("DecValue").value());
+
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[0] = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[1] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[2] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[3] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[4] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[5] = atoi(paramnode.attribute("DecValue").value());
+
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[0] = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[1] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[2] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[3] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[4] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[5] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_pxl_num_prop = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[0] = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[1] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[2] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[3] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[4] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[5] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[0] = atoi(paramnode.attribute("DecValue").value());//v_ref_scale
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[1] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[2] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[3] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[4] = atoi(paramnode.attribute("DecValue").value());
+
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[5] = atoi(paramnode.attribute("DecValue").value());
+		
+			paramnode = paramnode.next_sibling();
+			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core = atoi(paramnode.attribute("DecValue").value());
+		}
+	}
 
 
 	if(m_nNRTabSel < 6) 

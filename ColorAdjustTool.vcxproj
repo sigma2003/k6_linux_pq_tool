@@ -205,6 +205,7 @@
     <ClCompile Include="CHdrSubToneMapping.cpp" />
     <ClCompile Include="ChildView.cpp" />
     <ClCompile Include="CKeysStoneDlg.cpp" />
+    <ClCompile Include="CLocalDimingK6Dlg.cpp" />
     <ClCompile Include="LocalContrast\CLocalContrastChromaProveDlg.cpp" />
     <ClCompile Include="LocalContrast\CLocalContrastPureLumaDlg.cpp" />
     <ClCompile Include="LocalContrast\CLocalContrastDlg.cpp" />
@@ -438,6 +439,7 @@
     <ClInclude Include="CHdrSubToneMapping.h" />
     <ClInclude Include="ChildView.h" />
     <ClInclude Include="CKeyStoneDlg.h" />
+    <ClInclude Include="CLocalDimingK6Dlg.h" />
     <ClInclude Include="LocalContrast\CLocalContrastChromaProveDlg.h" />
     <ClInclude Include="LocalContrast\CLocalContrastPureLumaDlg.h" />
     <ClInclude Include="LocalContrast\CLocalContrastDlg.h" />

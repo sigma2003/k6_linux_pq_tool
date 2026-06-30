@@ -1,6 +1,8 @@
 ﻿#pragma once
 //#include "afxdialogex.h"
 #define X_MAXVAL 255
+#include "pugixml.hpp"
+#include "pugiconfig.hpp"
 struct gain_core {
 	unsigned int gain;
 	unsigned int core;
@@ -86,6 +88,7 @@ class CMnrDlg : public CDialog
 public:
 	CMnrDlg(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~CMnrDlg();
+	MNR m_structMNRXml[6];
 	MNR m_structMNRCur;
 	int m_nCurCurveIndex;
 	int m_cbCurIndex;
@@ -106,13 +109,15 @@ public:
 	void InitWinStrLutCtrlIds();
 	void DrawCurve();
 	void ComputeSlope();
-
+	bool ImportXml(int selection);
+    bool ExportXml();
+	CString GetXmlPath();
 	CPoint m_ptCurve[7];
 	CRect m_rectCur;
 	CPoint m_ptDropCur;
 	BYTE m_nSetPtSel;
 	BOOL m_bDropStart, m_bMovePt;
-
+	pugi::xml_document m_importXmlDoc;
 	void ComputeData();
 	double TransferValue(BOOL bPointToValue, double value);
 // 对话框数据
@@ -135,4 +140,8 @@ public:
 	afx_msg void OnCbnSelchangeComboCurveType();
 	afx_msg void OnPaint();
 
+	CComboBox m_cmbMnrSRC_Index;
+	afx_msg void OnCbnSelchangeComboNrSrcIndex();
+	afx_msg void OnBnClickedBtnNrImportvalue();
+	afx_msg void OnBnClickedBtnNrExportvalue();
 };
