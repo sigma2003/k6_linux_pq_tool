@@ -13,11 +13,11 @@ extern CDeringSubDlg* g_pDeringSub;
 extern CFrmConnect* g_CFrmConnect;
 static int getTh2(int gain1, int gain2, int th1, int slope) {
 	if (slope <= 0) return 0;
-	return th1 + 64 * ((gain1 - gain2) / slope);
+	return th1 +  (64 * (gain1 - gain2)) / slope;
 }
 static int getSlope(int gain1, int gain2, int th1, int th2) {
 	if (th2 <= th1) return 0;
-	return int(((gain1 - gain2) / (th2 - th1)) * 64);
+	return ((gain1 - gain2) * 64 )/ (th2 - th1);
 }
 CDeringSubDlg::CDeringSubDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_DERING_CURVE, pParent)
@@ -70,6 +70,27 @@ BEGIN_MESSAGE_MAP(CDeringSubDlg, CDialog)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_MID_PXL, &CDeringSubDlg::OnDeltaposSpinMidPxl)
 	ON_WM_VSCROLL()
 	ON_WM_HSCROLL()
+	ON_EN_CHANGE(IDC_EDIT_VARR_MED_RSH, &CDeringSubDlg::OnEnChangeEditVarrMedRsh)
+	ON_EN_CHANGE(IDC_EDIT_VARR_SNR_RSH, &CDeringSubDlg::OnEnChangeEditVarrSnrRsh)
+	ON_EN_CHANGE(IDC_EDIT_CONR_MAX, &CDeringSubDlg::OnEnChangeEditConrMax)
+	ON_EN_CHANGE(IDC_EDIT_LUMA_AFA, &CDeringSubDlg::OnEnChangeEditLumaAfa)
+	ON_EN_CHANGE(IDC_EDIT_LUMA_SLP, &CDeringSubDlg::OnEnChangeEditLumaSlp)
+	ON_EN_CHANGE(IDC_EDIT_LUMA_MAX, &CDeringSubDlg::OnEnChangeEditLumaMax)
+	ON_EN_CHANGE(IDC_EDIT_LUMA_COR, &CDeringSubDlg::OnEnChangeEditLumaCor)
+	ON_EN_CHANGE(IDC_EDIT_EDGE_GAIN0, &CDeringSubDlg::OnEnChangeEditEdgeGain0)
+	ON_EN_CHANGE(IDC_EDIT_EDGE_GAIN1, &CDeringSubDlg::OnEnChangeEditEdgeGain1)
+	ON_EN_CHANGE(IDC_EDIT_EDGE_GAIN2, &CDeringSubDlg::OnEnChangeEditEdgeGain2)
+	ON_EN_CHANGE(IDC_EDIT_EDGE_RSH, &CDeringSubDlg::OnEnChangeEditEdgeRsh)
+	ON_EN_CHANGE(IDC_EDIT_EDGE_MAX, &CDeringSubDlg::OnEnChangeEditEdgeMax)
+	ON_EN_CHANGE(IDC_EDIT_CSAT_COR, &CDeringSubDlg::OnEnChangeEditCsatCor)
+	ON_EN_CHANGE(IDC_EDIT_CSAT_GAIN, &CDeringSubDlg::OnEnChangeEditCsatGain)
+	ON_EN_CHANGE(IDC_EDIT_CSAT_MAX, &CDeringSubDlg::OnEnChangeEditCsatMax)
+	ON_EN_CHANGE(IDC_EDIT_PENALTY_CFG, &CDeringSubDlg::OnEnChangeEditPenaltyCfg)
+	ON_EN_CHANGE(IDC_EDIT_ALPHA_GAIN, &CDeringSubDlg::OnEnChangeEditAlphaGain)
+	ON_EN_CHANGE(IDC_EDIT_ALPHA_DBG, &CDeringSubDlg::OnEnChangeEditAlphaDbg)
+	ON_EN_CHANGE(IDC_EDIT_ALPHA_DBG_TH, &CDeringSubDlg::OnEnChangeEditAlphaDbgTh)
+	ON_EN_CHANGE(IDC_EDIT_SNR_SEL, &CDeringSubDlg::OnEnChangeEditSnrSel)
+	ON_EN_CHANGE(IDC_EDIT_MID_PXL, &CDeringSubDlg::OnEnChangeEditMidPxl)
 END_MESSAGE_MAP()
 
 
@@ -98,7 +119,7 @@ void CDeringSubDlg::initCtrlData()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->SetScrollRange(0, 255);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->SetScrollRange(0, 255);
-
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_SLOPE))->SetScrollRange(0, 4095);
    
 	UpdateValue();
 
@@ -366,11 +387,12 @@ void CDeringSubDlg::UpdateValue()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->SetScrollPos(getTh2(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, g_pDeringDlg->m_Dering_data.snr_slope));
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_gain1);
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_gain2);
-	SetDlgItemInt(IDC_SCROLLBAR_SNR_TH1,g_pDeringDlg->m_Dering_data.snr_th1);
-	SetDlgItemInt(IDC_SCROLLBAR_SNR_GAIN1, g_pDeringDlg->m_Dering_data.snr_th1);
-	SetDlgItemInt(IDC_SCROLLBAR_SNR_GAIN2, g_pDeringDlg->m_Dering_data.snr_th1);
-	SetDlgItemInt(IDC_SCROLLBAR_SNR_TH2, ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->GetScrollPos());
-	
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_SLOPE))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_slope);
+	SetDlgItemInt(IDC_EDIT_SNR_GAIN1, g_pDeringDlg->m_Dering_data.snr_gain1);
+	SetDlgItemInt(IDC_EDIT_SNR_GAIN2, g_pDeringDlg->m_Dering_data.snr_gain2);
+	SetDlgItemInt(IDC_EDIT_SNR_TH1, g_pDeringDlg->m_Dering_data.snr_th1);
+	SetDlgItemInt(IDC_EDIT_SNR_TH2, ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2))->GetScrollPos());
+	SetDlgItemInt(IDC_EDIT_SNR_SLOPE, g_pDeringDlg->m_Dering_data.snr_slope);
 	m_chkEnable.SetCheck(g_pDeringDlg->m_Dering_data.dering_en);
 	SetDlgItemInt(IDC_EDIT_VARR_MED_RSH, g_pDeringDlg->m_Dering_data.varr_med_rsh);
 	SetDlgItemInt(IDC_EDIT_VARR_SNR_RSH, g_pDeringDlg->m_Dering_data.varr_snr_rsh);
@@ -401,7 +423,7 @@ void CDeringSubDlg::GetDlgItemValue()
 	g_pDeringDlg->m_Dering_data.snr_th1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH1))->GetScrollPos();
 	g_pDeringDlg->m_Dering_data.snr_gain1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->GetScrollPos();
 	g_pDeringDlg->m_Dering_data.snr_gain2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2))->GetScrollPos();
-	g_pDeringDlg->m_Dering_data.snr_slope = getSlope(g_pDeringDlg->m_Dering_data.snr_gain1, g_pDeringDlg->m_Dering_data.snr_gain2, g_pDeringDlg->m_Dering_data.snr_th1, m_ScTh2.GetScrollPos());
+	g_pDeringDlg->m_Dering_data.snr_slope = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_SLOPE))->GetScrollPos();
 	g_pDeringDlg->m_Dering_data.dering_en = m_chkEnable.GetCheck();
 	g_pDeringDlg->m_Dering_data.varr_med_rsh = GetDlgItemInt(IDC_EDIT_VARR_MED_RSH);
     g_pDeringDlg->m_Dering_data.varr_snr_rsh = GetDlgItemInt(IDC_EDIT_VARR_SNR_RSH);
@@ -886,9 +908,136 @@ void CDeringSubDlg::OnDeltaposSpinMidPxl(NMHDR* pNMHDR, LRESULT* pResult)
 //}
 
 
+void CDeringSubDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
+{
+	// TODO: 在此添加消息处理程序代码和/或调用默认值
+	int iPos = pScrollBar->GetScrollPos();
+	int iID = pScrollBar->GetDlgCtrlID();
 
+	switch (nSBCode)
+	{
+	case SB_LINERIGHT:
+	case SB_PAGERIGHT:
+		iPos += 1;
+		break;
+	case SB_LINELEFT:
+	case SB_PAGELEFT:
+		iPos -= 1;
+		break;
+	case SB_THUMBTRACK:
+		iPos = nPos;
+		break;
+	case SB_ENDSCROLL:
+		break;
+	default:
+		break;
+	}
 
+	// 获取当前其他相关控件的值，用于后续校验
+	CScrollBar* pScTh1 = (CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH1);
+	CScrollBar* pScGain1 = (CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1);
+	CScrollBar* pScGain2 = (CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN2);
+	CScrollBar* pScTh2 = (CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_TH2);
+	int curTh1 = pScTh1 ? pScTh1->GetScrollPos() : g_pDeringDlg->m_Dering_data.snr_th1;
+	int curGain1 = pScGain1 ? pScGain1->GetScrollPos() : g_pDeringDlg->m_Dering_data.snr_gain1;
+	int curGain2 = pScGain2 ? pScGain2->GetScrollPos() : g_pDeringDlg->m_Dering_data.snr_gain2;
+	int curTh2 = m_ScTh2.GetScrollPos();
+	pScrollBar->SetScrollPos(iPos);
+	int nValue = pScrollBar->GetScrollPos();
+	int latestGain1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_GAIN1))->GetScrollPos();
+	char szText[32];
+	sprintf(szText, "%d", nValue);
+	
+	switch (iID)
+	{
+	case IDC_SCROLLBAR_SNR_TH1:
+		// 约束：Th1 <= Th2
+		// 获取当前 Th2 的位置
+		curTh2 = m_ScTh2.GetScrollPos();
+		if (nValue > curTh2) {
+			nValue = curTh2; // 如果 Th1 超过 Th2，强制限制为 Th2
+			pScrollBar->SetScrollPos(nValue);
+			sprintf(szText, "%d", nValue);
+		}
+		g_pDeringDlg->m_Dering_data.snr_th1 = nValue;
+		SetDlgItemText(IDC_EDIT_SNR_TH1, szText);
+		break;
 
+	case IDC_SCROLLBAR_SNR_TH2:
+		// 约束：Th2 >= Th1
+		// 注意：这里使用 curTh1 (可能是刚更新过的)
+		if (nValue < curTh1) {
+			nValue = curTh1; // 如果 Th2 小于 Th1，强制限制为 Th1
+			pScrollBar->SetScrollPos(nValue);
+			sprintf(szText, "%d", nValue);
+		}
+		// Th2 通常不直接存储到结构体，而是作为计算 Slope 的参数，或者通过 getTh2 反推
+		// 这里主要更新界面显示，实际逻辑依赖 Slope 计算
+		SetDlgItemText(IDC_EDIT_SNR_TH2, szText);
+		break;
+
+	case IDC_SCROLLBAR_SNR_GAIN1:
+		// 约束：Gain1 >= Gain2
+		if (nValue < curGain2) {
+			nValue = curGain2;
+			pScrollBar->SetScrollPos(nValue);
+			sprintf(szText, "%d", nValue);
+		}
+		g_pDeringDlg->m_Dering_data.snr_gain1 = nValue;
+		SetDlgItemText(IDC_EDIT_SNR_GAIN1, szText);
+		break;
+
+	case IDC_SCROLLBAR_SNR_GAIN2:
+		// 约束：Gain2 <= Gain1
+		// 重新获取 Gain1 的最新位置，防止同步问题
+
+		if (nValue > latestGain1) {
+			nValue = latestGain1;
+			pScrollBar->SetScrollPos(nValue);
+			sprintf(szText, "%d", nValue);
+		}
+		g_pDeringDlg->m_Dering_data.snr_gain2 = nValue;
+		SetDlgItemText(IDC_EDIT_SNR_GAIN2, szText);
+		break;
+
+	default:
+		break;
+	}
+
+	// 统一计算 Slope 和更新相关显示
+	// 获取最新的 Th2 位置（可能已被校验修改）
+	int finalTh2 = m_ScTh2.GetScrollPos();
+	int finalTh1 = g_pDeringDlg->m_Dering_data.snr_th1;
+	int finalGain1 = g_pDeringDlg->m_Dering_data.snr_gain1;
+	int finalGain2 = g_pDeringDlg->m_Dering_data.snr_gain2;
+
+	// 计算 Slope: slope = (gain1 - gain2) * 64 / (th2 - th1)
+	// 注意：如果 th2 == th1，getSlope 返回 0
+	int calculatedSlope = getSlope(finalGain1, finalGain2, finalTh1, finalTh2);
+
+	// 限制 Slope 范围 [0, 4095]
+	if (calculatedSlope < 0) calculatedSlope = 0;
+	if (calculatedSlope > 4095) calculatedSlope = 4095;
+
+	g_pDeringDlg->m_Dering_data.snr_slope = calculatedSlope;
+
+	// 更新 Slope 控件
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_SLOPE))->SetScrollPos(calculatedSlope);
+	SetDlgItemInt(IDC_EDIT_SNR_SLOPE, calculatedSlope);
+
+	// 如果 Th2 是由 Slope 决定的（即 Th2 是只读结果），则需要同步更新 Th2 Slider
+	// 但根据现有代码，Th2 似乎是一个可拖动的点，Slope 是结果。
+	// 如果需求是“拖动 Th2 改变 Slope”，则上述逻辑正确。
+	// 如果需求是“拖动 Slope 改变 Th2”，则需要在 Slope ScrollBar 的消息中处理。
+	// 此处假设 Th2 是独立控制点，Slope 是派生值。
+
+	ComputeXY();
+	DrawCurve();
+
+	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
+}
+
+/*
 
 void CDeringSubDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 {
@@ -920,6 +1069,8 @@ void CDeringSubDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 	// 更新对应的EDIT控件
 
     // 更新对应的EDIT控件
+	int currentGain1 = g_pDeringDlg->m_Dering_data.snr_gain1;
+	int currentGain2 = g_pDeringDlg->m_Dering_data.snr_gain2;
     UINT nEditID = 0;
 	char szText[32];
 	sprintf(szText, "%d", nValue);
@@ -962,7 +1113,167 @@ void CDeringSubDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		g_pDeringDlg->m_Dering_data.snr_gain2,
 		g_pDeringDlg->m_Dering_data.snr_th1,
 		m_ScTh2.GetScrollPos());
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SNR_SLOPE))->SetScrollPos(g_pDeringDlg->m_Dering_data.snr_slope);
+	SetDlgItemInt(IDC_EDIT_SNR_SLOPE, g_pDeringDlg->m_Dering_data.snr_slope);
 	ComputeXY();
 	DrawCurve();
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }
+*/
+void CDeringSubDlg::setEditRange(UINT nID, int nMin, int nMax) {
+	CString strValue;
+	CEdit* m_edit = (CEdit*)GetDlgItem(nID);
+	m_edit->GetWindowText(strValue);
+
+	// 如果输入为空，直接返回
+	if (strValue.IsEmpty())
+		return;
+
+	// 2. 将文本转换为整数（可以根据需要改为浮点数）
+	int nValue = _ttoi(strValue);
+
+
+	// 3. 检查范围
+	if (nValue < nMin || nValue > nMax)
+	{
+		// 方式A：弹出警告（可能过于频繁）
+		// AfxMessageBox(_T("请输入 10 到 100 之间的整数！"));
+
+		// 方式B：自动修正为边界值（更友好）
+		// 这里简单地将值裁剪到范围内并更新控件
+		nValue = max(nMin, min(nMax, nValue));
+		strValue.Format(_T("%d"), nValue);
+		m_edit->SetWindowText(strValue);
+
+		// 将光标移到末尾，方便用户继续编辑
+		m_edit->SetSel(strValue.GetLength(), strValue.GetLength());
+	}
+}
+void CDeringSubDlg::OnEnChangeEditVarrMedRsh()
+{
+	setEditRange( IDC_EDIT_VARR_MED_RSH, 0, 15);
+}
+
+
+void CDeringSubDlg::OnEnChangeEditVarrSnrRsh()
+{
+	// *_varr_penalty_snr_rsh: [0, 15]
+	setEditRange(IDC_EDIT_VARR_SNR_RSH, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditConrMax()
+{
+	// *_conr_penalty_max: [0, 255]
+	setEditRange(IDC_EDIT_CONR_MAX, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditLumaAfa()
+{
+	// *_luma_penalty_afa: [0, 7]
+	setEditRange(IDC_EDIT_LUMA_AFA, 0, 7);
+}
+
+void CDeringSubDlg::OnEnChangeEditLumaSlp()
+{
+	// *_luma_penalty_slp: [0, 255]
+	setEditRange(IDC_EDIT_LUMA_SLP, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditLumaMax()
+{
+	// *_luma_penalty_max: [0, 255]
+	setEditRange(IDC_EDIT_LUMA_MAX, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditLumaCor()
+{
+	// *_luma_penalty_cor: [0, 255]
+	setEditRange(IDC_EDIT_LUMA_COR, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditEdgeGain0()
+{
+	// *_edge_penalty_gain0: [0, 15]
+	setEditRange(IDC_EDIT_EDGE_GAIN0, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditEdgeGain1()
+{
+	// *_edge_penalty_gain1: [0, 15]
+	setEditRange(IDC_EDIT_EDGE_GAIN1, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditEdgeGain2()
+{
+	// *_edge_penalty_gain2: [0, 15]
+	setEditRange(IDC_EDIT_EDGE_GAIN2, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditEdgeRsh()
+{
+	// *_edge_penalty_rsh: [0, 15]
+	setEditRange(IDC_EDIT_EDGE_RSH, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditEdgeMax()
+{
+	// *_edge_penalty_max: [0, 255]
+	setEditRange(IDC_EDIT_EDGE_MAX, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditCsatCor()
+{
+	// *_csat_penalty_cor: [0, 255]
+	setEditRange(IDC_EDIT_CSAT_COR, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditCsatGain()
+{
+	// *_csat_penalty_gain: [0, 15]
+	setEditRange(IDC_EDIT_CSAT_GAIN, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditCsatMax()
+{
+	// *_csat_penalty_max: [0, 255]
+	setEditRange(IDC_EDIT_CSAT_MAX, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditPenaltyCfg()
+{
+	// *_penalty_config: [0, 31]
+	setEditRange(IDC_EDIT_PENALTY_CFG, 0, 31);
+}
+
+void CDeringSubDlg::OnEnChangeEditAlphaGain()
+{
+	// *_alpha_gain: [0, 255]
+	setEditRange(IDC_EDIT_ALPHA_GAIN, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditAlphaDbg()
+{
+	// *_alpha_dbg: [0, 15]
+	setEditRange(IDC_EDIT_ALPHA_DBG, 0, 15);
+}
+
+void CDeringSubDlg::OnEnChangeEditAlphaDbgTh()
+{
+	// *_alpha_ebg_th (alpha_dbg_th): [0, 255]
+	setEditRange(IDC_EDIT_ALPHA_DBG_TH, 0, 255);
+}
+
+void CDeringSubDlg::OnEnChangeEditSnrSel()
+{
+	// *_snr_sel: [0, 3]
+	setEditRange(IDC_EDIT_SNR_SEL, 0, 3);
+}
+
+void CDeringSubDlg::OnEnChangeEditMidPxl()
+{
+	// *_snr_chk_middle_pxl: [0, 1]
+	// 注意：这是一个布尔值，通常用 CheckBox，如果是 Edit 则限制为 0 或 1
+	setEditRange(IDC_EDIT_MID_PXL, 0, 1);
+}
+
+

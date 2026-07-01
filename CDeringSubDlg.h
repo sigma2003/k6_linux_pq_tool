@@ -40,7 +40,7 @@ private:
 	void SelectPt_POSTDCTI(CPoint point);
 	void MovePoint(CPoint point);
 	void ComputeXY();
-
+	void setEditRange(UINT nID, int nMin, int nMax);
 protected:
 	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV 支持
 
@@ -83,4 +83,25 @@ public:
 
 	afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
 	CScrollBar m_ScTh2;
+	afx_msg void OnEnChangeEditVarrMedRsh();
+	afx_msg void OnEnChangeEditVarrSnrRsh();
+	afx_msg void OnEnChangeEditConrMax();
+	afx_msg void OnEnChangeEditLumaAfa();
+	afx_msg void OnEnChangeEditLumaSlp();
+	afx_msg void OnEnChangeEditLumaMax();
+	afx_msg void OnEnChangeEditLumaCor();
+	afx_msg void OnEnChangeEditEdgeGain0();
+	afx_msg void OnEnChangeEditEdgeGain1();
+	afx_msg void OnEnChangeEditEdgeGain2();
+	afx_msg void OnEnChangeEditEdgeRsh();
+	afx_msg void OnEnChangeEditEdgeMax();
+	afx_msg void OnEnChangeEditCsatCor();
+	afx_msg void OnEnChangeEditCsatGain();
+	afx_msg void OnEnChangeEditCsatMax();
+	afx_msg void OnEnChangeEditPenaltyCfg();
+	afx_msg void OnEnChangeEditAlphaGain();
+	afx_msg void OnEnChangeEditAlphaDbg();
+	afx_msg void OnEnChangeEditAlphaDbgTh();
+	afx_msg void OnEnChangeEditSnrSel();
+	afx_msg void OnEnChangeEditMidPxl();
 };

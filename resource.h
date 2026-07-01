@@ -6665,6 +6665,7 @@
 #define IDC_SCROLLBAR_S0                5510
 #define IDC_SCROLLBAR_DEC_SLOPE         5510
 #define IDC_SCROLLBAR_MNR_X4            5510
+#define IDC_SCROLLBAR_SNR_SLOPE         5510
 #define IDC_SCROLLBAR_MNR_K0            5511
 #define IDC_COMBO_MC_SHOW_PT_MODE1      5512
 #define IDC_SCROLLBAR_Y3                5512
@@ -7663,6 +7664,8 @@
 #define IDC_CHECK_PTT_EN                6256
 #define IDC_EDIT_IDIFF_ACC_GAIN         6256
 #define IDC_EDIT_3DLUT_SUBPAGE_COLOR_PROTECT_SAT_SLOPE2 6256
+#define IDC_EDIT_SNR_GAIN3              6256
+#define IDC_EDIT_SNR_SLOPE              6256
 #define IDC_BUTTON_3DLUT_PANEL_LUMA_RESET 6257
 #define IDC_EDIT9                       6257
 #define IDC_CHECK_UV_EN                 6257
