@@ -287,9 +287,10 @@ void CLocalContrastPureLumaDlg::UpdateUi()
 	CComboBox* pComboSwConfig = (CComboBox*)GetDlgItem(IDC_COMBO_LOCAL_CONTRAST_SW_CONFIG);
 	pComboSwConfig->ResetContent();
 
+	CString comboSwConfigNames[MODE_NUM] = { _T("weak"),_T("medium") ,_T("strong") };
 	for (int i = 0; i < MODE_NUM; i++) {
 		CString comboItem;
-		comboItem.Format("%d", i);
+		comboItem.Format("%d:%s", i, comboSwConfigNames[i]);
 		pComboSwConfig->AddString(comboItem);
 	}
 	pComboSwConfig->SetCurSel(m_swConfigIdx);
