@@ -30,6 +30,9 @@ C3DLutPageTemplate::C3DLutPageTemplate(CWnd* pParent /*=nullptr*/)
 	, m_tabSubPageLumaBin3(3)
 {
 	p_pageTemplateSingleton = this;
+
+	// 该界面需要LutTable数据，指向同一块内存
+	m_tabSubPageLoopHsvTuning.SetDataLutTable(&m_lut3DMainData.lut_tables);
 }
 
 C3DLutPageTemplate::~C3DLutPageTemplate()
@@ -56,6 +59,9 @@ BEGIN_MESSAGE_MAP(C3DLutPageTemplate, CDialogEx)
 	ON_MESSAGE(WM_THREAD_PROGRESS_HSV_CALIBRATION, &C3DLutPageTemplate::OnThreadProgressHsvCalibration)
 	ON_MESSAGE(WM_THREAD_COMPLETE_HVS_CALIBRATION, &C3DLutPageTemplate::OnThreadCompleteHsvCalibration)
 	ON_MESSAGE(WM_THREAD_EXCEPTION_HVS_CALIBRATION, &C3DLutPageTemplate::OnThreadExceptionHsvCalibration)
+	ON_CBN_SELCHANGE(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS, &C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateCaliResults)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateUncali)
+	ON_BN_CLICKED(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI, &C3DLutPageTemplate::OnClickedButton3dlutPageTemplateRecali)
 END_MESSAGE_MAP()
 
 void C3DLutPageTemplate::InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent) {
@@ -112,32 +118,18 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	InitTabItem(5, _T("RGB Calibration Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG, m_tabSubPageRGBCali);
 	InitTabItem(6, _T("Color Protect"), IDD_DIALOG_3DLUT_SUBPAGE_COLOR_PROTECT, m_tabSubPageColorProtect);
 	InitTabItem(7, _T("Loop HSV Tuning"), IDD_DIALOG_3DLUT_SUBPAGE_LOOP_HSV_TUNING, m_tabSubPageLoopHsvTuning);
-	InitTabItem(8, _T("Read Color Value"), IDD_DIALOG_3DLUT_SUBPAGE_READ_COLOR_VALUE, m_tabSubPageReadColorValue);
+	
+	// 与需求方确认该界面不实现
+	// InitTabItem(8, _T("Read Color Value"), IDD_DIALOG_3DLUT_SUBPAGE_READ_COLOR_VALUE, m_tabSubPageReadColorValue);
 
 	InitComboItem();
 
 	InitCheckBoxItem();
 
-	// TODO: 功能待明确，暂时禁用
-	// 右上
+	// 右上按钮组状态，默认禁用
 	GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
-
-	// 左下
-	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTTUNING)->EnableWindow(FALSE);
-	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTTUNING)->EnableWindow(FALSE);
-
-	// 右下
-	//GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB)->EnableWindow(FALSE);
-	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_IMPORTRGB)->EnableWindow(FALSE);
-	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_EXPORTRGB)->EnableWindow(FALSE);
-	//GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(FALSE);
-
-	// 3个子对话框
-	//m_tabSubPageRGBCali.EnableWindow(FALSE);
-	m_tabSubPageLoopHsvTuning.EnableWindow(FALSE);
-	m_tabSubPageReadColorValue.EnableWindow(FALSE);
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
@@ -400,7 +392,8 @@ void C3DLutPageTemplate::GetMemory(Lut3DMain* pLut3DMainData)
 
 	// 获取info.common, 界面与当前内存值m_lut3DMainData一致
 
-	// 获取lut_tables，界面只读，并未更新该数据
+	// 获取lut_tables, 可能被校准
+	memcpy(&pLut3DMainData->lut_tables, &m_lut3DMainData.lut_tables, sizeof(m_lut3DMainData.lut_tables));
 
 	// 赋值
 	memcpy(pLut3DMainData, &m_lut3DMainData, sizeof(Lut3DMain));
@@ -693,7 +686,10 @@ void C3DLutPageTemplate::TransferData(LPBYTE buf, UINT len, UINT nCookie, UINT e
 void C3DLutPageTemplate::UpdateProgress(UINT nProgress, UINT nCookie, UINT eUIProcessID)
 {
 	int progress = int(nProgress * 50.0 / 100);
-	// TODO: progress可视化......
+	CString msgProgress;
+	msgProgress.Format(_T("Calibration Progress(Register) %d%%"), progress);
+
+	DebugLogPrint(_T("%s\r\n"), msgProgress);
 
 	if (nProgress == 100)
 	{
@@ -704,7 +700,7 @@ void C3DLutPageTemplate::UpdateProgress(UINT nProgress, UINT nCookie, UINT eUIPr
 
 void C3DLutPageTemplate::OutputText(LPCTSTR lpszStr, UINT nCookie, UINT eUITextID)
 {
-	// TODO: 界面输出lpszStr......
+	DebugLogPrint(lpszStr);
 }
 
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali()
@@ -924,6 +920,9 @@ void C3DLutPageTemplate::OnCompleteMeasureData()
 	/* RGB Calibration Cfg界面数据, sample value, ... */
 	m_tabSubPageRGBCali.GetDataRgbCaliDataIn(&param->rgbCaliDataIn);
 
+	/* 缓存特有参数 */
+	param->colorSpace = m_tabSubPageRGBCali.GetDataColorSpace();
+
 	/* Tuning Info数据, hue_idx, sat_idx, ..., 调用GetCalibrationInfo() */
 	GetCalibrationInfo(); // 存储于m_lut3DMainData.info.tuning_info
 	memcpy(param->tuning_info, m_lut3DMainData.info.tuning_info, sizeof(param->tuning_info));
@@ -934,18 +933,20 @@ void C3DLutPageTemplate::OnCompleteMeasureData()
 	/* RGB Calibration Cfg界面数据, CheckPoint数据 */
 	m_tabSubPageRGBCali.GetDataCheckPoint(&param->checkPoint);
 
+	/* 缓存特有参数 */
+	param->checkPointNum = m_tabSubPageRGBCali.GetDataCheckPointNum();
+
 	/* RGB Measure导入数据,  */
 	memcpy(param->measureResultList, m_measureResultList, sizeof(param->measureResultList));
 
 	/* 窗口句柄 */
 	param->hWnd = GetSafeHwnd();
 
+	// 添加输入缓存
+	m_vectorOfHsvCalibrationThreadIn.push_back(*param);
+
 	/* 线程: 内部调用Kernel函数 */
 	AfxBeginThread(HSVCalibrationThread, param);
-
-	/* TODO: 多个cache存储数据 ........... */
-	int colorSpace = m_tabSubPageRGBCali.GetDataColorSpace();
-
 }
 
 UINT C3DLutPageTemplate::HSVCalibrationThread(LPVOID pParam)
@@ -953,6 +954,11 @@ UINT C3DLutPageTemplate::HSVCalibrationThread(LPVOID pParam)
 	HsvCalibrationThreadParam* pThreadParam = (HsvCalibrationThreadParam*)pParam;
 	if (!pThreadParam)
 	{
+		::PostMessage(pThreadParam->hWnd,
+			WM_THREAD_COMPLETE_HVS_CALIBRATION,
+			(WPARAM)1,
+			(LPARAM)nullptr);
+
 		return 1;
 	}
 
@@ -1055,8 +1061,10 @@ UINT C3DLutPageTemplate::HSVCalibrationThread(LPVOID pParam)
 LRESULT C3DLutPageTemplate::OnThreadProgressHsvCalibration(WPARAM wParam, LPARAM lParam)
 {
 	int progress = int(wParam);
+	CString msgProgress;
+	msgProgress.Format(_T("Calibration Progress %d%%"), progress);
 
-	// 可视化
+	DebugLogPrint(_T("%s\r\n"), msgProgress);
 
 	return 0;
 }
@@ -1075,16 +1083,31 @@ LRESULT C3DLutPageTemplate::OnThreadCompleteHsvCalibration(WPARAM wParam, LPARAM
 			pData3DLutN6pro = nullptr;
 		}
 
+		// 启动线程前m_vectorOfHsvCalibrationThreadIn添加了元素，此处回退
+		if (m_vectorOfHsvCalibrationThreadIn.size() > 0)
+		{
+			m_vectorOfHsvCalibrationThreadIn.pop_back();
+		}
+
 		return 0;
 	}
 
 	Apart3DLut(pData3DLutN6pro, RGB_LUT_DATA_LENGTH);
 
+	// 更新右侧表格
 	UpdateLutTable();
 
-	// TODO: 处理Cache..................
-	// TODO: 处理右上角按钮.............
-	// TODO: 打印进度100%，输出Calibration Complete
+	// 添加输出缓存
+	m_vectorOfHsvCalibrationThreadOut.push_back(*pData3DLutN6pro);
+
+	// 处理右上角按钮状态
+	UpdateUiCaliResults();
+
+	DebugLogPrint(_T("Calibration Progress 100%%\r\n"));
+	DebugLogPrint(_T("Calibration Complete\r\n"));
+
+	m_calibrationCurrentRunType == E_CALI_LAST;
+	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->SetWindowTextA(_T("Calibration"));
 
 	if (pData3DLutN6pro) {
 		delete pData3DLutN6pro;
@@ -1148,4 +1171,169 @@ void C3DLutPageTemplate::Apart3DLutItem(int rLeft, int gLeft, int bLeft, Dpy3DLu
 			}
 		}
 	}
+}
+
+void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateCaliResults()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
+	int currentIdx = pCombo->GetCurSel();
+
+	SetCaliResult(currentIdx);
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateUncali()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
+	int currentIdx = pCombo->GetCurSel() - 1;
+
+	if (currentIdx < 0)
+	{
+		return;
+	}
+
+	if (SetCaliResult(currentIdx))
+	{
+		pCombo->SetCurSel(currentIdx);
+	}
+}
+
+void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateRecali()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
+	int currentIdx = pCombo->GetCurSel() + 1;
+
+	if (currentIdx >= m_vectorOfHsvCalibrationThreadIn.size())
+	{
+		return;
+	}
+
+	if (SetCaliResult(currentIdx))
+	{
+		pCombo->SetCurSel(currentIdx);
+	}
+}
+
+void C3DLutPageTemplate::UpdateUiCaliResults()
+{
+	int inLen = m_vectorOfHsvCalibrationThreadIn.size();
+	int outLen = m_vectorOfHsvCalibrationThreadOut.size();
+	if (inLen != outLen)
+	{
+		// 状态有误, 无法更新 ...
+		GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
+
+		DebugLogPrint(_T("occur UpdateUiCaliResults exception! Cache length are not equal. In=%d, Out=%d\r\n"), inLen, outLen);
+
+		return;
+	}
+
+	if (inLen == 0)
+	{
+		// 初始状态
+		GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
+		return;
+	}
+
+	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
+	// 添加新选项，追加到最后，不是GetCurSel
+	int currentIdx = pCombo->GetCount();
+
+	if (inLen - 1 != currentIdx)
+	{
+		// 状态有误, 无法更新
+		GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
+
+		DebugLogPrint(_T("occur UpdateUiCaliResults exception! Cache length and index mismatch. Cache length=%d, Current index=%d\r\n"), inLen, currentIdx);
+
+		return;
+	}
+
+	CString currentIdxStr;
+	currentIdxStr.Format(_T("%d"), currentIdx);
+	pCombo->AddString(currentIdxStr);
+
+	// 选中最后一个
+	pCombo->SetCurSel(currentIdx);
+
+	if (inLen >= 2)
+	{
+		GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(TRUE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(TRUE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(TRUE);
+	}
+	else
+	{
+		GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_UNCALI)->EnableWindow(FALSE);
+		GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_RECALI)->EnableWindow(FALSE);
+	}
+}
+
+BOOL C3DLutPageTemplate::SetCaliResult(int index)
+{
+	if (m_vectorOfHsvCalibrationThreadOut.size() != m_vectorOfHsvCalibrationThreadIn.size())
+	{
+		DebugLogPrint(_T("occur SetCaliResult exception! Cache length are not equal. In=%d, Out=%d\r\n"), m_vectorOfHsvCalibrationThreadIn.size(), m_vectorOfHsvCalibrationThreadOut.size());
+		return FALSE;
+	}
+
+	if (index < 0 || index >= m_vectorOfHsvCalibrationThreadIn.size())
+	{
+		DebugLogPrint(_T("occur SetCaliResult exception! Index out of range. Index=%d, Cache Length=%d\r\n"), index, m_vectorOfHsvCalibrationThreadIn.size());
+		return FALSE;
+	}
+
+	Data3DLutN6pro calibrationResult = m_vectorOfHsvCalibrationThreadOut[index];
+
+	// 更新数据m_lut3DMainData.lut_tables.lut0~7
+	Apart3DLut(&calibrationResult, RGB_LUT_DATA_LENGTH);
+	// 更新右侧表格
+	UpdateLutTable();
+
+	HsvCalibrationThreadParam calibrationParam = m_vectorOfHsvCalibrationThreadIn[index];
+
+	// 更新数据m_lut3DMainData.info.tuning_info
+	memcpy(m_lut3DMainData.info.tuning_info, calibrationParam.tuning_info, sizeof(m_lut3DMainData.info.tuning_info));	
+	SetCalibrationInfo();
+	// 更新LumaBin0~3/HueOff界面
+	m_tabSubPageLumaBin0.UpdateUi();
+	m_tabSubPageLumaBin1.UpdateUi();
+	m_tabSubPageLumaBin2.UpdateUi();
+	m_tabSubPageLumaBin3.UpdateUi();
+	m_tabSubPageHueOffset.UpdateUi();
+
+	// 更新数据m_lut3DMainData.info.color_protect
+	memcpy(&m_lut3DMainData.info.color_protect, &calibrationParam.color_protect, sizeof(Lut3DMain));
+	m_tabSubPageColorProtect.SetData(m_lut3DMainData.info.color_protect);
+	// 更新Color Protect界面
+	m_tabSubPageColorProtect.UpdateUi();
+
+	// 更新数据sample_level等
+	m_tabSubPageRGBCali.SetDataRgbCaliDataIn(&calibrationParam.rgbCaliDataIn);
+	// 更新数据CheckPoint
+	m_tabSubPageRGBCali.SetDataCheckPoint(&calibrationParam.checkPoint, calibrationParam.checkPointNum);
+	// 更新数据Color Space下拉框
+	m_tabSubPageRGBCali.SetDataColorSpace(calibrationParam.colorSpace);
+	// 更新RGB Calibration Cfg界面
+	m_tabSubPageRGBCali.UpdateUi();
+
+	// 更新数据enable复选框
+	m_lut3DMainData.info.common.calibration_enable = calibrationParam.flagMerge.flag_merge_calibration;
+	m_lut3DMainData.info.common.hsv_enable = calibrationParam.flagMerge.flag_merge_hsv_tuning;
+	m_lut3DMainData.info.common.protect_enable = calibrationParam.flagMerge.flag_merge_skin_protection;
+	// 更新当前界面复选框
+	InitCheckBoxItem();
+
+	// 未使用变量存储current cache，界面有体现
+
+	return TRUE;
 }

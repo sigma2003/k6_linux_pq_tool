@@ -70,6 +70,10 @@ private:
 	// Calibration当前状态
 	CALI_TYPE m_calibrationCurrentRunType = E_CALI_LAST;
 
+	// Cache缓存参数
+	std::vector<HsvCalibrationThreadParam> m_vectorOfHsvCalibrationThreadIn;
+	std::vector< Data3DLutN6pro> m_vectorOfHsvCalibrationThreadOut;
+
 	void InitTabItem(int tabIdx, CString tabName, UINT nIDTemplate, CDialogEx& tabContent);
 	void InitComboItem();
 	void InitCheckBoxItem();
@@ -94,6 +98,9 @@ private:
 	void Apart3DLut(Data3DLutN6pro* pData3DLutN6pro, int length);
 	void Apart3DLutItem(int rLeft, int gLeft, int bLeft, Dpy3DLut* pLutTable, int lutTableLength, Data3DLutN6pro* pDataSource, int sourceLength);
 
+	void UpdateUiCaliResults();
+	BOOL SetCaliResult(int index);
+
 public:
 	afx_msg void OnSelchangeTab3dlutPageTemplateTab(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDestroy();
@@ -104,6 +111,10 @@ public:
 	afx_msg void OnClickedButton3dlutPageTemplateImportrgb();
 	afx_msg void OnClickedButton3dlutPageTemplateExportrgb();
 	afx_msg void OnClickedButton3dlutPageTemplateCali();
+
+	afx_msg void OnSelchangeCombo3dlutPageTemplateCaliResults();
+	afx_msg void OnClickedButton3dlutPageTemplateUncali();
+	afx_msg void OnClickedButton3dlutPageTemplateRecali();
 
 	/* 自定义消息处理函数 */
 	afx_msg LRESULT OnThreadProgressHsvCalibration(WPARAM wParam, LPARAM lParam);
@@ -117,5 +128,5 @@ public:
 
 	void GetMemory(Lut3DMain* pLut3DMainData);
 	void InfoToBit32();
-	void GetCalibrationInfo();
+	void GetCalibrationInfo();	
 };

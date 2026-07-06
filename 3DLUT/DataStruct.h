@@ -177,6 +177,12 @@ typedef struct hsv_calibration_thread_param {
 	CheckPoint checkPoint;
 	FlagMerge flagMerge;
 
+	// 缓存特有参数
+	int colorSpace;
+
+	// 缓存特有参数
+	int checkPointNum;
+
 	// 用于发送消息
 	HWND hWnd;
 }HsvCalibrationThreadParam;
@@ -196,3 +202,26 @@ typedef struct data_3d_lut_n6pro
 	short g[RGB_LUT_DATA_LENGTH];
 	short b[RGB_LUT_DATA_LENGTH];
 }Data3DLutN6pro;
+
+/* Loop HSV Tuning Begin */
+
+#define LOOP_LUT_DATA_LENGTH 729
+
+typedef struct loop_data_3d_lut
+{
+	UINT16 r[LOOP_LUT_DATA_LENGTH];
+	UINT16 g[LOOP_LUT_DATA_LENGTH];
+	UINT16 b[LOOP_LUT_DATA_LENGTH];
+} LoopData3DLut;
+
+typedef struct loop_data_3d_lut_8
+{
+	LoopData3DLut lut3ds[8];
+}LoopData3DLut8;
+
+typedef struct loop_3d_lut_data_n6_pro
+{
+	LoopData3DLut8 LoopData[45];
+}LoopData3DLutDataN6Pro;
+
+/* Loop HSV Tuning End */

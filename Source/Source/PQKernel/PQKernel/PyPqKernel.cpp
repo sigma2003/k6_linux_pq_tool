@@ -280,3 +280,26 @@ void CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, L
     CHsvRgbLutConvert convert;
     convert.CalibrateHsvRgb(pMeasureBuf, nMeasureCount, pTargetBuf, pCheckBuf, pDataOut);
 }
+
+void Openbin(LPVOID pBuf, int bintype)
+{
+    TCHAR binPath[MAX_PATH] = { 0 };
+    _tcscpy(binPath, Utils::GetModuleDir(FALSE).operator LPCTSTR());
+    void* pData = (void*)pBuf;
+    int dwlen = 0;
+    if (bintype == 0)
+    {
+        _tcscat(binPath, _T("\\cfg\\LoopLut\\HSVTuningLut.bin"));
+        LOOP_3D_LUT_DATA* pData = (LOOP_3D_LUT_DATA*)pBuf;
+        dwlen = sizeof(LOOP_3D_LUT_DATA);
+    }
+    else if (bintype == 1)
+    {
+        _tcscat(binPath, _T("\\cfg\\LoopLut\\N6proHSVTuningLut.bin"));
+        LOOP_3D_LUT_DATA_N6PRO* pData = (LOOP_3D_LUT_DATA_N6PRO*)pBuf;
+        dwlen = sizeof(LOOP_3D_LUT_DATA_N6PRO);
+    }
+    std::ifstream inF(binPath, std::ios::binary);
+    inF.read(reinterpret_cast<char*>(pData), dwlen);
+    inF.close();
+}

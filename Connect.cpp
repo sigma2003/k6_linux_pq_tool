@@ -227,6 +227,14 @@ BOOL CFrmConnect::LoadPQKernelLib()
 		return FALSE;
 	}
 
+	m_pfOpenBin = (pfOpenBin)GetProcAddress(pKernel, "Openbin");
+	if (!m_pfOpenBin)
+	{
+		CString strErr;
+		strErr.Format(_T("Cannot load Openbin function (%s),ErrorCode=0x%X."), szPath, GetLastError());
+		AfxMessageBox(strErr);
+		return FALSE;
+	}
 	return TRUE;
 }
 
@@ -397,4 +405,10 @@ VOID CFrmConnect::CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCal
 {
 	DebugLogPrint("CalibrateHsvRgbLutN6pro(0x%08x, 0x%08x, 0x%08x, 0x%08x, 0x%08x)\r\n", pFlag, pHSV, pCali, pSCP, pLut);
 	m_pfCalibrateHsvRgbLutN6pro(pFlag, pHSV, pCali, pSCP, pLut);
+}
+
+VOID CFrmConnect::OpenBin(LPVOID pBuf, int bintype)
+{
+	DebugLogPrint("OpenBin(0x%08x, %d)\r\n", pBuf, bintype);
+	m_pfOpenBin(pBuf, bintype);
 }

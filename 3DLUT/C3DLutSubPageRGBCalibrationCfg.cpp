@@ -290,22 +290,14 @@ BOOL C3DLutSubPageRGBCalibrationCfg::OnInitDialog()
 void C3DLutSubPageRGBCalibrationCfg::OnSelchangeCombo3dlutSubpageRgbCalibrationCfg()
 {
 	// TODO: 在此添加控件通知处理程序代码	
-	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
-	int comboCaliModeIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_MODE))->GetCurSel();
-
-	UpdateTableColorSpace(comboColorSpaceIdx, comboCaliModeIdx);
-	UpdateHiddenControl(comboCaliModeIdx);
+	UpdateUi();
 
 }
 
 void C3DLutSubPageRGBCalibrationCfg::OnSelchangeCombo3dlutSubpageRgbCalibrationCfgMode()
 {
 	// TODO: 在此添加控件通知处理程序代码
-	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
-	int comboCaliModeIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_MODE))->GetCurSel();
-
-	UpdateTableColorSpace(comboColorSpaceIdx, comboCaliModeIdx);
-	UpdateHiddenControl(comboCaliModeIdx);
+	UpdateUi();
 }
 
 void C3DLutSubPageRGBCalibrationCfg::OnClickedCheck3dlutSubpageRgbCalibrationCfgCheckFlag()
@@ -610,7 +602,7 @@ void C3DLutSubPageRGBCalibrationCfg::GetDataRgbCaliDataIn(RgbCaliDataIn* pRgbCal
 	int checkedOfCheckFlag = ((CButton*)GetDlgItem(IDC_CHECK_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_CHECK_FLAG))->GetCheck();
 	pRgbCaliDataIn->check_flag = checkedOfCheckFlag;
 
-	if (m_nComboCaliModeIdx == 2)
+	if (comboCaliModeIdx == 2)
 	{
 		// Fast Calibration
 		pRgbCaliDataIn->alpha = m_rgbCaliDataInArr[comboColorSpaceIdx].alpha;
@@ -645,6 +637,11 @@ int C3DLutSubPageRGBCalibrationCfg::GetDataSampleLevel()
 {
 	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
 	return m_rgbCaliDataInArr[comboColorSpaceIdx].sample_level;
+}
+
+int C3DLutSubPageRGBCalibrationCfg::GetDataCheckPointNum()
+{
+	return m_nCheckPointNum;
 }
 
 void C3DLutSubPageRGBCalibrationCfg::UpdateTableCoef()
@@ -747,3 +744,60 @@ int C3DLutSubPageRGBCalibrationCfg::GetDataCalibrationMode()
 	return comboCaliModeIdx;
 }
 
+void C3DLutSubPageRGBCalibrationCfg::SetDataRgbCaliDataIn(RgbCaliDataIn* pRgbCaliDataIn)
+{
+	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
+	int comboCaliModeIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_MODE))->GetCurSel();
+
+	m_rgbCaliDataInArr[comboColorSpaceIdx].sample_level = pRgbCaliDataIn->sample_level;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].output_LUT_lvl = pRgbCaliDataIn->output_LUT_lvl;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_gamma = pRgbCaliDataIn->target_gamma;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_red_x = pRgbCaliDataIn->target_red_x;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_red_y = pRgbCaliDataIn->target_red_y;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_green_x = pRgbCaliDataIn->target_green_x;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_green_y = pRgbCaliDataIn->target_green_y;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_blue_x = pRgbCaliDataIn->target_blue_x;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_blue_y = pRgbCaliDataIn->target_blue_y;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_white_x = pRgbCaliDataIn->target_white_x;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_white_y = pRgbCaliDataIn->target_white_y;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].JNCD_thr = pRgbCaliDataIn->JNCD_thr;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].CT_thr = pRgbCaliDataIn->CT_thr;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].target_CT = pRgbCaliDataIn->target_CT;
+
+	if (comboCaliModeIdx == 2)
+	{
+		// Fast Calibration
+		m_rgbCaliDataInArr[comboColorSpaceIdx].alpha = pRgbCaliDataIn->alpha;
+	}
+
+	m_rgbCaliDataInArr[comboColorSpaceIdx].calib_mode = pRgbCaliDataIn->calib_mode;
+	m_rgbCaliDataInArr[comboColorSpaceIdx].fast_mode_cp_num = pRgbCaliDataIn->fast_mode_cp_num;
+}
+
+void C3DLutSubPageRGBCalibrationCfg::SetDataCheckPoint(CheckPoint* pCheckPoint, int checkPointNum)
+{
+	m_nCheckPointNum = checkPointNum;
+
+	for (int i = 0; i < m_nCheckPointNum; i++)
+	{
+		m_checkPoint.check_color[i].r = pCheckPoint->check_color[i].r;
+		m_checkPoint.check_color[i].g = pCheckPoint->check_color[i].g;
+		m_checkPoint.check_color[i].b = pCheckPoint->check_color[i].b;
+	}
+}
+
+void C3DLutSubPageRGBCalibrationCfg::UpdateUi()
+{
+	int comboColorSpaceIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->GetCurSel();
+	int comboCaliModeIdx = ((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG_MODE))->GetCurSel();
+
+	UpdateTableColorSpace(comboColorSpaceIdx, comboCaliModeIdx);
+	UpdateHiddenControl(comboCaliModeIdx);
+
+	UpdateTableCheckPoint();
+}
+
+void C3DLutSubPageRGBCalibrationCfg::SetDataColorSpace(int colorSpace)
+{
+	((CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG))->SetCurSel(colorSpace);
+}

@@ -65,3 +65,5 @@ DLL_EXPORT void StopCali(int nType);
 
 DLL_EXPORT void CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
 DLL_EXPORT void CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);
+
+DLL_EXPORT void Openbin(LPVOID pBuf, int bintype);

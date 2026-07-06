@@ -54,6 +54,7 @@ typedef void(_cdecl* pfStopCali)(int nType);
 typedef void(_cdecl* pfCalibrateHsvRgbLutN6pro)(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
 typedef void(_cdecl* pfCalibrateHsvRgb)(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);
 
+typedef void(_cdecl* pfOpenBin)(LPVOID pBuf, int bintype);
 /* 3DLUT END*/
 
 #define ASCII_READ_DELAY	10
@@ -198,6 +199,8 @@ public:
 	pfCalibrateHsvRgbLutN6pro m_pfCalibrateHsvRgbLutN6pro;
 	pfCalibrateHsvRgb m_pfCalibrateHsvRgb;
 
+	pfOpenBin m_pfOpenBin;
+
 	BOOL ConnectTV(DWORD ConnectionType, DWORD Port, DWORD Baudrate, DWORD SocketIP, DWORD SocketPort);
 	BOOL DisConnectTV();
 	BOOL GetDutInfo(DUT_INFO* pRcv);
@@ -218,4 +221,6 @@ public:
 
 	VOID CalibrateHsvRgb(LPVOID pMeasureBuf, int nMeasureCount, LPVOID pTargetBuf, LPVOID pCheckBuf, LPVOID pDataOut);
 	VOID CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
+
+	VOID OpenBin(LPVOID pBuf, int bintype);
 };

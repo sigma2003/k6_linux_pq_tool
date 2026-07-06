@@ -32,13 +32,6 @@ private:
 	// 对应DCI-P3/sRGB内存数据
 	RgbCaliDataIn m_rgbCaliDataInArr[2] = {};
 
-	// Color Space下拉框索引
-	int m_nComboColorSpaceIdx = 0;
-
-	// Cali Mode下拉框索引
-	int m_nComboCaliModeIdx = 0;
-
-
 	// RGB导入导出表格
 	C3DLutControlEditTable m_editTableCheckPoint;
 
@@ -85,6 +78,13 @@ public:
 	int GetDataColorSpace();
 	int GetDataCalibrationMode();
 	int GetDataSampleLevel();
+	int GetDataCheckPointNum();
 
+	void SetDataRgbCaliDataIn(RgbCaliDataIn* pRgbCaliDataIn);
+	// S6中使用导入时设置的check point num成员变量，数值可能改变无法恢复原来的状态
+	void SetDataCheckPoint(CheckPoint* pCheckPoint, int checkPointNum);
 	void SetDataSampleLevel(int sampleValue);
+	void SetDataColorSpace(int colorSpace);
+
+	void UpdateUi();
 };

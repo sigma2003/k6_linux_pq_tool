@@ -534,6 +534,12 @@ typedef enum tagCaliType
 	E_CALI_LAST
 }CALI_TYPE;
 
+typedef enum tagBinFileType
+{
+	E_LOOPHSVTUNING = 0,
+	E_LOOPN6PROHSVTUNING
+}BIN_FILE_TYPE;
+
 #define TYPE_LUMA	0
 #define TYPE_CHROMA	1
 #define TYPE_ALL	2
