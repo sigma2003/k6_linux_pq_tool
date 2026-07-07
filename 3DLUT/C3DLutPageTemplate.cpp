@@ -1226,6 +1226,8 @@ void C3DLutPageTemplate::Apart3DLutItem(int rLeft, int gLeft, int bLeft, Dpy3DLu
 					}
 
 					pLutTable[lutTableIdx].r = pDataSource->r[m];
+					pLutTable[lutTableIdx].g = pDataSource->g[m];
+					pLutTable[lutTableIdx].b = pDataSource->b[m];
 					lutTableIdx++;
 				}
 			}
