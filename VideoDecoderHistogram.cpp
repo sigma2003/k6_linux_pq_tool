@@ -236,7 +236,7 @@ void VideoDecoderHistogram::GetHistogram(void)
 {
 	int i;
 	int nIndex = 0;
-	unsigned long ulAddress = 0xbe170600;
+	unsigned long ulAddress = 0x28b10600;
 
 	if (!g_CFrmConnect->m_bTvConnect) return;
 

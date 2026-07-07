@@ -109,8 +109,8 @@ public:
 	void InitWinStrLutCtrlIds();
 	void DrawCurve();
 	void ComputeSlope();
-	bool ImportXml(int selection);
-    bool ExportXml();
+	bool ImportXml(const CString&  filepath);
+
 	CString GetXmlPath();
 	CPoint m_ptCurve[7];
 	CRect m_rectCur;
@@ -118,6 +118,7 @@ public:
 	BYTE m_nSetPtSel;
 	BOOL m_bDropStart, m_bMovePt;
 	pugi::xml_document m_importXmlDoc;
+	BYTE m_byNRSrcIndex[MAP_SRC_NUM];
 	void ComputeData();
 	double TransferValue(BOOL bPointToValue, double value);
 // 对话框数据

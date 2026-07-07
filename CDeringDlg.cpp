@@ -245,83 +245,83 @@ BOOL CDeringDlg::ExportXml()
 		xml_node table = root.append_child("table");
 		table.append_attribute("Name") = tableIdx;
 		xml_node p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_dering_en";
+		p.append_attribute("name") = "dering_en";
 		p.append_attribute("DecValue") =(int) m_strDeringXmlData.dering_list[srcidx].dering_en;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_penalty_config";
+		p.append_attribute("name") = "penalty_config";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].penalty_config;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_varr_penalty_med_rsh";
+		p.append_attribute("name") = "varr_penalty_med_rsh";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].varr_med_rsh;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_varr_penalty_snr_rsh";
+		p.append_attribute("name") = "varr_penalty_snr_rsh";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].varr_snr_rsh;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_conr_penalty_max";
+		p.append_attribute("name") = "conr_penalty_max";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].conr_max;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_luma_penalty_afa";
+		p.append_attribute("name") = "luma_penalty_afa";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].luma_afa;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_luma_penalty_slp";
+		p.append_attribute("name") = "luma_penalty_slp";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].luma_slp;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_luma_penalty_max";
+		p.append_attribute("name") = "luma_penalty_max";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].luma_max;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_luma_penalty_cor";
+		p.append_attribute("name") = "luma_penalty_cor";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].luma_cor;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_edge_penalty_gain0";
+		p.append_attribute("name") = "edge_penalty_gain0";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].edge_gain0;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_edge_penalty_gain1";
+		p.append_attribute("name") = "edge_penalty_gain1";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].edge_gain1;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_edge_penalty_gain2";
+		p.append_attribute("name") = "edge_penalty_gain2";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].edge_gain2;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_edge_penalty_rsh";
+		p.append_attribute("name") = "edge_penalty_rsh";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].edge_rsh;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_edge_penalty_max";
+		p.append_attribute("name") = "edge_penalty_max";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].edge_max;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_csat_penalty_cor";
+		p.append_attribute("name") = "csat_penalty_cor";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].csat_cor;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_csat_penalty_gain";
+		p.append_attribute("name") = "csat_penalty_gain";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].csat_gain;
 
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_csat_penalty_max";
+		p.append_attribute("name") = "csat_penalty_max";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].csat_max;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_alpha_gain";
+		p.append_attribute("name") = "alpha_gain";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].alpha_gain;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_alpha_dbg";
+		p.append_attribute("name") = "alpha_dbg";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].alpha_dbg;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_alpha_dbg_th";
+		p.append_attribute("name") = "alpha_dbg_th";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].alpha_dbg_th;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_sel";
+		p.append_attribute("name") = "snr_sel";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].snr_sel;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_chk_middle_pxl";
+		p.append_attribute("name") = "snr_chk_middle_pxl";
 		p.append_attribute("DecValue") = (int)m_strDeringXmlData.dering_list[srcidx].snr_chk_middle_pxl;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_th1";
+		p.append_attribute("name") = "snr_th1";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].snr_th1;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_gain1";
+		p.append_attribute("name") = "snr_gain1";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].snr_gain1;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_gain2";
+		p.append_attribute("name") = "snr_gain2";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].snr_gain2;
 		p = table.append_child("param");
-		p.append_attribute("name") = "reg_vdi_dering_snr_slope";
+		p.append_attribute("name") = "snr_slope";
 		p.append_attribute("DecValue") = m_strDeringXmlData.dering_list[srcidx].snr_slope;
 
 	}
@@ -366,82 +366,82 @@ BOOL CDeringDlg::ReadXml(CString path, LPDERING_XML_DATA pData)
 		CString it = tableName.Mid(pos+1);
 		int value = _ttoi(it);
 		for (pugi::xml_node child : item.children()) {
-			if (strcmp(child.attribute("name").as_string(),"reg_vdi_dering_dering_en") == 0) {
+			if (strcmp(child.attribute("name").as_string(),"dering_en") == 0) {
 				pData->dering_list[value].dering_en = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_penalty_config") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "penalty_config") == 0) {
 				pData->dering_list[value].penalty_config = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_varr_penalty_med_rsh") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "varr_penalty_med_rsh") == 0) {
 				pData->dering_list[value].varr_med_rsh = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_varr_penalty_snr_rsh") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "varr_penalty_snr_rsh") == 0) {
 				pData->dering_list[value].varr_snr_rsh = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_conr_penalty_max") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "conr_penalty_max") == 0) {
 				pData->dering_list[value].conr_max = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_luma_penalty_afa") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "luma_penalty_afa") == 0) {
 				pData->dering_list[value].luma_afa = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_luma_penalty_slp") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "luma_penalty_slp") == 0) {
 				pData->dering_list[value].luma_slp = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_luma_penalty_max") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "luma_penalty_max") == 0) {
 				pData->dering_list[value].luma_max = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_luma_penalty_cor") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "luma_penalty_cor") == 0) {
 				pData->dering_list[value].luma_cor = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_edge_penalty_gain0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "edge_penalty_gain0") == 0) {
 				pData->dering_list[value].edge_gain0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_edge_penalty_gain1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "edge_penalty_gain1") == 0) {
 				pData->dering_list[value].edge_gain1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_edge_penalty_gain2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "edge_penalty_gain2") == 0) {
 				pData->dering_list[value].edge_gain2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_edge_penalty_rsh") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "edge_penalty_rsh") == 0) {
 				pData->dering_list[value].edge_rsh = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_alpha_dbg_th") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "alpha_dbg_th") == 0) {
 				pData->dering_list[value].alpha_dbg_th = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_alpha_dbg") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "alpha_dbg") == 0) {
 				pData->dering_list[value].alpha_dbg = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_alpha_gain") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "alpha_gain") == 0) {
 				pData->dering_list[value].alpha_gain = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_csat_penalty_max") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "csat_penalty_max") == 0) {
 				pData->dering_list[value].csat_max = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_csat_penalty_gain") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "csat_penalty_gain") == 0) {
 				pData->dering_list[value].csat_gain = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_csat_penalty_cor") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "csat_penalty_cor") == 0) {
 				pData->dering_list[value].csat_cor = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_edge_penalty_max") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "edge_penalty_max") == 0) {
 				pData->dering_list[value].edge_max = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_sel") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_sel") == 0) {
 				pData->dering_list[value].snr_sel = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_chk_middle_pxl") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_chk_middle_pxl") == 0) {
 				pData->dering_list[value].snr_chk_middle_pxl = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_th1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_th1") == 0) {
 				pData->dering_list[value].snr_th1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_gain1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_gain1") == 0) {
 				pData->dering_list[value].snr_gain1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_gain2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_gain2") == 0) {
 				pData->dering_list[value].snr_gain2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_vdi_dering_snr_slope") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "snr_slope") == 0) {
 				pData->dering_list[value].snr_slope = child.attribute("DecValue").as_int();
 			}
 		}
@@ -507,12 +507,14 @@ CString CDeringDlg::GetXmlPath() {
 }
 void CDeringDlg::UpdateUI()
 {
+	m_cmbTableIndex.ResetContent();
 	for (int i = 0;i < m_strDeringXmlData.dering_num;i++) {
 		CString str;
 		str.Format(_T("%d"), i);
 		m_cmbTableIndex.AddString(str);
 	}
 	m_cmbTableIndex.SetCurSel(0);
+	m_cmbDrSrcIndex.ResetContent();
 	for (int i = 0;i < m_strDeringXmlData.map_num;i++) {
 		CString str;
 		str.Format(_T("%s:%d"), m_strDeringXmlData.map_item[i].name, m_strDeringXmlData.map_item[i].value);
@@ -599,7 +601,13 @@ void CDeringDlg::OnBnClickedBtbSetIndex()
 	// TODO: 在此添加控件通知处理程序代码
 	int idx = m_cmbDrSrcIndex.GetCurSel();
 	m_strDeringXmlData.map_item[idx].value = GetDlgItemInt(IDC_EDIT_DR_SRC_INDEX);
-	
+	m_cmbDrSrcIndex.ResetContent();
+	for (int i = 0;i < m_strDeringXmlData.map_num;i++) {
+		CString str;
+		str.Format(_T("%s:%d"), m_strDeringXmlData.map_item[i].name, m_strDeringXmlData.map_item[i].value);
+		m_cmbDrSrcIndex.AddString(str);
+	}
+	m_cmbDrSrcIndex.SetCurSel(idx);
 }
 
 

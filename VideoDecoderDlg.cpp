@@ -402,7 +402,7 @@ void CVideoDecoderDlg::SetSVDValue()
 		for (i=0; i<nCount; i++)
 		{
 			psvdScriptUnit = (LPSVD_SCRIPT_UNIT)&m_svdScript[nCurSel][i];
-			dwAddr = 0xbe170000+*((WORD*)psvdScriptUnit->byAddress);
+			dwAddr = 0x28b10000+*((WORD*)psvdScriptUnit->byAddress);
 			nRangeL = psvdScriptUnit->byRange&0xf;
 			nRangeH = psvdScriptUnit->byRange>>4;
 			g_CFrmConnect->WriteRegByAddr(dwAddr, g_CFrmConnect->ReadMaskByAddrInverse(dwAddr, nRangeL, nRangeH)+(psvdScriptUnit->byValue<<nRangeL));
@@ -784,7 +784,7 @@ void CVideoDecoderDlg::GetSVDValue()
 	pLumaadjust->b1D_Compensate_High_Saturation = g_CFrmConnect->ReadMaskByAddr(LUMAADJ_1D_COMPENSATE_ADDR, 3, 3)>>3;	
 	pLumaadjust->b1D_Compensate_Advance_1D_judge = g_CFrmConnect->ReadMaskByAddr(LUMAADJ_1D_COMPENSATE_ADDR, 1, 1)>>1;
 	
-	if(g_CFrmConnect->ReadMaskByAddr(LUMAADJ_TREND_DEBUG_ADDR, 3, 7)>>3 == 0x15) // 0xbe170251
+	if(g_CFrmConnect->ReadMaskByAddr(LUMAADJ_TREND_DEBUG_ADDR, 3, 7)>>3 == 0x15) // 0x28b10251
 	{
 		pLumaadjust->Trend_Debug = 1;
 		pDeMesh->Comb_DeMesh_DC_En = 1;
@@ -810,7 +810,7 @@ void CVideoDecoderDlg::GetSVDValue()
 			pLumaadjust->b1D_Compensate_Debug = 1;
 		}
 
-		if(g_CFrmConnect->ReadMaskByAddr(COMB_DEMESH_HFY_DEBUG_1_ADDR, 0, 3) == 0x4)// 0xbe170501
+		if(g_CFrmConnect->ReadMaskByAddr(COMB_DEMESH_HFY_DEBUG_1_ADDR, 0, 3) == 0x4)// 0x28b10501
 		{
 			pDeMesh->Comb_DeMesh_HFY_Debug = 1;
 		}
@@ -1123,7 +1123,7 @@ void CVideoDecoderDlg::GetSVDValue()
 		for (i=0; i<nCount; i++)
 		{
 			psvdScriptUnit = (LPSVD_SCRIPT_UNIT)&m_svdScript[nCurSel][i];
-			dwAddr = 0xbe170000+*((WORD*)psvdScriptUnit->byAddress);
+			dwAddr = 0x28b10000+*((WORD*)psvdScriptUnit->byAddress);
 			nRangeL = psvdScriptUnit->byRange&0xf;
 			nRangeH = psvdScriptUnit->byRange>>4;
 			psvdScriptUnit->byValue = g_CFrmConnect->ReadMaskByAddr(dwAddr, nRangeL, nRangeH);

@@ -22,6 +22,7 @@ CNoiseReductionNewSub2Dlg *g_pNRSub2;
 CNoiseReductionNewSub3Dlg *g_pNRSub3;
 CNoiseReductionNewSub2Dlg* g_pNRSub5;
 NoiseMeterDlg* g_pNoiseMeter;
+CMnrDlg* g_pMnrdlg;
 BOOL bSupportSNR;
 extern CProgressDlg* g_pProgressDlg;
 extern CFrmConnect *g_CFrmConnect;
@@ -75,7 +76,7 @@ END_MESSAGE_MAP()
 
 void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 {
-	BOOL bSub1 = FALSE, bSub2[TNR_TAB_NUM] = {FALSE}, bSub3[SNR_TAB_NUM] = {FALSE}, bSub4 = FALSE,bSub5[NR_V_TAB_NUM] = { FALSE };
+	BOOL bSub1 = FALSE, bSub2[TNR_TAB_NUM] = {FALSE}, bSub3[SNR_TAB_NUM] = {FALSE}, bSub4 = FALSE,bSub_Mnr = FALSE;
 	int i;
 
 	if (TAB_SEL_AUTO == nIndex)
@@ -110,10 +111,8 @@ void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 	case NR_TAB_SEL_NM:
 		bSub4 = TRUE;
 		break;
-	case NR_TAB_SEL_TNR_V:
-	case NR_TAB_SEL_TNRZ_V:
-		bSub5[nIndex - NR_TAB_SEL_TNR_V] = TRUE;
-		g_pNRSub5 = &m_dlgNRSub4[nIndex - NR_TAB_SEL_TNR_V];
+	case NR_TAB_SEL_MNR:
+        bSub_Mnr = TRUE;
 		break;
 	default:
 		break;
@@ -132,16 +131,14 @@ void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 	}
 	m_dlgNoiseMeter.EnableWindow(bSub4);
 	m_dlgNoiseMeter.ShowWindow(bSub4 ? SW_SHOW : SW_HIDE);
-	for (i = 0; i < NR_V_TAB_NUM; i++)
-	{
-		m_dlgNRSub4[i].EnableWindow(bSub5[i]);
-		m_dlgNRSub4[i].ShowWindow(bSub5[i] ? SW_SHOW : SW_HIDE);
-	}
+
+	m_dlgMnr.EnableWindow(bSub_Mnr);
+	m_dlgMnr.ShowWindow(bSub_Mnr ? SW_SHOW : SW_HIDE);
 }
 
 void CNoiseReductionDlg::CreateSubDlg()
 {
-	TCHAR szSubName[NR_TAB_SEL_NUM][10] = {"NR", "TNR", "TNR-SNR", "TNRC", "TNRZ", "TNRZC", "SNR1", "SNR2","NM","TNR_V","TRNZ_V"};
+	TCHAR szSubName[NR_TAB_SEL_NUM][10] = {"NR", "TNR", "TNR-SNR", "TNRC", "TNRZ", "TNRZC", "SNR1", "SNR2","NM","MNR"};
 	CRect rect;
 	int i = 0, num = bSupportSNR ? NR_TAB_SEL_NUM : NR_TAB_SEL_NUM-2;
 
@@ -176,11 +173,9 @@ void CNoiseReductionDlg::CreateSubDlg()
 
 	m_dlgNoiseMeter.Create(IDD_DIALOG_NR_NEW_SUB4,this);
 	m_dlgNoiseMeter.MoveWindow(&rect, FALSE);
-	for (i = 0; i < NR_V_TAB_NUM; i++)
-	{
-		m_dlgNRSub4[i].Create(IDD_DIALOG_NR_NEW_SUB2, this);
-		m_dlgNRSub4[i].MoveWindow(&rect, FALSE);
-	}
+
+	m_dlgMnr.Create(IDD_DIALOG_MNR, this);
+	m_dlgMnr.MoveWindow(&rect, FALSE);
 }
 
 void CNoiseReductionDlg::GetValue()
@@ -202,6 +197,7 @@ void CNoiseReductionDlg::GetValue()
 	}
 	m_nNRTabSel = NRTabSelTemp;
 	m_dlgNoiseMeter.GetValue();
+	m_dlgMnr.GetValue();
 }
 
 void CNoiseReductionDlg::InitialValue()
@@ -241,6 +237,7 @@ void CNoiseReductionDlg::SetValue()
 	}
 	m_nNRTabSel = NRTabSelTemp;
 	m_dlgNoiseMeter.SetValue();
+	m_dlgMnr.SetValue();
 }
 
 void CNoiseReductionDlg::SetDlgItem()
@@ -276,6 +273,7 @@ void CNoiseReductionDlg::SetDlgItem()
 	}
 	m_dlgNoiseMeter.m_ctrlCombox.SetCurSel(0);
 	m_dlgNoiseMeter.SetXmlData();
+	m_dlgMnr.UpdateUI();
 }
 
 BOOL CNoiseReductionDlg::OnInitDialog() 
@@ -510,6 +508,7 @@ void CNoiseReductionDlg::OnSelchangeTabNrNew(NMHDR* pNMHDR, LRESULT* pResult)
 	case 7:
 		memcpy(m_byNRSrcIndex,m_dlgNRSub3[1].m_byNRSrcIndex,MAP_SRC_NUM*sizeof(BYTE));
 		break;
+
 	default:
 		break;
 	}
@@ -547,6 +546,9 @@ void CNoiseReductionDlg::OnSetIndex()
 			}
 			m_dlgNRSub3[0].m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
 			m_dlgNRSub3[1].m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
+			break;
+		case 8:
+			g_pNoiseMeter->m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
 			break;
 	}
 	m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
@@ -607,6 +609,7 @@ void CNoiseReductionDlg::OnBTNNRImportValue()
 
 void CNoiseReductionDlg::OnBTNNRExportValue() 
 {
+	m_dlgMnr.GetUIData();
 	BOOL bRet = ExportXml();
    
 	if (bRet)
@@ -622,35 +625,36 @@ void CNoiseReductionDlg::OnBTNNRExportValue()
 BOOL CNoiseReductionDlg::ExportXml()
 {
 
-	CFileDialog dlg(FALSE, _T("xml"), _T("NR.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("NR Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"),this);
-    
-	if(IDOK != dlg.DoModal())
-    {
-        return FALSE;
-    }
+	CFileDialog dlg(FALSE, _T("xml"), _T("NR.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("NR Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
+
+	if (IDOK != dlg.DoModal())
+	{
+		return FALSE;
+	}
 	m_dlgNoiseMeter.GetUIData();
 	//xml	
 	xml_document doc;
 	//declaration
 	xml_node declaration_node = doc.append_child(pugi::node_declaration);
-    declaration_node.append_attribute("version") = "1.0";
-    declaration_node.append_attribute("encoding") = "UTF-8";
+	declaration_node.append_attribute("version") = "1.0";
+	declaration_node.append_attribute("encoding") = "UTF-8";
 	declaration_node.append_attribute("standalone") = "no";
 	//root
 	pugi::xml_node root = doc.append_child("root");
-	
-	xml_node enhance0= root.append_child("enhance");
+
+
+	xml_node enhance0 = root.append_child("enhance");
 	enhance0.append_attribute("major_version") = m_nrdata.nMajorVersion;
-	
-    xml_node enhance1= root.append_child("enhance");
+
+	xml_node enhance1 = root.append_child("enhance");
 	enhance1.append_attribute("version") = GetCurrentTimeByMinite();
 
 	//input_mapping_table
-	xml_node input_mapping_table_node= root.append_child("mode");
+	xml_node input_mapping_table_node = root.append_child("mode");
 	input_mapping_table_node.append_attribute("Name") = "input_mapping_table";
-	xml_node source_node,param_node;
+	xml_node source_node, param_node;
 
-	for(int srcidx = 0; srcidx< MAP_SRC_NUM; srcidx++)
+	for (int srcidx = 0; srcidx < MAP_SRC_NUM; srcidx++)
 	{
 		source_node = input_mapping_table_node.append_child("source");
 		source_node.append_attribute("Name") = g_szMapSrc[srcidx];
@@ -691,27 +695,35 @@ BOOL CNoiseReductionDlg::ExportXml()
 		param_node.append_attribute("Name") = "sigma_nr";
 		param_node.append_attribute("DecValue") = g_pSigamaNR->m_byNRSrcIndex[srcidx];
 
+
+		param_node = source_node.append_child("param");
+		param_node.append_attribute("Name") = "mnr";
+		param_node.append_attribute("DecValue") = m_dlgNRSub3[1].m_byNRSrcIndex[srcidx];
+
+		param_node = source_node.append_child("param");
+		param_node.append_attribute("Name") = "nm";
+		param_node.append_attribute("DecValue") = g_pSigamaNR->m_byNRSrcIndex[srcidx];
 	}
 
 	xml_node tab_node;
-	for(int tabidx = 0; tabidx< MAP_SRCINDEX_MAX_NUM; tabidx++)
+	for (int tabidx = 0; tabidx < MAP_SRCINDEX_MAX_NUM; tabidx++)
 	{
 		tab_node = root.append_child("table");
 		tab_node.append_attribute("Name") = tablist[tabidx].c_str();
-		
+
 		//nr
-		xml_node nr= tab_node.append_child("mode");
+		xml_node nr = tab_node.append_child("mode");
 		nr.append_attribute("Name") = "nr";
 
-		for(int modeidx = 0; modeidx < 3; modeidx++)
+		for (int modeidx = 0; modeidx < 3; modeidx++)
 		{
-			xml_node config= nr.append_child("config");
+			xml_node config = nr.append_child("config");
 			config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
 			xml_node luma_tnr_strength = config.append_child("param");
 			luma_tnr_strength.append_attribute("Name") = "luma_tnr_strength";
 			luma_tnr_strength.append_attribute("DecValue") = m_dlgNRSub1.m_pDlgNR[modeidx].m_NRSet[tabidx].nTNR_L_S;
-			
+
 			xml_node chroma_tnr_strength = config.append_child("param");
 			chroma_tnr_strength.append_attribute("Name") = "chroma_tnr_strength";
 			chroma_tnr_strength.append_attribute("DecValue") = m_dlgNRSub1.m_pDlgNR[modeidx].m_NRSet[tabidx].nTNR_C_S;
@@ -743,7 +755,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 		}
 
 		//tnr tnr_snr tnrc tnrz tnrzc
-		for(int tnridx = 0; tnridx< 5; tnridx++)
+		for (int tnridx = 0; tnridx < 5; tnridx++)
 		{
 			xml_node tnritem = tab_node.append_child("mode");
 			tnritem.append_attribute("Name") = tnrlist[tnridx].c_str();
@@ -752,346 +764,540 @@ BOOL CNoiseReductionDlg::ExportXml()
 			config.append_attribute("mode") = "all";
 
 			xml_node tnr_map_en = config.append_child("param");
-			tnr_map_en.append_attribute("Name") =  tnrlistEn[tnridx].c_str();
-			tnr_map_en.append_attribute("DecValue") =  m_dlgNRSub2[tnridx].m_bTNRMapEnable[tabidx];
+			tnr_map_en.append_attribute("Name") = tnrlistEn[tnridx].c_str();
+			tnr_map_en.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_bTNRMapEnable[tabidx];
 
-			for(INT modeidx = 0; modeidx < 3; modeidx++)
- 			{
-				xml_node config= tnritem.append_child("config");
+			for (INT modeidx = 0; modeidx < 3; modeidx++)
+			{
+				xml_node config = tnritem.append_child("config");
 				config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
-				xml_node th_0= config.append_child("param");
+				xml_node th_0 = config.append_child("param");
 				th_0.append_attribute("Name") = "th_0";
 				th_0.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_thr[0];
 
-				xml_node th_1= config.append_child("param");
+				xml_node th_1 = config.append_child("param");
 				th_1.append_attribute("Name") = "th_1";
 				th_1.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_thr[1];
 
-				xml_node th_2= config.append_child("param");
-				th_2.append_attribute("Name") = "th_2"; 
+				xml_node th_2 = config.append_child("param");
+				th_2.append_attribute("Name") = "th_2";
 				th_2.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_thr[2];
 
-				xml_node th_3= config.append_child("param");
+				xml_node th_3 = config.append_child("param");
 				th_3.append_attribute("Name") = "th_3";
 				th_3.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_thr[3];
 
-				xml_node th_4= config.append_child("param");
+				xml_node th_4 = config.append_child("param");
 				th_4.append_attribute("Name") = "th_4";
 				th_4.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_thr[4];
 
-				xml_node slp_0= config.append_child("param");
+				xml_node slp_0 = config.append_child("param");
 				slp_0.append_attribute("Name") = "slp_0";
 				slp_0.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[0];
 
-				xml_node slp_1= config.append_child("param");
+				xml_node slp_1 = config.append_child("param");
 				slp_1.append_attribute("Name") = "slp_1";
 				slp_1.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[1];
 
-				xml_node slp_2= config.append_child("param");
+				xml_node slp_2 = config.append_child("param");
 				slp_2.append_attribute("Name") = "slp_2";
 				slp_2.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[2];
 
-				xml_node slp_3= config.append_child("param");
+				xml_node slp_3 = config.append_child("param");
 				slp_3.append_attribute("Name") = "slp_3";
 				slp_3.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[3];
 
-				xml_node slp_4= config.append_child("param");
+				xml_node slp_4 = config.append_child("param");
 				slp_4.append_attribute("Name") = "slp_4";
 				slp_4.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[4];
 
-				xml_node slp_5= config.append_child("param");
+				xml_node slp_5 = config.append_child("param");
 				slp_5.append_attribute("Name") = "slp_5";
 				slp_5.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_slp[5];
 
-				xml_node fac_0= config.append_child("param");
+				xml_node fac_0 = config.append_child("param");
 				fac_0.append_attribute("Name") = "fac_0";
 				fac_0.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[0];
-				
-				xml_node fac_1= config.append_child("param");
+
+				xml_node fac_1 = config.append_child("param");
 				fac_1.append_attribute("Name") = "fac_1";
 				fac_1.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[1];
-				
-				xml_node fac_2= config.append_child("param");
+
+				xml_node fac_2 = config.append_child("param");
 				fac_2.append_attribute("Name") = "fac_2";
 				fac_2.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[2];
-				
-				xml_node fac_3= config.append_child("param");
+
+				xml_node fac_3 = config.append_child("param");
 				fac_3.append_attribute("Name") = "fac_3";
 				fac_3.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[3];
-				
-				xml_node fac_4= config.append_child("param");
+
+				xml_node fac_4 = config.append_child("param");
 				fac_4.append_attribute("Name") = "fac_4";
 				fac_4.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[4];
-				
-				xml_node fac_5= config.append_child("param");
+
+				xml_node fac_5 = config.append_child("param");
 				fac_5.append_attribute("Name") = "fac_5";
 				fac_5.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[5];
 			}
 		}
 
 		//snr1 snr2
-		for(int snridx = 0; snridx < 2; snridx++)
+		for (int snridx = 0; snridx < 2; snridx++)
 		{
 
 			xml_node snritem = tab_node.append_child("mode");
-			snritem.append_attribute("Name")=snrlist[snridx].c_str();
-			
+			snritem.append_attribute("Name") = snrlist[snridx].c_str();
+
 			xml_node config = snritem.append_child("config");
 			config.append_attribute("mode") = "all";
-			
+
 			xml_node snr_bypass = config.append_child("param");
 			snr_bypass.append_attribute("Name") = "snr_bypass";
 
-			if(snridx == 0) snr_bypass.append_attribute("DecValue") =  m_dlgNRSub3[0].m_bSNR1ByPass[tabidx];
-			if(snridx == 1) snr_bypass.append_attribute("DecValue") =  m_dlgNRSub3[1].m_bSNR2ByPass[tabidx];
+			if (snridx == 0) snr_bypass.append_attribute("DecValue") = m_dlgNRSub3[0].m_bSNR1ByPass[tabidx];
+			if (snridx == 1) snr_bypass.append_attribute("DecValue") = m_dlgNRSub3[1].m_bSNR2ByPass[tabidx];
 
-			for(INT modeidx = 0; modeidx < 3; modeidx++)
+			for (INT modeidx = 0; modeidx < 3; modeidx++)
 			{
-				xml_node config= snritem.append_child("config");
+				xml_node config = snritem.append_child("config");
 				config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
-				for (int typeidx = 0;  typeidx < 2; typeidx++)
+				for (int typeidx = 0; typeidx < 2; typeidx++)
 				{
-					xml_node channel= config.append_child("channel");
+					xml_node channel = config.append_child("channel");
 					channel.append_attribute("type") = (typeidx == 0) ? "luma" : "chroma";
 
-					xml_node snr_sel= channel.append_child("param");
+					xml_node snr_sel = channel.append_child("param");
 					snr_sel.append_attribute("Name") = "snr_sel";
 					snr_sel.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_sel : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_sel;
 
-					xml_node chk_middle_pxl= channel.append_child("param");
+					xml_node chk_middle_pxl = channel.append_child("param");
 					chk_middle_pxl.append_attribute("Name") = "chk_middle_pxl";
 					chk_middle_pxl.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_chk_middle_pxl : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_chk_middle_pxl;
-					
-					xml_node th_1= channel.append_child("param");
+
+					xml_node th_1 = channel.append_child("param");
 					th_1.append_attribute("Name") = "th_1";
 					th_1.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_th[0] : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_th[0];
-					
-					xml_node gain_1= channel.append_child("param");
+
+					xml_node gain_1 = channel.append_child("param");
 					gain_1.append_attribute("Name") = "gain_1";
-					gain_1.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_gain[0] : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_gain[0] ;
-					
-					xml_node gain_2= channel.append_child("param");
+					gain_1.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_gain[0] : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_gain[0];
+
+					xml_node gain_2 = channel.append_child("param");
 					gain_2.append_attribute("Name") = "gain_2";
 					gain_2.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_gain[1] : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_gain[1];
-					
-					xml_node slope= channel.append_child("param");
+
+					xml_node slope = channel.append_child("param");
 					slope.append_attribute("Name") = "slope";
-					slope.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_slope : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_slope;		
+					slope.append_attribute("DecValue") = (typeidx == 0) ? m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Luma[tabidx].snr_slope : m_dlgNRSub3[snridx].m_pDlgSNR[modeidx].m_SNRSet_Chroma[tabidx].snr_slope;
 				}
 			}
 		}
-		
+
 		//sigmanr
 		xml_node sigmanr = tab_node.append_child("mode");
 		sigmanr.append_attribute("Name") = "sigma_nr";
-		
+
 		xml_node config = sigmanr.append_child("config");
 		config.append_attribute("mode") = "all";
-		
+
 		xml_node operate = config.append_child("param");
-		operate.append_attribute("Name") =  "operate";
-		operate.append_attribute("DecValue") =  g_pSigamaNR->m_nOperate[tabidx];
+		operate.append_attribute("Name") = "operate";
+		operate.append_attribute("DecValue") = g_pSigamaNR->m_nOperate[tabidx];
 
 		xml_node mode = config.append_child("param");
-		mode.append_attribute("Name") =  "mode";
-		mode.append_attribute("DecValue") =  g_pSigamaNR->m_nSigamaNRMode[tabidx];
+		mode.append_attribute("Name") = "mode";
+		mode.append_attribute("DecValue") = g_pSigamaNR->m_nSigamaNRMode[tabidx];
 
 		xml_node MiscCtl = config.append_child("param");
-		MiscCtl.append_attribute("Name") =  "misc_ctrl";
-		MiscCtl.append_attribute("DecValue") =  g_pSigamaNR->m_nSigamaNRMiscCtl[tabidx];
+		MiscCtl.append_attribute("Name") = "misc_ctrl";
+		MiscCtl.append_attribute("DecValue") = g_pSigamaNR->m_nSigamaNRMiscCtl[tabidx];
 
 		//Region
-		for(INT modeidx = 0; modeidx < 3; modeidx++)
+		for (INT modeidx = 0; modeidx < 3; modeidx++)
 		{
-			xml_node config= sigmanr.append_child("config");
+			xml_node config = sigmanr.append_child("config");
 			config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
-			xml_node temporal= config.append_child("param");
+			xml_node temporal = config.append_child("param");
 			temporal.append_attribute("Name") = "temporal";
 			temporal.append_attribute("DecValue") = g_pSigamaNR->m_nRegionData[modeidx][tabidx].bTemporal;
 
-			xml_node var_scale= config.append_child("param");
+			xml_node var_scale = config.append_child("param");
 			var_scale.append_attribute("Name") = "var_scale";
 			var_scale.append_attribute("DecValue") = g_pSigamaNR->m_nRegionData[modeidx][tabidx].bVarScale;
 
-			xml_node fil_gain= config.append_child("param");
+			xml_node fil_gain = config.append_child("param");
 			fil_gain.append_attribute("Name") = "fil_gain";
 			fil_gain.append_attribute("DecValue") = g_pSigamaNR->m_nRegionData[modeidx][tabidx].bGain;
 
-			xml_node v_mot_scale= config.append_child("param");
+			xml_node v_mot_scale = config.append_child("param");
 			v_mot_scale.append_attribute("Name") = "v_mot_scale";
 			v_mot_scale.append_attribute("DecValue") = g_pSigamaNR->m_nRegionData[modeidx][tabidx].bVMotScale;
 
-			xml_node v_ref_scale= config.append_child("param");
+			xml_node v_ref_scale = config.append_child("param");
 			v_ref_scale.append_attribute("Name") = "v_ref_scale";
 			v_ref_scale.append_attribute("DecValue") = g_pSigamaNR->m_nRegionData[modeidx][tabidx].bVRefScale;
 
-			xml_node post_gain= config.append_child("param");
+			xml_node post_gain = config.append_child("param");
 			post_gain.append_attribute("Name") = "post_gain";
-			if(modeidx == 0) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bWeak;
-			else if(modeidx == 1) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bNormal;
-			else if(modeidx == 2) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bStrong;
+			if (modeidx == 0) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bWeak;
+			else if (modeidx == 1) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bNormal;
+			else if (modeidx == 2) post_gain.append_attribute("DecValue") = g_pSigamaNR->m_nPostTNRGain[tabidx].bStrong;
 		}
 
 		//complexity_level
-		xml_node complexity_level= sigmanr.append_child("config");
+		xml_node complexity_level = sigmanr.append_child("config");
 		complexity_level.append_attribute("mode") = "complexity_level";
 
-		xml_node low_th= complexity_level.append_child("param");
+		xml_node low_th = complexity_level.append_child("param");
 		low_th.append_attribute("Name") = "low_th";
 		low_th.append_attribute("DecValue") = g_pSigamaNR->m_nComplexityLevel[tabidx].bLowTH;
 
-		xml_node middle_th= complexity_level.append_child("param");
+		xml_node middle_th = complexity_level.append_child("param");
 		middle_th.append_attribute("Name") = "middle_th";
 		middle_th.append_attribute("DecValue") = g_pSigamaNR->m_nComplexityLevel[tabidx].bMiddleTH;
 
-		xml_node high_th= complexity_level.append_child("param");
+		xml_node high_th = complexity_level.append_child("param");
 		high_th.append_attribute("Name") = "high_th";
 		high_th.append_attribute("DecValue") = g_pSigamaNR->m_nComplexityLevel[tabidx].bHighTH;
 
 		//adaptive_static_th
-		xml_node adaptive_static_th= sigmanr.append_child("config");
+		xml_node adaptive_static_th = sigmanr.append_child("config");
 		adaptive_static_th.append_attribute("mode") = "adaptive_static_th";
 
-		xml_node adaptive_static_th_weak= adaptive_static_th.append_child("param");
+		xml_node adaptive_static_th_weak = adaptive_static_th.append_child("param");
 		adaptive_static_th_weak.append_attribute("Name") = "adaptive_static_th_weak";
 		adaptive_static_th_weak.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bWeak;
-		
-		xml_node adaptive_static_th_normal= adaptive_static_th.append_child("param");
+
+		xml_node adaptive_static_th_normal = adaptive_static_th.append_child("param");
 		adaptive_static_th_normal.append_attribute("Name") = "adaptive_static_th_normal";
 		adaptive_static_th_normal.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bNormal;
-		
-		xml_node adaptive_static_th_strong= adaptive_static_th.append_child("param");
+
+		xml_node adaptive_static_th_strong = adaptive_static_th.append_child("param");
 		adaptive_static_th_strong.append_attribute("Name") = "adaptive_static_th_strong";
 		adaptive_static_th_strong.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bStrong;
-		
-		xml_node low_noise_th= adaptive_static_th.append_child("param");
+
+		xml_node low_noise_th = adaptive_static_th.append_child("param");
 		low_noise_th.append_attribute("Name") = "low_noise_th";
 		low_noise_th.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bLowNoiseTH;
 
-		xml_node static_th= adaptive_static_th.append_child("param");
+		xml_node static_th = adaptive_static_th.append_child("param");
 		static_th.append_attribute("Name") = "adaptive_static_th";
 		static_th.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bStaticTH;
 
-		xml_node detail_th= adaptive_static_th.append_child("param");
+		xml_node detail_th = adaptive_static_th.append_child("param");
 		detail_th.append_attribute("Name") = "detail_th";
 		detail_th.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bDetailTH;
 
-		xml_node var_scale= adaptive_static_th.append_child("param");
+		xml_node var_scale = adaptive_static_th.append_child("param");
 		var_scale.append_attribute("Name") = "var_scale";
 		var_scale.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bVarScale;
 
-		xml_node detail_scale= adaptive_static_th.append_child("param");
+		xml_node detail_scale = adaptive_static_th.append_child("param");
 		detail_scale.append_attribute("Name") = "detail_scale";
 		detail_scale.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bDetailScale;
 
-		xml_node complex_scale= adaptive_static_th.append_child("param");
+		xml_node complex_scale = adaptive_static_th.append_child("param");
 		complex_scale.append_attribute("Name") = "complex_scale";
 		complex_scale.append_attribute("DecValue") = g_pSigamaNR->m_nAdaptiveStaticTH[tabidx].bComplexScale;
 
 		//variance_upper_bound
-		xml_node variance_upper_bound= sigmanr.append_child("config");
+		xml_node variance_upper_bound = sigmanr.append_child("config");
 		variance_upper_bound.append_attribute("mode") = "variance_upper_bound";
-		
-		xml_node weak_1= variance_upper_bound.append_child("param");
+
+		xml_node weak_1 = variance_upper_bound.append_child("param");
 		weak_1.append_attribute("Name") = "weak_1";
 		weak_1.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bWeak[0];
-		
-		xml_node weak_2= variance_upper_bound.append_child("param");
+
+		xml_node weak_2 = variance_upper_bound.append_child("param");
 		weak_2.append_attribute("Name") = "weak_2";
 		weak_2.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bWeak[1];
-		
-		xml_node normal_1= variance_upper_bound.append_child("param");
+
+		xml_node normal_1 = variance_upper_bound.append_child("param");
 		normal_1.append_attribute("Name") = "normal_1";
 		normal_1.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bNormal[0];
-		
-		xml_node normal_2= variance_upper_bound.append_child("param");
+
+		xml_node normal_2 = variance_upper_bound.append_child("param");
 		normal_2.append_attribute("Name") = "normal_2";
 		normal_2.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bNormal[1];
-		
-		xml_node strong_1= variance_upper_bound.append_child("param");
+
+		xml_node strong_1 = variance_upper_bound.append_child("param");
 		strong_1.append_attribute("Name") = "strong_1";
 		strong_1.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bStrong[0];
-		
-		xml_node strong_2= variance_upper_bound.append_child("param");
+
+		xml_node strong_2 = variance_upper_bound.append_child("param");
 		strong_2.append_attribute("Name") = "strong_2";
 		strong_2.append_attribute("DecValue") = g_pSigamaNR->m_nVarianceUpperBound[tabidx].bStrong[1];
 
 		//variance_th
-		xml_node variance_th= sigmanr.append_child("config");
+		xml_node variance_th = sigmanr.append_child("config");
 		variance_th.append_attribute("mode") = "variance_th";
 
-		xml_node base= variance_th.append_child("param");
+		xml_node base = variance_th.append_child("param");
 		base.append_attribute("Name") = "base";
 		base.append_attribute("DecValue") = g_pSigamaNR->m_nSigamaNRBase[tabidx];
 
-		xml_node bound= variance_th.append_child("param");
+		xml_node bound = variance_th.append_child("param");
 		bound.append_attribute("Name") = "bound";
 		bound.append_attribute("DecValue") = g_pSigamaNR->m_nSigamaNRBound[tabidx];
 
-		xml_node variance_th_0= variance_th.append_child("param");
+		xml_node variance_th_0 = variance_th.append_child("param");
 		variance_th_0.append_attribute("Name") = "variance_th_0";
 		variance_th_0.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[0][tabidx];
 
-		xml_node variance_th_1= variance_th.append_child("param");
+		xml_node variance_th_1 = variance_th.append_child("param");
 		variance_th_1.append_attribute("Name") = "variance_th_1";
 		variance_th_1.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[1][tabidx];
 
-		xml_node variance_th_2= variance_th.append_child("param");
+		xml_node variance_th_2 = variance_th.append_child("param");
 		variance_th_2.append_attribute("Name") = "variance_th_2";
 		variance_th_2.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[2][tabidx];
-		
-		xml_node variance_th_3= variance_th.append_child("param");
+
+		xml_node variance_th_3 = variance_th.append_child("param");
 		variance_th_3.append_attribute("Name") = "variance_th_3";
 		variance_th_3.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[3][tabidx];
 
-		xml_node variance_th_4= variance_th.append_child("param");
+		xml_node variance_th_4 = variance_th.append_child("param");
 		variance_th_4.append_attribute("Name") = "variance_th_4";
 		variance_th_4.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[4][tabidx];
-		
-		xml_node variance_th_5= variance_th.append_child("param");
+
+		xml_node variance_th_5 = variance_th.append_child("param");
 		variance_th_5.append_attribute("Name") = "variance_th_5";
 		variance_th_5.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[5][tabidx];
-		
-		xml_node variance_th_6= variance_th.append_child("param");
+
+		xml_node variance_th_6 = variance_th.append_child("param");
 		variance_th_6.append_attribute("Name") = "variance_th_6";
 		variance_th_6.append_attribute("DecValue") = g_pSigamaNR->m_nVariance_TH[6][tabidx];
-		
-		xml_node motion_th_0= variance_th.append_child("param");
+
+		xml_node motion_th_0 = variance_th.append_child("param");
 		motion_th_0.append_attribute("Name") = "motion_th_0";
 		motion_th_0.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[0][tabidx];
-		
-		xml_node motion_th_1= variance_th.append_child("param");
+
+		xml_node motion_th_1 = variance_th.append_child("param");
 		motion_th_1.append_attribute("Name") = "motion_th_1";
 		motion_th_1.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[1][tabidx];
-		
-		xml_node motion_th_2= variance_th.append_child("param");
+
+		xml_node motion_th_2 = variance_th.append_child("param");
 		motion_th_2.append_attribute("Name") = "motion_th_2";
 		motion_th_2.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[2][tabidx];
-		
-		xml_node motion_th_3= variance_th.append_child("param");
+
+		xml_node motion_th_3 = variance_th.append_child("param");
 		motion_th_3.append_attribute("Name") = "motion_th_3";
 		motion_th_3.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[3][tabidx];
-		
-		xml_node motion_th_4= variance_th.append_child("param");
+
+		xml_node motion_th_4 = variance_th.append_child("param");
 		motion_th_4.append_attribute("Name") = "motion_th_4";
 		motion_th_4.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[4][tabidx];
-		
-		xml_node motion_th_5= variance_th.append_child("param");
+
+		xml_node motion_th_5 = variance_th.append_child("param");
 		motion_th_5.append_attribute("Name") = "motion_th_5";
 		motion_th_5.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[5][tabidx];
-		
-		xml_node motion_th_6= variance_th.append_child("param");
+
+		xml_node motion_th_6 = variance_th.append_child("param");
 		motion_th_6.append_attribute("Name") = "motion_th_6";
 		motion_th_6.append_attribute("DecValue") = g_pSigamaNR->m_nMotion_TH[6][tabidx];
 
+		auto addParam = [&](pugi::xml_node& parent, const char* name, int value) {
+			pugi::xml_node p = parent.append_child("param");
+			p.append_attribute("name") = name;
+			p.append_attribute("DecValue") = value;
+			};
+		xml_node mnr = tab_node.append_child("mode");
+		mnr.append_attribute("Name") = "mnr";
+
+
+		pugi::xml_node configall = mnr.append_child("config");
+		config.append_attribute("mode") = "all";
+
+		// --- 1. Para Data ---
+		pugi::xml_node dataPara = configall.append_child("data");
+		dataPara.append_attribute("type") = "para";
+
+
+		addParam(dataPara, "dm_mnr_en", m_dlgMnr.m_structMNRXml[tabidx].mnr_en);
+		addParam(dataPara, "dm_demo_en", m_dlgMnr.m_structMNRXml[tabidx].demo_en);
+		addParam(dataPara, "dm_debug_mode", m_dlgMnr.m_structMNRXml[tabidx].debug_mode);
+		addParam(dataPara, "dm_debug_mode_en", m_dlgMnr.m_structMNRXml[tabidx].debug_mode_en);
+		addParam(dataPara, "dm_ls_str", m_dlgMnr.m_structMNRXml[tabidx].ls_str);
+		addParam(dataPara, "dm_exmt_range", m_dlgMnr.m_structMNRXml[tabidx].exmt_range);
+		addParam(dataPara, "dm_det_range", m_dlgMnr.m_structMNRXml[tabidx].det_range);
+		addParam(dataPara, "dm_flt_out_lmt", m_dlgMnr.m_structMNRXml[tabidx].flt_out_lmt);
+		addParam(dataPara, "dm_demo_pos", m_dlgMnr.m_structMNRXml[tabidx].demo_pos);
+		addParam(dataPara, "dm_ls_grad_ratio", m_dlgMnr.m_structMNRXml[tabidx].ls_grad_ratio);
+
+		// --- 2. Curve Data ---
+		pugi::xml_node dataCurve = configall.append_child("data");
+		dataCurve.append_attribute("type") = "curve";
+
+		// SG
+		addParam(dataCurve, "dm_sg_gain", m_dlgMnr.m_structMNRXml[tabidx].sg.gain);
+		addParam(dataCurve, "dm_sg_core", m_dlgMnr.m_structMNRXml[tabidx].sg.core);
+
+		// SG2IDX - 使用 sprintf_s 替代 CStringA
+		char buf[64];
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_sg2idx_map_x_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].sg2idx.map_x[i]);
+		}
+		for (int i = 0; i < 4; i++) {
+			sprintf_s(buf, "dm_sg2idx_map_k_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].sg2idx.map_k[i]);
+		}
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_sg2idx_map_y_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].sg2idx.map_y[i]);
+		}
+		addParam(dataCurve, "dm_sg2idx_map_min", m_dlgMnr.m_structMNRXml[tabidx].sg2idx.map_min);
+		addParam(dataCurve, "dm_sg2idx_map_max", m_dlgMnr.m_structMNRXml[tabidx].sg2idx.map_max);
+
+		// LG
+		addParam(dataCurve, "dm_lg_gain", m_dlgMnr.m_structMNRXml[tabidx].lg.gain);
+		addParam(dataCurve, "dm_lg_core", m_dlgMnr.m_structMNRXml[tabidx].lg.core);
+
+		// LG2IDX
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_lg2idx_map_x_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].lg2idx.map_x[i]);
+		}
+		for (int i = 0; i < 4; i++) {
+			sprintf_s(buf, "dm_lg2idx_map_k_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].lg2idx.map_k[i]);
+		}
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_lg2idx_map_y_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].lg2idx.map_y[i]);
+		}
+		addParam(dataCurve, "dm_lg2idx_map_min", m_dlgMnr.m_structMNRXml[tabidx].lg2idx.map_min);
+		addParam(dataCurve, "dm_lg2idx_map_max", m_dlgMnr.m_structMNRXml[tabidx].lg2idx.map_max);
+
+		// GRAD2WT
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_grad2wt_map_x_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].grad2wt.map_x[i]);
+		}
+		for (int i = 0; i < 4; i++) {
+			sprintf_s(buf, "dm_grad2wt_map_k_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].grad2wt.map_k[i]);
+		}
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_grad2wt_map_y_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].grad2wt.map_y[i]);
+		}
+		addParam(dataCurve, "dm_grad2wt_map_min", m_dlgMnr.m_structMNRXml[tabidx].grad2wt.map_min);
+		addParam(dataCurve, "dm_grad2wt_map_max", m_dlgMnr.m_structMNRXml[tabidx].grad2wt.map_max);
+
+		// DIR_STR
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_dir_str_map_x_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].dir_str.map_x[i]);
+		}
+		for (int i = 0; i < 4; i++) {
+			sprintf_s(buf, "dm_dir_str_map_k_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].dir_str.map_k[i]);
+		}
+		for (int i = 0; i < 5; i++) {
+			sprintf_s(buf, "dm_dir_str_map_y_%d", i);
+			addParam(dataCurve, buf, m_dlgMnr.m_structMNRXml[tabidx].dir_str.map_y[i]);
+		}
+		addParam(dataCurve, "dm_dir_str_map_min", m_dlgMnr.m_structMNRXml[tabidx].dir_str.map_min);
+		addParam(dataCurve, "dm_dir_str_map_max", m_dlgMnr.m_structMNRXml[tabidx].dir_str.map_max);
+
+		// --- 3. LR Data ---
+		pugi::xml_node dataLR = configall.append_child("data");
+		dataLR.append_attribute("type") = "lr";
+
+		addParam(dataLR, "dm_lr_en", m_dlgMnr.m_structMNRXml[tabidx].lr_en);
+		addParam(dataLR, "dm_lr_grad_core", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_core);
+		addParam(dataLR, "dm_lr_sml_min0", m_dlgMnr.m_structMNRXml[tabidx].lr_sml_min0);
+		addParam(dataLR, "dm_lr_sml_min1", m_dlgMnr.m_structMNRXml[tabidx].lr_sml_min1);
+		addParam(dataLR, "dm_lr_sml_max0", m_dlgMnr.m_structMNRXml[tabidx].lr_sml_max0);
+		addParam(dataLR, "dm_lr_grad_x_gain", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_x_gain);
+		addParam(dataLR, "dm_lr_grad_y_gain", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_y_gain);
+		addParam(dataLR, "dm_lr_dstb_thd0", m_dlgMnr.m_structMNRXml[tabidx].lr_dstb_thd0);
+		addParam(dataLR, "dm_lr_dstb_thd1", m_dlgMnr.m_structMNRXml[tabidx].lr_dstb_thd1);
+		addParam(dataLR, "dm_lr_dstb_thd2", m_dlgMnr.m_structMNRXml[tabidx].lr_dstb_thd2);
+		addParam(dataLR, "dm_lr_grad_thd0", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_thd0);
+		addParam(dataLR, "dm_lr_grad_thd1", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_thd1);
+		addParam(dataLR, "dm_lr_grad_thd2", m_dlgMnr.m_structMNRXml[tabidx].lr_grad_thd2);
+
+		for (int i = 0; i < 8; i++) {
+			sprintf_s(buf, "dm_lr_map_lut_%d", i);
+
+			addParam(dataLR, buf, m_dlgMnr.m_structMNRXml[tabidx].lr_map_lut[i]);
+		}
+
+		// --- 4. Line Para Data ---
+		pugi::xml_node dataLine = config.append_child("data");
+		dataLine.append_attribute("type") = "line_para";
+
+		addParam(dataLine, "dm_detail_ptt_en", m_dlgMnr.m_structMNRXml[tabidx].detail_ptt_en);
+		addParam(dataLine, "dm_detail_type", m_dlgMnr.m_structMNRXml[tabidx].detail_type);
+		addParam(dataLine, "dm_hline_cnt", m_dlgMnr.m_structMNRXml[tabidx].hline_cnt);
+		addParam(dataLine, "dm_hline_grad_thd", m_dlgMnr.m_structMNRXml[tabidx].hline_grad_thd);
+		addParam(dataLine, "dm_hline_pxl_thd", m_dlgMnr.m_structMNRXml[tabidx].hline_pxl_thd);
+		addParam(dataLine, "dm_vline_cnt", m_dlgMnr.m_structMNRXml[tabidx].vline_cnt);
+		// 注意：ImportXml 中似乎漏掉了 vline_cnt1 的解析，如果导入也没读，导出可以不写，或者为了完整性加上
+		// addParam(dataLine, "dm_vline_cnt1", m_structMNRXml[tabidx].vline_cnt1); 
+		addParam(dataLine, "dm_vline_grad_min", m_dlgMnr.m_structMNRXml[tabidx].vline_grad_min);
+		addParam(dataLine, "dm_vline_grad_max", m_dlgMnr.m_structMNRXml[tabidx].vline_grad_max);
+		addParam(dataLine, "dm_vline_pxl_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_pxl_thd);
+		addParam(dataLine, "dm_vline_hit_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_hit_thd);
+		addParam(dataLine, "dm_vline_pxl_low_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_pxl_low_thd);
+		addParam(dataLine, "dm_vline_pxl_high_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_pxl_high_thd);
+		addParam(dataLine, "dm_vline_cnt_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_cnt_thd);
+
+		// --- 5. Winstr Data ---
+		pugi::xml_node dataWinstr = configall.append_child("data");
+		dataWinstr.append_attribute("type") = "winstr";
+
+		for (int row = 0; row < 4; row++) {
+			for (int col = 0; col < 8; col++) {
+				sprintf_s(buf, "dm_winstr_map_lut_%d_%d", row, col);
+				addParam(dataWinstr, buf, m_dlgMnr.m_structMNRXml[tabidx].winstr_map_lut[row][col]);
+			}
+		}
+
+		// --- 6. Chroma Para Data ---
+		pugi::xml_node dataChroma = configall.append_child("data");
+		dataChroma.append_attribute("type") = "chroma_para";
+
+		addParam(dataChroma, "dm_uv_update_en", m_dlgMnr.m_structMNRXml[tabidx].uv_update_en);
+
+		for (int i = 0; i < 4; i++) {
+			sprintf_s(buf, "dm_cb%d_stt_idx", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].cb_stt_idx);
+
+			sprintf_s(buf, "dm_cb%d_end_idx", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].cb_end_idx);
+
+			sprintf_s(buf, "dm_cr%d_stt_idx", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].cr_stt_idx);
+
+			sprintf_s(buf, "dm_cr%d_end_idx", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].cr_end_idx);
+
+			sprintf_s(buf, "dm_uv%d_bld_str", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].uv_bld_str);
+
+			sprintf_s(buf, "dm_uv%d_ls_en", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].uv_ls_en);
+
+			sprintf_s(buf, "dm_uv%d_lr_en", i);
+			addParam(dataChroma, buf, m_dlgMnr.m_structMNRXml[tabidx].para[i].uv_lr_en);
+
+		}
+
+		pugi::xml_node config_weak = mnr.append_child("config");
+		config_weak.append_attribute("mode") = "medium";
+		addParam(dataChroma, "dm_str", m_dlgMnr.m_structMNRXml[tabidx].strength);
+
 		xml_node noise_meter = tab_node.append_child("mode");
-		sigmanr.append_attribute("Name") = "nm";
+		noise_meter.append_attribute("Name") = "nm";
 		for (INT modeidx = 0; modeidx < 3; modeidx++)
 		{
-			xml_node config = sigmanr.append_child("config");
+			xml_node config = noise_meter.append_child("config");
 			config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
 			xml_node enable = config.append_child("param");
@@ -1155,9 +1361,15 @@ BOOL CNoiseReductionDlg::ExportXml()
 			raw_gain.append_attribute("Name") = "v_nm_less_contst_core";
 			raw_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core;
 		}
+
+
+		
 	}
+	
+	
     //Save Xml file
     doc.save_file(dlg.GetPathName());	
+
     return true;
 }
 
@@ -1212,9 +1424,10 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 	if (!doc.load_file(xmlPath)) { //加载xml文件
         return false;
     }
-	
+
 	//root
 	xml_node root = doc.child("root");
+	m_dlgMnr.ImportXml(xmlPath);// 获取MNR参数
 	xml_node source_node;
 
 	xml_node enhance = root.first_child();
@@ -1246,6 +1459,12 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 		paramnode = paramnode.next_sibling();
 		g_pSigamaNR->m_byNRSrcIndex[srcidx] = atoi(paramnode.attribute("DecValue").value());//SigamaNR
+
+		paramnode = paramnode.next_sibling();
+		m_dlgNoiseMeter.m_byNRSrcIndex[srcidx] = atoi(paramnode.attribute("DecValue").value());//SNR2
+
+		paramnode = paramnode.next_sibling();
+		m_dlgMnr.m_byNRSrcIndex[srcidx] = atoi(paramnode.attribute("DecValue").value());//Mnr
 
 	}
 

@@ -589,13 +589,14 @@ void CDejaggyDlg::SetValue()
 }
 void CDejaggyDlg::UpdateUI(int tableIdx )
 {
-	
+	m_cmbTableIdx.ResetContent();
 	for (int i = 0;i < m_strXmlData.data_num;i++) {
 		CString str;
 		str.Format(_T("%d"), i);
 		m_cmbTableIdx.AddString(str);
 	}
 	m_cmbTableIdx.SetCurSel(tableIdx);
+	m_cmbSource.ResetContent();
 	for (int i = 0;i < m_strXmlData.map_num;i++) {
 		CString str;
 		str.Format(_T("%s:%d"), m_strXmlData.map_item[i].name, m_strXmlData.map_item[i].value);
@@ -737,8 +738,15 @@ void CDejaggyDlg::OnBnClickedBtnGetValue()
 
 void CDejaggyDlg::OnBnClickedBtbSetIndex()
 {
-	// TODO: 在此添加控件通知处理程序代码
-	m_strXmlData.map_item[m_cmbSource.GetCurSel()].value = GetDlgItemInt(IDC_EDIT_DJY_INDEX_0);
+	int idx = m_cmbSource.GetCurSel();
+	m_strXmlData.map_item[idx].value = GetDlgItemInt(IDC_EDIT_DJY_INDEX_0);
+	m_cmbSource.ResetContent();
+	for (int i = 0;i < m_strXmlData.map_num;i++) {
+		CString str;
+		str.Format(_T("%s:%d"), m_strXmlData.map_item[i].name, m_strXmlData.map_item[i].value);
+		m_cmbSource.AddString(str);
+	}
+	m_cmbSource.SetCurSel(idx);
 }
 
 

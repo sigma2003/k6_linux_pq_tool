@@ -159,7 +159,7 @@ void CVideoDecoderScript::RefreshList()
 	{
 		DWORD dwTemp = g_pVideoDecoder->m_svdScript[m_nSrcIndex][i];
 		pScript = (LPSVD_SCRIPT_UNIT)&dwTemp;
-		sprintf(szText, "0xbe17%04x", *((WORD*)pScript->byAddress));
+		sprintf(szText, "0x28b1%04x", *((WORD*)pScript->byAddress));
 		m_ctrlScript.InsertItem(i, szText);
 		sprintf(szText, "[%d:%d]", pScript->byRange>>4, pScript->byRange&0xf);
 		m_ctrlScript.SetItemText(i, 1, szText);
@@ -292,7 +292,7 @@ void CVideoDecoderScript::SaveSriptFile(LPCTSTR lpFile)
 		for (i = 0; i < nCount; i++)
 		{
 			psvdScript = (LPSVD_SCRIPT_UNIT)&g_pVideoDecoder->m_svdScript[m_nSrcIndex][i];
-			sprintf(szAddress, "0xbe17%04x", *((WORD*)psvdScript->byAddress));
+			sprintf(szAddress, "0x28b1%04x", *((WORD*)psvdScript->byAddress));
 			sprintf(szValue, "0x%02x", psvdScript->byValue);
 			sprintf(szComment, "\t#[%d:%d]", psvdScript->byRange>>4, psvdScript->byRange&0xf);
 			
@@ -311,7 +311,7 @@ void CVideoDecoderScript::SaveSriptStr(CString &str)
 	for (i = 0; i < nCount; i++)
 	{
 		psvdScript = (LPSVD_SCRIPT_UNIT)&g_pVideoDecoder->m_svdScript[m_nSrcIndex][i];
-		sprintf(szAddress, "0xbe17%04x", *((WORD*)psvdScript->byAddress));
+		sprintf(szAddress, "0x28b1%04x", *((WORD*)psvdScript->byAddress));
 		sprintf(szValue, "0x%02x", psvdScript->byValue);
 		sprintf(szComment, "\t#[%d:%d]", psvdScript->byRange>>4, psvdScript->byRange&0xf);
 		
@@ -356,7 +356,7 @@ void CVideoDecoderScript::AddScriptList(TCHAR *szCmd, TCHAR *szAddress, TCHAR *s
 {
 	if (StrCmp(szCmd, "byte") == 0)
 	{
-		if (StrStrI(szAddress, "0xbe17"))
+		if (StrStrI(szAddress, "0x28b1"))
 		{
 			DWORD dwAddress = _tcstoul(szAddress, 0, (szAddress[1]=='x')?16:10);
 			BYTE byValue = _tcstoul(szValue, 0, (szValue[1]=='x')?16:10);

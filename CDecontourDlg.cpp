@@ -56,9 +56,7 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
 	ON_BN_CLICKED(IDC_BTN_GET_VALUE, OnGetValue)
 	ON_BN_CLICKED(IDC_BUTTON_NR_READXML, OnReadXml)
 	ON_BN_CLICKED(IDC_BUTTON_NR_WRITEXML, OnWriteXml)
-	ON_BN_CLICKED(IDC_BTN_APPLY_ALL, OnApplyAll)
-	ON_BN_CLICKED(IDC_BTN_APPLY_TO, OnApplyTo)
-	ON_BN_CLICKED(IDC_BTN_APPLY_CURRENT, OnApplyCurrent)
+
 	ON_BN_CLICKED(IDC_BTB_SET_INDEX, OnSetIndex)
 
 	ON_BN_CLICKED(IDC_BTN_NR_ImportValue, OnBTNNRImportValue)
@@ -116,7 +114,15 @@ END_MESSAGE_MAP()
 
  void CDecontourDlg::OnSetIndex()
 {
-     m_pXmlData->map_item[m_cmbSource.GetCurSel()].value =GetDlgItemInt(IDC_EDIT_SRC_INDEX);
+     int idx = m_cmbSource.GetCurSel();
+     m_pXmlData->map_item[idx].value =GetDlgItemInt(IDC_EDIT_SRC_INDEX);
+     m_cmbSource.ResetContent();
+     for (int i = 0;i < m_pXmlData->map_num;i++) {
+         CString str;
+         str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);
+         m_cmbSource.AddString(str);
+     }
+     m_cmbSource.SetCurSel(idx);
      
 }
  void CDecontourDlg::OnResumeNradjust()
@@ -166,12 +172,14 @@ END_MESSAGE_MAP()
     
      }
      if (bRet) {
+         m_cmbTableIdx.ResetContent();
          for (int i = 0;i < m_pXmlData->decontour_num;i++) {
              CString str;
              str.Format(_T("%d"), i);
              m_cmbTableIdx.AddString(str);
          }
          m_cmbTableIdx.SetCurSel(0);
+         m_cmbSource.ResetContent();
          for (int i = 0;i < m_pXmlData->map_num;i++) {
              CString str;
              str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);

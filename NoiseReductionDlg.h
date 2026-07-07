@@ -21,9 +21,8 @@
 #define NR_TAB_SEL_SNR1 6
 #define NR_TAB_SEL_SNR2 7
 #define NR_TAB_SEL_NM 8
-#define NR_TAB_SEL_TNR_V 9
-#define NR_TAB_SEL_TNRZ_V 10
-#define NR_TAB_SEL_NUM 11
+#define NR_TAB_SEL_MNR 9
+#define NR_TAB_SEL_NUM 10
 
 enum
 {
@@ -52,7 +51,7 @@ enum
 #include "NoiseReductionNewSub1Dlg.h"
 #include "NoiseReductionNewSub2Dlg.h"
 #include "NoiseReductionNewSub3Dlg.h"
-
+#include "CMnrDlg.h"
 /////////////////////////////////////////////////////////////////////////////
 // CNoiseReductionDlg dialog
 
@@ -78,12 +77,13 @@ public:
 	friend class CNoiseReductionNewSub2Dlg; //NR_TAB_SEL_TNR
 	friend class CNoiseReductionNewSub3Dlg; //NR_TAB_SEL_SNR
 	friend class NoiseMeterDlg;//NR_TAB_SEL_NM
-
+	friend class CMnrDlg;//NR_TAB_SEL_NM
 	CNoiseReductionNewSub1Dlg m_dlgNRSub1; //NR_TAB_SEL_NR
 	CNoiseReductionNewSub2Dlg m_dlgNRSub2[TNR_TAB_NUM]; //NR_TAB_SEL_TNR
 	CNoiseReductionNewSub3Dlg m_dlgNRSub3[SNR_TAB_NUM]; //NR_TAB_SEL_SNR
 	CNoiseReductionNewSub2Dlg m_dlgNRSub4[NR_V_TAB_NUM]; //NR_TAB_SEL_TNR
 	NoiseMeterDlg m_dlgNoiseMeter;
+	CMnrDlg m_dlgMnr;
 	BYTE m_byNRSrcIndex[MAP_SRC_NUM];
 	int m_nNRMapIdxSel;
 	int m_nNRMapSrcSel;

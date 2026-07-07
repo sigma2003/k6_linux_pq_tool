@@ -83,7 +83,7 @@ char g_szStrength[NR_TAB_NUM][16] = {"Weak", "Medium", "Strong", "CurrentGet"};
 char g_szStrengthPer[3][8] = {"0%", "50%", "100%"};
 char g_szStrengthEx[6][10] = {"H-0%", "H-50%", "H-100%", "V-0%", "V-50%", "V-100%"};
 char g_szMapSrc[MAP_SRC_NUM][15] = {"DTV_SD", "DTV_HD", "DTV_UHD", "HDMI_SD", "HDMI_HD", "HDMI_UHD", "DVI", "JPEG",
-								"NETWORK", "HDR10", "HDR10_PLUS", "HDR_HLG" , "HDR_DOLBY"};
+								"NETWORK", "HDR10", "HDR10_PLUS", "HDR_HLG" , "HDR_DOLBY","NM","MNR"};
 char g_szMapSrcIdx[MAP_SRCINDEX_MAX_NUM][10] = {"SRCIDX0", "SRCIDX1", "SRCIDX2", "SRCIDX3", "SRCIDX4", "SRCIDX5"};
 
 

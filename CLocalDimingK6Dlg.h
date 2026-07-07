@@ -87,6 +87,15 @@ public:
     void ParseParameters(uint8_t* xml_data, local_diming_cfg_t* pt_para);
     bool readXml(const char* filePath, ConfigData* outData);
     void configDataInit(ConfigData* data);
+    void SetScrollRange();
+    void UpdateValue();
+	void GetUIData();
+    CString GetXmlPath();
+    bool ImportXml(int nSelection);
+    bool ExportXml();
+    ConfigData m_configXmlData;
+    local_diming_cfg_t m_strDimingCfg;
+    CComboBox m_comboBox;
 // 对话框数据
 #ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_LOCAL_DIMING_K6 };
@@ -101,4 +110,7 @@ public:
     afx_msg void OnBnClickedBtnSetValue();
     afx_msg void OnBnClickedBtnLdExportvalue();
     afx_msg void OnBnClickedBtnLdImportvalue();
+    afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    virtual BOOL OnInitDialog();
+    afx_msg void OnCbnSelchangeComboLdLevel();
 };

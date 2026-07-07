@@ -32,6 +32,7 @@ public:
     void GetValue();
     void GetUIData();
     void SetXmlData();
+    BYTE m_byNRSrcIndex[MAP_SRC_NUM];
 // 对话框数据
 	//#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_NR_NEW_SUB4 };
