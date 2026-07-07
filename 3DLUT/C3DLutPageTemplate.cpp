@@ -8,6 +8,7 @@
 #include "C3DLutPageTemplate.h"
 #include "GlobalDataOf3DLut.h"
 #include "Lut3DUtil.h"
+#include "../Log/AppLogger.h"
 
 // 自定义消息
 #define WM_THREAD_PROGRESS_HSV_CALIBRATION (WM_USER + 199)
@@ -118,7 +119,7 @@ BOOL C3DLutPageTemplate::OnInitDialog()
 	InitTabItem(5, _T("RGB Calibration Cfg"), IDD_DIALOG_3DLUT_SUBPAGE_RGB_CALIBRATION_CFG, m_tabSubPageRGBCali);
 	InitTabItem(6, _T("Color Protect"), IDD_DIALOG_3DLUT_SUBPAGE_COLOR_PROTECT, m_tabSubPageColorProtect);
 	InitTabItem(7, _T("Loop HSV Tuning"), IDD_DIALOG_3DLUT_SUBPAGE_LOOP_HSV_TUNING, m_tabSubPageLoopHsvTuning);
-	
+
 	// 与需求方确认该界面不实现
 	// InitTabItem(8, _T("Read Color Value"), IDD_DIALOG_3DLUT_SUBPAGE_READ_COLOR_VALUE, m_tabSubPageReadColorValue);
 
@@ -218,6 +219,7 @@ void C3DLutPageTemplate::UpdateLutTable()
 void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateTableIndex()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Lut Table Index comboBox."));
 	UpdateLutTable();
 }
 
@@ -467,6 +469,8 @@ void C3DLutPageTemplate::GetCalibrationInfo()
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Export Tuning Info button."));
+
 	CFileDialog dlg(FALSE, _T("txt"), _T("TuningInfo.txt"),
 		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
 		_T("Tuning Info Files (*.txt)|*.txt||"), this);
@@ -502,12 +506,16 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExporttuning()
 		file.Close();
 	}
 
-	AfxMessageBox("Export Tuning Info Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Export Tuning Info Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Import Tuning Info button."));
+
 	CFileDialog dlg(TRUE, _T("txt"), NULL, OFN_FILEMUSTEXIST, _T("Tuning Info Files (*.txt)|*.txt||"), this);
 	if (IDOK != dlg.DoModal())
 	{
@@ -543,6 +551,7 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
 					_countof(tuning_info),
 					i);
 				AfxMessageBox(msg);
+				return;
 			}
 
 			tuning_info[i].hue_idx = n1;
@@ -566,12 +575,16 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImporttuning()
 		UpdateUi();
 	}
 
-	AfxMessageBox("Import TuningInfo.txt Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Import TuningInfo.txt Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExportrgb()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Export Rgb Measure button."));
+
 	CFileDialog dlg(FALSE, _T("csv"), _T("RgbMeasureInfo.csv"),
 		OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT,
 		_T("RGB Measure Files (*.csv)|*.csv||"), this);
@@ -603,7 +616,9 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateExportrgb()
 		file.Close();
 	}
 
-	AfxMessageBox("Export RGB Measure Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Export RGB Measure Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutPageTemplate::getRGBFromI(ULONG inRGB, ULONG& outR, ULONG& outG, ULONG& outB)
@@ -621,6 +636,8 @@ ULONG C3DLutPageTemplate::getIFromRGB(ULONG red, ULONG green, ULONG blue)
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImportrgb()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Import Rgb Measure button."));
+
 	CFileDialog dlg(TRUE, _T("csv"), NULL, OFN_FILEMUSTEXIST, _T("RGB Measure Files (*.csv)|*.csv||"), this);
 	if (IDOK != dlg.DoModal())
 	{
@@ -669,7 +686,9 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateImportrgb()
 		m_tabSubPageRGBCali.SetDataSampleLevel(sampleValue);
 	}
 
-	AfxMessageBox("Import RGB Measure Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Import RGB Measure Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutPageTemplate::TransferData(LPBYTE buf, UINT len, UINT nCookie, UINT eUIDataID)
@@ -706,12 +725,16 @@ void C3DLutPageTemplate::OutputText(LPCTSTR lpszStr, UINT nCookie, UINT eUITextI
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Calitration button."));
+
 	BOOL useRGBMeasureFile = ((CButton*)GetDlgItem(IDC_CHECK_3DLUT_PAGE_TEMPLATE_USERGB))->GetCheck();
 	if (useRGBMeasureFile && m_lut3DMainData.info.common.calibration_enable && m_nMeasureResultListCount)
 	{
 		// OnCompleteMeasureData中，对calibration_enable判断，用到m_measureResultList
-		CString msg;
-		msg.Format(_T("Please Import Local RgbMeasureFile"), MB_ICONERROR);
+		CString logMsg = _T("Please Import Local RgbMeasureFile");
+		AfxMessageBox(logMsg, MB_ICONERROR);
+		LOG_ERROR(logMsg);
+
 		return;
 	}
 
@@ -720,37 +743,48 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali()
 	{
 		if (m_calibrationCurrentRunType == E_CALI_LAST)
 		{
-			// Kernel.RegisterUIInterface
+			LOG_INFO(_T("Register UI Interface."));
 			g_CFrmConnect->RegisterUIInterface(OutputText, UpdateProgress, TransferData);
 
 			ULONG* points = nullptr;
 			BOOL ret = CreateMeasureData(points, m_nMeasureResultListCount);
 			if (!ret) {
+				CString logMsg = _T("Create Measure Data failed!");
+				AfxMessageBox(logMsg);
+				LOG_ERROR(logMsg);
+
 				GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->EnableWindow(TRUE);
 				return;
 			}
 
-			// Kernel.SetPoint
+			CString logMsg;
+			logMsg.Format(_T("Set Point, measure result list count: %d."), m_nMeasureResultListCount);
+			LOG_INFO(logMsg);
+
 			g_CFrmConnect->SetPoint(E_MEASURE, points, m_nMeasureResultListCount);
 
 			delete[] points;
 			points = nullptr;
 
-			// Kernel.StartCali
+			LOG_INFO(_T("Start Calitration."));
 			ret = g_CFrmConnect->StartCali(E_MEASURE, NULL);
 			if (ret)
 			{
 				m_calibrationCurrentRunType = E_MEASURE;
 				GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->SetWindowTextA(_T("Stop"));
+				LOG_INFO(_T("Calibration state is Stop."));
 			}
 			else
 			{
 				m_nMeasureResultListCount = 0;
-				AfxMessageBox(_T("Please Connect CA and Dut!"), MB_ICONERROR);
+
+				CString logMsg = _T("Please Connect CA and Dut!");
+				AfxMessageBox(logMsg, MB_ICONERROR);
+				LOG_INFO(logMsg);
 			}
 		}
 		else {
-			// Kernel.StopCali
+			LOG_INFO(_T("Stop Calibration."));
 			g_CFrmConnect->StopCali(E_MEASURE);
 		}
 
@@ -759,8 +793,8 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateCali()
 	else
 	{
 		/* OnCompleteMeasureData中调用Kernel接口 */
+		LOG_INFO(_T("Trigger function: OnCompleteMeasureData"));
 		OnCompleteMeasureData();
-
 	}
 }
 
@@ -772,6 +806,8 @@ BOOL C3DLutPageTemplate::CreateMeasureData(ULONG*& pMeasureData, int& measureDat
 
 	if (caliMode != 2)
 	{
+		LOG_INFO(_T("Calibration Mode is not 2."));
+
 		// 不是Fast Calibration
 		measureDataCount = 4 + sampleLevel * sampleLevel * sampleLevel;
 		pMeasureData = new ULONG[measureDataCount];
@@ -794,13 +830,17 @@ BOOL C3DLutPageTemplate::CreateMeasureData(ULONG*& pMeasureData, int& measureDat
 		if (caliMode == 3)
 		{
 			// CCM
+			LOG_INFO(_T("Calibration Mode is 3."));
 			measureDataCount = 4;
 			return TRUE;
 		}
 
 		if (sampleLevel == 1)
 		{
-			AfxMessageBox(_T("Sample level cannot be 1"));
+			CString logMsg = _T("Sample level cannot be 1.");
+			AfxMessageBox(logMsg);
+			LOG_ERROR(logMsg);
+
 			delete[]pMeasureData;
 			return FALSE;
 		}
@@ -821,16 +861,20 @@ BOOL C3DLutPageTemplate::CreateMeasureData(ULONG*& pMeasureData, int& measureDat
 			}
 		}
 
+		LOG_INFO(_T("Create Measure Data Success."));
 		return TRUE;
 	}
 	else
 	{
+		LOG_INFO(_T("Calibration Mode is 2."));
+
 		// Fast Calibration
 		if (sampleLevel % 2 != 0)
 		{
 			CString msg;
 			msg.Format(_T("Sample level must be even number, current value %d"), sampleLevel);
 			AfxMessageBox(msg);
+			LOG_ERROR(msg);
 
 			delete[]pMeasureData;
 			return FALSE;
@@ -856,7 +900,10 @@ BOOL C3DLutPageTemplate::CreateMeasureData(ULONG*& pMeasureData, int& measureDat
 
 		if (sampleLevel == 2)
 		{
-			AfxMessageBox(_T("Sample level cannot be 2"));
+			CString logMsg = _T("Sample level cannot be 2.");
+			AfxMessageBox(logMsg);
+			LOG_ERROR(logMsg);
+
 			delete[]pMeasureData;
 			return FALSE;
 		}
@@ -903,6 +950,7 @@ BOOL C3DLutPageTemplate::CreateMeasureData(ULONG*& pMeasureData, int& measureDat
 			}
 		}
 
+		LOG_INFO(_T("Create Measure Data Success."));
 		return TRUE;
 	}
 }
@@ -946,6 +994,7 @@ void C3DLutPageTemplate::OnCompleteMeasureData()
 	m_vectorOfHsvCalibrationThreadIn.push_back(*param);
 
 	/* 线程: 内部调用Kernel函数 */
+	LOG_INFO(_T("Start HSV Calibration Thread."));
 	AfxBeginThread(HSVCalibrationThread, param);
 }
 
@@ -954,10 +1003,10 @@ UINT C3DLutPageTemplate::HSVCalibrationThread(LPVOID pParam)
 	HsvCalibrationThreadParam* pThreadParam = (HsvCalibrationThreadParam*)pParam;
 	if (!pThreadParam)
 	{
-		::PostMessage(pThreadParam->hWnd,
-			WM_THREAD_COMPLETE_HVS_CALIBRATION,
-			(WPARAM)1,
-			(LPARAM)nullptr);
+		//::PostMessage(pThreadParam->hWnd,
+		//	WM_THREAD_COMPLETE_HVS_CALIBRATION,
+		//	(WPARAM)1,
+		//	(LPARAM)nullptr);
 
 		return 1;
 	}
@@ -1065,6 +1114,7 @@ LRESULT C3DLutPageTemplate::OnThreadProgressHsvCalibration(WPARAM wParam, LPARAM
 	msgProgress.Format(_T("Calibration Progress %d%%"), progress);
 
 	DebugLogPrint(_T("%s\r\n"), msgProgress);
+	LOG_INFO(msgProgress);
 
 	return 0;
 }
@@ -1089,6 +1139,10 @@ LRESULT C3DLutPageTemplate::OnThreadCompleteHsvCalibration(WPARAM wParam, LPARAM
 			m_vectorOfHsvCalibrationThreadIn.pop_back();
 		}
 
+		CString logMsg;
+		logMsg.Format(_T("HSV Calibration Thread Complete, exit errCode: %d"), errCode);
+		AfxMessageBox(logMsg);
+		LOG_ERROR(logMsg);
 		return 0;
 	}
 
@@ -1103,10 +1157,15 @@ LRESULT C3DLutPageTemplate::OnThreadCompleteHsvCalibration(WPARAM wParam, LPARAM
 	// 处理右上角按钮状态
 	UpdateUiCaliResults();
 
-	DebugLogPrint(_T("Calibration Progress 100%%\r\n"));
-	DebugLogPrint(_T("Calibration Complete\r\n"));
+	CString logMsg = _T("Calibration Progress 100%%\r\n");
+	DebugLogPrint(logMsg);
+	LOG_INFO(logMsg);
 
-	m_calibrationCurrentRunType == E_CALI_LAST;
+	logMsg = _T("Calibration Complete\r\n");
+	DebugLogPrint(logMsg);
+	LOG_INFO(logMsg);
+
+	m_calibrationCurrentRunType = E_CALI_LAST;
 	GetDlgItem(IDC_BUTTON_3DLUT_PAGE_TEMPLATE_CALI)->SetWindowTextA(_T("Calibration"));
 
 	if (pData3DLutN6pro) {
@@ -1122,6 +1181,7 @@ LRESULT C3DLutPageTemplate::OnThreadExceptionHsvCalibration(WPARAM wParam, LPARA
 
 	if (msg != nullptr) {
 		AfxMessageBox(*msg);
+		LOG_ERROR(*msg);
 		delete msg;
 	}
 
@@ -1176,6 +1236,8 @@ void C3DLutPageTemplate::Apart3DLutItem(int rLeft, int gLeft, int bLeft, Dpy3DLu
 void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateCaliResults()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Cali Result comboBox."));
+
 	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
 	int currentIdx = pCombo->GetCurSel();
 
@@ -1185,14 +1247,18 @@ void C3DLutPageTemplate::OnSelchangeCombo3dlutPageTemplateCaliResults()
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateUncali()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Undo Calibration Result."));
+
 	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
 	int currentIdx = pCombo->GetCurSel() - 1;
 
 	if (currentIdx < 0)
 	{
+		LOG_ERROR(_T("Undo Calibration Index < 0."));
 		return;
 	}
 
+	LOG_INFO(_T("Trigger Set Calibration Result."));
 	if (SetCaliResult(currentIdx))
 	{
 		pCombo->SetCurSel(currentIdx);
@@ -1202,14 +1268,18 @@ void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateUncali()
 void C3DLutPageTemplate::OnClickedButton3dlutPageTemplateRecali()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Redo Calibration Result."));
+
 	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_PAGE_TEMPLATE_CALI_RESULTS);
 	int currentIdx = pCombo->GetCurSel() + 1;
 
 	if (currentIdx >= m_vectorOfHsvCalibrationThreadIn.size())
 	{
+		LOG_ERROR(_T("Redo Calibration Index >= size()."));
 		return;
 	}
 
+	LOG_INFO(_T("Trigger Set Calibration Result."));
 	if (SetCaliResult(currentIdx))
 	{
 		pCombo->SetCurSel(currentIdx);
@@ -1288,7 +1358,12 @@ BOOL C3DLutPageTemplate::SetCaliResult(int index)
 
 	if (index < 0 || index >= m_vectorOfHsvCalibrationThreadIn.size())
 	{
-		DebugLogPrint(_T("occur SetCaliResult exception! Index out of range. Index=%d, Cache Length=%d\r\n"), index, m_vectorOfHsvCalibrationThreadIn.size());
+		CString logMsg;
+		logMsg.Format(_T("occur SetCaliResult exception! Index out of range. Index=%d, Cache Length=%d\r\n"), index, m_vectorOfHsvCalibrationThreadIn.size());
+
+		DebugLogPrint(logMsg);
+		LOG_ERROR(logMsg);
+
 		return FALSE;
 	}
 
@@ -1302,7 +1377,7 @@ BOOL C3DLutPageTemplate::SetCaliResult(int index)
 	HsvCalibrationThreadParam calibrationParam = m_vectorOfHsvCalibrationThreadIn[index];
 
 	// 更新数据m_lut3DMainData.info.tuning_info
-	memcpy(m_lut3DMainData.info.tuning_info, calibrationParam.tuning_info, sizeof(m_lut3DMainData.info.tuning_info));	
+	memcpy(m_lut3DMainData.info.tuning_info, calibrationParam.tuning_info, sizeof(m_lut3DMainData.info.tuning_info));
 	SetCalibrationInfo();
 	// 更新LumaBin0~3/HueOff界面
 	m_tabSubPageLumaBin0.UpdateUi();
@@ -1312,7 +1387,7 @@ BOOL C3DLutPageTemplate::SetCaliResult(int index)
 	m_tabSubPageHueOffset.UpdateUi();
 
 	// 更新数据m_lut3DMainData.info.color_protect
-	memcpy(&m_lut3DMainData.info.color_protect, &calibrationParam.color_protect, sizeof(Lut3DMain));
+	memcpy(&m_lut3DMainData.info.color_protect, &calibrationParam.color_protect, sizeof(Lut3DColorProtect));
 	m_tabSubPageColorProtect.SetData(m_lut3DMainData.info.color_protect);
 	// 更新Color Protect界面
 	m_tabSubPageColorProtect.UpdateUi();
@@ -1335,5 +1410,6 @@ BOOL C3DLutPageTemplate::SetCaliResult(int index)
 
 	// 未使用变量存储current cache，界面有体现
 
+	LOG_INFO(_T("Set Calibration Result Complete."));
 	return TRUE;
 }

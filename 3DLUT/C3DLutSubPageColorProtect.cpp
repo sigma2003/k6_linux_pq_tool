@@ -169,7 +169,7 @@ void C3DLutSubPageColorProtect::OnKillfocusEdit3dlutSubpageColorProtectLumaSlope
 void C3DLutSubPageColorProtect::OnKillfocusEdit3dlutSubpageColorProtectLumaSlope2()
 {
 	// TODO: 在此添加控件通知处理程序代码
-	FormatInput(IDC_EDIT_3DLUT_SUBPAGE_COLOR_PROTECT_LUMA_SLOPE2, 1, m_lut3DColorProtect.luma_slope1);
+	FormatInput(IDC_EDIT_3DLUT_SUBPAGE_COLOR_PROTECT_LUMA_SLOPE2, 1, m_lut3DColorProtect.luma_slope2);
 }
 
 BOOL C3DLutSubPageColorProtect::PreTranslateMessage(MSG* pMsg)

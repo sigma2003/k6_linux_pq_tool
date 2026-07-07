@@ -268,6 +268,12 @@ void C3DLutSubPageLoopHsvTuning::SetDataLutTable(Dpy3DLutData* pDpy3DLutData)
 
 void C3DLutSubPageLoopHsvTuning::InitLutData()
 {
+	if (m_pDpy3DLutData == nullptr) 
+	{
+		LOG_ERROR(_T("InitLutData error. m_pDpy3DLutData is NULL!"));
+		return;
+	}
+
 	Dpy3DLut* pDpy3DLutArr[] = { m_pDpy3DLutData->lut0 ,
 			m_pDpy3DLutData->lut1,
 			m_pDpy3DLutData->lut2 ,
@@ -1003,7 +1009,6 @@ UINT C3DLutSubPageLoopHsvTuning::WorkerThreadProc(LPVOID pParam)
 	int startIdx = pThreadWorkSpace->startIdx;
 	int endIdx = pThreadWorkSpace->endIdx;
 
-	// 打桩
 	int i = startIdx;
 	while (i <= endIdx)
 	{
@@ -1308,8 +1313,6 @@ void C3DLutSubPageLoopHsvTuning::SetControlsForStartThread(C3DLutSubPageLoopHsvT
 		GetDlgItem(m_nControlIds[i].staticCurIdxVal)->ShowWindow(SW_HIDE);
 		SetDlgItemText(m_nControlIds[i].staticCurIdxVal, _T("-1"));
 
-		// TODO： 重置其他的RUN按钮，如果此时在执行，也应该重置线程，源代码有问题吧 ...............
-
 		// 按钮
 		GetDlgItem(m_nControlIds[i].btnRun)->EnableWindow(FALSE);
 
@@ -1322,13 +1325,13 @@ void C3DLutSubPageLoopHsvTuning::SetControlsForPauseThread(C3DLutSubPageLoopHsvT
 {
 	for (int i = 0; i < _countof(m_nControlIds); i++) {
 		// 编辑框
-		GetDlgItem(m_nControlIds[i].editStartId)->EnableWindow(TRUE);
+		// GetDlgItem(m_nControlIds[i].editStartId)->EnableWindow(TRUE);
 
 		// 滑动条
 		GetDlgItem(m_nControlIds[i].slider)->EnableWindow(TRUE);
 
 		// 编辑框
-		GetDlgItem(m_nControlIds[i].editEndId)->EnableWindow(TRUE);
+		// GetDlgItem(m_nControlIds[i].editEndId)->EnableWindow(TRUE);
 
 		// 下拉框
 		GetDlgItem(m_nControlIds[i].combobox)->EnableWindow(TRUE);

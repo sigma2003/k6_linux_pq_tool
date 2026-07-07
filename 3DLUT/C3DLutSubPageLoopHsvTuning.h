@@ -2,6 +2,7 @@
 #include <vector>
 #include "afxdialogex.h"
 #include "DataStruct.h"
+#include <atomic>
 
 // C3DLutSubPageLoopHsvTuning 对话框
 

@@ -6,6 +6,7 @@
 #include "afxdialogex.h"
 #include "C3DLutDlg.h"
 #include "Lut3DUtil.h"
+#include "../Log/AppLogger.h"
 
 extern CFrmConnect* g_CFrmConnect;
 
@@ -144,6 +145,8 @@ void C3DLutDlg::OnInitPageTemplate()
 void C3DLutDlg::OnClickedButton3dlutLayoutMainImport()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Import button."));
+
 	BOOL bRet = FALSE;
 	if (!g_CFrmConnect->m_bTvConnect) {
 		bRet = ImportXml();
@@ -181,10 +184,14 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainImport()
 		// 更新整个下方区域
 		OnSelchangeCombo3dlutLayoutMainType();
 
-		AfxMessageBox(_T("Import 3DLut parameter Succeeded!"), MB_ICONINFORMATION);
+		CString logMsg = _T("Import 3DLut parameter Succeeded!");
+		AfxMessageBox(logMsg, MB_ICONINFORMATION);
+		LOG_INFO(logMsg);
 	}
 	else {
-		AfxMessageBox(_T("Import 3DLut parameter Failed!"), MB_ICONERROR);
+		CString logMsg = _T("Import 3DLut parameter Failed!");
+		AfxMessageBox(logMsg, MB_ICONERROR);
+		LOG_ERROR(logMsg);
 	}
 }
 
@@ -383,6 +390,8 @@ void C3DLutDlg::DecontructXmlLutTable(int tableIdx, int lutTableIdx, xml_node& l
 void C3DLutDlg::OnClickedButton3dlutLayoutMainExport()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Export button."));
+
 	CComboBox* pComboTableIndex = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_LAYOUT_MAIN_TYPE);
 	int tableIndex = pComboTableIndex->GetCurSel();
 
@@ -392,11 +401,15 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainExport()
 	BOOL bRet = ExportXml();
 	if (bRet)
 	{
-		AfxMessageBox(_T("Export 3D Lut parameter Succeeded!", MB_ICONINFORMATION));
+		CString logMsg = _T("Export 3D Lut parameter Succeeded!");
+		AfxMessageBox(logMsg, MB_ICONINFORMATION);
+		LOG_INFO(logMsg);
 	}
 	else
 	{
-		AfxMessageBox(_T("Export 3D Lut parameter Failed!", MB_ICONERROR));
+		CString logMsg = _T("Export 3D Lut parameter Failed!");
+		AfxMessageBox(logMsg, MB_ICONERROR);
+		LOG_ERROR(logMsg);
 	}
 }
 
@@ -585,6 +598,7 @@ void C3DLutDlg::OnSelchangeCombo3dlutLayoutMainSource()
 void C3DLutDlg::OnClickedButton3dlutLayoutMainSetIndex()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Set Index button."));
 
 	// 编辑框输入的idx
 	int idx = GetDlgItemInt(IDC_EDIT_3DLUT_LAYOUT_MAIN_INDEX);
@@ -602,11 +616,15 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainSetIndex()
 	m_bindSource[comboIdx].tableIndex = idx;
 
 	OnInitBindSource();
+
+	LOG_INFO(_T("Set Index complete."));
 }
 
 void C3DLutDlg::OnClickedButton3dlutLayoutMainApplyAll()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Apply All button."));
+
 	if (IDYES != AfxMessageBox(_T("Do you want to apply the setting to all source?"), MB_YESNO | MB_ICONQUESTION))
 	{
 		return;
@@ -630,12 +648,16 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainApplyAll()
 		memcpy(&m_lut3DMainData[i], &m_lut3DMainData[operationTableIdx], sizeof(Lut3DMain));
 	}
 
-	AfxMessageBox("Apply all 3D Lut parameter Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Apply all 3D Lut parameter Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutDlg::OnClickedButton3dlutLayoutMainApplyTo()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Apply To button."));
+
 	CMenu menu;
 	if (!menu.CreatePopupMenu())
 	{
@@ -683,6 +705,7 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainApplyTo()
 	}
 
 	if (tableIndex == OPERATION_TABLE_NUM) {
+		LOG_INFO(_T("Trigger Apply All button from Apply To."));
 		OnClickedButton3dlutLayoutMainApplyAll();
 	}
 	else {
@@ -692,14 +715,17 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainApplyTo()
 		memcpy(&m_lut3DMainData[tableIndex], &m_lut3DMainData[operationTableIdx], sizeof(Lut3DMain));
 
 		CString msg;
-		msg.Format("Apply parameters from table index %d to %d Succeeded", operationTableIdx, tableIndex);
+		msg.Format("Apply parameters from table index %d to %d Succeeded.", operationTableIdx, tableIndex);
 		AfxMessageBox(msg, MB_ICONINFORMATION);
+		LOG_INFO(msg);
 	}
 }
 
 void C3DLutDlg::OnClickedButton3dlutLayoutMainSetValue()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Set Value button."));
+
 	if (g_bThreadRunning) {
 		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
@@ -716,6 +742,8 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainSetValue()
 void C3DLutDlg::OnClickedButton3dlutLayoutMainGetValue()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Get Value button."));
+
 	if (g_bThreadRunning) {
 		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
@@ -733,11 +761,13 @@ void C3DLutDlg::SetValue()
 {
 	CComboBox* pComboTableIndex = (CComboBox*)GetDlgItem(IDC_COMBO_3DLUT_LAYOUT_MAIN_TYPE);
 	int operationTableIdx = pComboTableIndex->GetCurSel();
-	Lut3DMain sendLutData;
-	
+	Dpy3DLutData sendLutData;
+
 	// 拷贝本地数据到临时内存
-	memcpy(&sendLutData, &m_lut3DMainData[operationTableIdx].lut_tables,  sizeof(Dpy3DLutData));
-	
+	memcpy(&sendLutData, &m_lut3DMainData[operationTableIdx].lut_tables, sizeof(Dpy3DLutData));
+
+	LOG_INFO(_T("Write 3D Lut parameter Start."));
+
 	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_3D_LUT,
 		BSL_CMD_WRITE_TUNING_MODULE,
 		&sendLutData,
@@ -745,17 +775,22 @@ void C3DLutDlg::SetValue()
 
 	if (!bRet)
 	{
-		AfxMessageBox("Write 3D Lut parameter Failed!", MB_ICONERROR);
+		CString logMsg = _T("Write 3D Lut parameter Failed!");
+		AfxMessageBox(logMsg, MB_ICONERROR);
+		LOG_ERROR(logMsg);
 	}
 	else
 	{
-		AfxMessageBox("Write 3D Lut parameter Succeeded!", MB_ICONINFORMATION);
+		CString logMsg = _T("Write 3D Lut parameter Succeeded!");
+		AfxMessageBox(logMsg, MB_ICONINFORMATION);
+		LOG_INFO(logMsg);
 	}
 }
 
 void C3DLutDlg::GetValue()
 {
 	Dpy3DLutData recvLutData;
+	LOG_INFO(_T("Read 3D Lut parameter Start."));
 
 	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_3D_LUT,
 		BSL_CMD_READ_TUNING_MODULE,
@@ -764,7 +799,10 @@ void C3DLutDlg::GetValue()
 
 	if (nRet != sizeof(Dpy3DLutData))
 	{
-		AfxMessageBox("Read 3D Lut parameter Failed!", MB_ICONERROR);
+		CString logMsg = _T("Read 3D Lut parameter Failed!");
+		AfxMessageBox(logMsg, MB_ICONERROR);
+		LOG_ERROR(logMsg);
+
 		return;
 	}
 
@@ -778,12 +816,16 @@ void C3DLutDlg::GetValue()
 	m_page3DLutPageTemplate.SetMemory(&m_lut3DMainData[operationTableIdx]);
 	m_page3DLutPageTemplate.UpdateUi();
 
-	AfxMessageBox("Read 3D Lut parameter Succeeded!", MB_ICONINFORMATION);
+	CString logMsg = _T("Read 3D Lut parameter Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
 
 void C3DLutDlg::OnClickedButton3dlutLayoutMainWriteXml()
 {
 	// TODO: 在此添加控件通知处理程序代码
+	LOG_INFO(_T("Click Write Xml button."));
+
 	if (g_bThreadRunning) {
 		AfxMessageBox("Background thread is running, try again later.", MB_ICONERROR);
 		return;
@@ -834,5 +876,7 @@ void C3DLutDlg::OnClickedButton3dlutLayoutMainWriteXml()
 		}
 	}
 
-	AfxMessageBox(_T("Write xml Succeeded!"), MB_ICONINFORMATION);
+	CString logMsg = _T("Write xml Succeeded!");
+	AfxMessageBox(logMsg, MB_ICONINFORMATION);
+	LOG_INFO(logMsg);
 }
