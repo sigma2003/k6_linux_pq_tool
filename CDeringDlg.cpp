@@ -204,7 +204,8 @@ void CDeringDlg::OnCbnSelchangeComboNrSrcIndex()
 
 BOOL CDeringDlg::ExportXml()
 {
-
+	m_dlgDreingSub.GetDlgItemValue();
+	memcpy(&(m_strDeringXmlData.dering_list[m_cmbTableIndex.GetCurSel()]) ,&m_Dering_data, sizeof(DERING));
 	CFileDialog dlg(FALSE, _T("xml"), _T("DERING.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("DERING Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
 
 	if (IDOK != dlg.DoModal())
@@ -228,6 +229,10 @@ BOOL CDeringDlg::ExportXml()
 	xml_node enhance1 = root.append_child("enhance");
 	enhance1.append_attribute("version") = GetCurrentTimeByMinite();
 
+	xml_node enhance2 = root.append_child("enhance");
+	enhance2.append_attribute("chip_version") = "UIS6761";
+
+	
 	//input_mapping_table
 	xml_node input_mapping_table_node = root.append_child("mode");
 	input_mapping_table_node.append_attribute("Name") = "input_mapping_table";

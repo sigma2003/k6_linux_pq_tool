@@ -42,6 +42,7 @@ CNoiseReductionDlg::CNoiseReductionDlg(CWnd* pParent /*=NULL*/)
 	InitialMapSrcIndex(m_byNRSrcIndex);
 	m_nNRMapSrcSel = MAP_SRC_DTV_SD;
 	m_nNRMapIdxSel = m_byNRSrcIndex[m_nNRMapSrcSel];
+	m_nNRMapIdxSel = 0;
 	InitialValue();
 }
 
@@ -318,6 +319,7 @@ BOOL CNoiseReductionDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			if (m_nNRMapIdxSel == nSel) break;
 			m_nNRMapIdxSel = nSel;
 			SetDlgItem();
+			m_dlgMnr.OnCbnSelchangeComboNrSrcIndex();
 		    if (g_CFrmConnect->m_bTvConnect && m_bNRSync) SetValue();
 		}
 		else if (nCtrlID == IDC_COMBO_NR_SRC)
@@ -548,7 +550,10 @@ void CNoiseReductionDlg::OnSetIndex()
 			m_dlgNRSub3[1].m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
 			break;
 		case 8:
-			g_pNoiseMeter->m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
+			m_dlgNoiseMeter.m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
+			break;
+		case 9:
+			m_dlgMnr.m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
 			break;
 	}
 	m_byNRSrcIndex[m_nNRMapSrcSel] = nIndex;
@@ -632,6 +637,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 		return FALSE;
 	}
 	m_dlgNoiseMeter.GetUIData();
+	m_dlgMnr.GetUIData();
 	//xml	
 	xml_document doc;
 	//declaration
@@ -698,11 +704,11 @@ BOOL CNoiseReductionDlg::ExportXml()
 
 		param_node = source_node.append_child("param");
 		param_node.append_attribute("Name") = "mnr";
-		param_node.append_attribute("DecValue") = m_dlgNRSub3[1].m_byNRSrcIndex[srcidx];
+		param_node.append_attribute("DecValue") = m_dlgMnr.m_byNRSrcIndex[srcidx];
 
 		param_node = source_node.append_child("param");
 		param_node.append_attribute("Name") = "nm";
-		param_node.append_attribute("DecValue") = g_pSigamaNR->m_byNRSrcIndex[srcidx];
+		param_node.append_attribute("DecValue") = m_dlgNoiseMeter.m_byNRSrcIndex[srcidx];
 	}
 
 	xml_node tab_node;
@@ -1109,7 +1115,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 
 
 		pugi::xml_node configall = mnr.append_child("config");
-		config.append_attribute("mode") = "all";
+		configall.append_attribute("mode") = "all";
 
 		// --- 1. Para Data ---
 		pugi::xml_node dataPara = configall.append_child("data");
@@ -1117,16 +1123,20 @@ BOOL CNoiseReductionDlg::ExportXml()
 
 
 		addParam(dataPara, "dm_mnr_en", m_dlgMnr.m_structMNRXml[tabidx].mnr_en);
-		addParam(dataPara, "dm_demo_en", m_dlgMnr.m_structMNRXml[tabidx].demo_en);
-		addParam(dataPara, "dm_debug_mode", m_dlgMnr.m_structMNRXml[tabidx].debug_mode);
-		addParam(dataPara, "dm_debug_mode_en", m_dlgMnr.m_structMNRXml[tabidx].debug_mode_en);
+		addParam(dataPara, "mnr_demo_en", m_dlgMnr.m_structMNRXml[tabidx].demo_en);
+		addParam(dataPara, "mnr_demo_mode", m_dlgMnr.m_structMNRXml[tabidx].demo_mode);
+		addParam(dataPara, "debug_mode", m_dlgMnr.m_structMNRXml[tabidx].debug_mode);
+		addParam(dataPara, "debug_mode_en", m_dlgMnr.m_structMNRXml[tabidx].debug_mode_en);
 		addParam(dataPara, "dm_ls_str", m_dlgMnr.m_structMNRXml[tabidx].ls_str);
 		addParam(dataPara, "dm_exmt_range", m_dlgMnr.m_structMNRXml[tabidx].exmt_range);
 		addParam(dataPara, "dm_det_range", m_dlgMnr.m_structMNRXml[tabidx].det_range);
 		addParam(dataPara, "dm_flt_out_lmt", m_dlgMnr.m_structMNRXml[tabidx].flt_out_lmt);
-		addParam(dataPara, "dm_demo_pos", m_dlgMnr.m_structMNRXml[tabidx].demo_pos);
+		addParam(dataPara, "mnr_demo_pos", m_dlgMnr.m_structMNRXml[tabidx].demo_pos);
 		addParam(dataPara, "dm_ls_grad_ratio", m_dlgMnr.m_structMNRXml[tabidx].ls_grad_ratio);
-
+		addParam(dataPara, "dm_grad_s_gain", m_dlgMnr.m_structMNRXml[tabidx].grad_s.gain);
+		addParam(dataPara, "dm_grad_s_core", m_dlgMnr.m_structMNRXml[tabidx].grad_s.core);
+		addParam(dataPara, "dm_grad_l_gain", m_dlgMnr.m_structMNRXml[tabidx].grad_l.gain);
+		addParam(dataPara, "dm_grad_l_core", m_dlgMnr.m_structMNRXml[tabidx].grad_l.core);
 		// --- 2. Curve Data ---
 		pugi::xml_node dataCurve = configall.append_child("data");
 		dataCurve.append_attribute("type") = "curve";
@@ -1229,7 +1239,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 		}
 
 		// --- 4. Line Para Data ---
-		pugi::xml_node dataLine = config.append_child("data");
+		pugi::xml_node dataLine = configall.append_child("data");
 		dataLine.append_attribute("type") = "line_para";
 
 		addParam(dataLine, "dm_detail_ptt_en", m_dlgMnr.m_structMNRXml[tabidx].detail_ptt_en);
@@ -1239,7 +1249,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 		addParam(dataLine, "dm_hline_pxl_thd", m_dlgMnr.m_structMNRXml[tabidx].hline_pxl_thd);
 		addParam(dataLine, "dm_vline_cnt", m_dlgMnr.m_structMNRXml[tabidx].vline_cnt);
 		// 注意：ImportXml 中似乎漏掉了 vline_cnt1 的解析，如果导入也没读，导出可以不写，或者为了完整性加上
-		// addParam(dataLine, "dm_vline_cnt1", m_structMNRXml[tabidx].vline_cnt1); 
+		addParam(dataLine, "dm_vline_cnt1", m_dlgMnr.m_structMNRXml[tabidx].vline_cnt1);
 		addParam(dataLine, "dm_vline_grad_min", m_dlgMnr.m_structMNRXml[tabidx].vline_grad_min);
 		addParam(dataLine, "dm_vline_grad_max", m_dlgMnr.m_structMNRXml[tabidx].vline_grad_max);
 		addParam(dataLine, "dm_vline_pxl_thd", m_dlgMnr.m_structMNRXml[tabidx].vline_pxl_thd);
@@ -1291,7 +1301,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 
 		pugi::xml_node config_weak = mnr.append_child("config");
 		config_weak.append_attribute("mode") = "medium";
-		addParam(dataChroma, "dm_str", m_dlgMnr.m_structMNRXml[tabidx].strength);
+		addParam(config_weak, "dm_str", m_dlgMnr.m_structMNRXml[tabidx].strength);
 
 		xml_node noise_meter = tab_node.append_child("mode");
 		noise_meter.append_attribute("Name") = "nm";
@@ -1358,8 +1368,8 @@ BOOL CNoiseReductionDlg::ExportXml()
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[i];
 			}
 			xml_node v_nm_less_contst_core = config.append_child("param");
-			raw_gain.append_attribute("Name") = "v_nm_less_contst_core";
-			raw_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core;
+			v_nm_less_contst_core.append_attribute("Name") = "v_nm_less_contst_core";
+			v_nm_less_contst_core.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core;
 		}
 
 
@@ -1428,6 +1438,8 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 	//root
 	xml_node root = doc.child("root");
 	m_dlgMnr.ImportXml(xmlPath);// 获取MNR参数
+	m_dlgMnr.UpdateUI();
+	m_dlgMnr.OnCbnSelchangeComboCurveType();
 	xml_node source_node;
 
 	xml_node enhance = root.first_child();
@@ -1800,7 +1812,7 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 		config = noise_meter_node.first_child();
 		for (INT modeidx = 0; modeidx < 3; modeidx++)
 		{
-			config = config.next_sibling();  
+
 
 			paramnode = config.first_child();
 			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable = atoi(paramnode.attribute("DecValue").value());//nm_en
@@ -1911,7 +1923,8 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 		
 			paramnode = paramnode.next_sibling();
 			m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core = atoi(paramnode.attribute("DecValue").value());
-		}
+			config = config.next_sibling();
+}
 	}
 
 
@@ -1923,6 +1936,11 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 	{
 
 		memcpy(m_byNRSrcIndex,m_dlgNRSub3[0].m_byNRSrcIndex,MAP_SRC_NUM*sizeof(BYTE));
+	}
+	else if (m_nNRTabSel == 8)
+	{
+
+		memcpy(m_byNRSrcIndex, m_dlgMnr.m_byNRSrcIndex, MAP_SRC_NUM * sizeof(BYTE));
 	}
 	else
 		memcpy(m_byNRSrcIndex,m_dlgNRSub3[1].m_byNRSrcIndex,MAP_SRC_NUM*sizeof(BYTE));

@@ -131,6 +131,8 @@ protected:
 
 	DECLARE_MESSAGE_MAP()
 public:
+	int m_nCurveType;
+	int m_nCbIndex;
 	CComboBox m_cmbCurveType;
 	CComboBox m_cmbCbCruvIndex;
 	afx_msg void OnBnClickedBtnSetValue();

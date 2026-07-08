@@ -164,7 +164,7 @@ void CDejaggySub1::OnMouseMove(UINT nFlags, CPoint point)
 	{
 		if (CheckRange(point))
 		{
-			m_bMovePt = TRUE;
+			m_bMovePt = false;
 			m_ptDropCur = point;
 			DrawDJYMapCurve();
 		}
@@ -231,7 +231,7 @@ void CDejaggySub1::DrawDJYMapCurve()
 	{
 		if (m_nSetPtSel == i)
 		{
-			if (m_bMovePt)
+			/*if (m_bMovePt)
 			{
 				pt.x = abs(m_ptDropCur.x - m_rectCur.left);
 				pt.y = abs(m_ptDropCur.y - m_rectCur.top);
@@ -259,7 +259,7 @@ void CDejaggySub1::DrawDJYMapCurve()
 
 				//m_pDlgTNR[m_nTNRTabSel].CalcSlope(pTNRSet);
 			}
-			else
+			else*/
 			{
 				dptValue.x = (double)pTNRSet->x[i];
 				dptValue.y = (double)pTNRSet->y[i];

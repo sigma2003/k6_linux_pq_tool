@@ -148,6 +148,7 @@ private:
     void ModeToDctr(DCTR_DATA* dst, const MODE_DCTR* src);
     void UpdateCurveConfig();
     void UpdateUI();
+    void GetUIData();
 
 
 

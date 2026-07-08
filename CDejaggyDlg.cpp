@@ -206,59 +206,59 @@ BOOL CDejaggyDlg::WriteXml(CString path, LPXMLDATA pData)
 			};
 
 		// --- 基础使能与增益 ---
-		addParam("reg_djg_enable", arrData.reg_djg_enable);
-		addParam("reg_djg_clr_prct_enable", arrData.reg_djg_clr_prct_enable);
-		addParam("reg_djg_final_gain", arrData.reg_djg_final_gain);
+		addParam("djg_enable", arrData.reg_djg_enable);
+		addParam("djg_clr_prct_enable", arrData.reg_djg_clr_prct_enable);
+		addParam("djg_final_gain", arrData.reg_djg_final_gain);
 
 		// --- config_2 [0]: Projection (Prj) ---
-		addParam("reg_djg_prj_slope_x0", arrData.config_2[0].slope_x0);
-		addParam("reg_djg_prj_slope_x1", arrData.config_2[0].slope_x1);
-		addParam("reg_djg_prj_slope_y0", arrData.config_2[0].slope_y0);
-		addParam("reg_djg_prj_slope_y1", arrData.config_2[0].slope_y1);
-		addParam("reg_djg_prj_slope_s0", arrData.config_2[0].slope_s0);
+		addParam("djg_prj_slope_x0", arrData.config_2[0].slope_x0);
+		addParam("djg_prj_slope_x1", arrData.config_2[0].slope_x1);
+		addParam("djg_prj_slope_y0", arrData.config_2[0].slope_y0);
+		addParam("djg_prj_slope_y1", arrData.config_2[0].slope_y1);
+		addParam("djg_prj_slope_s0", arrData.config_2[0].slope_s0);
 
 		// --- config_2 [1]: Global Mag (Gmag) ---
-		addParam("reg_djg_gmag_slope_x0", arrData.config_2[1].slope_x0);
-		addParam("reg_djg_gmag_slope_x1", arrData.config_2[1].slope_x1);
-		addParam("reg_djg_gmag_slope_y0", arrData.config_2[1].slope_y0);
-		addParam("reg_djg_gmag_slope_y1", arrData.config_2[1].slope_y1);
-		addParam("reg_djg_gmag_slope_s0", arrData.config_2[1].slope_s0);
+		addParam("djg_gmag_slope_x0", arrData.config_2[1].slope_x0);
+		addParam("djg_gmag_slope_x1", arrData.config_2[1].slope_x1);
+		addParam("djg_gmag_slope_y0", arrData.config_2[1].slope_y0);
+		addParam("djg_gmag_slope_y1", arrData.config_2[1].slope_y1);
+		addParam("djg_gmag_slope_s0", arrData.config_2[1].slope_s0);
 
 		// --- config_2 [2]: Global Mag Map (Gmag Map) ---
-		addParam("reg_djg_gmag_map_slope_x0", arrData.config_2[2].slope_x0);
-		addParam("reg_djg_gmag_map_slope_x1", arrData.config_2[2].slope_x1);
-		addParam("reg_djg_gmag_map_slope_y0", arrData.config_2[2].slope_y0);
-		addParam("reg_djg_gmag_map_slope_y1", arrData.config_2[2].slope_y1);
-		addParam("reg_djg_gmag_map_slope_s0", arrData.config_2[2].slope_s0);
+		addParam("djg_gmag_map_slope_x0", arrData.config_2[2].slope_x0);
+		addParam("djg_gmag_map_slope_x1", arrData.config_2[2].slope_x1);
+		addParam("djg_gmag_map_slope_y0", arrData.config_2[2].slope_y0);
+		addParam("djg_gmag_map_slope_y1", arrData.config_2[2].slope_y1);
+		addParam("djg_gmag_map_slope_s0", arrData.config_2[2].slope_s0);
 
 		// --- config_2 [3]: Max Gradient (Gra Max) ---
-		addParam("reg_djg_gra_max_slope_x0", arrData.config_2[3].slope_x0);
-		addParam("reg_djg_gra_max_slope_x1", arrData.config_2[3].slope_x1);
-		addParam("reg_djg_gra_max_slope_y0", arrData.config_2[3].slope_y0);
-		addParam("reg_djg_gra_max_slope_y1", arrData.config_2[3].slope_y1);
-		addParam("reg_djg_gra_max_slope_s0", arrData.config_2[3].slope_s0);
+		addParam("djg_gra_max_slope_x0", arrData.config_2[3].slope_x0);
+		addParam("djg_gra_max_slope_x1", arrData.config_2[3].slope_x1);
+		addParam("djg_gra_max_slope_y0", arrData.config_2[3].slope_y0);
+		addParam("djg_gra_max_slope_y1", arrData.config_2[3].slope_y1);
+		addParam("djg_gra_max_slope_s0", arrData.config_2[3].slope_s0);
 
 		// --- config_3 [0]: Color Protect Cb ---
-		addParam("reg_djg_clr_prct_cb_slope_x0", arrData.config_3[0].slope_x0);
-		addParam("reg_djg_clr_prct_cb_slope_x1", arrData.config_3[0].slope_x1);
-		addParam("reg_djg_clr_prct_cb_slope_x2", arrData.config_3[0].slope_x2);
-		addParam("reg_djg_clr_prct_cb_slope_x3", arrData.config_3[0].slope_x3);
-		addParam("reg_djg_clr_prct_cb_slope_y0", arrData.config_3[0].slope_y0);
-		addParam("reg_djg_clr_prct_cb_slope_y1", arrData.config_3[0].slope_y1);
-		addParam("reg_djg_clr_prct_cb_slope_y3", arrData.config_3[0].slope_y3);
-		addParam("reg_djg_clr_prct_cb_slope_s0", arrData.config_3[0].slope_s0);
-		addParam("reg_djg_clr_prct_cb_slope_s2", arrData.config_3[0].slope_s2);
+		addParam("djg_clr_prct_cb_slope_x0", arrData.config_3[0].slope_x0);
+		addParam("djg_clr_prct_cb_slope_x1", arrData.config_3[0].slope_x1);
+		addParam("djg_clr_prct_cb_slope_x2", arrData.config_3[0].slope_x2);
+		addParam("djg_clr_prct_cb_slope_x3", arrData.config_3[0].slope_x3);
+		addParam("djg_clr_prct_cb_slope_y0", arrData.config_3[0].slope_y0);
+		addParam("djg_clr_prct_cb_slope_y1", arrData.config_3[0].slope_y1);
+		addParam("djg_clr_prct_cb_slope_y3", arrData.config_3[0].slope_y3);
+		addParam("djg_clr_prct_cb_slope_s0", arrData.config_3[0].slope_s0);
+		addParam("djg_clr_prct_cb_slope_s2", arrData.config_3[0].slope_s2);
 
 		// --- config_3 [1]: Color Protect Cr ---
-		addParam("reg_djg_clr_prct_cr_slope_x0", arrData.config_3[1].slope_x0);
-		addParam("reg_djg_clr_prct_cr_slope_x1", arrData.config_3[1].slope_x1);
-		addParam("reg_djg_clr_prct_cr_slope_x2", arrData.config_3[1].slope_x2);
-		addParam("reg_djg_clr_prct_cr_slope_x3", arrData.config_3[1].slope_x3);
-		addParam("reg_djg_clr_prct_cr_slope_y0", arrData.config_3[1].slope_y0);
-		addParam("reg_djg_clr_prct_cr_slope_y1", arrData.config_3[1].slope_y1);
-		addParam("reg_djg_clr_prct_cr_slope_y3", arrData.config_3[1].slope_y3);
-		addParam("reg_djg_clr_prct_cr_slope_s0", arrData.config_3[1].slope_s0);
-		addParam("reg_djg_clr_prct_cr_slope_s2", arrData.config_3[1].slope_s2);
+		addParam("djg_clr_prct_cr_slope_x0", arrData.config_3[1].slope_x0);
+		addParam("djg_clr_prct_cr_slope_x1", arrData.config_3[1].slope_x1);
+		addParam("djg_clr_prct_cr_slope_x2", arrData.config_3[1].slope_x2);
+		addParam("djg_clr_prct_cr_slope_x3", arrData.config_3[1].slope_x3);
+		addParam("djg_clr_prct_cr_slope_y0", arrData.config_3[1].slope_y0);
+		addParam("djg_clr_prct_cr_slope_y1", arrData.config_3[1].slope_y1);
+		addParam("djg_clr_prct_cr_slope_y3", arrData.config_3[1].slope_y3);
+		addParam("djg_clr_prct_cr_slope_s0", arrData.config_3[1].slope_s0);
+		addParam("djg_clr_prct_cr_slope_s2", arrData.config_3[1].slope_s2);
 	}
 
 	// 5. 保存文件
@@ -306,127 +306,127 @@ BOOL CDejaggyDlg::ReadXml(CString path, LPXMLDATA pData)
 		CString it = tableName.Mid(pos + 1);
 		int value = _ttoi(it);
 		for (pugi::xml_node child : item.children()) {
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_enable") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_enable") == 0) {
 				pData->dejaggy_arr[value].reg_djg_enable = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_prj_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_prj_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_2[0].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_prj_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_prj_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_2[0].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_prj_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_prj_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_2[0].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_prj_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_prj_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_2[0].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_prj_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_prj_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_2[0].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_2[1].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_2[1].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_2[1].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_2[1].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_2[1].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_map_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_map_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_2[2].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_map_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_map_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_2[2].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_map_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_map_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_2[2].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_map_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_map_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_2[2].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gmag_map_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gmag_map_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_2[2].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gra_max_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gra_max_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_2[3].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gra_max_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gra_max_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_2[3].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gra_max_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gra_max_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_2[3].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gra_max_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gra_max_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_2[3].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_gra_max_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_gra_max_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_2[3].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_enable") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_enable") == 0) {
 				pData->dejaggy_arr[value].reg_djg_clr_prct_enable = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_x2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_x2") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_x2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_x3") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_x3") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_x3 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_y3") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_y3") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_y3 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cb_slope_s2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cb_slope_s2") == 0) {
 				pData->dejaggy_arr[value].config_3[0].slope_s2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_x0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_x0") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_x0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_x1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_x1") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_x1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_x2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_x2") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_x2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_x3") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_x3") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_x3 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_y0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_y0") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_y0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_y1") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_y1") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_y1 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_y3") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_y3") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_y3 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_s0") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_s0") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_s0 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_clr_prct_cr_slope_s2") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_clr_prct_cr_slope_s2") == 0) {
 				pData->dejaggy_arr[value].config_3[1].slope_s2 = child.attribute("DecValue").as_int();
 			}
-			if (strcmp(child.attribute("name").as_string(), "reg_djg_final_gain") == 0) {
+			if (strcmp(child.attribute("name").as_string(), "djg_final_gain") == 0) {
 				pData->dejaggy_arr[value].reg_djg_final_gain = child.attribute("DecValue").as_int();
 			}
 		}

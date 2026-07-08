@@ -72,7 +72,8 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
 END_MESSAGE_MAP()
  void CDecontourDlg::OnSetValue() 
 {
-     UpdateDctrFromCurveConfig();
+     //UpdateDctrFromCurveConfig();
+     GetUIData();
      SetValue();
 
 }
@@ -131,6 +132,7 @@ END_MESSAGE_MAP()
 }
  void CDecontourDlg::OnBTNNRExportValue()
 {
+     GetUIData();
      ExportXml();
 }
  void CDecontourDlg::OnBTNNRImportValue()
@@ -186,6 +188,7 @@ END_MESSAGE_MAP()
              m_cmbSource.AddString(str);
          }
          m_cmbSource.SetCurSel(0);
+         SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
          ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
          UpdateCurveConfig();
          UpdateUI();
@@ -203,6 +206,7 @@ END_MESSAGE_MAP()
  }
  void CDecontourDlg::GetValue()
  {
+
 	 INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DECONTOUR, BSL_CMD_READ_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
 
 	 if (nRet != sizeof(DCTR_DATA))
@@ -290,6 +294,7 @@ END_MESSAGE_MAP()
      {
          return FALSE;
      }
+     mXmlHandler.SetData(m_pXmlData);
      mXmlHandler.WriteToFile(dlg.GetPathName());
      AfxMessageBox("Export Decontour XML Successed!");
 	 return true;
@@ -373,6 +378,82 @@ BOOL CDecontourDlg::OnInitDialog()
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
+}
+void CDecontourDlg::GetUIData() {
+    // 1. 获取基础开关与调试模式
+    UpdateDctrFromCurveConfig();
+    m_strDctr.en = ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->GetCheck();
+    m_strDctr.dbg = m_cmbDpyDctrDbg.GetCurSel();
+
+    // 2. 获取通用寄存器参数 (从 ScrollBar 获取最新位置)
+    // 使用 GetScrollPos 确保获取的是 UI 上最新的值，即使 OnHScroll 中的更新可能有延迟或遗漏
+    
+    // Level & Diff Gains
+    m_strDctr.level_idx = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_LEVEL_IDX))->GetScrollPos();
+    m_strDctr.intp_diff_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_DIFF_GAIN))->GetScrollPos();
+    m_strDctr.grid_diff_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GRID_DIFF_GAIN))->GetScrollPos();
+    m_strDctr.pixl_diff_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_PIXL_DIFF_GAIN))->GetScrollPos();
+    m_strDctr.ctr_diff_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_DIFF_GAIN))->GetScrollPos();
+    m_strDctr.dta_diff_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DTA_DIFF_GAIN))->GetScrollPos();
+
+    // Thresholds & Mix
+    m_strDctr.ctr_pxl_thr = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_PXL_THR))->GetScrollPos();
+    m_strDctr.ctr_var_thr = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CTR_VAR_THR))->GetScrollPos();
+    m_strDctr.med_mix_th1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH1))->GetScrollPos();
+    m_strDctr.med_mix_th2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_MIX_TH2))->GetScrollPos();
+
+    // Iteration & Flat/Glow Detection
+    m_strDctr.idiff_acc_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_IDIFF_ACC_GAIN))->GetScrollPos();
+    m_strDctr.gflat_cnt_gain = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GFLAT_CNT_GAIN))->GetScrollPos();
+    m_strDctr.med_iter = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_ITER))->GetScrollPos();
+    m_strDctr.med_flat_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_FLAT_TH))->GetScrollPos();
+    m_strDctr.med_glow_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GLOW_TH))->GetScrollPos();
+    m_strDctr.med_ghigh_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MED_GHIGH_TH))->GetScrollPos();
+
+    // Coring & Sobel
+    m_strDctr.intp_cor_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_INTP_COR_TH))->GetScrollPos();
+    m_strDctr.mmdiff_cor_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MMDIFF_COR_TH))->GetScrollPos();
+    m_strDctr.coring_gain_mmdiff = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_MMDIFF))->GetScrollPos();
+    m_strDctr.coring_gain_luma = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_GAIN_LUMA))->GetScrollPos();
+    m_strDctr.sobel_th1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH1))->GetScrollPos();
+    m_strDctr.sobel_th2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SOBEL_TH2))->GetScrollPos();
+
+    // Scene & Edge Count
+    m_strDctr.scn_stb_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_STB_TH))->GetScrollPos();
+    m_strDctr.scn_cnt_mode = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_SCN_CNT_MODE))->GetScrollPos();
+    m_strDctr.edge_cnt_th1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH1))->GetScrollPos();
+    m_strDctr.edge_cnt_th2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_EDGE_CNT_TH2))->GetScrollPos();
+    m_strDctr.glow_cnt_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_GLOW_CNT_TH))->GetScrollPos();
+
+    // Bi-Diff & Mapping
+    m_strDctr.avg_bi_diff_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_AVG_BI_DIFF_TH))->GetScrollPos();
+    m_strDctr.bi_diff_ubnd = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_UBND))->GetScrollPos();
+    m_strDctr.bi_diff_map_gain1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN1))->GetScrollPos();
+    m_strDctr.bi_diff_map_gain2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_BI_DIFF_MAP_GAIN2))->GetScrollPos();
+
+    // Other Params
+    m_strDctr.coring_var_pen = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_VAR_PEN))->GetScrollPos();
+    m_strDctr.map_flat_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MAP_FLAT_TH))->GetScrollPos();
+    m_strDctr.coring_slope = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CORING_SLOPE))->GetScrollPos();
+    m_strDctr.cnt_flat_th = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_CNT_FLAG_TH))->GetScrollPos(); // 注意：IDC_SCROLLBAR_CNT_FLAG_TH 对应 cnt_flat_th
+
+    // 3. 获取当前选中曲线的配置参数 (Gain1, Gain2, Th1, Th2, Slope)
+    int nCurveIdx = m_cmbCurveType.GetCurSel();
+    if (nCurveIdx >= 0 && nCurveIdx < 9) {
+        auto& cfg = m_strCuvreConfig[nCurveIdx];
+        
+        cfg.gain1 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN1))->GetScrollPos();
+        cfg.gain2 = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_GAIN2))->GetScrollPos();
+        cfg.th1   = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH1))->GetScrollPos();
+        cfg.th2   = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_TH2))->GetScrollPos();
+        cfg.slope = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->GetScrollPos();
+
+        // 可选：根据获取到的值重新计算 slope 以确保一致性，或者直接使用 UI 上的 slope 值
+        // cfg.slope = GetSlope(cfg.gain1, cfg.gain2, cfg.th1, cfg.th2);
+    }
+    DctrToMode(&m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structDctr, &m_strDctr);
+    m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_en = m_strDctr.en;
+    m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_dbg = m_strDctr.dbg;
 }
 void CDecontourDlg::UpdateDctrFromCurveConfig()
 {
@@ -972,6 +1053,7 @@ void CDecontourDlg::ModeToDctr(DCTR_DATA* dst, const MODE_DCTR* src) {
  * @param src 源 DCTR_DATA 指针
  */
 void CDecontourDlg::DctrToMode(MODE_DCTR* dst, const DCTR_DATA* src) {
+
     dst->reg_dpy_dctr_intp_diff_gain = src->intp_diff_gain;
     dst->reg_dpy_dctr_grid_diff_gain = src->grid_diff_gain;
     dst->reg_dpy_dctr_pixl_diff_gain = src->pixl_diff_gain;

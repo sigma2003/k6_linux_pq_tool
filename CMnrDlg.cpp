@@ -25,16 +25,18 @@ int getKValue(int x0, int x1, int y0, int y1,int index) {
 // CMnrDlg 对话框
 extern CFrmConnect* g_CFrmConnect;
 IMPLEMENT_DYNAMIC(CMnrDlg, CDialog)
-extern CMnrDlg* g_pMnrdlg;
+
+extern CNoiseReductionDlg* g_pNoiseReduction; //NR_TAB_SEL_NR
 CMnrDlg::CMnrDlg(CWnd* pParent /*=nullptr*/)
 	: CDialog(IDD_DIALOG_MNR, pParent)
 {
 	
-	g_pMnrdlg = this;
+
 	InitWinStrLutCtrlIds();
 	// 声明变量
-
-
+	m_nCurveType = 0;
+	m_nCbIndex = 0;
+	m_nCurCurveIndex = 0;
 	// 逐个字段赋值
 	m_structMNRCur.mnr_en = 1;
 	m_structMNRCur.strength = 15;
@@ -415,7 +417,8 @@ void CMnrDlg::UpdateUI() {
 	InitLut();
     InitLR();
 	InitVline();
-
+	//OnCbnSelchangeComboCurveType();
+	m_cmbCurveType.SetCurSel(m_nCurCurveIndex);
 
 }
 
@@ -679,7 +682,7 @@ void CMnrDlg::GetUIData()
 	// 根据当前选择的曲线类型，更新对应的 Gain/Core 结构体
 	int gainPos = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_GAIN))->GetScrollPos();
 	int corePos = ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_MNR_CORE))->GetScrollPos();
-
+	
 	if (m_nCurCurveIndex == 0) { // sg2idx -> sg
 		m_structMNRCur.sg.gain = gainPos;
 		m_structMNRCur.sg.core = corePos;
@@ -737,6 +740,7 @@ void CMnrDlg::GetUIData()
 		// Check Boxes
 		m_pCbCruvParams->uv_ls_en = ((CButton*)GetDlgItem(IDC_CHECK_UV_LS_EN))->GetCheck();
 		m_pCbCruvParams->uv_lr_en = ((CButton*)GetDlgItem(IDC_CHECK_UV_LR_EN))->GetCheck();
+		memcpy(&m_structMNRCur.para[m_cmbCbCruvIndex.GetCurSel()], m_pCbCruvParams, sizeof(cbcruv_para));
 	}
 
 	// 6. 获取 LUT 参数 (从 Edit Control 读取，因为没有对应的 ScrollBar)
@@ -753,6 +757,8 @@ void CMnrDlg::GetUIData()
 			m_structMNRCur.winstr_map_lut[row][col] = GetDlgItemInt(m_nWinStrLutCtrId[row][col]);
 		}
 	}
+
+	memcpy(&m_structMNRXml[g_pNoiseReduction->m_nNRMapIdxSel] ,&m_structMNRCur , sizeof(MNR));
 
 }
 void CMnrDlg::SetValue() {
@@ -777,6 +783,7 @@ void CMnrDlg::GetValue() {
 	else
 	{
 		UpdateUI();
+		OnCbnSelchangeComboCurveType();
 		AfxMessageBox("Read MNR parameter Successed!");
 		
 	}
@@ -1000,6 +1007,7 @@ void CMnrDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		//ComputeData();
 		DrawCurve();
 		UpdateUI();
+		OnCbnSelchangeComboCurveType();
 	}
 
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
@@ -1027,6 +1035,7 @@ BOOL CMnrDlg::OnInitDialog()
 	m_cmbMnrSRC_Index.AddString("5");
 	m_cmbMnrSRC_Index.SetCurSel(0);*/
 	UpdateUI();
+	OnCbnSelchangeComboCurveType();
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }
@@ -1034,6 +1043,8 @@ BOOL CMnrDlg::OnInitDialog()
 
 void CMnrDlg::OnCbnSelchangeComboCbIndex()
 {
+
+	m_nCbIndex = m_cmbCbCruvIndex.GetCurSel();
 	m_pCbCruvParams = &m_structMNRCur.para[m_cmbCbCruvIndex.GetCurSel()];
 	InitCbCruv();
 }
@@ -1056,6 +1067,7 @@ void CMnrDlg::OnCbnSelchangeComboCurveType()
 		m_pCurveParams = &m_structMNRCur.dir_str;
 	}
 	UpdateUI();
+
 	ComputeData();
     DrawCurve();
 
@@ -1109,10 +1121,10 @@ void  CMnrDlg::ComputeData() {
 	
 }
 void CMnrDlg::ComputeSlope() {
-	m_pCurveParams->map_k[0] = getKValue(m_pCurveParams->map_x[0], m_pCurveParams->map_x[1], m_pCurveParams->map_y[0], m_pCurveParams->map_y[1], m_cmbCurveType.GetCurSel());
-	m_pCurveParams->map_k[1] = getKValue(m_pCurveParams->map_x[1], m_pCurveParams->map_x[2], m_pCurveParams->map_y[1], m_pCurveParams->map_y[2], m_cmbCurveType.GetCurSel());
-	m_pCurveParams->map_k[2] = getKValue(m_pCurveParams->map_x[2], m_pCurveParams->map_x[3], m_pCurveParams->map_y[2], m_pCurveParams->map_y[3], m_cmbCurveType.GetCurSel());
-	m_pCurveParams->map_k[3] = getKValue(m_pCurveParams->map_x[3], m_pCurveParams->map_x[4], m_pCurveParams->map_y[3], m_pCurveParams->map_y[4], m_cmbCurveType.GetCurSel());
+	m_pCurveParams->map_k[0] = getKValue(m_pCurveParams->map_x[0], m_pCurveParams->map_x[1], m_pCurveParams->map_y[0], m_pCurveParams->map_y[1], m_nCurCurveIndex);
+	m_pCurveParams->map_k[1] = getKValue(m_pCurveParams->map_x[1], m_pCurveParams->map_x[2], m_pCurveParams->map_y[1], m_pCurveParams->map_y[2], m_nCurCurveIndex);
+	m_pCurveParams->map_k[2] = getKValue(m_pCurveParams->map_x[2], m_pCurveParams->map_x[3], m_pCurveParams->map_y[2], m_pCurveParams->map_y[3], m_nCurCurveIndex);
+	m_pCurveParams->map_k[3] = getKValue(m_pCurveParams->map_x[3], m_pCurveParams->map_x[4], m_pCurveParams->map_y[3], m_pCurveParams->map_y[4], m_nCurCurveIndex);
 }
 
 void CMnrDlg::OnPaint()
@@ -1316,14 +1328,14 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 					m_structMNRXml[tabidx].demo_pos = value;
 				else if (strcmp(name, "dm_ls_grad_ratio") == 0)
 					m_structMNRXml[tabidx].ls_grad_ratio = value;
-				/*else if (strcmp(name, "dm_grad_s_gain") == 0)
-					m_structMNRXml[tabidx].sg.gain = value;
+				else if (strcmp(name, "dm_grad_s_gain") == 0)
+					m_structMNRXml[tabidx].grad_s.gain = value;
 				else if (strcmp(name, "dm_grad_s_core") == 0)
-					m_structMNRXml[tabidx].sg.core = value;
+					m_structMNRXml[tabidx].grad_s.core = value;
 				else if (strcmp(name, "dm_grad_l_gain") == 0)
-					m_structMNRXml[tabidx].lg.gain = value;
+					m_structMNRXml[tabidx].grad_l.gain = value;
 				else if (strcmp(name, "dm_grad_l_core") == 0)
-					m_structMNRXml[tabidx].lg.core = value;*/
+					m_structMNRXml[tabidx].grad_l.core = value;
 
 				param = param.next_sibling();
 			}
@@ -1653,7 +1665,7 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 				else if (strcmp(name, "dm_uv2_bld_str") == 0)
 					m_structMNRXml[tabidx].para[2].uv_bld_str = value;
 				else if (strcmp(name, "dm_uv2_ls_en") == 0)
-					m_structMNRXml[tabidx].para[2].uv_lr_en = value;
+					m_structMNRXml[tabidx].para[2].uv_ls_en = value;
 				else if (strcmp(name, "dm_uv2_lr_en") == 0)
 					m_structMNRXml[tabidx].para[2].uv_lr_en = value;
 				else if (strcmp(name, "dm_cb3_stt_idx") == 0)
@@ -1688,20 +1700,20 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 				param = param.next_sibling();
 			}
 		}
-
+		*/
 		// medium
 		xml_node config_medium = mnr.find_child_by_attribute("config", "mode", "medium");
 		if (config_medium) {
 			xml_node param = config_medium.first_child();
 			while (param) {
-				if (strcmp(param.attribute("Name").value(), "dm_str") == 0) {
-					m_structMNRXml[tabidx].dm_str_medium = atoi(param.attribute("DecValue").value());
+				if (strcmp(param.attribute("name").value(), "dm_str") == 0) {
+					m_structMNRXml[tabidx].strength = atoi(param.attribute("DecValue").value());
 					break;
 				}
 				param = param.next_sibling();
 			}
 		}
-
+		/*
 		// strong
 		xml_node config_strong = mnr.find_child_by_attribute("config", "mode", "strong");
 		if (config_strong) {
@@ -1715,18 +1727,19 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 			}
 		}*/
 	}
+	memcpy(&m_structMNRCur, &m_structMNRXml[g_pNoiseReduction->m_nNRMapIdxSel], sizeof(MNR));
+	m_pCbCruvParams = &m_structMNRCur.para[0];
+	//UpdateUI();
 
-	m_pCbCruvParams = &m_structMNRCur.para[m_cmbCbCruvIndex.GetCurSel()];
-	UpdateUI();
-	m_cmbCurveType.SetCurSel(0);
-	OnCbnSelchangeComboCurveType();
+
 	return true;
 }
 
 
 void CMnrDlg::OnCbnSelchangeComboNrSrcIndex()
 {
-	memcpy(&m_structMNRCur,&m_structMNRXml[m_cmbMnrSRC_Index.GetCurSel()],sizeof(MNR));
+
+	memcpy(&m_structMNRCur,&m_structMNRXml[g_pNoiseReduction->m_nNRMapIdxSel],sizeof(MNR));
 	m_nCurCurveIndex = m_cmbCurveType.GetCurSel();
 	if (m_nCurCurveIndex == 0) {
 		m_pCurveParams = &m_structMNRCur.sg2idx;
@@ -1741,6 +1754,7 @@ void CMnrDlg::OnCbnSelchangeComboNrSrcIndex()
 		m_pCurveParams = &m_structMNRCur.dir_str;
 	}
     UpdateUI();
+	OnCbnSelchangeComboCurveType();
 }
 
 
@@ -1768,6 +1782,7 @@ void CMnrDlg::OnBnClickedBtnNrImportvalue()
     {
 
         UpdateUI();
+		OnCbnSelchangeComboCurveType();
     }
 
 }

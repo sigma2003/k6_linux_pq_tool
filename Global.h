@@ -329,8 +329,6 @@ typedef enum
 	MAP_SRC_HDR10_PLUS,
 	MAP_SRC_HDR_HLG,
 	MAP_SRC_HDR_DOLBY,
-	MAP_SRC_MNR,
-	MAP_SRC_NM,
 	MAP_SRC_NUM,
 }MapSource;
 

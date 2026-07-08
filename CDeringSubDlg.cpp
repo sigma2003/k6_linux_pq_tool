@@ -417,6 +417,15 @@ void CDeringSubDlg::UpdateValue()
 	SetDlgItemInt(IDC_EDIT_MID_PXL, g_pDeringDlg->m_Dering_data.snr_chk_middle_pxl);
 
 
+
+	// 如果 Th2 是由 Slope 决定的（即 Th2 是只读结果），则需要同步更新 Th2 Slider
+	// 但根据现有代码，Th2 似乎是一个可拖动的点，Slope 是结果。
+	// 如果需求是“拖动 Th2 改变 Slope”，则上述逻辑正确。
+	// 如果需求是“拖动 Slope 改变 Th2”，则需要在 Slope ScrollBar 的消息中处理。
+	// 此处假设 Th2 是独立控制点，Slope 是派生值。
+
+	ComputeXY();
+	DrawCurve();
 }
 void CDeringSubDlg::GetDlgItemValue()
 {
