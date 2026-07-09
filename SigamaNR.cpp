@@ -2480,10 +2480,18 @@ BOOL SigamaNR::ExportXml()
 			addParam(dataChroma, buf, g_pNoiseReduction->m_dlgMnr.m_structMNRXml[tabidx].para[i].uv_lr_en);
 
 		}
-
 		pugi::xml_node config_weak = mnr.append_child("config");
-		config_weak.append_attribute("mode") = "medium";
-		addParam(config_weak, "dm_str", g_pNoiseReduction->m_dlgMnr.m_structMNRXml[tabidx].strength);
+		config_weak.append_attribute("mode") = "weak";
+		addParam(config_weak, "dm_str", g_pNoiseReduction->m_dlgMnr.m_nDm_str_weak[tabidx]);
+
+
+		pugi::xml_node config_mid = mnr.append_child("config");
+		config_mid.append_attribute("mode") = "medium";
+		addParam(config_mid, "dm_str", g_pNoiseReduction->m_dlgMnr.m_structMNRXml[tabidx].strength);
+
+		pugi::xml_node config_strong = mnr.append_child("config");
+		config_strong.append_attribute("mode") = "strong";
+		addParam(config_strong, "dm_str", g_pNoiseReduction->m_dlgMnr.m_nDm_str_strong[tabidx]);
 
 		xml_node noise_meter = tab_node.append_child("mode");
 		noise_meter.append_attribute("Name") = "nm";

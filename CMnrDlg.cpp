@@ -1686,21 +1686,21 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 				param = param.next_sibling();
 			}
 		}
-		/*
+		
 		// ========== 7. 解析 weak/medium/strong 的 dm_str ==========
 		// weak
 		xml_node config_weak = mnr.find_child_by_attribute("config", "mode", "weak");
 		if (config_weak) {
 			xml_node param = config_weak.first_child();
 			while (param) {
-				if (strcmp(param.attribute("Name").value(), "dm_str") == 0) {
-					m_structMNRXml[tabidx].dm_str_weak = atoi(param.attribute("DecValue").value());
+				if (strcmp(param.attribute("name").value(), "dm_str") == 0) {
+					m_nDm_str_weak[tabidx] = atoi(param.attribute("DecValue").value());
 					break;
 				}
 				param = param.next_sibling();
 			}
 		}
-		*/
+		
 		// medium
 		xml_node config_medium = mnr.find_child_by_attribute("config", "mode", "medium");
 		if (config_medium) {
@@ -1713,19 +1713,19 @@ bool CMnrDlg::ImportXml(const CString& filepath)
 				param = param.next_sibling();
 			}
 		}
-		/*
+		
 		// strong
 		xml_node config_strong = mnr.find_child_by_attribute("config", "mode", "strong");
 		if (config_strong) {
 			xml_node param = config_strong.first_child();
 			while (param) {
-				if (strcmp(param.attribute("Name").value(), "dm_str") == 0) {
-					m_structMNRXml[tabidx].dm_str_strong = atoi(param.attribute("DecValue").value());
+				if (strcmp(param.attribute("name").value(), "dm_str") == 0) {
+					m_nDm_str_strong[tabidx] = atoi(param.attribute("DecValue").value());
 					break;
 				}
 				param = param.next_sibling();
 			}
-		}*/
+		}
 	}
 	memcpy(&m_structMNRCur, &m_structMNRXml[g_pNoiseReduction->m_nNRMapIdxSel], sizeof(MNR));
 	m_pCbCruvParams = &m_structMNRCur.para[0];

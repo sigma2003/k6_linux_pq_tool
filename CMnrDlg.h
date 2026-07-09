@@ -113,6 +113,8 @@ public:
 
 	CString GetXmlPath();
 	CPoint m_ptCurve[7];
+	int m_nDm_str_weak[10];
+	int m_nDm_str_strong[10];
 	CRect m_rectCur;
 	CPoint m_ptDropCur;
 	BYTE m_nSetPtSel;
