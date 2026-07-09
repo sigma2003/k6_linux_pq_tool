@@ -884,7 +884,7 @@ BOOL CLocalContrastDlg::SaveXmlToLocal(CString pathName)
 				ContructXmlParamNode(common_config_node, _T("BLK_Use_Global_Scene_Alpha_En"), m_localContrastPara[i].sw_para_common.BLK_Use_Global_Scene_Alpha_En);
 				ContructXmlParamNode(common_config_node, _T("Global_Use_Global_Scene_Alpha_En"), m_localContrastPara[i].sw_para_common.Global_Use_Global_Scene_Alpha_En);
 				ContructXmlParamNode(common_config_node, _T("BLK_Brightness_Adj_En"), m_localContrastPara[i].sw_para_common.BLK_Brightness_Adj_En);
-				ContructXmlParamNode(common_config_node, _T("Global_Brightness_Adj_En"), m_localContrastPara[i].sw_para_common.BLK_Brightness_Adj_En);
+				ContructXmlParamNode(common_config_node, _T("Global_Brightness_Adj_En"), m_localContrastPara[i].sw_para_common.Global_Brightness_Adj_en);
 
 				// hw_config -> weak
 				ContructXmlParamNode(weak_config_node, _T("Default_Contrast_Alpha0"), m_localContrastPara[i].sw_para_mode[0].Default_Contrast_Alpha[0]);
