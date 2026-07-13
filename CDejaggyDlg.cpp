@@ -575,6 +575,9 @@ void CDejaggyDlg::ConvertDejaggyToArr(const DEJAGGY& srcDejaggy, DEJAGGY_ARR& ds
 void CDejaggyDlg::SetValue()
 {
 	int idx = m_cmbTableIdx.GetCurSel();
+	if (idx < 0) {
+		idx = 0;
+	}
 	//memcpy(&m_strDejaggy, &(m_strXmlData.dejaggy_arr[idx]), sizeof(DEJAGGY));
 	ConvertArrToDejaggy( m_strXmlData.dejaggy_arr[idx], m_strDejaggy);
 	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DEJAGGY, BSL_CMD_WRITE_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));

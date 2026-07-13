@@ -298,12 +298,11 @@ void CDecontourXml::WriteAllTables(pugi::xml_node root) {
         // 添加所有param节点
         auto add_param = [&](const char* name, uint32_t value) {
             pugi::xml_node param = dctr_node.append_child("param");
-            param.append_attribute("Name") = name;
+            param.append_attribute("name") = name;
             param.append_attribute("DecValue") = value;
             };
 
         MODE_DCTR* dctr = &m_xmlData.structDec[i].structDctr;
-
         add_param("intp_diff_gain", dctr->reg_dpy_dctr_intp_diff_gain);
         add_param("grid_diff_gain", dctr->reg_dpy_dctr_grid_diff_gain);
         add_param("pixl_diff_gain", dctr->reg_dpy_dctr_pixl_diff_gain);
@@ -311,7 +310,6 @@ void CDecontourXml::WriteAllTables(pugi::xml_node root) {
         add_param("dta_diff_gain", dctr->reg_dpy_dctr_dta_diff_gain);
         add_param("ctr_pxl_thr", dctr->reg_dpy_dctr_ctr_pxl_thr);
         add_param("ctr_var_thr", dctr->reg_dpy_dctr_ctr_var_thr);
-        add_param("med_iter", dctr->reg_dpy_dctr_med_iter);
         add_param("mix_th1", dctr->reg_dpy_dctr_mix_th1);
         add_param("mix_gain1", dctr->reg_dpy_dctr_mix_gain1);
         add_param("mix_gain2", dctr->reg_dpy_dctr_mix_gain2);
@@ -328,36 +326,37 @@ void CDecontourXml::WriteAllTables(pugi::xml_node root) {
         add_param("iter_gain1", dctr->reg_dpy_dctr_iter_gain1);
         add_param("iter_gain2", dctr->reg_dpy_dctr_iter_gain2);
         add_param("iter_slope", dctr->reg_dpy_dctr_iter_slope);
+        add_param("med_mix_th1", dctr->reg_dpy_dctr_med_mix_th1);
+        add_param("med_mix_th2", dctr->reg_dpy_dctr_med_mix_th2);
         add_param("idiff_acc_gain", dctr->reg_dpy_dctr_idiff_acc_gain);
         add_param("gflat_cnt_gain", dctr->reg_dpy_dctr_gflat_cnt_gain);
-        add_param("glow_cnt_th", dctr->reg_dpy_dctr_glow_cnt_th);
-        add_param("med_flat_th", dctr->reg_dpy_dctr_med_flat_th);
-        add_param("med_glow_th", dctr->reg_dpy_dctr_med_glow_th);
-        add_param("med_ghigh_th", dctr->reg_dpy_dctr_med_ghigh_th);
+        add_param("med_iter", dctr->reg_dpy_dctr_med_iter);
         add_param("coring_th1", dctr->reg_dpy_dctr_coring_th1);
         add_param("coring_gain1", dctr->reg_dpy_dctr_coring_gain1);
         add_param("coring_gain2", dctr->reg_dpy_dctr_coring_gain2);
         add_param("coring_slope", dctr->reg_dpy_dctr_coring_slope);
-        add_param("grid_coring_th1", dctr->reg_dpy_dctr_grid_coring_th1);
-        add_param("grid_coring_gain1", dctr->reg_dpy_dctr_grid_coring_gain1);
-        add_param("grid_coring_gain2", dctr->reg_dpy_dctr_grid_coring_gain2);
-        add_param("grid_coring_slope", dctr->reg_dpy_dctr_grid_coring_slope);
-        add_param("coring_gain_mmdiff", dctr->reg_dpy_dctr_coring_gain_mmdiff);
-        add_param("coring_gain_luma", dctr->reg_dpy_dctr_coring_gain_luma);
+        add_param("med_flat_th", dctr->reg_dpy_dctr_med_flat_th);
+        add_param("med_glow_th", dctr->reg_dpy_dctr_med_glow_th);
+        add_param("med_ghigh_th", dctr->reg_dpy_dctr_med_ghigh_th);
         add_param("intp_cor_th", dctr->reg_dpy_dctr_intp_cor_th);
         add_param("mmdiff_cor_th", dctr->reg_dpy_dctr_mmdiff_cor_th);
+        add_param("coring_gain_mmdiff", dctr->reg_dpy_dctr_coring_gain_mmdiff);
+        add_param("coring_gain_luma", dctr->reg_dpy_dctr_coring_gain_luma);
+        add_param("grid_slope", dctr->reg_dpy_dctr_grid_slope);
         add_param("grid_th1", dctr->reg_dpy_dctr_grid_th1);
         add_param("grid_gain1", dctr->reg_dpy_dctr_grid_gain1);
         add_param("grid_gain2", dctr->reg_dpy_dctr_grid_gain2);
-        add_param("grid_slope", dctr->reg_dpy_dctr_grid_slope);
-        add_param("med_mix_th1", dctr->reg_dpy_dctr_med_mix_th1);
-        add_param("med_mix_th2", dctr->reg_dpy_dctr_med_mix_th2);
-        add_param("scn_stb_th", dctr->reg_dpy_dctr_scn_stb_th);
-        add_param("scn_cnt_mode", dctr->reg_dpy_dctr_scn_cnt_mode);
         add_param("sobel_th1", dctr->reg_dpy_dctr_sobel_th1);
         add_param("sobel_th2", dctr->reg_dpy_dctr_sobel_th2);
+        add_param("scn_stb_th", dctr->reg_dpy_dctr_scn_stb_th);
+        add_param("scn_cnt_mode", dctr->reg_dpy_dctr_scn_cnt_mode);
         add_param("edge_cnt_th1", dctr->reg_dpy_dctr_edge_cnt_th1);
         add_param("edge_cnt_th2", dctr->reg_dpy_dctr_edge_cnt_th2);
+        add_param("glow_cnt_th", dctr->reg_dpy_dctr_glow_cnt_th);
+        add_param("grid_coring_slope", dctr->reg_dpy_dctr_grid_coring_slope);
+        add_param("grid_coring_th1", dctr->reg_dpy_dctr_grid_coring_th1);
+        add_param("grid_coring_gain1", dctr->reg_dpy_dctr_grid_coring_gain1);
+        add_param("grid_coring_gain2", dctr->reg_dpy_dctr_grid_coring_gain2);
         add_param("cnt_flat_th", dctr->reg_dpy_dctr_cnt_flat_th);
         add_param("map_flat_th", dctr->reg_dpy_dctr_map_flat_th);
         add_param("avg_bi_diff_th", dctr->reg_dpy_dctr_avg_bi_diff_th);
@@ -373,6 +372,7 @@ void CDecontourXml::WriteAllTables(pugi::xml_node root) {
         add_param("bi_diff_map_gain1", dctr->reg_dpy_dctr_bi_diff_map_gain1);
         add_param("bi_diff_map_gain2", dctr->reg_dpy_dctr_bi_diff_map_gain2);
         add_param("coring_var_pen", dctr->reg_dpy_dctr_coring_var_pen);
+
     }
 }
 

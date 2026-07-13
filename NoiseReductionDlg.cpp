@@ -1122,11 +1122,11 @@ BOOL CNoiseReductionDlg::ExportXml()
 		dataPara.append_attribute("type") = "para";
 
 
-		addParam(dataPara, "dm_mnr_en", m_dlgMnr.m_structMNRXml[tabidx].mnr_en);
+		addParam(dataPara, "mnr_en", m_dlgMnr.m_structMNRXml[tabidx].mnr_en);
 		addParam(dataPara, "mnr_demo_en", m_dlgMnr.m_structMNRXml[tabidx].demo_en);
 		addParam(dataPara, "mnr_demo_mode", m_dlgMnr.m_structMNRXml[tabidx].demo_mode);
-		addParam(dataPara, "debug_mode", m_dlgMnr.m_structMNRXml[tabidx].debug_mode);
 		addParam(dataPara, "debug_mode_en", m_dlgMnr.m_structMNRXml[tabidx].debug_mode_en);
+		addParam(dataPara, "debug_mode", m_dlgMnr.m_structMNRXml[tabidx].debug_mode);
 		addParam(dataPara, "dm_ls_str", m_dlgMnr.m_structMNRXml[tabidx].ls_str);
 		addParam(dataPara, "dm_exmt_range", m_dlgMnr.m_structMNRXml[tabidx].exmt_range);
 		addParam(dataPara, "dm_det_range", m_dlgMnr.m_structMNRXml[tabidx].det_range);
@@ -1319,26 +1319,26 @@ BOOL CNoiseReductionDlg::ExportXml()
 			config.append_attribute("mode") = strengthlist[modeidx].c_str();
 
 			xml_node enable = config.append_child("param");
-			enable.append_attribute("Name") = "nm_en";
+			enable.append_attribute("name") = "nm_en";
 			enable.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable;
 
 			xml_node ctr_mode = config.append_child("param");
-			ctr_mode.append_attribute("Name") = "nm_ctrl_mode";
+			ctr_mode.append_attribute("name") = "nm_ctrl_mode";
 			ctr_mode.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].enable;
 
 			xml_node mt_gain = config.append_child("param");
-			mt_gain.append_attribute("Name") = "nm_mean_mt_gain";
+			mt_gain.append_attribute("name") = "nm_mean_mt_gain";
 			mt_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].meat_mt_gain;
 
 			xml_node raw_gain = config.append_child("param");
-			raw_gain.append_attribute("Name") = "nm_raw_mt_gain";
+			raw_gain.append_attribute("name") = "nm_raw_mt_gain";
 			raw_gain.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].raw_mt_gain;
 
 			for (int i = 0;i < 6;i++) {
 				CString str = "";
 				str.Format("nm_noise_gain_%d", i);
 				xml_node nm_noise_gain0 = config.append_child("param");
-				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("name") = str;
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].noise_gain[i];
 			}
 
@@ -1346,7 +1346,7 @@ BOOL CNoiseReductionDlg::ExportXml()
 				CString str = "";
 				str.Format("nm_cur_flat_thd%d", i);
 				xml_node nm_noise_gain0 = config.append_child("param");
-				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("name") = str;
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].cur_flat_thd[i];
 			}
 
@@ -1354,29 +1354,29 @@ BOOL CNoiseReductionDlg::ExportXml()
 				CString str = "";
 				str.Format("nm_ref_flat_thd%d", i);
 				xml_node nm_noise_gain0 = config.append_child("param");
-				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("name") = str;
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].ref_flat_thd[i];
 			}
 
 			xml_node v_nm_pxl_num_prop = config.append_child("param");
-			v_nm_pxl_num_prop.append_attribute("Name") = "v_nm_pxl_num_prop";
+			v_nm_pxl_num_prop.append_attribute("name") = "v_nm_pxl_num_prop";
 			v_nm_pxl_num_prop.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_pxl_num_prop;
 			for (int i = 0;i < 6;i++) {
 				CString str = "";
 				str.Format("v_nm_cur_flat_thd%d", i);
 				xml_node nm_noise_gain0 = config.append_child("param");
-				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("name") = str;
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_cur_flat_thd[i];
 			}
 			for (int i = 0;i < 6;i++) {
 				CString str = "";
 				str.Format("v_nm_ref_flat_thd%d", i);
 				xml_node nm_noise_gain0 = config.append_child("param");
-				nm_noise_gain0.append_attribute("Name") = str;
+				nm_noise_gain0.append_attribute("name") = str;
 				nm_noise_gain0.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_ref_flat_thd[i];
 			}
 			xml_node v_nm_less_contst_core = config.append_child("param");
-			v_nm_less_contst_core.append_attribute("Name") = "v_nm_less_contst_core";
+			v_nm_less_contst_core.append_attribute("name") = "v_nm_less_contst_core";
 			v_nm_less_contst_core.append_attribute("DecValue") = m_dlgNoiseMeter.m_strNmConfigXml[modeidx][tabidx].v_less_const_core;
 		}
 

@@ -1,5 +1,20 @@
 ﻿#pragma once
 
+
+#define MOTION_BIN_NUM    16
+#define MEAN_MT_BIN_NUM    16
+#define LUMA_BIN_NUM    32
+#define NOISE_BIN_NUM    16
+
+typedef struct  {
+    unsigned int noise_sum[6];
+    unsigned int  noise_num[6];
+    unsigned int  noise_point[6];
+    unsigned int  luma_hist[LUMA_BIN_NUM];
+    unsigned int  mean_MT_hist[MEAN_MT_BIN_NUM];
+    unsigned int  raw_MT_hist[MEAN_MT_BIN_NUM];
+    unsigned int  noise_hist[6][NOISE_BIN_NUM];
+} nm_table;
 // NoiseMeterDlg 对话框
 typedef struct nm_para {
     int enable;                 // 模块使能：0-关闭，1-开启
@@ -13,10 +28,13 @@ typedef struct nm_para {
     int v_cur_flat_thd[6];      // 垂直方向当前帧平坦区阈值，6级
     int v_ref_flat_thd[6];      // 垂直方向参考帧平坦区阈值，6级
     int v_less_const_core;      // 垂直方向弱约束核心参数
-    //int v_glb_mt_level;         // 垂直方向全局运动等级
-    //int v_noise_level;          // 垂直方向噪声等级
-    //int v_less_const_level;     // 垂直方向弱约束等级
-    //int v_conf;                 // 垂直方向配置参数
+    int v_glb_mt_level;         // 垂直方向全局运动等级
+    int v_noise_level;          // 垂直方向噪声等级
+    int v_less_const_level;     // 垂直方向弱约束等级
+    int v_conf;  
+    nm_table nm_ref;
+    int width;
+    int height;// 垂直方向配置参数
 } NM_CONFIG,*LPNM_CONFIG;
 class NoiseMeterDlg : public CDialog
 {

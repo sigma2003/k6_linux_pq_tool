@@ -214,7 +214,7 @@ void CRegisterDlg::RegCmd()
 		//m_ctrlComboCmd.AddString(szText);
 		if (strcmpi(szCmd, "v2") == 0)
 		{
-			nAddr = 0xbe170000+_tcstoul(szAddr, 0, 16);
+			nAddr = 0x0x28b10000+_tcstoul(szAddr, 0, 16);
 			nValue = _tcstoul(szValue, 0, 16);
 		}
 		m_ctrlComboCmd.InsertString(0, szText);
@@ -268,7 +268,7 @@ void CRegisterDlg::RegCmd()
 	}
 	else if (strcmpi(szCmd, "v2") == 0)
 	{
-		nAddr = 0xbe170000+_tcstoul(szAddr, 0, 16);
+		nAddr = 0x0x28b10000+_tcstoul(szAddr, 0, 16);
 		nValue = _tcstoul(szValue, 0, 16);
 		m_ctrlComboCmd.InsertString(0, szText);
 		if (bIsWrite)

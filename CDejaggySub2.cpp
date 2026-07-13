@@ -54,6 +54,7 @@ BEGIN_MESSAGE_MAP(CDejaggySub2, CDialog)
 	ON_WM_LBUTTONUP()
 //	ON_WM_MOVE()
 ON_WM_MOUSEMOVE()
+ON_BN_CLICKED(IDC_CHECK_ENABLE, &CDejaggySub2::OnBnClickedCheckEnable)
 END_MESSAGE_MAP()
 
 
@@ -536,4 +537,11 @@ void CDejaggySub2::OnMouseMove(UINT nFlags, CPoint point)
 
 
 	CDialog::OnMouseMove(nFlags, point);
+}
+
+
+void CDejaggySub2::OnBnClickedCheckEnable()
+{
+	// TODO: 在此添加控件通知处理程序代码
+	g_pDejaggyDlg->m_strXmlData.dejaggy_arr[g_pDejaggyDlg->m_nTableIdx].reg_djg_enable = m_chkEnable.GetCheck();
 }
