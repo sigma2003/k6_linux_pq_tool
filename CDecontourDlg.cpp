@@ -33,6 +33,7 @@ CDecontourDlg::CDecontourDlg(CWnd* pParent /*=nullptr*/)
     memset(&m_strCuvreConfig, 0, sizeof(m_strCuvreConfig));
     m_nTableIdx = 0;
     m_nSourceIdx = 0;
+    m_nLevelIdx = 0;
 }
 
 CDecontourDlg::~CDecontourDlg()
@@ -48,6 +49,7 @@ void CDecontourDlg::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_COMBO_NR_SRC, m_cmbSource);
     DDX_Control(pDX, IDC_COMBO_NR_SRC_INDEX, m_cmbTableIdx);
     DDX_Control(pDX, IDC_COMBO_DPY_DCTR_DBG, m_cmbDpyDctrDbg);
+    DDX_Control(pDX, IDC_COMBO_WEIGHT, m_cmbWeightLevel);
 }
 
 
@@ -69,6 +71,7 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
     ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC_INDEX, &CDecontourDlg::OnCbnSelchangeComboNrSrcIndex)
     ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC, &CDecontourDlg::OnCbnSelchangeComboNrSrc)
     ON_CBN_SELCHANGE(IDC_COMBO_DPY_DCTR_DBG, &CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg)
+    ON_CBN_SELCHANGE(IDC_COMBO_WEIGHT, &CDecontourDlg::OnCbnSelchangeComboWeight)
 END_MESSAGE_MAP()
  void CDecontourDlg::OnSetValue() 
 {
@@ -132,6 +135,10 @@ END_MESSAGE_MAP()
 }
  void CDecontourDlg::OnBTNNRExportValue()
 {
+     if (m_pXmlData == NULL) {
+         MessageBox("没有导入xml数据");
+         return;
+     }
      GetUIData();
      ExportXml();
 }
@@ -187,9 +194,11 @@ END_MESSAGE_MAP()
              str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);
              m_cmbSource.AddString(str);
          }
+
          m_cmbSource.SetCurSel(0);
          SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
-         ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nTableIdx].structDctr);
+          
+         ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
          UpdateCurveConfig();
          UpdateUI();
 
@@ -372,6 +381,10 @@ BOOL CDecontourDlg::OnInitDialog()
     m_cmbDpyDctrDbg.AddString(_T("flat region"));          // Index 9 (or 10) -> Value 10
     m_cmbDpyDctrDbg.AddString(_T("internal motion detection")); // Index 10 (or 11) -> Value 11
     m_cmbDpyDctrDbg.SetCurSel(0);
+    m_cmbWeightLevel.AddString("weak");
+    m_cmbWeightLevel.AddString("medium");
+    m_cmbWeightLevel.AddString("strong");
+    m_cmbWeightLevel.SetCurSel(0);
     SetDlgItem();
 
 
@@ -451,9 +464,12 @@ void CDecontourDlg::GetUIData() {
         // 可选：根据获取到的值重新计算 slope 以确保一致性，或者直接使用 UI 上的 slope 值
         // cfg.slope = GetSlope(cfg.gain1, cfg.gain2, cfg.th1, cfg.th2);
     }
-    DctrToMode(&m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structDctr, &m_strDctr);
-    m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_en = m_strDctr.en;
-    m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_dbg = m_strDctr.dbg;
+    if (m_pXmlData != NULL) {
+        DctrToMode(&m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structDctr, &m_strDctr);
+        m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_en = m_strDctr.en;
+        m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structGeneral.reg_dpy_dctr_dbg = m_strDctr.dbg;
+    }
+
 }
 void CDecontourDlg::UpdateDctrFromCurveConfig()
 {
@@ -953,8 +969,10 @@ void CDecontourDlg::OnBnClickedCheckDbg()
 
 void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
 {
-    ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbTableIdx.GetCurSel()].structDctr);
-    UpdateUI();
+    if( m_pXmlData != NULL){
+        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structDctr);
+        UpdateUI();
+    }
 
 
 }
@@ -962,7 +980,10 @@ void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
 
 void CDecontourDlg::OnCbnSelchangeComboNrSrc()
 {
-    SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[m_cmbSource.GetCurSel()].value);
+    if (m_pXmlData != NULL) {
+        SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[m_cmbSource.GetCurSel()].value);
+    }
+   
 }
 
 // ========== 转换函数 ==========
@@ -1308,4 +1329,13 @@ void CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg()
 {
     // TODO: 在此添加控件通知处理程序代码
     m_strDctr.dbg = m_cmbDpyDctrDbg.GetCurSel();
+}
+
+
+void CDecontourDlg::OnCbnSelchangeComboWeight()
+{
+    if (m_pXmlData != NULL) {
+        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structDctr);
+        UpdateUI();
+    }
 }

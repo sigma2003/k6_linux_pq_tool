@@ -17,6 +17,7 @@ typedef struct  {
 } nm_table;
 // NoiseMeterDlg 对话框
 typedef struct nm_para {
+    int nm_direct;
     int enable;                 // 模块使能：0-关闭，1-开启
     int meat_mt_gain;           // 图像细节增益（肉眼看）
     int raw_mt_gain;            // 原始数据细节增益

@@ -130,7 +130,7 @@ typedef struct _cdd_xml_data {
     int decontour_num;
     int map_num;
     CDD_MAP_ITEM map_item[XML_ITEM_MAX_VALUE];
-    MODE_DECONTOUR_DT structDec[XML_ITEM_MAX_VALUE];
+    MODE_DECONTOUR_DT structDec[3][XML_ITEM_MAX_VALUE];
 } DEC_XML_DATA, * LP_DEC_XML_DATA;
 
 // CDecontourXml类定义
@@ -164,7 +164,7 @@ public:
     int GetMapItemCount() const;
 
     // 获取指定的decontour数据
-    LP_MODE_DECONTOUR_DT GetDecontourData(int index);
+    LP_MODE_DECONTOUR_DT GetDecontourData(int lv,int index);
 
     // 获取指定的mapping item
     LP_CDD_MAPITEM GetMapItem(int index);
@@ -185,7 +185,7 @@ public:
     int ModifyMapItem(int index, const char* name, unsigned int value);
 
     // 修改decontour数据
-    int ModifyDecontourData(int index, LP_MODE_DECONTOUR_DT pData);
+    int ModifyDecontourData(int weight ,int index, LP_MODE_DECONTOUR_DT pData);
 
 private:
     DEC_XML_DATA m_xmlData;

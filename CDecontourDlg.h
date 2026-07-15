@@ -163,9 +163,12 @@ public:
     afx_msg void OnBnClickedCheckDbg();
     CComboBox m_cmbTableIdx;
     int m_nTableIdx;
+    int m_nLevelIdx;
     int m_nSourceIdx;
     afx_msg void OnCbnSelchangeComboNrSrcIndex();
     afx_msg void OnCbnSelchangeComboNrSrc();
     CComboBox m_cmbDpyDctrDbg;
     afx_msg void OnCbnSelchangeComboDpyDctrDbg();
+    CComboBox m_cmbWeightLevel;
+    afx_msg void OnCbnSelchangeComboWeight();
 };
