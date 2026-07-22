@@ -134,7 +134,7 @@ void NoiseMeterDlg::GetUIData()
 
     // 其他未在 UpdateUI 中显示但结构体中存在的字段，如果界面上有对应控件，请在此添加
     // 例如:
-    // m_strNmConfig.enable = ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->GetCheck();
+    m_strNmConfig.enable = ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->GetCheck();
      //m_strNmConfig.v_pxl_num_prop = GetDlgItemInt(IDC_EDIT_V_PXL_NUM_PROP);
      m_strNmConfig.v_less_const_core = GetDlgItemInt(IDC_EDIT_LESS_CORE);
      int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
@@ -143,6 +143,7 @@ void NoiseMeterDlg::GetUIData()
 }
 void NoiseMeterDlg::UpdateUI()
 {
+    ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->SetCheck(m_strNmConfig.enable);
     SetDlgItemInt(IDC_EDIT_NM_CTRL_MODE, m_strNmConfig.ctrl_mode);
     SetDlgItemInt(IDC_EDIT_MEAN_MT_GAIN, m_strNmConfig.meat_mt_gain);
     SetDlgItemInt(IDC_EDIT_RAW_MT_GAIN, m_strNmConfig.raw_mt_gain);
@@ -249,6 +250,9 @@ END_MESSAGE_MAP()
 void NoiseMeterDlg::OnBnClickedCheck1()
 {
     m_strNmConfig.enable = IsDlgButtonChecked(IDC_CHECK_NM_EN);
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    memcpy(&m_strNmConfigXml[modeIdx][tableIdx] ,&m_strNmConfig, sizeof(NM_CONFIG));
 }
 void NoiseMeterDlg::GetValue()
 {
@@ -263,17 +267,18 @@ void NoiseMeterDlg::GetValue()
     }
     else {
         AfxMessageBox("Read Noise Meter Successed!");
+        int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+        int modeIdx = m_ctrlCombox.GetCurSel();
+        if (modeIdx >= 0)
+            memcpy(&m_strNmConfigXml[modeIdx][tableIdx], &m_strNmConfig, sizeof(NM_CONFIG));
     }
     UpdateUI();
 }
 void NoiseMeterDlg::SetValue()
 {
     GetUIData();
-    if (!g_CFrmConnect->m_bTvConnect)
-    {
-        AfxMessageBox("Please connect TV first.");
-        return;
-    }
+    int size = sizeof(NM_CONFIG);
+
     BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_NOISE_METER, BSL_CMD_WRITE_TUNING_MODULE, &m_strNmConfig, sizeof(NM_CONFIG));
     if (!bRet)
     {
@@ -604,7 +609,10 @@ void NoiseMeterDlg::OnDeltaposSpinFunc(NMHDR* pNMHDR, LRESULT* pResult)
     default:
         break;
     }
-
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    //memcpy(&m_strNmConfig, &m_strNmConfigXml[modeIdx][tableIdx], sizeof(NM_CONFIG));
+    memcpy(&m_strNmConfigXml[modeIdx][tableIdx], &m_strNmConfig, sizeof(NM_CONFIG));
     *pResult = 0;
 }
 /*
@@ -922,7 +930,16 @@ void NoiseMeterDlg::OnDeltaposSpinZCSlpS(NMHDR* pNMHDR, LRESULT* pResult)
     *pResult = 0;
 }
 */
-
+void NoiseMeterDlg::setLevel(int idx) {
+    if (idx > 2) {
+        return;
+    }
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    m_ctrlCombox.SetCurSel(idx);
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    memcpy(&m_strNmConfig, &m_strNmConfigXml[modeIdx][tableIdx], sizeof(NM_CONFIG));
+    UpdateUI();
+}
 
 void NoiseMeterDlg::OnCbnSelchangeComboLevelBox()
 {

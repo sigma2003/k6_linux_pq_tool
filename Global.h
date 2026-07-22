@@ -291,29 +291,57 @@ enum    // for sharpness strength 0%, 50%, 100%
 	STRENGTH_100_PERCENT,
 	STRENGTH_INDEX_NUM
 };
-
+/*
 typedef enum
 {
-	NTSC_M_AV_IN, // 0
-	NTSC_443_AV_IN,
-	PAL_IBGHD_AV_IN,
-	PAL_60_AV_IN,
-	SECAM_AV_IN,
-	NTSC_M_TV_IN, // 5
-	PAL_IBGHD_TV_IN,
-	SECAM_TV_IN,
+	CVD2_AV_PQ_PALM, // 0
+	CVD2_AV_PQ_NTSC443,
+	CVD2_AV_PQ_PALIBGDK,
+	CVD2_AV_PQ_PAL60,
+	CVD2_AV_PQ_SECAM,
+	CVD2_TV_PQ_PALM, // 5
+	CVD2_TV_PQ_PALIBGDK,
+	CVD2_TV_PQ_SECAM,
 	NTSC_M_SV_IN,
 	PAL_IBGHD_SV_IN,
 	SECAM_SV_IN, // 10
-	PAL_M_AV_IN,
-	PAL_M_TV_IN,
+	CVD2_AV_PQ_PALM,
+	CVD2_TV_PQ_PALM,
 	PAL_M_SV_IN,
-	PAL_N_AV_IN,
-	PAL_N_TV_IN, // 15
+	CVD2_AV_PQ_PALN,
+	CVD2_TV_PQ_PALM, // 15
 	PAL_N_SV_IN,
 	END_TIME_IN // 17
-}TimeEnum;
+}TimeEnum;*/
+typedef enum
+{
+	CVD2_AV_PQ_NTSCM,      // AV输入，NTSC M制式
+	CVD2_AV_PQ_NTSC443,    // AV输入，NTSC 4.43制式
+	CVD2_AV_PQ_PALIBGDK,   // AV输入，PAL I/B/G/D/K制式
+	CVD2_AV_PQ_PALM,       // AV输入，PAL M制式
+	CVD2_AV_PQ_PALN,       // AV输入，PAL N制式
+	CVD2_AV_PQ_PAL60,      // AV输入，PAL 60制式CVD2_AV_PQ_SECAM
+	CVD2_AV_PQ_SECAM,      // AV输入，SECAM制式
+	CVD2_TV_PQ_NTSCM,      // TV输入，NTSC M制式
+	CVD2_TV_PQ_PALIBGDK,   // TV输入，PAL I/B/G/D/K制式
+	CVD2_TV_PQ_PALM,       // TV输入，PAL M制式
+	CVD2_TV_PQ_PALN,       // TV输入，PAL N制式
+	CVD2_TV_PQ_SECAM,      // TV输入，SECAM制式
+	END_TIME_IN,           // 枚举最大值，用于数组大小
+} DRV_CVD2_PQTABLE_IDX;
+// 二进制文件头部结构
+typedef struct
+{
+	int offset;  // 数据偏移量（从文件头开始计算，单位：字节）
+	int count;   // 数据条目数量
+} PQ_BOOK_ENTRY;
 
+// 二进制文件整体头部
+typedef struct
+{
+	PQ_BOOK_ENTRY entries[END_TIME_IN];  // 12个枚举对应的索引信息
+	// 紧接着是实际数据（data指针仅用于内存操作，不写入文件）
+} PQ_BOOK_HEADER;
 typedef enum
 {
 	MAP_SRC_DTV_SD, // 0
@@ -357,13 +385,13 @@ enum{ // for panel set
 enum{
 	CHIP_ID_START = 0,
 	CHIP_ID_UIS6780 = CHIP_ID_START,
-	CHIP_ID_UIS6761 = 1,
 	CHIP_ID_331,
 	CHIP_ID_533,
 	CHIP_ID_8503,
 	CHIP_ID_8506,
 	CHIP_ID_8503E,
 	CHIP_ID_8532,
+	CHIP_ID_UIS6761,
 	CHIP_ID_MAX_NUM,
 };
 

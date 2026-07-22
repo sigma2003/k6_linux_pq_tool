@@ -48,6 +48,7 @@ BEGIN_MESSAGE_MAP(CDejaggyDlg, CDialog)
 	ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC, &CDejaggyDlg::OnCbnSelchangeComboNrSrc)
 	ON_CBN_SELCHANGE(IDC_COMBO_NR_SRC_INDEX, &CDejaggyDlg::OnCbnSelchangeComboNrSrcIndex)
 	ON_WM_HSCROLL()
+	ON_BN_CLICKED(IDC_CHECK_ENABLE, &CDejaggyDlg::OnBnClickedCheckEnable)
 END_MESSAGE_MAP()
 void CDejaggyDlg::ChangeTabSel(int nIndex)
 {
@@ -812,4 +813,10 @@ void CDejaggyDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
 		break;
 	}
 	CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
+}
+
+
+void CDejaggyDlg::OnBnClickedCheckEnable()
+{
+	g_pDejaggyDlg->m_strXmlData.dejaggy_arr[g_pDejaggyDlg->m_nTableIdx].reg_djg_enable = ((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->GetCheck();
 }

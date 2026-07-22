@@ -49,7 +49,7 @@ string snrlist[2] = {"snr1", "snr2"};
 string tab = "sss";
 
 UINT g_nChipIDName[CHIP_ID_MAX_NUM] = CHIP_ID_LIST;
-UINT g_nChipID = CHIP_ID_UIS6780;
+UINT g_nChipID = CHIP_ID_UIS6761;
 UINT g_nChipIDFromTable = 0xffffffff; //initial as 0xffffffff 
 
 CDialog* g_pDlg[TOTAL_PAGES];

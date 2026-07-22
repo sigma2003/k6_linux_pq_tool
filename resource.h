@@ -8051,7 +8051,6 @@
 #define IDC_EDIT_MID_PIXEL_PERCENT      6501
 #define IDC_EDIT_TOP_PIXEL_PERCENT      6502
 #define IDC_EDIT_BLACK_BAR_TOP_RANGE    6503
-#define IDC_COMBO2                      6504
 #define IDC_COMBO_WEIGHT                6504
 #define IDC_STATIC_BIT0                 15000
 #define IDC_STATIC_BIT1                 15001
@@ -8122,7 +8121,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        4737
+#define _APS_NEXT_RESOURCE_VALUE        4738
 #define _APS_NEXT_COMMAND_VALUE         4651
 #define _APS_NEXT_CONTROL_VALUE         6505
 #define _APS_NEXT_SYMED_VALUE           4643

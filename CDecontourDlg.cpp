@@ -199,6 +199,11 @@ END_MESSAGE_MAP()
          SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
           
          ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
+
+         m_cmbWeightLevel.AddString("weak");
+         m_cmbWeightLevel.AddString("medium");
+         m_cmbWeightLevel.AddString("strong");
+         m_cmbWeightLevel.SetCurSel(0);
          UpdateCurveConfig();
          UpdateUI();
 
@@ -381,10 +386,7 @@ BOOL CDecontourDlg::OnInitDialog()
     m_cmbDpyDctrDbg.AddString(_T("flat region"));          // Index 9 (or 10) -> Value 10
     m_cmbDpyDctrDbg.AddString(_T("internal motion detection")); // Index 10 (or 11) -> Value 11
     m_cmbDpyDctrDbg.SetCurSel(0);
-    m_cmbWeightLevel.AddString("weak");
-    m_cmbWeightLevel.AddString("medium");
-    m_cmbWeightLevel.AddString("strong");
-    m_cmbWeightLevel.SetCurSel(0);
+
     SetDlgItem();
 
 
@@ -930,7 +932,11 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     UpdateUI();
     ComputeData();
     DrawCurve();
-
+    UpdateDctrFromCurveConfig();
+    if (m_pXmlData != NULL) {
+        
+        DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr, &m_strDctr);
+    }
     CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }
 
@@ -969,17 +975,24 @@ void CDecontourDlg::OnBnClickedCheckDbg()
 
 void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
 {
+    m_nTableIdx = m_cmbTableIdx.GetCurSel();
+
     if( m_pXmlData != NULL){
-        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structDctr);
-        UpdateUI();
+        //DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr ,&m_strDctr);
+       ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
+
     }
 
-
+    UpdateCurveConfig();
+    ComputeData();
+    SetDlgItem();
+    DrawCurve();
 }
 
 
 void CDecontourDlg::OnCbnSelchangeComboNrSrc()
 {
+
     if (m_pXmlData != NULL) {
         SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[m_cmbSource.GetCurSel()].value);
     }
@@ -1334,8 +1347,13 @@ void CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg()
 
 void CDecontourDlg::OnCbnSelchangeComboWeight()
 {
+    m_nLevelIdx = m_cmbWeightLevel.GetCurSel();
     if (m_pXmlData != NULL) {
-        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_cmbWeightLevel.GetCurSel()][m_cmbTableIdx.GetCurSel()].structDctr);
-        UpdateUI();
+        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
+        //DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr, &m_strDctr);
     }
+    UpdateCurveConfig();
+    ComputeData();
+    SetDlgItem();
+    DrawCurve();
 }

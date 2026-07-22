@@ -161,4 +161,5 @@ public:
     afx_msg void OnCbnSelchangeComboNrSrc();
     afx_msg void OnCbnSelchangeComboNrSrcIndex();
     afx_msg void OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar);
+    afx_msg void OnBnClickedCheckEnable();
 };

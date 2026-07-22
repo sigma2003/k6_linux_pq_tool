@@ -51,6 +51,7 @@ public:
     void GetValue();
     void GetUIData();
     void SetXmlData();
+    void setLevel(int idx);
     BYTE m_byNRSrcIndex[MAP_SRC_NUM];
 // 对话框数据
 	//#ifdef AFX_DESIGN_TIME
@@ -108,4 +109,5 @@ public:
     afx_msg void OnDeltaposSpinZCSlpS(NMHDR* pNMHDR, LRESULT* pResult);*/
     CComboBox m_ctrlCombox;
     afx_msg void OnCbnSelchangeComboLevelBox();
+
 };

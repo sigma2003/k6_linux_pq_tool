@@ -368,13 +368,14 @@ BOOL CNoiseReductionDlg::PreTranslateMessage(MSG* pMsg)
 
 void CNoiseReductionDlg::OnSetValue() 
 {
+	/*
 	if (g_bThreadRunning) return;
 
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
 		return;
-	}
+	}*/
 
 	int i;
 	CMenu SubMenu;
@@ -402,6 +403,7 @@ void CNoiseReductionDlg::OnSetValue()
 		{
 			m_dlgNRSub3[i].TabSnrCtrl(nSelection-100, FALSE);
 		}
+		m_dlgNoiseMeter.setLevel(nSelection - 100);
 		SetValue();
 	}
 }
