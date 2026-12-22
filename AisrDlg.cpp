@@ -441,7 +441,7 @@ void CAisrDlg::OnBTNGetValue()
 BOOL CAisrDlg::readReg(CMD_PKT_TYPE eCmdPktType, BOOL bShowMsg)
 {
 	INT nRet = 0;
-    nRet = g_CFrmConnect->m_pfReadTuningModule(E_AISR, eCmdPktType, &m_aisrReg, sizeof(AISR_REG));
+    nRet = g_CFrmConnect->ReadTuningModule(E_AISR, eCmdPktType, &m_aisrReg, sizeof(AISR_REG));
 	if (nRet == sizeof(AISR_REG) && bShowMsg)
     {
 		m_modeIndex = m_aisrReg.modeidx;
@@ -459,7 +459,7 @@ BOOL CAisrDlg::readReg(CMD_PKT_TYPE eCmdPktType, BOOL bShowMsg)
 		return false;
     }
 
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_AISR_SCENE_SWITCH, BSL_CMD_READ_TUNING_MODULE, &m_sceneInfo, sizeof(SCENE_INFO));
+	nRet = g_CFrmConnect->ReadTuningModule(E_AISR_SCENE_SWITCH, BSL_CMD_READ_TUNING_MODULE, &m_sceneInfo, sizeof(SCENE_INFO));
 	if (nRet != sizeof(SCENE_INFO))
 	{
 		AfxMessageBox("Read AISR Scene Info Failed!");
@@ -478,7 +478,7 @@ BOOL CAisrDlg::writeReg(CMD_PKT_TYPE eCmdPktType, BOOL bShowMsg)
 	m_aisrReg.LiteEnable = m_aisrBin.aisrData[m_modeIndex].LiteEnable;
 	m_aisrReg.BlendEnable = m_aisrBin.aisrData[m_modeIndex].BlendEnable;
 	m_aisrReg.BlendWeight = m_aisrBin.aisrData[m_modeIndex].BlendWeight;
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_AISR, eCmdPktType,&m_aisrReg, sizeof(AISR_REG));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_AISR, eCmdPktType,&m_aisrReg, sizeof(AISR_REG));
 	if (bRet && bShowMsg)
     {
         AfxMessageBox("Write AISR Reg Parameter Successed!");
@@ -1264,7 +1264,7 @@ void CAisrDlg::OnAisrGetRefinfo()
 		AfxMessageBox("Please connect TV first.");
 		return;
 	}
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_AISR_PARAM, BSL_CMD_READ_TUNING_MODULE, &m_refParam, sizeof(REF_PARAM));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_AISR_PARAM, BSL_CMD_READ_TUNING_MODULE, &m_refParam, sizeof(REF_PARAM));
 	if (nRet == sizeof(REF_PARAM))
 	{
 		AfxMessageBox("Read Aisr Ref Parameter Successed!");

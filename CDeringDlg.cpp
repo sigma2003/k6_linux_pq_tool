@@ -128,7 +128,7 @@ void CDeringDlg::OnBnClickedBtnSetValue()
 }
 void CDeringDlg::SetValue()
 {
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DERING_INFO, BSL_CMD_WRITE_TUNING_MODULE, &m_Dering_data, sizeof(DERING));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DERING_INFO, BSL_CMD_WRITE_TUNING_MODULE, &m_Dering_data, sizeof(DERING));
 	if (!bRet)
 	{
 		AfxMessageBox("Write Dering parameter Failed!");
@@ -154,7 +154,7 @@ void CDeringDlg::OnBnClickedBtnGetValue()
 }
 void CDeringDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DERING_INFO, BSL_CMD_READ_TUNING_MODULE, &m_Dering_data, sizeof(DERING));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DERING_INFO, BSL_CMD_READ_TUNING_MODULE, &m_Dering_data, sizeof(DERING));
 
 	if (nRet != sizeof(DERING))
 	{
@@ -477,8 +477,8 @@ BOOL CDeringDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb root");
-			system("adb pull /mnt/vendor/prodnv/enhance/Dering.xml " + g_strXmldic);
+			//system("adb root");
+			//system("adb pull /mnt/vendor/prodnv/enhance/Dering.xml " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);

@@ -650,7 +650,7 @@ void CHdrDegammaDlg::OnBTNGetValue()
 void CHdrDegammaDlg::SetValue()
 {
 	g_CFrmConnect->WriteRegByAddr(reg_hdr_rd10, (g_CFrmConnect->ReadRegByAddr(reg_hdr_rd10) & 0xffffffdf) + (m_hdrDgData.m_bDegamma_Bypass << 9));
-    BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrDgData.HdrDegammaLut[m_nHdrMode], sizeof(m_hdrDgData.HdrDegammaLut[m_nHdrMode]));
+    BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrDgData.HdrDegammaLut[m_nHdrMode], sizeof(m_hdrDgData.HdrDegammaLut[m_nHdrMode]));
 	if (!bRet)
     {
         AfxMessageBox("Write HDR DegammaLut Parameter Failed!");
@@ -660,7 +660,7 @@ void CHdrDegammaDlg::SetValue()
 void CHdrDegammaDlg::GetValue()
 {
 	m_hdrDgData.m_bDegamma_Bypass = ((g_CFrmConnect->ReadRegByAddr(reg_hdr_rd10)) & 0x00000020) >> 9;
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrDgData.HdrDegammaLut[m_nHdrMode], sizeof(m_hdrDgData.HdrDegammaLut[m_nHdrMode]));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrDgData.HdrDegammaLut[m_nHdrMode], sizeof(m_hdrDgData.HdrDegammaLut[m_nHdrMode]));
 	if (nRet != sizeof(m_hdrDgData.HdrDegammaLut[m_nHdrMode]))
     {
         AfxMessageBox("Read HDR DegammaLut Parameter Failed!");

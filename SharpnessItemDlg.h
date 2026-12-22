@@ -32,6 +32,8 @@ typedef struct _SHARPNESS_BASE
 	int nTrans2;
 	int nLimit;
 	unsigned char ucLimit[4];
+	int nSmooth2;
+	int nP3x;
 } SHARPBASE, *LPSHARPBASE;
 typedef struct _SHARPNESS_ORIG
 {
@@ -49,7 +51,14 @@ typedef struct _SHARPNESS_ORIG
 	int hc_limit;
 	int hc_pivotx;
 	int hc_pivoty;
+	int hl_smooth2;
+	int hl_p3x;
+	int hc_smooth2;
+	int hc_p3x;
 } SHARPORIG;
+
+BOOL IsShrpBaseValid(const SHARPBASE* shrpBase);
+
 class CSharpnessItemDlg : public CDialog
 {
 // Construction

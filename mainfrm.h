@@ -53,6 +53,7 @@ public:
 // Implementation
 public:
 	virtual ~CMainFrame();
+	void RefreshConnectColor();
 #ifdef _DEBUG
 	virtual void AssertValid() const;
 	virtual void Dump(CDumpContext& dc) const;

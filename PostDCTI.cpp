@@ -229,7 +229,7 @@ static void SetVarFromTable()
 
 static void SetVarFromHw()
 {
-	int bRet = g_CFrmConnect->m_pfReadTuningModule(E_POSTDCTI, BSL_CMD_READ_TUNING_MODULE, &(gPostDCTI->m_PostDCTIReg), sizeof(POST_DCTI_REG));
+	int bRet = g_CFrmConnect->ReadTuningModule(E_POSTDCTI, BSL_CMD_READ_TUNING_MODULE, &(gPostDCTI->m_PostDCTIReg), sizeof(POST_DCTI_REG));
 	if (bRet != sizeof(POST_DCTI_REG))
 	{
 		AfxMessageBox("Read PostDCTI Parameter Failed!");
@@ -917,7 +917,7 @@ void POSTDCTI::Data_SetValueToHW(int nCtrlID,int bSetAll)
 		return;
 	}
 
-	int bRet = g_CFrmConnect->m_pfWriteTuningModule(E_POSTDCTI, BSL_CMD_WRITE_TUNING_MODULE, &m_PostDCTIReg, sizeof(POST_DCTI_REG));
+	int bRet = g_CFrmConnect->WriteTuningModule(E_POSTDCTI, BSL_CMD_WRITE_TUNING_MODULE, &m_PostDCTIReg, sizeof(POST_DCTI_REG));
 	if (!bRet)
 	{
 		AfxMessageBox("Write PostDCTI Parameter Failed!");

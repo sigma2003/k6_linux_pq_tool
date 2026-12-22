@@ -61,6 +61,8 @@ private:
 	LocalContrastPara m_localContrastPara[LOCAL_CONTRAST_TABLE_NUM];
 	// Local Contrast类型长度
 	int m_nDataSize;
+	LocalContrastKernelCfg m_lcKernel;
+	BOOL m_bLcKernelValid;
 
 	// 界面选择索引：Local Contrast参数数组
 	int m_localContrastTableIdx = 0;

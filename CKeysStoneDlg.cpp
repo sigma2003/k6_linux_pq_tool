@@ -419,7 +419,7 @@ void CKeyStoneDlg::OnBTNWriteXml()
 		m_keystoneCommon.m_keystoneXml.keystone_ycc_clip = m_keystoneInData.keystone_ycc_clip;
 		m_keystoneCommon.m_keystoneXml.no_dram_mode = m_keystoneInData.no_dram_mode;
 		m_keystoneCommon.m_keystoneXml.lpf_gain_sel = m_keystoneInData.lpf_gain_sel;
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_KeyStone, BSL_CMD_WRITE_TUNING_MODULE_XML, &m_keystoneCommon, sizeof(KeyStoneCommon));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_KeyStone, BSL_CMD_WRITE_TUNING_MODULE_XML, &m_keystoneCommon, sizeof(KeyStoneCommon));
 		if (!bRet)
 		{
 			AfxMessageBox("Write KeyStone XML Failed!");
@@ -440,7 +440,7 @@ void CKeyStoneDlg::OnBTNReadXml()
 	if (g_bThreadRunning) return;
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_KeyStone, BSL_CMD_READ_TUNING_MODULE_XML, &m_keystoneCommon, sizeof(KeyStoneCommon));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_KeyStone, BSL_CMD_READ_TUNING_MODULE_XML, &m_keystoneCommon, sizeof(KeyStoneCommon));
 		if (nRet != sizeof(KeyStoneCommon))
 		{
 			AfxMessageBox("Read KeyStone XML Failed!");
@@ -709,7 +709,7 @@ void CKeyStoneDlg::OnBTNCalculate()
 		AfxMessageBox("Please connect TV first.");
 		return;
 	}
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_KeyStone,BSL_CMD_WRITE_TUNING_MODULE, &m_keystoneParam, sizeof(m_keystoneParam));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_KeyStone,BSL_CMD_WRITE_TUNING_MODULE, &m_keystoneParam, sizeof(m_keystoneParam));
 	if (!bRet)
 	{
 		AfxMessageBox("Write keystone parameter Failed!");

@@ -919,7 +919,7 @@ void CColorlutDlg::LoadLutXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			//system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -1257,7 +1257,7 @@ void CColorlutDlg::GetLutFromTV()
 		for(int index=0; index<11; index++)
 		{
 
-			int bRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorLut, BSL_CMD_READ_TUNING_MODULE, &colorReg, sizeof(colorReg));
+			int bRet = g_CFrmConnect->ReadTuningModule(E_ColorLut, BSL_CMD_READ_TUNING_MODULE, &colorReg, sizeof(colorReg));
 			if (bRet != sizeof(colorReg))
 			{
 				AfxMessageBox("Read ColorLut Parameter Failed!");
@@ -1343,7 +1343,7 @@ void CColorlutDlg::SetLutToTV(BOOL bWriteAll/*=TRUE*/)
 				}
 			}
 
-			bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorLut, BSL_CMD_WRITE_TUNING_MODULE, &colorReg, sizeof(colorReg));
+			bRet = g_CFrmConnect->WriteTuningModule(E_ColorLut, BSL_CMD_WRITE_TUNING_MODULE, &colorReg, sizeof(colorReg));
 			if (!bRet)
 			{
 				AfxMessageBox("Write ColorLut Parameter Failed!");
@@ -1361,7 +1361,7 @@ void CColorlutDlg::LoadLutFromTVShadow()
 {
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorLut, BSL_CMD_READ_TUNING_MODULE_XML, &m_colorLutData, sizeof(m_colorLutData));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorLut, BSL_CMD_READ_TUNING_MODULE_XML, &m_colorLutData, sizeof(m_colorLutData));
 		if (nRet != sizeof(m_colorLutData))
 		{
 			AfxMessageBox("Read ColorMatrix XML Failed!");

@@ -73,6 +73,13 @@ typedef struct _DS_LUMA_PARAM
 	int nSlope1;
 	int nOversht;
 	int nUnderSht;
+	BYTE nShootCtrlOvun;
+	BYTE nShootCtrlCrossTapsV;
+	BYTE nShootCtrlCrossTapsH;
+	BYTE nAngleOvershootLimit;
+	BYTE nAngleUndershootLimit;
+	BYTE nShootCtrlAngleTaps;
+	BYTE reserved[2];
 } DS_LUMA_PARAM;
 
 typedef struct
@@ -86,6 +93,12 @@ typedef struct
 	int nSlope1;
 	int nOversht;
 	int nUnderSht;
+	BYTE nShootCtrlOvunC;
+	BYTE nShootCtrlCrossTapsC;
+	BYTE nAngleOvershootLimit;
+	BYTE nAngleUndershootLimit;
+	BYTE nShootCtrlAngleTaps;
+	BYTE reserved[3];
 } DS_CHROMA_PARAM;
 typedef struct
 {

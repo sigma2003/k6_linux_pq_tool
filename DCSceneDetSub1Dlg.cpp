@@ -254,7 +254,7 @@ void CDCSceneDetSub1Dlg::SetParam()
 {
 	general_cfg* pGeneral_config = &(g_pUserCurve->m_dcSWSceneDet.dcc_config[g_pUserCurve->m_nUserCurveSrcIdxSel].dcc_general_cfg);
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DCC_Param, BSL_CMD_WRITE_TUNING_MODULE, pGeneral_config, sizeof(general_cfg));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DCC_Param, BSL_CMD_WRITE_TUNING_MODULE, pGeneral_config, sizeof(general_cfg));
 	if (!bRet)
 		AfxMessageBox("Set DCC Param Fail!", MB_ICONERROR);
 	else

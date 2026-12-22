@@ -763,7 +763,7 @@ void CMnrDlg::GetUIData()
 }
 void CMnrDlg::SetValue() {
 	GetUIData();
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_MNR, BSL_CMD_WRITE_TUNING_MODULE, &m_structMNRCur, sizeof(MNR));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_MNR, BSL_CMD_WRITE_TUNING_MODULE, &m_structMNRCur, sizeof(MNR));
 	if (!bRet)
 	{
 		AfxMessageBox("Write MNR parameter Failed!");
@@ -774,7 +774,7 @@ void CMnrDlg::SetValue() {
 	}
 }
 void CMnrDlg::GetValue() {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_MNR, BSL_CMD_READ_TUNING_MODULE, &m_structMNRCur, sizeof(MNR));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_MNR, BSL_CMD_READ_TUNING_MODULE, &m_structMNRCur, sizeof(MNR));
 
 	if (nRet != sizeof(MNR))
 	{

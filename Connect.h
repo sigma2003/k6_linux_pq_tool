@@ -88,6 +88,16 @@ typedef void(_cdecl* pfOpenBin)(LPVOID pBuf, int bintype);
 #define PQ_CMDSET_GET_DRV_CURRENT_SOURCE	    29
 #define PQ_CMDSET_SET_NR_ADJUST_STATUS	30
 #define PQ_CMDSET_GET_VIP_FLASH_INFO			60
+#define K6_CMD_GET_DUTINFO 0x45
+
+#define K6_TUNING_READ_ACK_MS   1500
+#define K6_TUNING_WRITE_ACK_MS  3000
+static const BYTE  K6_CMD_TUNING_READ = 0x43;
+static const BYTE  K6_CMD_TUNING_WRITE = 0x44;
+static const DWORD K6_MAX_PACKET = 32768;
+static const DWORD K6_TUNING_OVERHEAD = 7;
+static const DWORD K6_TUNING_DATA_POS = 6;
+static const DWORD K6_TUNING_READ_MAX = 65536;
 
 typedef struct _FLASH_MAP
 {
@@ -200,6 +210,7 @@ public:
 	pfCalibrateHsvRgb m_pfCalibrateHsvRgb;
 
 	pfOpenBin m_pfOpenBin;
+	BOOL m_bLinkBroken;
 
 	BOOL ConnectTV(DWORD ConnectionType, DWORD Port, DWORD Baudrate, DWORD SocketIP, DWORD SocketPort);
 	BOOL DisConnectTV();
@@ -215,6 +226,8 @@ public:
 	DWORD ReadByteMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit);
 
 	BOOL RegisterUIInterface(PY_OUTPUT_TEXT pPyOutputText, PY_UPDATE_PROGRESS pPyUpdateProgress, PY_TRANSFER_DATA pPyTransferData);
+	INT ReadTuningModule(INT nModule, INT nCmd, LPVOID pBuf, INT nSize);
+	BOOL WriteTuningModule(INT nModule, INT nCmd, LPVOID pBuf, INT nSize);
 	VOID SetPoint(int nType, LPVOID lpPoints, int nCount);
 	BOOL StartCali(int nType, LPVOID lpPara);
 	VOID StopCali(int nType);
@@ -223,4 +236,12 @@ public:
 	VOID CalibrateHsvRgbLutN6pro(LPVOID pFlag, LPVOID pHSV, LPVOID pCali, LPVOID pSCP, LPVOID pLut);
 
 	VOID OpenBin(LPVOID pBuf, int bintype);
+	void OnLinkBroken(LPCTSTR info);
 };
+
+BOOL K6LinuxUartConnect(DWORD port, DWORD baud);
+void K6LinuxUartDisconnect();
+CString K6LinuxUartGetLastErrorText();
+BOOL K6LinuxUartGetFile(const char* remotePath, const char* localPath);
+INT K6LinuxUartReadTuning(INT nModule, LPVOID pBuf, INT nSize);
+BOOL K6LinuxUartWriteTuning(INT nModule, LPCVOID pBuf, INT nSize);

@@ -713,7 +713,7 @@ void CDebugDlg::GetInfoFunc()
 	clrMatrix.iOSDBiasBit = 8;
 
 	int nIndex = 0;
-	//INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+	//INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 	//if (nRet != sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX))
 	//{
 	//	AfxMessageBox("Read clrMatrix Parameter Failed!");

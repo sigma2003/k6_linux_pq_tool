@@ -53,15 +53,22 @@ BEGIN_MESSAGE_MAP(CNRItemTNRDlg, CDialog)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_TNR_MAP_FAC4, OnDeltaposSpinFac)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_TNR_MAP_FAC5, OnDeltaposSpinFac)
 	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_TNR_MAP_FAC6, OnDeltaposSpinFac)
+	ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_TNR_MAP_ALPHA_INIT, OnDeltaposSpinAlphaInit)
 	//}}AFX_MSG_MAP
 END_MESSAGE_MAP()
 
 /////////////////////////////////////////////////////////////////////////////
 // CNRItemTNRDlg message handlers
 
+int CNRItemTNRDlg::GetActiveMapIdx()
+{
+	return m_bIsCurGetPage ? 0 : g_pNoiseReduction->m_nNRMapIdxSel;
+}
+
+
 WORD CNRItemTNRDlg::GetLocalValue(int nIDC)
 {
-	TNR_SET *pTNRSet = &m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET *pTNRSet = &m_TNRSet[GetActiveMapIdx()];
 	DWORD value = 0;
 
 	switch(nIDC)
@@ -105,6 +112,9 @@ WORD CNRItemTNRDlg::GetLocalValue(int nIDC)
 	case IDC_SPIN_TNR_MAP_FAC6:
 		value = pTNRSet->tnr_map_fac[6];
 		break;
+	case IDC_SPIN_TNR_MAP_ALPHA_INIT:
+		value = pTNRSet->alpha_init;
+		break;
 	default:
 		break;
 	}
@@ -115,7 +125,7 @@ WORD CNRItemTNRDlg::GetLocalValue(int nIDC)
 
 BOOL CNRItemTNRDlg::UpdateValue(int nIDC, WORD value)
 {
-	TNR_SET *pTNRSet = &m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET *pTNRSet = &m_TNRSet[GetActiveMapIdx()];
 	int index = 0;
 
 	switch(nIDC)
@@ -172,6 +182,10 @@ BOOL CNRItemTNRDlg::UpdateValue(int nIDC, WORD value)
 		pTNRSet->tnr_map_fac[6] = value;
 		index = 6;
 		break;
+	case IDC_SPIN_TNR_MAP_ALPHA_INIT:
+		pTNRSet->alpha_init = value;
+		index = 0;
+		break;
 	default:
 		return FALSE;
 	}
@@ -187,8 +201,9 @@ BOOL CNRItemTNRDlg::UpdateValue(int nIDC, WORD value)
 
 void CNRItemTNRDlg::SetDlgItem(int nID)
 {
-	TNR_SET *pTNRSet = &m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
-
+	TNR_SET *pTNRSet = &m_TNRSet[GetActiveMapIdx()];
+	int tabSel = g_pNoiseReduction->m_nNRTabSel - NR_TAB_SEL_TNR;
+	BOOL bShowAlphaInit = (tabSel == TNR_TAB_TNR || tabSel == TNR_TAB_TNRZ);
 	if (nID == ID_ALL)
 	{
 		SetDlgItemInt(IDC_EDIT_TNR_MAP_THR0, pTNRSet->tnr_map_thr[0], FALSE);
@@ -216,6 +231,16 @@ void CNRItemTNRDlg::SetDlgItem(int nID)
 		SetDlgItemInt(IDC_EDIT_TNR_MAP_SLP3, pTNRSet->tnr_map_slp[3], TRUE);
 		SetDlgItemInt(IDC_EDIT_TNR_MAP_SLP4, pTNRSet->tnr_map_slp[4], TRUE);
 		SetDlgItemInt(IDC_EDIT_TNR_MAP_SLP5, pTNRSet->tnr_map_slp[5], TRUE);
+	}
+	if (nID == ID_ALL)
+	{
+		GetDlgItem(IDC_EDIT_TNR_MAP_Alpha_Init)->ShowWindow(bShowAlphaInit ? SW_SHOW : SW_HIDE);
+		GetDlgItem(IDC_SPIN_TNR_MAP_ALPHA_INIT)->ShowWindow(bShowAlphaInit ? SW_SHOW : SW_HIDE);
+		GetDlgItem(IDC_STATIC_ALPHA_INIT)->ShowWindow(bShowAlphaInit ? SW_SHOW : SW_HIDE);
+		if (bShowAlphaInit)
+		{
+			SetDlgItemInt(IDC_EDIT_TNR_MAP_Alpha_Init, pTNRSet->alpha_init, FALSE);
+		}
 	}
 }
 
@@ -289,6 +314,10 @@ BOOL CNRItemTNRDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			nIDC = IDC_SPIN_TNR_MAP_FAC6;
 			maxVal = TNR_FAC_MAXVAL;
 			break;
+		case IDC_EDIT_TNR_MAP_Alpha_Init:
+			nIDC = IDC_SPIN_TNR_MAP_ALPHA_INIT;
+			maxVal = TNR_ALPHA_INIT_MAX;
+			break;
 		default:
 			break;
 		}
@@ -358,6 +387,21 @@ BOOL CNRItemTNRDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
 
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR0)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR1)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR2)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR3)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR4)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_THR5)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC0)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC1)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC2)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC3)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC4)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC5)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_FAC6)->ModifyStyle(0, ES_NUMBER);
+	GetDlgItem(IDC_EDIT_TNR_MAP_Alpha_Init)->ModifyStyle(0, ES_NUMBER);
+
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_THR0))->SetRange(0, TNR_THR_MAXVAL);
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_THR1))->SetRange(0, TNR_THR_MAXVAL);
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_THR2))->SetRange(0, TNR_THR_MAXVAL);
@@ -372,6 +416,8 @@ BOOL CNRItemTNRDlg::OnInitDialog()
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_FAC4))->SetRange(0, TNR_FAC_MAXVAL);
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_FAC5))->SetRange(0, TNR_FAC_MAXVAL);
 	((CSpinButtonCtrl*)GetDlgItem(IDC_SPIN_TNR_MAP_FAC6))->SetRange(0, TNR_FAC_MAXVAL);
+
+	m_bIsCurGetPage = FALSE;
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	              // EXCEPTION: OCX Property Pages should return FALSE
@@ -404,6 +450,20 @@ void CNRItemTNRDlg::OnDeltaposSpinFac(NMHDR* pNMHDR, LRESULT* pResult)
 		g_pNRSub2->DrawTNRMapCurve();
 	}
 	
+	*pResult = 0;
+}
+
+void CNRItemTNRDlg::OnDeltaposSpinAlphaInit(NMHDR* pNMHDR, LRESULT* pResult)
+{
+	NM_UPDOWN* pNMUpDown = (NM_UPDOWN*)pNMHDR;
+	int value = GetLocalValue(pNMHDR->idFrom) + pNMUpDown->iDelta;
+
+	LimitRange(value, 0, TNR_ALPHA_INIT_MAX);
+	if (UpdateValue(pNMHDR->idFrom, value))
+	{
+		SetDlgItem(ID_ALL);
+	}
+
 	*pResult = 0;
 }
 
@@ -447,6 +507,15 @@ void CNRItemTNRDlg::InitialValue(BYTE type, BYTE srcndex)
 		pTNRSet->tnr_map_fac[4] = 68;
 		pTNRSet->tnr_map_fac[5] = 77;
 		pTNRSet->tnr_map_fac[6] = 90;
+	}
+
+	if (tabSel == TNR_TAB_TNR)
+	{
+		pTNRSet->alpha_init = 20;
+	}
+	else if (tabSel == TNR_TAB_TNRZ)
+	{
+		pTNRSet->alpha_init = 4;
 	}
 }
 

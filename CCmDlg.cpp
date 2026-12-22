@@ -635,7 +635,7 @@ void CCmDlg::ReadXml(cm_common* pColorMatrix)
 {	
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE_XML, pColorMatrix, sizeof(cm_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE_XML, pColorMatrix, sizeof(cm_common));
 		if (nRet != sizeof(cm_common))
 		{
 			AfxMessageBox("Read ColorMatrix XML Failed!");
@@ -657,7 +657,7 @@ void CCmDlg::WriteXml(cm_common* pColorMatrix)
 {
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE_XML, pColorMatrix, sizeof(cm_common));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE_XML, pColorMatrix, sizeof(cm_common));
 		if (!bRet)
 		{
 			AfxMessageBox("Write ColorMatrix XML Failed!");
@@ -679,7 +679,7 @@ void CCmDlg::GetMatrix(cm_reg* pColorMatrix)
 {	
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
 		if (nRet != sizeof(cm_reg))
 		{
 			AfxMessageBox("Read ColorMatrix Parameter Failed!");
@@ -704,11 +704,11 @@ void CCmDlg::SetMatrix(cm_reg* pColorMatrix,BOOL isDefault)
 	{
 		if(isDefault)
 		{
-			bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
-			bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrixDefault, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
+			bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
+			bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrixDefault, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
 		}else
 		{
-			bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
+			bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, pColorMatrix, sizeof(cm_reg));
 		}
 		if (!bRet)
 		{

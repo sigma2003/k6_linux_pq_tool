@@ -125,8 +125,8 @@ BOOL CDejaggyDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb root");
-			system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
+			//system("adb root");
+			//system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -581,7 +581,7 @@ void CDejaggyDlg::SetValue()
 	}
 	//memcpy(&m_strDejaggy, &(m_strXmlData.dejaggy_arr[idx]), sizeof(DEJAGGY));
 	ConvertArrToDejaggy( m_strXmlData.dejaggy_arr[idx], m_strDejaggy);
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DEJAGGY, BSL_CMD_WRITE_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DEJAGGY, BSL_CMD_WRITE_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));
 	if (!bRet)
 	{
 		AfxMessageBox("Write Dejaggy parameter Failed!");
@@ -616,7 +616,7 @@ void CDejaggyDlg::UpdateUI(int tableIdx )
 }
 void CDejaggyDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DEJAGGY, BSL_CMD_READ_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DEJAGGY, BSL_CMD_READ_TUNING_MODULE, &m_strDejaggy, sizeof(DEJAGGY));
 
 	if (nRet != sizeof(DEJAGGY))
 	{

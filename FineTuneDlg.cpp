@@ -2127,7 +2127,7 @@ void CFineTuneDlg::ReadGammaXml(COLORRGB* prgbGamma, CStatic* pStaticMsg, CProgr
 	if (pStaticMsg != NULL)
 		pStaticMsg->SetWindowText("Start read gamma xml ...");
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE_XML, &gammaLut.ulGammaData, GAMMA_LEVEL_TOTAL*sizeof(unsigned long));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE_XML, &gammaLut.ulGammaData, GAMMA_LEVEL_TOTAL*sizeof(unsigned long));
 	if (nRet != sizeof(GammaLut))
 	{
 		AfxMessageBox("Read Gamma XML Failed!");

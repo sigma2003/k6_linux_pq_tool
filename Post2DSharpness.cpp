@@ -304,13 +304,13 @@ static void SetTabletoUIValue()
 void POST2DSHARPNESS::SetHWValuetoUIValue()
 {
 	int memc = m_bMemc ? 1 : 0;
-	BOOL bRetMemc = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_SHARPNESS_MEMC, BSL_CMD_WRITE_TUNING_MODULE, &memc, sizeof(memc));
+	BOOL bRetMemc = g_CFrmConnect->WriteTuningModule(E_DPY_SHARPNESS_MEMC, BSL_CMD_WRITE_TUNING_MODULE, &memc, sizeof(memc));
 	if (!bRetMemc)
 	{
 		AfxMessageBox("Write Post2D MEMC Failed!");
 		return;
 	}
-	int bRet = g_CFrmConnect->m_pfReadTuningModule(E_POST2D, BSL_CMD_READ_TUNING_MODULE, &(gPost2DSharp->m_Post2DReg), sizeof(POST_2DSHARP_REG));
+	int bRet = g_CFrmConnect->ReadTuningModule(E_POST2D, BSL_CMD_READ_TUNING_MODULE, &(gPost2DSharp->m_Post2DReg), sizeof(POST_2DSHARP_REG));
 	if (bRet != sizeof(POST_2DSHARP_REG))
 	{
 		AfxMessageBox("Read Post2D Parameter Failed!");
@@ -770,13 +770,13 @@ void POST2DSHARPNESS::Data_SetValueToHW(int nCtrlID,int bSetAll)
 		return;
 	}
 	int memc = m_bMemc ? 1 : 0;
-	BOOL bRetMemc = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_SHARPNESS_MEMC, BSL_CMD_WRITE_TUNING_MODULE, &memc, sizeof(memc));
+	BOOL bRetMemc = g_CFrmConnect->WriteTuningModule(E_DPY_SHARPNESS_MEMC, BSL_CMD_WRITE_TUNING_MODULE, &memc, sizeof(memc));
 	if (!bRetMemc)
 	{
 		AfxMessageBox("Write Post2D MEMC Failed!");
 		return;
 	}
-	int bRet = g_CFrmConnect->m_pfWriteTuningModule(E_POST2D, BSL_CMD_WRITE_TUNING_MODULE, &m_Post2DReg, sizeof(POST_2DSHARP_REG));
+	int bRet = g_CFrmConnect->WriteTuningModule(E_POST2D, BSL_CMD_WRITE_TUNING_MODULE, &m_Post2DReg, sizeof(POST_2DSHARP_REG));
 	if (!bRet)
 	{
 		AfxMessageBox("Write Post2D Parameter Failed!");

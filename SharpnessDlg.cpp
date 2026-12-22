@@ -80,7 +80,7 @@ CSharpnessDlg::CSharpnessDlg(CWnd* pParent /*=NULL*/)
 	m_bShowPreviewExt = FALSE;
 	m_bShowPreviewFree = TRUE;
 	m_bSync = FALSE;
-	m_nMinX = 0; m_nMaxX = 1023, m_nMinY = 0, m_nMaxY = 160;
+	m_nMinX = 0; m_nMaxX = 255, m_nMinY = 0, m_nMaxY = 160;
 	m_nModeSelect = SHARP_NORMAL;
 
 	int i, j, k;
@@ -303,6 +303,15 @@ BOOL CSharpnessDlg::PreTranslateMessage(MSG* pMsg)
 		else if (pMsg->hwnd == GetDlgItem(IDC_EDIT_DISPLAY_RANGE_MAX)->Detach())
 		{
 			m_nMaxX = GetDlgItemInt(IDC_EDIT_DISPLAY_RANGE_MAX);
+
+			if (m_nMaxX > 255)
+				m_nMaxX = 255;
+
+			if (m_nMaxX <= m_nMinX)
+				m_nMaxX = m_nMinX + 1;
+
+			SetDlgItemInt(IDC_EDIT_DISPLAY_RANGE_MAX, m_nMaxX);
+
 			Invalidate(FALSE);
 			return TRUE;
 		}
@@ -314,87 +323,83 @@ BOOL CSharpnessDlg::PreTranslateMessage(MSG* pMsg)
 
 void CSharpnessDlg::InitialValue(int nSrcIdx, int nLumaChromaType, int nStrength)
 {
-	int nV = 0;
 	SHARPBASE* shrpBase = &m_shrpData[nSrcIdx].shrpBase[nLumaChromaType][nStrength];
 
-	switch(nStrength)
+	int nSmooth = 0;
+	int nSharpness = 0;
+	int nTrans2 = 0;
+	int nLimit = 4;
+
+	switch (nStrength)
 	{
-	case 0:
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 15;
-		shrpBase->nSmooth = 0;
-		shrpBase->nSharpness = 0;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 4;
-		shrpBase->ucLimit[SD_SEL] = 4;
-		shrpBase->ucLimit[MD_SEL] = 4;
-		shrpBase->ucLimit[HD_SEL] = 4;
+	case 0:  // 0%
+		nSmooth = 0;
+		nSharpness = 0;
+		nTrans2 = 0;
+		nLimit = 4;
 		break;
-	case 1:
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 79;
-		shrpBase->nSmooth = 20;
-		shrpBase->nSharpness = 64;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 8;
-		shrpBase->ucLimit[SD_SEL] = 8;
-		shrpBase->ucLimit[MD_SEL] = 8;
-		shrpBase->ucLimit[HD_SEL] = 8;
+
+	case 1:  // 50%
+		nSmooth = 20;
+		nSharpness = 64;
+		nTrans2 = -8;
+		nLimit = 8;
 		break;
-	case 2:
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 142;
-		shrpBase->nSmooth = 100;
-		shrpBase->nSharpness = 127;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 63;
-		shrpBase->ucLimit[SD_SEL] = 63;
-		shrpBase->ucLimit[MD_SEL] = 63;
-		shrpBase->ucLimit[HD_SEL] = 63;
+
+	case 2:  // 100%
+		nSmooth = 100;
+		nSharpness = 127;
+		nTrans2 = -8;
+		nLimit = 63;
 		break;
+
 	case 3:
-		nV = 0;
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 15*nV/100;
-		shrpBase->nSmooth = 0*nV/100;
-		shrpBase->nSharpness = 0*nV/100;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 4;
-		shrpBase->ucLimit[SD_SEL] = 4;
-		shrpBase->ucLimit[MD_SEL] = 4;
-		shrpBase->ucLimit[HD_SEL] = 4;
+		nSmooth = 0;
+		nSharpness = 0;
+		nTrans2 = 0;
+		nLimit = 4;
 		break;
+
 	case 4:
-		nV = 10;
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 79*nV/100;
-		shrpBase->nSmooth = 20*nV/100;
-		shrpBase->nSharpness = 64*nV/100;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 8;
-		shrpBase->ucLimit[SD_SEL] = 8;
-		shrpBase->ucLimit[MD_SEL] = 8;
-		shrpBase->ucLimit[HD_SEL] = 8;
+		nSmooth = 2;
+		nSharpness = 6;
+		nTrans2 = -2;
+		nLimit = 8;
 		break;
+
 	case 5:
-		nV = 20;
-		shrpBase->nPx = 44*2;
-		shrpBase->nPy = 142*nV/100;
-		shrpBase->nSmooth = 100*nV/100;
-		shrpBase->nSharpness = 127*nV/100;
-		shrpBase->nTrans1 = 6;
-		shrpBase->nTrans2 = -2;
-		shrpBase->nLimit = 63;
-		shrpBase->ucLimit[SD_SEL] = 63;
-		shrpBase->ucLimit[MD_SEL] = 63;
-		shrpBase->ucLimit[HD_SEL] = 63;
+		nSmooth = 20;
+		nSharpness = 25;
+		nTrans2 = -2;
+		nLimit = 63;
 		break;
+
+	default:
+		return;
 	}
+
+	shrpBase->nPx = 40;      // th1
+	shrpBase->nPy = 160;     // th2
+
+	// Gain
+	shrpBase->nSmooth = nSmooth;
+	shrpBase->nSharpness = nSharpness;
+
+	// Slope, scale = 16
+	shrpBase->nTrans1 = 16;
+	shrpBase->nTrans2 = nTrans2;
+
+	shrpBase->nLimit = nLimit;
+	shrpBase->ucLimit[SD_SEL] = nLimit;
+	shrpBase->ucLimit[MD_SEL] = nLimit;
+	shrpBase->ucLimit[HD_SEL] = nLimit;
+	shrpBase->nP3x = shrpBase->nPy + 32;
+	if (shrpBase->nP3x > 255)
+		shrpBase->nP3x = 255;
+	shrpBase->nSmooth2 = shrpBase->nSharpness +
+		shrpBase->nTrans2 * (shrpBase->nP3x - shrpBase->nPy) / 16;
+	if (shrpBase->nSmooth2 < 0)
+		shrpBase->nSmooth2 = 0;
 }
 
 void CSharpnessDlg::CreatSharpTab()
@@ -426,6 +431,23 @@ void CSharpnessDlg::CreatSharpTab()
 	m_ctrlTabC.SetCurSel(m_nTabSel[SHRP_TYPE_CHROMA]);
 	m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].EnableWindow(TRUE);
 	m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].ShowWindow(SW_SHOW);
+}
+
+static void NormalizeShrpPoint3(SHARPBASE* shrpBase)
+{
+	if (shrpBase->nP3x <= shrpBase->nPy || shrpBase->nP3x > 255)
+	{
+		shrpBase->nP3x = shrpBase->nPy + 32;
+		if (shrpBase->nP3x > 255)
+			shrpBase->nP3x = 255;
+		shrpBase->nSmooth2 = shrpBase->nSharpness +
+			shrpBase->nTrans2 * (shrpBase->nP3x - shrpBase->nPy) / 16;
+	}
+
+	if (shrpBase->nSmooth2 < 0)
+		shrpBase->nSmooth2 = 0;
+	if (shrpBase->nSmooth2 > shrpBase->nSharpness)
+		shrpBase->nSmooth2 = shrpBase->nSharpness;
 }
 
 void CSharpnessDlg::DrawMemDC()
@@ -561,79 +583,55 @@ void CSharpnessDlg::EnableLimitByResolution(BOOL bEnable, BOOL bUpdateUI/*=TRUE*
 	}
 }
 
-void CSharpnessDlg::DecideCurvePath(SHARPBASE *shrpBase, CRect &rectCenter, DPOINT &dptMax, DPOINT&dptMin, GraphicsPath &path)
+
+void CSharpnessDlg::DecideCurvePath(SHARPBASE* shrpBase, CRect& rectCenter, DPOINT& dptMax, DPOINT& dptMin, GraphicsPath& path)
 {
-	DPOINT dptValue;
-	CPoint pt;
-	int nPos = 0;
-	PointD1 ptPath;
-	ptPath.SetSize(7);
-	SHARPPT shrp;
-	SHARPPT* shrpPT = &shrp;
+	SHARPPT shrpPT;
+	CalcRegToPoint(shrpBase, &shrpPT);
 
-	CalcRegToPoint(shrpBase, shrpPT);
+	DPOINT curve[6];
+	int count = 0;
+	const double maxX = dptMax.x;
 
-	if (shrpPT->npt0.x >= 0)
-	{
-		dptValue.x = 0;
-		dptValue.y = shrpPT->npt0.y;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-		dptValue.x = shrpPT->npt0.x;
-		dptValue.y = shrpPT->npt0.y;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-	}
-	else
-	{
-		dptValue.x = 0;
-		dptValue.y = shrpBase->nPy - (shrpBase->nPx*shrpBase->nTrans1)/8;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-	}
-	if (shrpPT->npt1.x >= 0)
-	{
-		dptValue.x = shrpPT->npt1.x;
-		dptValue.y = shrpPT->npt1.y;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-	}
-	else
-	{
-		dptValue.x = 0;
-		dptValue.y = shrpPT->npt1.y;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-	}
-	dptValue.x = shrpPT->npt2.x;
-	dptValue.y = shrpPT->npt2.y;
-	TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-	ptPath[nPos++] = Point(pt.x, pt.y);
-	dptValue.x = shrpPT->npt3.x;
-	dptValue.y = shrpPT->npt3.y;
-	TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-	ptPath[nPos++] = Point(pt.x, pt.y);
-	if (shrpPT->npt2.y != shrpPT->npt3.y)
-	{
-		dptValue.x = (double)(shrpPT->npt2.y-shrpPT->npt0.y)/(shrpPT->npt2.y - shrpPT->npt3.y)*(shrpPT->npt3.x - shrpPT->npt2.x)+shrpPT->npt2.x;
-		dptValue.y = shrpPT->npt0.y;
-		TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-		ptPath[nPos++] = Point(pt.x, pt.y);
-		dptValue.x = 1023;
-		dptValue.y = shrpPT->npt0.y;
-	}
-	else
-	{
-		dptValue.x = 1023;
-		dptValue.y = shrpPT->npt3.y;
-	}
-	TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-	ptPath[nPos++] = Point(pt.x, pt.y);
+	curve[count].x = 0;
+	curve[count++].y = shrpPT.npt0.y;
 
-	for (int j = 0; j < nPos-1; j++)	
-	{	
-		path.AddLine(ptPath[j], ptPath[j+1]);	
-	}	
+	curve[count].x = shrpPT.npt0.x;
+	curve[count++].y = shrpPT.npt0.y;
+
+	curve[count].x = shrpPT.npt1.x;
+	curve[count++].y = shrpPT.npt1.y;
+
+	curve[count].x = shrpPT.npt2.x;
+	curve[count++].y = shrpPT.npt2.y;
+
+	if (shrpPT.npt3.x <= maxX)
+	{
+		curve[count].x = shrpPT.npt3.x;
+		curve[count++].y = shrpPT.npt3.y;
+
+				curve[count].x = maxX;
+		curve[count++].y = shrpPT.npt3.y;
+		}
+	else if (shrpPT.npt3.x > shrpPT.npt2.x &&
+		shrpPT.npt2.x < maxX)
+		{
+			curve[count].x = maxX;
+		curve[count++].y = shrpPT.npt2.y +
+			(maxX - shrpPT.npt2.x) *
+			(double)(shrpPT.npt3.y - shrpPT.npt2.y) /
+			(shrpPT.npt3.x - shrpPT.npt2.x);
+	}
+
+	for (int i = 1; i < count; i++)
+	{
+		CPoint p0, p1;
+		TransferValuePoint(&curve[i - 1], dptMin, dptMax,
+			&p0, rectCenter, VALUE_TO_POINT);
+		TransferValuePoint(&curve[i], dptMin, dptMax,
+			&p1, rectCenter, VALUE_TO_POINT);
+		path.AddLine(p0.x, p0.y, p1.x, p1.y);
+	}
 }
 
 void CSharpnessDlg::DrawCurve(UINT nID, UINT nCurTabSel, int nLumaChromaType, BOOL bDrawDropLine, BOOL bDrawPositionLine, DPOINT &dptPosition)
@@ -843,29 +841,15 @@ void CSharpnessDlg::DrawCurve(UINT nID, UINT nCurTabSel, int nLumaChromaType, BO
 	MemDC.Ellipse(pt.x - 3, pt.y - 3, pt.x + 3, pt.y + 3);
 	rectText.SetRect(pt.x-20, pt.y, pt.x-2, pt.y+20);
 	MemDC.DrawText("P3",rectText,DT_RIGHT | DT_VCENTER | DT_SINGLELINE);
-	if (shrpPT->npt2.y != shrpPT->npt3.y)
+	if (shrpPT->npt3.x < m_nMaxX)
 	{
-		dptValue.x = (double)(shrpPT->npt2.y-shrpPT->npt0.y)/(shrpPT->npt2.y - shrpPT->npt3.y)*(shrpPT->npt3.x - shrpPT->npt2.x)+shrpPT->npt2.x;
-		dptValue.y = shrpPT->npt0.y;
-		if (dptValue.x <= 1023)
-		{
-			TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-			ptEnd = pt;
-			graphics.DrawLine(&pen, ptStart.x, ptStart.y, ptEnd.x, ptEnd.y);
-			ptStart = pt;
-			dptValue.x = 1023;
-			dptValue.y = shrpPT->npt0.y;
-		}
-	}
-	else
-	{
-		dptValue.x = 1023;
+				dptValue.x = m_nMaxX;
 		dptValue.y = shrpPT->npt3.y;
+		TransferValuePoint(&dptValue, dptMin, dptMax,
+			&pt, rectCenter, VALUE_TO_POINT);
+		graphics.DrawLine(&pen, ptStart.x, ptStart.y, pt.x, pt.y);
+		ptStart = pt;
 	}
-	TransferValuePoint(&dptValue, dptMin, dptMax, &pt, rectCenter, VALUE_TO_POINT);
-	ptEnd = pt;
-	graphics.DrawLine(&pen, ptStart.x, ptStart.y, ptEnd.x, ptEnd.y);
-	ptStart = pt;
 
 	MemDC.SelectObject(pbrushOld);
 	MemDC.SelectObject(ppenOld);
@@ -1044,6 +1028,14 @@ BOOL CSharpnessDlg::PointSel(SHARPBASE *shrpBase, SHARPPT *shrpPT, CRect &rectCe
 	dDistancePower[2] = CalcPointDistancePower((double)shrpPT->npt2.x, (double)shrpPT->npt2.y, dpoint.x, dpoint.y);
 	dDistancePower[3] = CalcPointDistancePower((double)shrpPT->npt3.x, (double)shrpPT->npt3.y, dpoint.x, dpoint.y);
 	int nMinIndex = FindMinIndex(dDistancePower, 4);
+	BOOL bP1OnP2 = shrpPT->npt1.x == shrpPT->npt2.x && shrpPT->npt1.y == shrpPT->npt2.y;
+	BOOL bP0OnP1 = shrpPT->npt0.x == shrpPT->npt1.x && shrpPT->npt0.y == shrpPT->npt1.y;
+
+
+	if (bP1OnP2 &&
+		(nMinIndex == SEL_POINT_1 || (nMinIndex == SEL_POINT_0 && bP0OnP1)) &&
+		(dpoint.x >= shrpPT->npt2.x || dpoint.y >= shrpPT->npt2.y))
+		nMinIndex = SEL_POINT_2;
 	
 	if (dDistancePower[nMinIndex] <= nTolerance*nTolerance)
 	{
@@ -1147,7 +1139,7 @@ BOOL CSharpnessDlg::MovePoint(SHARPPT *shrpPT, CRect &rectCenter, CPoint &point)
 		{
 			m_nptDrop.x = ROUND(dpoint.x);
 			m_nptDrop.y = ROUND(dpoint.y);
-			bRet = abs(m_nptDrop.x-m_nptDropStart.x)&&abs(m_nptDrop.y-m_nptDropStart.y);
+			bRet = (m_nptDrop.x != shrpPT->npt0.x) || (m_nptDrop.y != shrpPT->npt0.y);
 			if (bRet) sprintf_s(m_szTip, "P0(%d, %d)", m_nptDrop.x, m_nptDrop.y);
 		}
 		break;
@@ -1156,7 +1148,7 @@ BOOL CSharpnessDlg::MovePoint(SHARPPT *shrpPT, CRect &rectCenter, CPoint &point)
 		{
 			m_nptDrop.x = ROUND(dpoint.x);
 			m_nptDrop.y = ROUND(dpoint.y);
-			bRet = abs(m_nptDrop.x-m_nptDropStart.x)&&abs(m_nptDrop.y-m_nptDropStart.y);
+			bRet = (m_nptDrop.x != shrpPT->npt1.x) || (m_nptDrop.y != shrpPT->npt1.y);
 			if (bRet) sprintf_s(m_szTip, "P1(%d, %d)", m_nptDrop.x, m_nptDrop.y);
 		}
 		break;
@@ -1165,18 +1157,34 @@ BOOL CSharpnessDlg::MovePoint(SHARPPT *shrpPT, CRect &rectCenter, CPoint &point)
 		{
 			m_nptDrop.x = ROUND(dpoint.x);
 			m_nptDrop.y = ROUND(dpoint.y);
-			bRet = abs(m_nptDrop.x-m_nptDropStart.x)&&abs(m_nptDrop.y-m_nptDropStart.y);
+			bRet = (m_nptDrop.x != shrpPT->npt2.x) || (m_nptDrop.y != shrpPT->npt2.y);
 			if (bRet) sprintf_s(m_szTip, "P2(%d, %d)", m_nptDrop.x, m_nptDrop.y);
 		}
 		break;
 	case SEL_POINT_3:
-		if (ROUND(dpoint.x) > shrpPT->npt2.x && ROUND(dpoint.y) >= 0 && ROUND(dpoint.y) <= shrpPT->npt2.y)
+	{
+		int x = ROUND(dpoint.x);
+		int y = ROUND(dpoint.y);
+
+		if (x > shrpPT->npt2.x &&
+			x <= 255 &&
+			y >= 0 &&
+			y <= shrpPT->npt2.y)
 		{
-			m_nptDrop.x = ROUND(dpoint.x);
-			m_nptDrop.y = ROUND(dpoint.y);
-			bRet = abs(m_nptDrop.x-m_nptDropStart.x)&&abs(m_nptDrop.y-m_nptDropStart.y);
-			if (bRet) sprintf_s(m_szTip, "P3(%d, %d)", m_nptDrop.x, m_nptDrop.y);
+			m_nptDrop.x = x;
+			m_nptDrop.y = y;
+
+			bRet =
+				(x != shrpPT->npt3.x) ||
+				(y != shrpPT->npt3.y);
+
+			if (bRet)
+			{
+				sprintf_s(m_szTip, "P3(%d, %d)", x, y);
+			}
 		}
+		break;
+	}
 		break;
 	default:
 		;
@@ -1211,7 +1219,13 @@ void CSharpnessDlg::OnMouseMove(UINT nFlags, CPoint point)
 		if (m_bMouseDown[SHRP_TYPE_LUMA])
 		{
 			SHARPPT *shrpPT = &m_dlgSharpnessSubItem[SHRP_TYPE_LUMA].m_shrpPT;
-			m_bDropTriggerL = MovePoint(shrpPT, m_rectLCenter, point);
+			BOOL bMoved = MovePoint(shrpPT, m_rectLCenter, point);
+			m_bDropTriggerL |= bMoved;
+			if (bMoved)
+			{
+				m_dlgSharpnessSubItem[SHRP_TYPE_LUMA].CalcPointToReg(
+					m_nPtSel, m_ctrlTabL.GetCurSel() / 3);
+			}
 		}
 		else if (!m_bPositionLockL && m_bPositionShow[SHRP_TYPE_LUMA])
 		{
@@ -1224,7 +1238,13 @@ void CSharpnessDlg::OnMouseMove(UINT nFlags, CPoint point)
 		if (m_bMouseDown[SHRP_TYPE_CHROMA])
 		{
 			SHARPPT *shrpPT = &m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].m_shrpPT;
-			m_bDropTriggerC = MovePoint(shrpPT, m_rectCCenter, point);
+			BOOL bMoved = MovePoint(shrpPT, m_rectCCenter, point);
+			m_bDropTriggerC |= bMoved;
+			if (bMoved)
+			{
+				m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].CalcPointToReg(
+					SEL_POINT_3, m_ctrlTabC.GetCurSel() / 3);
+			}
 		}
 		else if (!m_bPositionLockC && m_bPositionShow[SHRP_TYPE_CHROMA])
 		{
@@ -1247,23 +1267,27 @@ void CSharpnessDlg::SetValue()
 	shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_LUMA][m_nTabSel[SHRP_TYPE_LUMA]%3];
 	nLimitTemp = shrpBase->ucLimit[3]?shrpBase->ucLimit[m_nResSel]:shrpBase->nLimit;
 	shrpOrig.hl_trans1 = shrpBase->nTrans1;
-	shrpOrig.hl_trans2 = shrpBase->nTrans2;
+	shrpOrig.hl_trans2 = (shrpBase->nTrans2 < 0) ? -shrpBase->nTrans2 : shrpBase->nTrans2;
 	shrpOrig.hl_smooth = shrpBase->nSmooth;
 	shrpOrig.hl_sharp = shrpBase->nSharpness;
 	shrpOrig.hl_limit = nLimitTemp;
 	shrpOrig.hl_pivotx = shrpBase->nPx;
 	shrpOrig.hl_pivoty = shrpBase->nPy;
+	shrpOrig.hl_smooth2 = shrpBase->nSmooth2;
+	shrpOrig.hl_p3x = shrpBase->nP3x;
 	// Set H Chroma
 	shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_CHROMA][m_nTabSel[SHRP_TYPE_CHROMA]%3];
 	shrpOrig.hc_trans1 = shrpBase->nTrans1;
-	shrpOrig.hc_trans2 = shrpBase->nTrans2;
+	shrpOrig.hc_trans2 = (shrpBase->nTrans2 < 0) ? -shrpBase->nTrans2 : shrpBase->nTrans2;
 	shrpOrig.hc_smooth = shrpBase->nSmooth;
 	shrpOrig.hc_sharp = shrpBase->nSharpness;
 	shrpOrig.hc_limit = shrpBase->nLimit;
 	shrpOrig.hc_pivotx = shrpBase->nPx;
 	shrpOrig.hc_pivoty = shrpBase->nPy;
+	shrpOrig.hc_smooth2 = shrpBase->nSmooth2;
+	shrpOrig.hc_p3x = shrpBase->nP3x;
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPYSharpness,BSL_CMD_WRITE_TUNING_MODULE, &shrpOrig, sizeof(shrpOrig));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DPYSharpness,BSL_CMD_WRITE_TUNING_MODULE, &shrpOrig, sizeof(shrpOrig));
 	if (!bRet)
 	{
 		AfxMessageBox("Write DPYSharpness parameter Failed!");
@@ -1272,28 +1296,21 @@ void CSharpnessDlg::SetValue()
 	{
 		AfxMessageBox("Write DPYSharpness parameter Successed!");
 	}
-}
-/*
-void CSharpnessDlg::SetValue()
-{
-	SHARPBASE *shrpBase;
-	int nLimitTemp;
 
-	// Write H Luma
-	shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_LUMA][m_nTabSel[SHRP_TYPE_LUMA]%3];
-	nLimitTemp = shrpBase->ucLimit[3]?shrpBase->ucLimit[m_nResSel]:shrpBase->nLimit;
-	g_CFrmConnect->WriteRegByAddr(0x5840c804, (shrpBase->nSharpness&0xff)*256*256*256+(shrpBase->nSmooth&0xff)*256*256+(shrpBase->nPy&0xff)*256+((shrpBase->nPx/2)&0xff));
-	g_CFrmConnect->WriteByteByAddr(reg_dpy_filter_hl_limit, (g_CFrmConnect->ReadByteByAddr(reg_dpy_filter_hl_limit)&0xc0)+nLimitTemp);
-	g_CFrmConnect->WriteRegByAddr(reg_dpy_filter_hl_trans1, (g_CFrmConnect->ReadRegByAddr(reg_dpy_filter_hl_trans1)&0xffffc000)+shrpBase->nTrans1);
-	g_CFrmConnect->WriteRegByAddr(reg_dpy_filter_hl_trans2, (g_CFrmConnect->ReadRegByAddr(reg_dpy_filter_hl_trans2)&0xffffc000)+shrpBase->nTrans2);
+	/*SHARPBASE* shrpLuma = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_LUMA][m_nTabSel[SHRP_TYPE_LUMA] % 3];
+	SHARPBASE* shrpChroma = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_CHROMA][m_nTabSel[SHRP_TYPE_CHROMA] % 3];
 
-	// Write H Chroma
-	shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_CHROMA][m_nTabSel[SHRP_TYPE_CHROMA]%3];
-	g_CFrmConnect->WriteRegByAddr(0x5840c808, (shrpBase->nSharpness&0xff000000)*256*256*256+(shrpBase->nSmooth&0xff000000)*256*256+(shrpBase->nPy&0xff000000)*256+((shrpBase->nPx/2)&0xff000000));
-	g_CFrmConnect->WriteRegByAddr(reg_dpy_filter_hc_trans1, (g_CFrmConnect->ReadRegByAddr(reg_dpy_filter_hc_trans1)&0xffffc000)+shrpBase->nTrans1);
-	g_CFrmConnect->WriteRegByAddr(reg_dpy_filter_hc_trans2, (g_CFrmConnect->ReadRegByAddr(reg_dpy_filter_hc_trans2)&0xffffc000)+shrpBase->nTrans2);
+	// Luma: 0x5840C418[31:24], preserve [23:0].
+	DWORD regLuma = g_CFrmConnect->ReadRegByAddr(0x5840C418);
+	regLuma = (regLuma & 0x00FFFFFFUL) | ((static_cast<DWORD>(shrpLuma->nSmooth2) & 0xFFUL) << 24);
+	g_CFrmConnect->WriteRegByAddr(0x5840C418, regLuma);
+
+	// Chroma: 0x5840C41C[15:8], preserve [31:16] and [7:0].
+	DWORD regChroma = g_CFrmConnect->ReadRegByAddr(0x5840C41C);
+	regChroma = (regChroma & 0xFFFF00FFUL) | ((static_cast<DWORD>(shrpChroma->nSmooth2) & 0xFFUL) << 8);
+	g_CFrmConnect->WriteRegByAddr(0x5840C41C, regChroma);*/
 }
-*/
+
 void CSharpnessDlg::GetValue()
 {
 	UINT nHFactor = g_CFrmConnect->ReadRegByAddr(reg_slr_hfactor);
@@ -1317,7 +1334,7 @@ void CSharpnessDlg::GetValue()
 	else
 		m_nResSel = SD_SEL;
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYSharpness, BSL_CMD_READ_TUNING_MODULE, &shrpOrig, sizeof(shrpOrig));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DPYSharpness, BSL_CMD_READ_TUNING_MODULE, &shrpOrig, sizeof(shrpOrig));
 	if (nRet != sizeof(shrpOrig))
 	{
 		AfxMessageBox("Read DPYSharpness parameter Failed!");
@@ -1325,15 +1342,28 @@ void CSharpnessDlg::GetValue()
 	else
 	{
 		SHARPBASE *shrpBase;
+		SHARPBASE oldLuma,oldChroma;
+		BOOL bCurveInvalid = FALSE;
 		// Get H Luma
 		shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_LUMA][m_nTabSel[SHRP_TYPE_LUMA]%3];
+		oldLuma = *shrpBase;
 		shrpBase->nTrans1 = shrpOrig.hl_trans1;
-		shrpBase->nTrans2 = shrpOrig.hl_trans2;
+		shrpBase->nTrans2 = (shrpOrig.hl_trans2 > 0) ? -(int)shrpOrig.hl_trans2 : (int)shrpOrig.hl_trans2;
 		shrpBase->nSmooth = shrpOrig.hl_smooth;
 		shrpBase->nSharpness = shrpOrig.hl_sharp;
 		shrpBase->nLimit = shrpOrig.hl_limit;
 		shrpBase->nPx = shrpOrig.hl_pivotx;
 		shrpBase->nPy = shrpOrig.hl_pivoty;
+		shrpBase->nP3x = shrpOrig.hl_p3x;
+		shrpBase->nSmooth2 = shrpOrig.hl_smooth2;
+		NormalizeShrpPoint3(shrpBase);
+
+		if (!IsShrpBaseValid(shrpBase))
+		{
+			*shrpBase = oldLuma;
+			bCurveInvalid = TRUE;
+		}
+
 		if (shrpBase->ucLimit[3])
 			shrpBase->ucLimit[m_nResSel] = shrpOrig.hl_limit;
 		else
@@ -1341,13 +1371,34 @@ void CSharpnessDlg::GetValue()
 
 		// Get H Chroma
 		shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_CHROMA][m_nTabSel[SHRP_TYPE_CHROMA]%3];
+		oldChroma = *shrpBase;
 		shrpBase->nTrans1 = shrpOrig.hc_trans1;
-		shrpBase->nTrans2 = shrpOrig.hc_trans2;
+		shrpBase->nTrans2 = (shrpOrig.hc_trans2 > 0) ? -(int)shrpOrig.hc_trans2 : (int)shrpOrig.hc_trans2;
 		shrpBase->nSmooth = shrpOrig.hc_smooth;
 		shrpBase->nSharpness = shrpOrig.hc_sharp;
 		shrpBase->nLimit = shrpOrig.hc_limit;
 		shrpBase->nPx = shrpOrig.hc_pivotx;
 		shrpBase->nPy = shrpOrig.hc_pivoty;
+		shrpBase->nP3x = shrpOrig.hc_p3x;
+		shrpBase->nSmooth2 = shrpOrig.hc_smooth2;
+		NormalizeShrpPoint3(shrpBase);
+
+		if (!IsShrpBaseValid(shrpBase))
+		{
+			*shrpBase = oldChroma;
+			bCurveInvalid = TRUE;
+		}
+
+		if (bCurveInvalid)
+			AfxMessageBox("TV sharpness curve is invalid for this tool, kept current UI values.");
+
+		if (shrpBase->ucLimit[3])
+			shrpBase->ucLimit[m_nResSel] = shrpOrig.hc_limit;
+		else
+			shrpBase->nLimit = shrpOrig.hc_limit;
+
+		m_dlgSharpnessSubItem[SHRP_TYPE_LUMA].CalcRegToPointAndUpdateUI();
+		m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].CalcRegToPointAndUpdateUI();
 	}
 }
 /*
@@ -1520,7 +1571,7 @@ void CSharpnessDlg::OnSave()
 			// Horizontal
 			// Luma
 			shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_LUMA][m_nTabSel[SHRP_TYPE_LUMA]%3];
-			fprintf(fp, "VIP_reg_dpy_filter_hl_pivotx=%d\n", shrpBase->nPx/2);
+			fprintf(fp, "VIP_reg_dpy_filter_hl_pivotx=%d\n", shrpBase->nPx);
 			fprintf(fp, "VIP_reg_dpy_filter_hl_pivoty=%d\n", shrpBase->nPy);
 			fprintf(fp, "VIP_reg_dpy_filter_hl_smooth=%d\n", shrpBase->nSmooth);
 			fprintf(fp, "VIP_reg_dpy_filter_hl_sharp=%d\n", shrpBase->nSharpness);
@@ -1537,7 +1588,7 @@ void CSharpnessDlg::OnSave()
 
 			// Chroma
 			shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[SHRP_TYPE_CHROMA][m_nTabSel[SHRP_TYPE_CHROMA]%3];
-			fprintf(fp, "VIP_reg_dpy_filter_hc_pivotx=%d\n", shrpBase->nPx/2);
+			fprintf(fp, "VIP_reg_dpy_filter_hc_pivotx=%d\n", shrpBase->nPx);
 			fprintf(fp, "VIP_reg_dpy_filter_hc_pivoty=%d\n", shrpBase->nPy);
 			fprintf(fp, "VIP_reg_dpy_filter_hc_smooth=%d\n", shrpBase->nSmooth);
 			fprintf(fp, "VIP_reg_dpy_filter_hc_sharp=%d\n", shrpBase->nSharpness);
@@ -1591,7 +1642,7 @@ void CSharpnessDlg::OnLoad()
 				if (m_ctrlTabL.GetCurSel() < 3)
 				{
 					if (strcmp(szTitle, "VIP_reg_dpy_filter_hl_pivotx") == 0)
-						shrpBaseL->nPx = nValue<<1;				
+						shrpBaseL->nPx = nValue;				
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_hl_pivoty") == 0)
 						shrpBaseL->nPy = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_hl_smooth") == 0)
@@ -1616,7 +1667,7 @@ void CSharpnessDlg::OnLoad()
 						shrpBaseL->ucLimit[HD_SEL] = nValue;
 
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_hc_pivotx") == 0)
-						shrpBaseC->nPx = nValue<<1;
+						shrpBaseC->nPx = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_hc_pivoty") == 0)
 						shrpBaseC->nPy = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_hc_smooth") == 0)
@@ -1643,7 +1694,7 @@ void CSharpnessDlg::OnLoad()
 				else
 				{
 					if (strcmp(szTitle, "VIP_reg_dpy_filter_vl_pivotx") == 0)
-						shrpBaseL->nPx = nValue<<1;				
+						shrpBaseL->nPx = nValue;				
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_vl_pivoty") == 0)
 						shrpBaseL->nPy = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_vl_smooth") == 0)
@@ -1658,7 +1709,7 @@ void CSharpnessDlg::OnLoad()
 						shrpBaseL->nLimit = nValue;
 
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_vc_pivotx") == 0)
-						shrpBaseC->nPx = nValue<<1;
+						shrpBaseC->nPx = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_vc_pivoty") == 0)
 						shrpBaseC->nPy = nValue;
 					else if (strcmp(szTitle, "VIP_reg_dpy_filter_vc_smooth") == 0)
@@ -1674,6 +1725,16 @@ void CSharpnessDlg::OnLoad()
 				}
 			}
 			fclose(fp);
+
+			SHARPBASE* loaded[2] = { shrpBaseL, shrpBaseC };
+			for (int i = 0; i < 2; ++i)
+			{
+				loaded[i]->nP3x = loaded[i]->nPy + 32;
+				if (loaded[i]->nP3x > 255) loaded[i]->nP3x = 255;
+				loaded[i]->nSmooth2 = loaded[i]->nSharpness +
+					loaded[i]->nTrans2 * (loaded[i]->nP3x - loaded[i]->nPy) / 16;
+				if (loaded[i]->nSmooth2 < 0) loaded[i]->nSmooth2 = 0;
+			}
 
 			m_dlgSharpnessSubItem[SHRP_TYPE_LUMA].CalcRegToPointAndUpdateUI();
 			m_dlgSharpnessSubItem[SHRP_TYPE_CHROMA].CalcRegToPointAndUpdateUI();
@@ -1705,9 +1766,17 @@ void CSharpnessDlg::CalcPreview(SHARPBASE* shrpBaseIn1, SHARPBASE* shrpBaseIn2, 
 	shrpBaseOut->nSharpness = shrpBaseIn1->nSharpness+(shrpBaseIn2->nSharpness-shrpBaseIn1->nSharpness)*nRatio/63;
 	shrpBaseOut->nSmooth = shrpBaseIn1->nSmooth+(shrpBaseIn2->nSmooth-shrpBaseIn1->nSmooth)*nRatio/63;
 	shrpBaseOut->nTrans1 = shrpBaseIn1->nTrans1+(shrpBaseIn2->nTrans1-shrpBaseIn1->nTrans1)*nRatio/63;
-	shrpBaseOut->nTrans2 = shrpBaseIn1->nTrans2+(shrpBaseIn2->nTrans2-shrpBaseIn2->nTrans2)*nRatio/63;
+	shrpBaseOut->nTrans2 = shrpBaseIn1->nTrans2 + (shrpBaseIn2->nTrans2 - shrpBaseIn1->nTrans2) * nRatio / 63;
 	shrpBaseOut->nPx = shrpBaseIn1->nPx+(shrpBaseIn2->nPx-shrpBaseIn1->nPx)*nRatio/63;
 	shrpBaseOut->nPy = shrpBaseIn1->nPy+(shrpBaseIn2->nPy-shrpBaseIn1->nPy)*nRatio/63;
+	shrpBaseOut->nP3x = shrpBaseIn1->nP3x +
+		(shrpBaseIn2->nP3x - shrpBaseIn1->nP3x) * nRatio / 63;
+	shrpBaseOut->nSmooth2 = shrpBaseIn1->nSmooth2 +
+		(shrpBaseIn2->nSmooth2 - shrpBaseIn1->nSmooth2) * nRatio / 63;
+	if (shrpBaseOut->nP3x > shrpBaseOut->nPy)
+		shrpBaseOut->nTrans2 = (shrpBaseOut->nSmooth2 -
+			shrpBaseOut->nSharpness) * 16 /
+			(shrpBaseOut->nP3x - shrpBaseOut->nPy);
 }
 
 void CSharpnessDlg::OnRButtonDown(UINT nFlags, CPoint point) 
@@ -1794,54 +1863,31 @@ void CSharpnessDlg::OnDestroy()
 	SetTableToMemc(m_bMemc);
 }
 
-void CSharpnessDlg::CalcRegToPoint(IN SHARPBASE* shrpBase, OUT SHARPPT* shrpPT)
+void CSharpnessDlg::CalcRegToPoint(IN SHARPBASE* shrpBase,OUT SHARPPT* shrpPT)
 {
 	memset(shrpPT, 0, sizeof(SHARPPT));
 
-	if (shrpBase->nPx > 510) shrpBase->nPx = 510;
-	if (shrpBase->nPx < 0) shrpBase->nPx = 0;
+	// P0: Rising start
+	shrpPT->npt0.x = shrpBase->nPx;
+	shrpPT->npt0.y = shrpBase->nSmooth;
 
-	if (0 != shrpBase->nTrans1)
+	// P1: Rising end
+	shrpPT->npt1.x = shrpBase->nPx;
+
+	if (shrpBase->nTrans1 > 0)
 	{
-		shrpPT->npt0.y = shrpBase->nSmooth;
-		shrpPT->npt0.x = shrpBase->nPx - 8*(shrpBase->nPy-shrpBase->nSmooth)/shrpBase->nTrans1;
-		if (shrpPT->npt0.x == -1) shrpPT->npt0.x = 0;
-		shrpPT->npt1.x = shrpPT->npt0.x + 8*(shrpBase->nSharpness-shrpBase->nSmooth)/shrpBase->nTrans1;;
-		shrpPT->npt1.y = shrpBase->nSharpness;
+		shrpPT->npt1.x += 16 * (shrpBase->nSharpness - shrpBase->nSmooth) / shrpBase->nTrans1;
 	}
-	else
-	{
-		shrpPT->npt0.y = shrpBase->nSharpness;
-		shrpPT->npt0.x = 0;
-		shrpPT->npt1.x = 32;
-		shrpPT->npt1.y = shrpBase->nSharpness;
-	}
+
+	shrpPT->npt1.y = shrpBase->nSharpness;
+
+	// P2: Falling start
+	shrpPT->npt2.x = shrpBase->nPy;
 	shrpPT->npt2.y = shrpBase->nSharpness;
 
-	if (shrpBase->nTrans2 != 0 && 0 != shrpBase->nTrans1)
-	{
-		shrpPT->npt2.x = shrpBase->nPx + 8*(shrpBase->nSharpness-shrpBase->nPy)/shrpBase->nTrans2;
-		shrpPT->npt3.x = shrpPT->npt2.x+32;
-		shrpPT->npt3.y = shrpBase->nPy + (shrpPT->npt3.x - shrpBase->nPx)*shrpBase->nTrans2/8;
-	}
-	else
-	{
-		shrpPT->npt2.x = 510-32;
-		shrpPT->npt3.x = shrpPT->npt2.x+32;
-		shrpPT->npt3.y = shrpBase->nSharpness;
-	}
-	
-	if (shrpPT->npt3.y<shrpBase->nSmooth)
-	{
-		shrpPT->npt3.y = shrpBase->nSmooth;
-		if (shrpBase->nTrans2 != 0) shrpPT->npt3.x = shrpPT->npt2.x+8*(shrpBase->nSmooth-shrpBase->nSharpness)/shrpBase->nTrans2;
-	}
-	
-	// Fix outline
-	if (shrpPT->npt1.x < shrpPT->npt0.x) shrpPT->npt1.x = shrpPT->npt0.x;
-	if (shrpPT->npt2.x < shrpPT->npt1.x) shrpPT->npt2.x = shrpPT->npt1.x;
-	if (shrpPT->npt3.x < shrpPT->npt2.x) shrpPT->npt3.x = shrpPT->npt2.x;
-	if (shrpPT->npt3.y > shrpPT->npt2.y) shrpPT->npt3.y = shrpPT->npt2.y;
+	// P3: Fixed +32 Edge
+	shrpPT->npt3.x = shrpBase->nP3x;
+	shrpPT->npt3.y = shrpBase->nSmooth2;
 }
 
 void CSharpnessDlg::OnSyncSlope() 
@@ -1861,6 +1907,9 @@ void CSharpnessDlg::OnSyncSlope()
 			SHARPBASE* shrpBase = &m_shrpData[m_nSharpSrcIdxSel].shrpBase[j][i];
 			shrpBase->nTrans1 = m_shrpData[m_nSharpSrcIdxSel].shrpBase[j][m_nTabSel[j]].nTrans1;
 			shrpBase->nTrans2 = m_shrpData[m_nSharpSrcIdxSel].shrpBase[j][m_nTabSel[j]].nTrans2;
+			shrpBase->nSmooth2 = shrpBase->nSharpness + shrpBase->nTrans2 *
+				(shrpBase->nP3x - shrpBase->nPy) / 16;
+			if (shrpBase->nSmooth2 < 0) shrpBase->nSmooth2 = 0;
 		}
 	}
 	m_dlgSharpnessSubItem[SHRP_TYPE_LUMA].CalcRegToPointAndUpdateUI();
@@ -1988,21 +2037,21 @@ void CSharpnessDlg::OnBTNDPYSHARPNESSImportValue()
 		case 101:
 			if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
 			{
-				//获取当前PC的配置
 				char g_szXmldic[MAX_PATH];
+
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
-				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
-				//检测文件是否存在
+				CreateDirectory(g_szXmldic, NULL);
+
 				strcpy(xmlPath, g_szXmldic);
-				_tcscat(xmlPath, _T("\\enhance\\Sharpness.xml"));
-				if (FILE* file = fopen(xmlPath, "r")) {
-					fclose(file);
-				}
-				else {
-					AfxMessageBox("Get TV Sharpness XML Failed!");
+				_tcscat(xmlPath, _T("\\Sharpness.xml"));
+
+				if (!K6LinuxUartGetFile("/vendor/etc/enhance/Sharpness.xml", xmlPath))
+				{
+					CString msg;
+					msg.Format(_T("Get TV Sharpness XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+					AfxMessageBox(msg);
 					return;
 				}
 			}
@@ -2263,7 +2312,7 @@ void CSharpnessDlg::ExportXml(xml_node tab_node, int tabidx, bool bmemc)
 
 		xml_node hl_trans2 = config.append_child("param");
 		hl_trans2.append_attribute("Name") = "hl_trans2";
-		hl_trans2.append_attribute("DecValue") =  g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nTrans2;
+		hl_trans2.append_attribute("DecValue") =  abs(g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nTrans2);
 
 		xml_node hl_smooth = config.append_child("param");
 		hl_smooth.append_attribute("Name") = "hl_smooth";
@@ -2300,7 +2349,7 @@ void CSharpnessDlg::ExportXml(xml_node tab_node, int tabidx, bool bmemc)
 		
 		xml_node hc_trans2 = config.append_child("param");
 		hc_trans2.append_attribute("Name") = "hc_trans2";
-		hc_trans2.append_attribute("DecValue") =  g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nTrans2;
+		hc_trans2.append_attribute("DecValue") = abs(g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nTrans2);
 
 		xml_node hc_smooth = config.append_child("param");
 		hc_smooth.append_attribute("Name") = "hc_smooth";
@@ -2330,6 +2379,26 @@ void CSharpnessDlg::ExportXml(xml_node tab_node, int tabidx, bool bmemc)
 		xml_node hc_pivoty = config.append_child("param");
 		hc_pivoty.append_attribute("Name") = "hc_pivoty";
 		hc_pivoty.append_attribute("DecValue") =  g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nPy;
+
+
+		xml_node hl_smooth2 = config.append_child("param");
+		hl_smooth2.append_attribute("Name") = "hl_smooth2";
+		hl_smooth2.append_attribute("DecValue") = g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nSmooth2;
+
+		// Luma P3 Edge
+		xml_node hl_p3x = config.append_child("param");
+		hl_p3x.append_attribute("Name") = "hl_p3x";
+		hl_p3x.append_attribute("DecValue") = g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nP3x;
+
+		// Chroma Smooth2 (Gain3)
+		xml_node hc_smooth2 = config.append_child("param");
+		hc_smooth2.append_attribute("Name") = "hc_smooth2";
+		hc_smooth2.append_attribute("DecValue") = g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nSmooth2;
+
+		// Chroma P3 Edge
+		xml_node hc_p3x = config.append_child("param");
+		hc_p3x.append_attribute("Name") = "hc_p3x";
+		hc_p3x.append_attribute("DecValue") = g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nP3x;
 	}
 	if (bmemc && tabidx == MAP_SRCINDEX_MAX_NUM - 1) {
 		SetMemcToTable(m_bMemc);
@@ -2348,7 +2417,7 @@ void CSharpnessDlg::ImportXml(xml_node tab_node, int tabidx, bool bmemc)
 		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nTrans1 = atoi(paramnode.attribute("DecValue").value());//hl_trans1
 		
 		paramnode = paramnode.next_sibling();
-		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nTrans2 = atoi(paramnode.attribute("DecValue").value());
+		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nTrans2 = -abs(atoi(paramnode.attribute("DecValue").value()));
 		
 		paramnode = paramnode.next_sibling();
 		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nSmooth = atoi(paramnode.attribute("DecValue").value());//hl_smooth
@@ -2377,7 +2446,7 @@ void CSharpnessDlg::ImportXml(xml_node tab_node, int tabidx, bool bmemc)
 		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nTrans1 = atoi(paramnode.attribute("DecValue").value());//hc_trans1
 		
 		paramnode = paramnode.next_sibling();
-		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nTrans2 = atoi(paramnode.attribute("DecValue").value());//hc_trans2
+		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nTrans2 = -abs(atoi(paramnode.attribute("DecValue").value()));//hc_trans2
 		
 		paramnode = paramnode.next_sibling();
 		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nSmooth = atoi(paramnode.attribute("DecValue").value());//hc_smooth
@@ -2401,7 +2470,104 @@ void CSharpnessDlg::ImportXml(xml_node tab_node, int tabidx, bool bmemc)
 		
 		paramnode = paramnode.next_sibling();
 		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nPy = atoi(paramnode.attribute("DecValue").value());	//hc_pivoty
+
+		paramnode = paramnode.next_sibling();
+		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nSmooth2 = atoi(paramnode.attribute("DecValue").value()); // hl_smooth2
+
+		paramnode = paramnode.next_sibling();
+		g_pSharpness->m_shrpData[tabidx].shrpBase[0][modeidx].nP3x = atoi(paramnode.attribute("DecValue").value()); // hl_p3x
+
+		paramnode = paramnode.next_sibling();
+		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nSmooth2 = atoi(paramnode.attribute("DecValue").value()); // hc_smooth2
+
+		paramnode = paramnode.next_sibling();
+		g_pSharpness->m_shrpData[tabidx].shrpBase[1][modeidx].nP3x = atoi(paramnode.attribute("DecValue").value()); // hc_p3x
 	}	
+
+
+	const char* modeNames[3] = {"weak", "medium", "strong"};
+	for (int strength = 0; strength < 3; strength++)
+	{
+		xml_node cfg = dpy_sharpness.find_child_by_attribute(
+			"config", "mode", modeNames[strength]);
+		if (!cfg)
+			continue;
+
+		bool oldXml = !cfg.find_child_by_attribute("param", "Name", "hl_smooth2") ||
+			!cfg.find_child_by_attribute("param", "Name", "hl_p3x") ||
+			!cfg.find_child_by_attribute("param", "Name", "hc_smooth2") ||
+			!cfg.find_child_by_attribute("param", "Name", "hc_p3x");
+
+		for (int channel = 0; channel < 2; channel++)
+		{
+			SHARPBASE* b = &m_shrpData[tabidx].shrpBase[channel][strength];
+
+			// Old PivotX/Y values cannot be used as new Threshold1/2.
+			if (oldXml)
+			{
+				b->nPx = 40;
+				b->nPy = 160;
+				b->nP3x = 192;
+			}
+
+			// Gain1 <= Gain2, within hardware range.
+			if (b->nSmooth < 0) b->nSmooth = 0;
+			if (b->nSmooth > 127) b->nSmooth = 127;
+			if (b->nSharpness < b->nSmooth)
+				b->nSharpness = b->nSmooth;
+			if (b->nSharpness > 127) b->nSharpness = 127;
+
+			// Must allow P0 < P1 < P2 < P3 on the editing canvas.
+			if (b->nPx < 0 || b->nPx > 253 ||
+				b->nPy <= b->nPx + 1 || b->nPy >= 255)
+			{
+				b->nPx = 40;
+				b->nPy = 160;
+			}
+
+			if (b->nTrans1 <= 0 || b->nTrans1 > 63 ||
+				b->nSharpness == b->nSmooth)
+				b->nTrans1 = 16;
+
+			int rise = (b->nSharpness - b->nSmooth) * 16;
+			int span = b->nPy - b->nPx;
+			int minSlope = rise / span + 1;
+			if (minSlope > 63)
+			{
+				b->nPx = 40;
+				b->nPy = 160;
+				minSlope = rise / 120 + 1;
+			}
+			if (b->nTrans1 < minSlope)
+				b->nTrans1 = minSlope;
+
+			if (b->nP3x <= b->nPy || b->nP3x > 255)
+			{
+				b->nP3x = b->nPy + 32;
+				if (b->nP3x > 255) b->nP3x = 255;
+			}
+
+			if (oldXml)
+			{
+				if (b->nTrans2 > 0) b->nTrans2 = 0;
+				if (b->nTrans2 < -64) b->nTrans2 = -64;
+				b->nSmooth2 = b->nSharpness +
+					b->nTrans2 * (b->nP3x - b->nPy) / 16;
+			}
+
+			if (b->nSmooth2 < 0) b->nSmooth2 = 0;
+			if (oldXml && b->nSmooth2 < b->nSmooth)
+				b->nSmooth2 = b->nSmooth;
+			if (b->nSmooth2 > b->nSharpness)
+				b->nSmooth2 = b->nSharpness;
+
+			int dx = b->nP3x - b->nPy;
+			int minGain3 = b->nSharpness - 64 * dx / 16;
+			if (b->nSmooth2 < minGain3)
+				b->nSmooth2 = minGain3;
+			b->nTrans2 = (b->nSmooth2 - b->nSharpness) * 16 / dx;
+		}
+	}
 
 	if (!bmemc) {
 		memcpy(&m_shrpData_No_Memc[tabidx], &m_shrpData[tabidx], sizeof(SHRP_DATA));

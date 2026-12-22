@@ -164,7 +164,7 @@ void CMemcSubRegisterValueDlg::OnBnClickedButtonMemcRegisterSave()
 					GetExeFilePath(g_szXmldic, "", MAX_PATH);
 					_tcscat(g_szXmldic, _T("\\template\\enhance\\memc.xml"));
 					CString g_strXmldic(g_szXmldic);
-					system("adb pull /mnt/vendor/prodnv/enhance/MEMC.xml " + g_strXmldic);
+					//system("adb pull /mnt/vendor/prodnv/enhance/MEMC.xml " + g_strXmldic);
 					if (FILE* file = fopen(g_szXmldic, "r")) {
 						fclose(file);
 					}

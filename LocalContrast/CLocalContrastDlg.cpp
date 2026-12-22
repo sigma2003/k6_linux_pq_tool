@@ -115,6 +115,60 @@ void CLocalContrastDlg::OnInitBindSourcePanel(BOOL init)
 
 }
 
+static void LcKernelToReg(const LocalContrastKernelCfg& k, LocalContrastReg& r)
+{
+	LocalContrastHwParaCommon& c = r.hw_para_common;
+	c.lc_enable = k.lc_enable;
+	c.lc_bypass = k.lc_bypass;
+	c.lc_before_eq = k.lc_before_eq;
+	c.lc_bl_zone_hor_num = k.lc_bl_zone_hor_num;
+	c.lc_bl_zone_ver_num = k.lc_bl_zone_ver_num;
+	c.lc_chroma_gain_max = k.lc_chroma_gain_max;
+	c.lc_chroma_gain_min = k.lc_chroma_gain_min;
+	c.reg_chroma_prove_en = k.reg_chroma_prove_en;
+	c.reg_chroma_prove_x0 = k.reg_chroma_prove_x1;
+	c.reg_chroma_prove_x1 = k.reg_chroma_prove_x2;
+	c.reg_chroma_prove_s0 = k.reg_chroma_prove_s0;
+	c.reg_chroma_prove_s1 = k.reg_chroma_prove_s1;
+	c.decrease_luma_c_enhance_en = k.decrease_luma_c_enhance_en;
+	c.hist_filter_en = k.hist_filter_en;
+	c.hist_filter_num = k.hist_filter_num;
+	c.hist_denominator_bit0 = k.hist_denominator_bit0;
+	c.hist_denominator_bit1 = k.hist_denominator_bit1;
+	c.hist_denominator_bit2 = k.hist_denominator_bit2;
+	c.hist_denominator_bit3 = k.hist_denominator_bit3;
+	c.curve_lope = k.lc_curve_slope;
+	r.hw_para_mode.reg_luma_level = k.lc_lum_level;
+	r.reg_luma_level_selected = k.lc_level;
+}
+
+static void LcRegToKernel(const LocalContrastReg& r, LocalContrastKernelCfg& k)
+{
+	const LocalContrastHwParaCommon& c = r.hw_para_common;
+	k.lc_enable = c.lc_enable;
+	k.lc_bypass = c.lc_bypass;
+	k.lc_before_eq = c.lc_before_eq;
+	k.lc_bl_zone_hor_num = c.lc_bl_zone_hor_num;
+	k.lc_bl_zone_ver_num = c.lc_bl_zone_ver_num;
+	k.lc_chroma_gain_max = c.lc_chroma_gain_max;
+	k.lc_chroma_gain_min = c.lc_chroma_gain_min;
+	k.reg_chroma_prove_en = (UINT8)c.reg_chroma_prove_en;
+	k.reg_chroma_prove_x1 = c.reg_chroma_prove_x0;
+	k.reg_chroma_prove_x2 = c.reg_chroma_prove_x1;
+	k.reg_chroma_prove_s0 = c.reg_chroma_prove_s0;
+	k.reg_chroma_prove_s1 = c.reg_chroma_prove_s1;
+	k.decrease_luma_c_enhance_en = c.decrease_luma_c_enhance_en;
+	k.hist_filter_en = c.hist_filter_en;
+	k.hist_filter_num = c.hist_filter_num;
+	k.hist_denominator_bit0 = c.hist_denominator_bit0;
+	k.hist_denominator_bit1 = c.hist_denominator_bit1;
+	k.hist_denominator_bit2 = c.hist_denominator_bit2;
+	k.hist_denominator_bit3 = c.hist_denominator_bit3;
+	k.lc_curve_slope = c.curve_lope;
+	k.lc_lum_level = r.hw_para_mode.reg_luma_level;
+	k.lc_level = r.reg_luma_level_selected;
+}
+
 BOOL CLocalContrastDlg::OnInitDialog()
 {
 	CDialog::OnInitDialog();
@@ -573,10 +627,19 @@ void CLocalContrastDlg::SetValue() {
 		lcReg.hw_para_mode = m_localContrastPara[m_localContrastTableIdx].hw_para_mode[regLumaLevelSelected - 1];
 	}
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_LOCAL_CONTRAST,
-		BSL_CMD_WRITE_TUNING_MODULE,
-		&lcReg,
-		sizeof(LocalContrastReg));
+	if (!m_bLcKernelValid)
+	{
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_LOCAL_CONTRAST, BSL_CMD_READ_TUNING_MODULE, &m_lcKernel, sizeof(m_lcKernel));
+		m_bLcKernelValid = (nRet == sizeof(m_lcKernel));
+		if (!m_bLcKernelValid)
+		{
+			AfxMessageBox("Read Local Contrast parameter Failed!", MB_ICONERROR);
+			return;
+		}
+	}
+	LcRegToKernel(lcReg, m_lcKernel);
+
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_LOCAL_CONTRAST, BSL_CMD_WRITE_TUNING_MODULE, &m_lcKernel, sizeof(m_lcKernel));
 
 	if (!bRet)
 	{
@@ -592,16 +655,14 @@ void CLocalContrastDlg::GetValue()
 {
 	LocalContrastReg lcReg{};
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_LOCAL_CONTRAST,
-		BSL_CMD_READ_TUNING_MODULE,
-		&lcReg,
-		sizeof(LocalContrastReg));
-
-	if (nRet != sizeof(LocalContrastReg))
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_LOCAL_CONTRAST, BSL_CMD_READ_TUNING_MODULE, &m_lcKernel, sizeof(m_lcKernel));
+	if (nRet != sizeof(m_lcKernel))
 	{
 		AfxMessageBox("Read Local Contrast parameter Failed!", MB_ICONERROR);
 		return;
 	}
+	m_bLcKernelValid = TRUE;
+	LcKernelToReg(m_lcKernel, lcReg);
 
 	if (lcReg.reg_luma_level_selected < 0 || lcReg.reg_luma_level_selected > 3)
 	{
@@ -985,7 +1046,7 @@ BOOL CLocalContrastDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /vendor/etc/enhance " + g_strXmldic);
+			//system("adb pull /vendor/etc/enhance " + g_strXmldic);
 
 			strcpy(xmlPath, g_szXmldic);
 			_tcscat(xmlPath, _T("\\enhance\\local_contrast.xml"));

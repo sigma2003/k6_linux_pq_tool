@@ -551,7 +551,7 @@ BOOL C3DLutSubPageLoopHsvTuning::WriteData(LoopData3DLut8 data)
 	logMsg += _T("...)");
 	LOG_INFO(logMsg);
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_3D_LUT,
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DPY_3D_LUT,
 		BSL_CMD_WRITE_TUNING_MODULE,
 		&param,
 		sizeof(Dpy3DLutData));

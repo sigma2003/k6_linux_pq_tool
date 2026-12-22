@@ -198,7 +198,7 @@ static void InitVarFromTable()
 
 static void InitVarFromHw()
 {
-	int bRet = g_CFrmConnect->m_pfReadTuningModule(E_PREDCTI, BSL_CMD_READ_TUNING_MODULE, &(gPreDCTI->m_PreDCTIReg), sizeof(PRE_DCTI_REG));
+	int bRet = g_CFrmConnect->ReadTuningModule(E_PREDCTI, BSL_CMD_READ_TUNING_MODULE, &(gPreDCTI->m_PreDCTIReg), sizeof(PRE_DCTI_REG));
 	if (bRet != sizeof(PRE_DCTI_REG))
 	{
 		AfxMessageBox("Read PreDCTI Parameter Failed!");
@@ -977,7 +977,7 @@ void PREDCTI::Data_SetValueToHW(int nCtrlID,int bSetAll)
 		ShowMessageBox("Please Connect TV first!!"); 
 		return;
 	}
-	int bRet = g_CFrmConnect->m_pfWriteTuningModule(E_PREDCTI, BSL_CMD_WRITE_TUNING_MODULE, &m_PreDCTIReg, sizeof(PRE_DCTI_REG));
+	int bRet = g_CFrmConnect->WriteTuningModule(E_PREDCTI, BSL_CMD_WRITE_TUNING_MODULE, &m_PreDCTIReg, sizeof(PRE_DCTI_REG));
 	if (!bRet)
 	{
 		AfxMessageBox("Write PreDCTI Parameter Failed!");

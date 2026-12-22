@@ -1060,7 +1060,7 @@ void CHdrConfigDlg::OnBTNGetValue()
 
 void CHdrConfigDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &m_hdrCFGReg, sizeof(m_hdrCFGReg));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &m_hdrCFGReg, sizeof(m_hdrCFGReg));
 	if (nRet != sizeof(m_hdrCFGReg))
 	{
 		AfxMessageBox("Read HDR Config data Failed!");
@@ -1116,7 +1116,7 @@ void CHdrConfigDlg::SetValue()
 	m_hdrCFGReg.Hdr_avg_en = m_pCurHdrConfig->m_hdr_cfg_param.Hdr_avg_en;
 	m_hdrCFGReg.Hdr_alpha_gain = m_pCurHdrConfig->m_hdr_cfg_param.Hdr_alpha_gain;
 	m_hdrCFGReg.Hdr_sat_thr = m_pCurHdrConfig->m_hdr_cfg_param.Hdr_sat_thr;
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_CFG, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrCFGReg, sizeof(HDR_CONFIG_REG));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HDR_CFG, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrCFGReg, sizeof(HDR_CONFIG_REG));
 	if (bRet != sizeof(HDR_CONFIG_REG)) {
 		AfxMessageBox("Data Struct size is different,It need to synchronize data struct");
 	}
@@ -1296,7 +1296,7 @@ void CHdrConfigDlg::OnBnClickedButtonHdrConfigImport()
 					GetExeFilePath(g_szXmldic, "", MAX_PATH);
 					_tcscat(g_szXmldic, _T("\\template\\enhance\\HDR.xml"));
 					CString g_strXmldic(g_szXmldic);
-					system("adb pull /mnt/vendor/enhance/HDR.xml " + g_strXmldic);
+					//system("adb pull /mnt/vendor/enhance/HDR.xml " + g_strXmldic);
 					if (FILE* file = fopen(g_szXmldic, "r")) {
 						fclose(file);
 					}

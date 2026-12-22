@@ -214,7 +214,7 @@ void CNoiseReductionNewSub3Dlg::SetValue(int nID, int nItem)
 	if (tabSel == SNR_TAB_1)
 	{
 		m_snrReg.snr_bypass = m_bSNR1ByPass[g_pNoiseReduction->m_nNRMapIdxSel];
-		bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SNR1, BSL_CMD_WRITE_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
+		bRet = g_CFrmConnect->WriteTuningModule(E_SNR1, BSL_CMD_WRITE_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
 		if (!bRet)
 		{
 			AfxMessageBox("Write SNR1 Parameter Failed!");
@@ -228,7 +228,7 @@ void CNoiseReductionNewSub3Dlg::SetValue(int nID, int nItem)
 	else
 	{
 		m_snrReg.snr_bypass = m_bSNR2ByPass[g_pNoiseReduction->m_nNRMapIdxSel];
-		bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SNR2, BSL_CMD_WRITE_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
+		bRet = g_CFrmConnect->WriteTuningModule(E_SNR2, BSL_CMD_WRITE_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
 		if (!bRet)
 		{
 			AfxMessageBox("Write SNR2 Parameter Failed!");
@@ -433,7 +433,7 @@ void CNoiseReductionNewSub3Dlg::GetValue()
 
 	if (tabSel == SNR_TAB_1)
 	{
-		bRet = g_CFrmConnect->m_pfReadTuningModule(E_SNR1, BSL_CMD_READ_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
+		bRet = g_CFrmConnect->ReadTuningModule(E_SNR1, BSL_CMD_READ_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
 		if (bRet != sizeof(SNR_REG))
 		{
 			AfxMessageBox("Read SNR1 Parameter Failed!");
@@ -447,7 +447,7 @@ void CNoiseReductionNewSub3Dlg::GetValue()
 	}
 	else
 	{
-		bRet = g_CFrmConnect->m_pfReadTuningModule(E_SNR2, BSL_CMD_READ_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
+		bRet = g_CFrmConnect->ReadTuningModule(E_SNR2, BSL_CMD_READ_TUNING_MODULE, &m_snrReg, sizeof(SNR_REG));
 		if (bRet != sizeof(SNR_REG))
 		{
 			AfxMessageBox("Read SNR2 Parameter Failed!");

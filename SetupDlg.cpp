@@ -16,6 +16,53 @@
 static char THIS_FILE[] = __FILE__;
 #endif
 
+extern void K6LinuxUartDisconnect();
+static void K6LinuxRefreshPorts(CComboBox* pCombo, DWORD* pSelectedPort, BOOL preserveSelection)
+{
+    if (!pCombo || !pSelectedPort) return;
+    DWORD previous = preserveSelection ? *pSelectedPort : 0;
+    pCombo->ResetContent();
+
+    char deviceName[24];
+    char target[512];
+    for (DWORD port = 1; port <= 256; ++port)
+    {
+        sprintf_s(deviceName, sizeof(deviceName), "COM%lu", (unsigned long)port);
+        if (QueryDosDeviceA(deviceName, target, sizeof(target)) != 0)
+            pCombo->AddString(deviceName);
+    }
+
+    int selected = CB_ERR;
+    if (previous != 0)
+    {
+        sprintf_s(deviceName, sizeof(deviceName), "COM%lu", (unsigned long)previous);
+        selected = pCombo->FindStringExact(-1, deviceName);
+    }
+    if (selected == CB_ERR && pCombo->GetCount() > 0)
+        selected = 0;
+    pCombo->SetCurSel(selected);
+
+    if (selected == CB_ERR)
+    {
+        *pSelectedPort = 0;
+    }
+    else
+    {
+        CString label;
+        pCombo->GetLBText(selected, label);
+        *pSelectedPort = (DWORD)atoi((LPCSTR)label + 3);
+    }
+}
+
+static void K6LinuxSelectBaud(CComboBox* pCombo, DWORD baud)
+{
+    if (!pCombo) return;
+    char name[20];
+    sprintf_s(name, sizeof(name), "%lu", (unsigned long)baud);
+    int idx = pCombo->FindStringExact(-1, name);
+    if (idx == CB_ERR) idx = pCombo->AddString(name);
+    if (idx != CB_ERR) pCombo->SetCurSel(idx);
+}
 extern CMainFrame *g_pMainFrame;
 extern CTargetDlg *g_pTarget;
 /////////////////////////////////////////////////////////////////////////////
@@ -38,9 +85,9 @@ CSetupDlg::CSetupDlg(CWnd* pParent /*=NULL*/)
 
 	m_nChipIDSel = CHIP_ID_UIS6780;
 	m_nConnectionType = UART_TYPE;
-	dwBaudRate = 115200;
+	dwBaudRate = 921600;
 	dwCABaudRate = 115200;
-	dwDiagPort = 1;
+	dwDiagPort = 0;
 	dwIpAddress = 0;
 	dwIpPort = 36666;
 
@@ -127,9 +174,21 @@ BOOL CSetupDlg::OnInitDialog()
 	
 	//Chip Set
 	((CComboBox*)GetDlgItem(IDC_COMBO_CHIP_SET))->SetCurSel(CHIP_ID_UIS6780);
+
+	if (g_FrmConnect.m_bTvConnect && m_nConnectionType == UART_TYPE)
+		GetDlgItem(IDC_COMBO_CHIP_SET)->SetWindowTextA("K6Linux");
 	
 	//Connection Type
-	((CComboBox*)GetDlgItem(IDC_COMBO_CONNECTION_TYPE))->SetCurSel(m_nConnectionType);
+	{
+		CComboBox* pType = (CComboBox*)GetDlgItem(IDC_COMBO_CONNECTION_TYPE);
+		int idx;
+
+		pType->ResetContent();
+		idx = pType->AddString("UART");
+		pType->SetItemData(idx, UART_TYPE);
+		pType->SetCurSel(idx);
+		m_nConnectionType = UART_TYPE;
+	}
 
 	((CStatic*)GetDlgItem(IDC_STATIC_BAUD_RATE))->ShowWindow(m_nConnectionType == UART_TYPE);
 	((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE))->ShowWindow(m_nConnectionType == UART_TYPE);
@@ -144,18 +203,10 @@ BOOL CSetupDlg::OnInitDialog()
 	//Uart
 	InitBaudRate((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE));
 	InitBaudRate((CComboBox*)GetDlgItem(IDC_COMBO_CA_BAUD_RATE));
-	SetComboSelect((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE), dwBaudRate);
+	K6LinuxSelectBaud((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE), dwBaudRate);
 	SetComboSelect((CComboBox*)GetDlgItem(IDC_COMBO_CA_BAUD_RATE), dwCABaudRate);
 
-	InitPort((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), TRUE);
-	if(SetComboSelect((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), dwDiagPort, DATA_TYPE_DIAGPORT))
-	{
-		GetDiagPort();
-	}
-	else
-	{
-		((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT))->SetCurSel(0);
-	}
+	K6LinuxRefreshPorts((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), &dwDiagPort, TRUE);
 
 	//Ethernet
 	SetDlgItemText(IDC_EDIT_IP_ADDRESS,"127.0.0.1");
@@ -178,20 +229,12 @@ BOOL CSetupDlg::OnInitDialog()
 
 void CSetupDlg::GetDiagPort() 
 {
-	UINT8 nIndex = ((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT))->GetCurSel();
-	char stPort[32], nPort[32];
-	int j =0;
-	((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT))->GetLBText(nIndex, stPort);
-	for(UINT8 i = 0; i < 32; i++)
-	{
-		if(stPort[i]>='0' && stPort[i]<='9')
-		{
-			nPort[j] = stPort[i];
-			j++;
-		}
-	}
-	//memmove(nPort,nPort+1,j);
-	dwDiagPort = atoi(nPort);
+    CComboBox* combo = (CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT);
+    int index = combo->GetCurSel();
+    if (index == CB_ERR) { dwDiagPort = 0; return; }
+    CString name;
+    combo->GetLBText(index, name);
+    dwDiagPort = (DWORD)atoi((LPCSTR)name + 3); // "COM12" -> 12
 }
 
 void CSetupDlg::OnPaint() 
@@ -233,7 +276,10 @@ BOOL CSetupDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			}
 			else if(nCtrlID == IDC_COMBO_CONNECTION_TYPE)
 			{
-				m_nConnectionType =  ((CComboBox*)GetDlgItem(IDC_COMBO_CONNECTION_TYPE))->GetCurSel();
+				CComboBox* pType = (CComboBox*)GetDlgItem(IDC_COMBO_CONNECTION_TYPE);
+				int sel = pType->GetCurSel();
+
+				m_nConnectionType = (sel == CB_ERR) ? UART_TYPE : (DWORD)pType->GetItemData(sel);
 
 				((CStatic*)GetDlgItem(IDC_STATIC_BAUD_RATE))->ShowWindow(m_nConnectionType == UART_TYPE);
 				((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE))->ShowWindow(m_nConnectionType == UART_TYPE);
@@ -253,6 +299,12 @@ BOOL CSetupDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 			{
 				GetDiagPort();
 			}
+			else if (nCtrlID == IDC_COMBO_BAUD_RATE)
+			{
+				CString baudText;
+				((CComboBox*)GetDlgItem(IDC_COMBO_BAUD_RATE))->GetWindowText(baudText);
+				dwBaudRate = (DWORD)atoi((LPCSTR)baudText);
+			}
 
 			else if (nCtrlID == IDC_COMBO_DELAY_TIME)
 			{
@@ -269,8 +321,7 @@ BOOL CSetupDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 		case CBN_DROPDOWN:
 			if (nCtrlID == IDC_COMBO_DIAG_PORT)
 			{
-				InitPort((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), TRUE);
-				SetComboSelect((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), dwDiagPort, DATA_TYPE_DIAGPORT);
+				K6LinuxRefreshPorts((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), &dwDiagPort, TRUE);
 				AutoSetComboWidth((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT), this);
 			}
 			break;
@@ -311,6 +362,9 @@ void CSetupDlg::UpdateConnectionItem()
 
 	SetDlgItemTV(!g_FrmConnect.m_bTvConnect);
 	SetDlgItemCA(!g_bCAConnect);
+
+	if (g_pMainFrame)
+		g_pMainFrame->RefreshConnectColor();
 }
 
 void CSetupDlg::InitDelayTime(CComboBox* pCombo) 
@@ -356,14 +410,21 @@ void CSetupDlg::OnDisConnectCA()
 }
 void CSetupDlg::ConnectAndGetInfo() 
 {
-	if(m_nConnectionType == UART_TYPE && dwDiagPort== 1) 
+	if (m_nConnectionType == UART_TYPE && dwDiagPort == 0)
 	{
-		AfxMessageBox("Fail to connect TV for wrong DiagPort");
+		AfxMessageBox("No COM port detected. Check USB UART connection.");
 		return;
 	}
+
 	BOOL bRet = g_FrmConnect.ConnectTV(m_nConnectionType, dwDiagPort, dwBaudRate, dwIpAddress, dwIpPort);
 	if (bRet)
 	{
+		if (m_nConnectionType == UART_TYPE)
+		{
+			g_FrmConnect.m_bTvConnect = TRUE;
+			GetDlgItem(IDC_COMBO_CHIP_SET)->SetWindowTextA("K6Linux");
+		return;
+	}
 		bRet = g_FrmConnect.GetDutInfo(&bufinfo);
 		
 		g_FrmConnect.m_bTvConnect = bRet;
@@ -379,6 +440,14 @@ void CSetupDlg::ConnectAndGetInfo()
 	}
 	else
 	{
+		if (m_nConnectionType == UART_TYPE)
+		{
+			CString msg;
+			msg.Format(_T("K6Linux Connect failed on COM%u / %u baud."),
+				(unsigned)dwDiagPort, (unsigned)dwBaudRate);
+			AfxMessageBox(msg);
+		}
+		else
 		AfxMessageBox("Fail to create TV handle");
 		return;
 	}
@@ -391,6 +460,9 @@ void CSetupDlg::OnConnectTV()
 void CSetupDlg::DisconnectTV()
 {
 	if(g_FrmConnect.m_bTvConnect){
+		if (m_nConnectionType == UART_TYPE)
+			K6LinuxUartDisconnect();
+		else
 		g_FrmConnect.m_pfDisConnectDut();
 		g_FrmConnect.m_bTvConnect = FALSE;
 	}
@@ -493,32 +565,12 @@ BOOL CSetupDlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CSetupDlg::OnDeviceChange(UINT nEventType, DWORD dwData)
 {
-	DEV_BROADCAST_DEVICEINTERFACE* dbd = (DEV_BROADCAST_DEVICEINTERFACE*) dwData;
-	char szText[32];
-	sprintf(szText, "SPRD LTE DIAG");
-	CComboBox* pCombo = (CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT);
-	//这里可添加Code进行信息匹配，例如guid等
-	//以下针对各个事件进行处理.
-	switch (nEventType)
-	{
-	case DBT_DEVICEREMOVECOMPLETE:
-		InitPort(pCombo, TRUE);
-		if (CB_ERR == pCombo->FindString(0, szText))
+    if (nEventType == DBT_DEVICEARRIVAL || nEventType == DBT_DEVICEREMOVECOMPLETE)
 		{
-			pCombo->SetCurSel(0);
-			g_FrmConnect.m_bTvConnect = FALSE;
-			g_bCAConnect = FALSE;
+        K6LinuxRefreshPorts((CComboBox*)GetDlgItem(IDC_COMBO_DIAG_PORT),
+                            &dwDiagPort, TRUE);
 			UpdateConnectionItem();
 		}
-		break;
-	case DBT_DEVICEARRIVAL:
-		InitPort(pCombo, TRUE);
-		SetComboSelect(pCombo, dwDiagPort, DATA_TYPE_DIAGPORT);
-		break;
-	default:
-		break;
-	}
-	UpdateWindow();
 	return TRUE;
 }
 

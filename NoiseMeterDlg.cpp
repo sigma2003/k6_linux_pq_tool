@@ -135,6 +135,7 @@ void NoiseMeterDlg::GetUIData()
     // 其他未在 UpdateUI 中显示但结构体中存在的字段，如果界面上有对应控件，请在此添加
     // 例如:
     m_strNmConfig.enable = ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->GetCheck();
+    m_strNmConfig.nm_direct = (((CButton*)GetDlgItem(IDC_CHECK_STOP_NM_CALC))->GetCheck() == BST_CHECKED) ? 1 : 0;
      //m_strNmConfig.v_pxl_num_prop = GetDlgItemInt(IDC_EDIT_V_PXL_NUM_PROP);
      m_strNmConfig.v_less_const_core = GetDlgItemInt(IDC_EDIT_LESS_CORE);
      int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
@@ -144,6 +145,7 @@ void NoiseMeterDlg::GetUIData()
 void NoiseMeterDlg::UpdateUI()
 {
     ((CButton*)GetDlgItem(IDC_CHECK_NM_EN))->SetCheck(m_strNmConfig.enable);
+    ((CButton*)GetDlgItem(IDC_CHECK_STOP_NM_CALC))->SetCheck(m_strNmConfig.nm_direct);
     SetDlgItemInt(IDC_EDIT_NM_CTRL_MODE, m_strNmConfig.ctrl_mode);
     SetDlgItemInt(IDC_EDIT_MEAN_MT_GAIN, m_strNmConfig.meat_mt_gain);
     SetDlgItemInt(IDC_EDIT_RAW_MT_GAIN, m_strNmConfig.raw_mt_gain);
@@ -199,7 +201,9 @@ void NoiseMeterDlg::DoDataExchange(CDataExchange* pDX)
 
 
 BEGIN_MESSAGE_MAP(NoiseMeterDlg, CDialog)
+	ON_WM_PAINT()
 	ON_BN_CLICKED(IDC_CHECK_NM_EN, &NoiseMeterDlg::OnBnClickedCheck1)
+    ON_BN_CLICKED(IDC_CHECK_STOP_NM_CALC, &NoiseMeterDlg::OnBnClickedCheckStopNmCalc)
     ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_CTRL_MODE, &NoiseMeterDlg::OnDeltaposSpinFunc)
     ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_MEAN_MT_GAIN, &NoiseMeterDlg::OnDeltaposSpinFunc)
     ON_NOTIFY(UDN_DELTAPOS, IDC_SPIN_RAW_MT_GAIN, &NoiseMeterDlg::OnDeltaposSpinFunc)
@@ -254,6 +258,16 @@ void NoiseMeterDlg::OnBnClickedCheck1()
     int modeIdx = m_ctrlCombox.GetCurSel();
     memcpy(&m_strNmConfigXml[modeIdx][tableIdx] ,&m_strNmConfig, sizeof(NM_CONFIG));
 }
+
+void NoiseMeterDlg::OnBnClickedCheckStopNmCalc()
+{
+    m_strNmConfig.nm_direct = IsDlgButtonChecked(IDC_CHECK_STOP_NM_CALC) ? 1 : 0;
+    int tableIdx = g_pNoiseReduction->m_nNRMapIdxSel;
+    int modeIdx = m_ctrlCombox.GetCurSel();
+    if (modeIdx >= 0)
+        memcpy(&m_strNmConfigXml[modeIdx][tableIdx], &m_strNmConfig, sizeof(NM_CONFIG));
+}
+
 void NoiseMeterDlg::GetValue()
 {
     if (!g_CFrmConnect->m_bTvConnect)
@@ -261,7 +275,7 @@ void NoiseMeterDlg::GetValue()
         AfxMessageBox("Please connect TV first.");
         return;
     }
-    BOOL bRet = g_CFrmConnect->m_pfReadTuningModule(E_NOISE_METER, BSL_CMD_READ_TUNING_MODULE, &m_strNmConfig, sizeof(NM_CONFIG));
+    BOOL bRet = g_CFrmConnect->ReadTuningModule(E_NOISE_METER, BSL_CMD_READ_TUNING_MODULE, &m_strNmConfig, sizeof(NM_CONFIG));
     if (bRet != sizeof(NM_CONFIG)) {
         AfxMessageBox("Read Noise Meter parameter Failed!");
     }
@@ -273,13 +287,14 @@ void NoiseMeterDlg::GetValue()
             memcpy(&m_strNmConfigXml[modeIdx][tableIdx], &m_strNmConfig, sizeof(NM_CONFIG));
     }
     UpdateUI();
+    RefreshTNRCurveData();
 }
 void NoiseMeterDlg::SetValue()
 {
     GetUIData();
     int size = sizeof(NM_CONFIG);
 
-    BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_NOISE_METER, BSL_CMD_WRITE_TUNING_MODULE, &m_strNmConfig, sizeof(NM_CONFIG));
+    BOOL bRet = g_CFrmConnect->WriteTuningModule(E_NOISE_METER, BSL_CMD_WRITE_TUNING_MODULE, &m_strNmConfig, sizeof(NM_CONFIG));
     if (!bRet)
     {
         AfxMessageBox("Write Noise Meter parameter Failed!");
@@ -299,6 +314,7 @@ BOOL NoiseMeterDlg::OnInitDialog()
     m_ctrlCombox.AddString("medium");
     m_ctrlCombox.AddString("strong");
     UpdateUI();
+    RefreshTNRCurveData();
     return TRUE;  // return TRUE unless you set the focus to a control
     // 异常: OCX 属性页应返回 FALSE
 }
@@ -947,4 +963,106 @@ void NoiseMeterDlg::OnCbnSelchangeComboLevelBox()
     int modeIdx = m_ctrlCombox.GetCurSel();
     memcpy(&m_strNmConfig, &m_strNmConfigXml[modeIdx][tableIdx], sizeof(NM_CONFIG));
     UpdateUI();
+}
+void NoiseMeterDlg::RefreshTNRCurveData()
+{
+    if (!g_CFrmConnect->m_bTvConnect)
+        return;
+
+    g_CFrmConnect->ReadTuningModule(E_TNR,  BSL_CMD_READ_TUNING_MODULE, &m_tnrRegTNR,  sizeof(TNR_REG));
+    g_CFrmConnect->ReadTuningModule(E_TNRZ, BSL_CMD_READ_TUNING_MODULE, &m_tnrRegTNRZ, sizeof(TNR_REG));
+
+    Invalidate();
+}
+
+void NoiseMeterDlg::CalcTNRCurvePoints(const TNR_PARA &para, int *thrArr, int *facArr)
+{
+    const int div = 32;
+
+    thrArr[0] = para.th_0;
+    thrArr[1] = para.th_1;
+    thrArr[2] = para.th_2;
+    thrArr[3] = para.th_3;
+    thrArr[4] = para.th_4;
+    thrArr[5] = TNR_THR_MAXVAL;
+
+    facArr[0] = para.fac_0;
+    facArr[1] = para.fac_1;
+    facArr[2] = para.fac_2;
+    facArr[3] = para.fac_3;
+    facArr[4] = para.fac_4;
+    facArr[5] = para.fac_5;
+
+    int value = para.slp_5 * (thrArr[5] - thrArr[4]) / div + facArr[5];
+    if (value > TNR_FAC_MAXVAL)
+    {
+        facArr[6] = TNR_FAC_MAXVAL;
+        thrArr[5] = (facArr[6] - facArr[5]) * div / para.slp_5 + thrArr[4];
+    }
+    else
+    {
+        facArr[6] = value;
+    }
+}
+double NoiseMeterDlg::TransferValue(BOOL bPointToValue, double value)
+{
+    if (bPointToValue)
+    {
+        if (value <= TNR_FAC_MAXVAL*2/3)
+            value = value*3/4;
+        else
+        {
+            value = value-(TNR_FAC_MAXVAL*2/3);
+            value = (TNR_FAC_MAXVAL/2)+(value*3/2);
+        }
+    }
+    else
+    {
+        if (value <= TNR_FAC_MAXVAL/2)
+            value = value*4/3;
+        else
+        {
+            value = value-((TNR_FAC_MAXVAL+1)/2);
+            value = (TNR_FAC_MAXVAL*2/3)+value*2/3;
+        }
+    }
+    return value;
+}
+
+void NoiseMeterDlg::DrawTNRCurve(UINT nCtrlID, const int *thrArr, const int *facArr, COLORREF penColor)
+{
+    CMemDCEx MemDC(GetDlgItem(nCtrlID), GetSysColor(COLOR_ACTIVEBORDER));
+    MemDC.SetCoord(0, 0, TNR_THR_MAXVAL+1, TNR_FAC_MAXVAL);
+
+    double thrVal = 0, facVal;
+    for (int j = 0; j < TNR_MAP_SLP_NUM+1; j++)
+    {
+        thrVal = (j > 0) ? (double)thrArr[j-1] : 0;
+        facVal = TransferValue(FALSE, (double)facArr[j]);
+
+        if (j != TNR_MAP_SLP_NUM)
+        {
+            double nextThr = (double)thrArr[j];
+            double nextFac = TransferValue(FALSE, (double)facArr[j+1]);
+            MemDC.DrawValueColorLine(thrVal, facVal, nextThr, nextFac, PS_SOLID, 2, penColor);
+        }
+
+        CPoint pt = MemDC.ValueToPoint(thrVal, facVal);
+        CRect rectPoint(pt.x-3, pt.y-3, pt.x+3, pt.y+3);
+        MemDC.FillRectColor(rectPoint, penColor);
+    }
+}
+
+void NoiseMeterDlg::OnPaint()
+{
+    CPaintDC dc(this); // device context for painting
+
+    int thrTNR[6], facTNR[7];
+    CalcTNRCurvePoints(m_tnrRegTNR.tnr_para, thrTNR, facTNR);
+    DrawTNRCurve(IDC_TNR_MAP_CURVE1, thrTNR, facTNR, RGB(205, 0, 0));
+
+    int thrTNRZ[6], facTNRZ[7];
+    CalcTNRCurvePoints(m_tnrRegTNRZ.tnr_para, thrTNRZ, facTNRZ);
+    DrawTNRCurve(IDC_TNRZ_MAP_CURVE1, thrTNRZ, facTNRZ, RGB(0, 0, 255));
+
 }

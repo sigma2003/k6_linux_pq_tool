@@ -214,7 +214,7 @@ BOOL C3DLutDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /vendor/etc/enhance " + g_strXmldic);
+			//system("adb pull /vendor/etc/enhance " + g_strXmldic);
 
 			strcpy(xmlPath, g_szXmldic);
 			_tcscat(xmlPath, _T("\\enhance\\3dlut.xml"));
@@ -763,12 +763,13 @@ void C3DLutDlg::SetValue()
 	int operationTableIdx = pComboTableIndex->GetCurSel();
 	Dpy3DLutData sendLutData;
 
+	m_page3DLutPageTemplate.GetMemory(&m_lut3DMainData[operationTableIdx]);
 	// 拷贝本地数据到临时内存
 	memcpy(&sendLutData, &m_lut3DMainData[operationTableIdx].lut_tables, sizeof(Dpy3DLutData));
 
 	LOG_INFO(_T("Write 3D Lut parameter Start."));
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_3D_LUT,
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DPY_3D_LUT,
 		BSL_CMD_WRITE_TUNING_MODULE,
 		&sendLutData,
 		sizeof(Dpy3DLutData));
@@ -792,7 +793,7 @@ void C3DLutDlg::GetValue()
 	Dpy3DLutData recvLutData;
 	LOG_INFO(_T("Read 3D Lut parameter Start."));
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_3D_LUT,
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DPY_3D_LUT,
 		BSL_CMD_READ_TUNING_MODULE,
 		&recvLutData,
 		sizeof(Dpy3DLutData));

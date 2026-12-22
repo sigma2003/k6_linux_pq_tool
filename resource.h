@@ -1,6 +1,6 @@
 //{{NO_DEPENDENCIES}}
-// Microsoft Visual C++ 生成的包含文件。
-// 供 ColorAdjustTool.rc 使用
+// Microsoft Visual C++ 玻ネ Include 郎
+// パ ColorAdjustTool.rc ㄏノ
 //
 #define IDD_DIALOG_SIMPLE_LUT           1
 #define IDM_ABOUTBOX                    2
@@ -1849,6 +1849,8 @@
 #define IDC_SPIN_TNR_TH1                1770
 #define IDC_SPIN_TNR_MAP_FAC6           1771
 #define IDC_SPIN_TNR_TH1_ADJ_MIN        1772
+#define IDC_SPIN_TNR_MAP_FAC7           1772
+#define IDC_SPIN_TNR_MAP_ALPHA_INIT     1772
 #define IDC_BTN_DIRECT_SEL              1773
 #define IDC_SPIN_TNR_TH1_ADJ_MAX        1774
 #define IDC_SPIN_TNR_SLOPE              1775
@@ -3100,6 +3102,7 @@
 #define IDC_CHECK_DPY_SAT_OPT           3013
 #define IDC_EDIT_TNR_MAP_FAC6           3014
 #define IDC_SCB_dpy_sat_all             3015
+#define IDC_EDIT_TNR_MAP_Alpha_Init     3015
 #define IDC_EDIT_dpy_sat_all            3016
 #define IDC_SCB_dpy_hue                 3017
 #define IDC_TAB_SLRSHARPNESS            3018
@@ -8052,6 +8055,10 @@
 #define IDC_EDIT_TOP_PIXEL_PERCENT      6502
 #define IDC_EDIT_BLACK_BAR_TOP_RANGE    6503
 #define IDC_COMBO_WEIGHT                6504
+#define IDC_TNR_MAP_CURVE1              6505
+#define IDC_TNRZ_MAP_CURVE1             6506
+#define IDC_CHECK_STOP_NM_CALC          6507
+#define IDC_STATIC_ALPHA_INIT			6508
 #define IDC_STATIC_BIT0                 15000
 #define IDC_STATIC_BIT1                 15001
 #define IDC_STATIC_BIT2                 15002
@@ -8121,7 +8128,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        4738
+#define _APS_NEXT_RESOURCE_VALUE        4739
 #define _APS_NEXT_COMMAND_VALUE         4651
 #define _APS_NEXT_CONTROL_VALUE         6505
 #define _APS_NEXT_SYMED_VALUE           4643

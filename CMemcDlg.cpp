@@ -53,7 +53,7 @@ void CMemcDlg::InitDocMemcXml()
 
 	if (!m_docMemc.load_file(g_szMemcXmlPath)) 
 	{ //¼ÓÔØxmlÎÄ¼þ
-		AfxMessageBox(_T("Load Memc Xml Fail"));
+		//AfxMessageBox(_T("Load Memc Xml Fail"));
 		return;
 	}
 }
@@ -4553,7 +4553,7 @@ void CMemcDlg::OnMEMCSetValue()
 	SetRegInfo();
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_MEMC,BSL_CMD_WRITE_TUNING_MODULE,&m_drvRegInfo,sizeof(MEMC_DRV_REG_INFO));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_MEMC,BSL_CMD_WRITE_TUNING_MODULE,&m_drvRegInfo,sizeof(MEMC_DRV_REG_INFO));
 		if (!bRet)
 		{
 			AfxMessageBox("Write MEMC Parameter Failed!");
@@ -4572,7 +4572,7 @@ void CMemcDlg::OnMEMCGetValue()
 {
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegInfo, sizeof(MEMC_DRV_REG_INFO));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegInfo, sizeof(MEMC_DRV_REG_INFO));
 		if (nRet != sizeof(MEMC_DRV_REG_INFO))
 		{
 			AfxMessageBox("Read MEMC Parameter Failed!");
@@ -4593,7 +4593,7 @@ void CMemcDlg::OnMEMCGetValue()
 //{
 //	if (g_CFrmConnect->m_bTvConnect) 
 //	{
-//		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegSingle, sizeof(MEMC_DRV_REG_SINGLE));
+//		INT nRet = g_CFrmConnect->ReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegSingle, sizeof(MEMC_DRV_REG_SINGLE));
 //		if (nRet != sizeof(MEMC_DRV_REG_SINGLE))
 //		{
 //			AfxMessageBox("Read MEMC First Part Parameter Failed!");
@@ -4605,7 +4605,7 @@ void CMemcDlg::OnMEMCGetValue()
 //			m_drvRegInfo.reg_bit_end[i] = m_drvRegSingle.reg_bit_end[i];
 //			m_drvRegInfo.reg_value[i] = m_drvRegSingle.reg_value[i];
 //		}
-//		nRet = g_CFrmConnect->m_pfReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegSingle, sizeof(MEMC_DRV_REG_SINGLE));
+//		nRet = g_CFrmConnect->ReadTuningModule(E_MEMC, BSL_CMD_READ_TUNING_MODULE, &m_drvRegSingle, sizeof(MEMC_DRV_REG_SINGLE));
 //		if (nRet != sizeof(MEMC_DRV_REG_SINGLE))
 //		{
 //			AfxMessageBox("Read MEMC Second Part Parameter Failed!");

@@ -919,7 +919,7 @@ void PEAK_LTI::GetVarFromHw(void)
 	int iStrength = gPeakLTI->m_Peaking_LTI_Strength;
 	int iSrcIdx = gPeakLTI->m_PEAKLTI_SrcIdxSel;
 
-	int bRet = g_CFrmConnect->m_pfReadTuningModule(E_PEAKING_LTI_Y, BSL_CMD_READ_TUNING_MODULE, &(gPeakLTI->m_PeakingLtiReg), sizeof(PEAKING_LTI_REG));
+	int bRet = g_CFrmConnect->ReadTuningModule(E_PEAKING_LTI_Y, BSL_CMD_READ_TUNING_MODULE, &(gPeakLTI->m_PeakingLtiReg), sizeof(PEAKING_LTI_REG));
 	if (bRet != sizeof(PEAKING_LTI_REG))
 	{
 		AfxMessageBox("Read Peak_LTI Parameter Failed!");
@@ -1722,7 +1722,7 @@ void PEAK_LTI::SetValue(int nID, int nItem)
 	m_PeakingLtiReg.ltiData.mp1 = m_LTI_Data[iSrcIdx][iStrength].mp1;
 	m_PeakingLtiReg.ltiData.mp2 = m_LTI_Data[iSrcIdx][iStrength].mp2;
 
-	int bRet = g_CFrmConnect->m_pfWriteTuningModule(E_PEAKING_LTI_Y, BSL_CMD_WRITE_TUNING_MODULE, &m_PeakingLtiReg, sizeof(PEAKING_LTI_REG));
+	int bRet = g_CFrmConnect->WriteTuningModule(E_PEAKING_LTI_Y, BSL_CMD_WRITE_TUNING_MODULE, &m_PeakingLtiReg, sizeof(PEAKING_LTI_REG));
 	if (!bRet)
 	{
 		AfxMessageBox("Write Peak_LTI Parameter Failed!");

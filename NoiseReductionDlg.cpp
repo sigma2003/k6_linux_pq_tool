@@ -118,6 +118,7 @@ void CNoiseReductionDlg::ChangeTabSel(int nIndex)
 	default:
 		break;
 	}
+	SetDlgItem();
 	m_dlgNRSub1.EnableWindow(bSub1);
 	m_dlgNRSub1.ShowWindow(bSub1 ? SW_SHOW : SW_HIDE);
 	for (i=0; i<TNR_TAB_NUM; i++)
@@ -177,6 +178,7 @@ void CNoiseReductionDlg::CreateSubDlg()
 
 	m_dlgMnr.Create(IDD_DIALOG_MNR, this);
 	m_dlgMnr.MoveWindow(&rect, FALSE);
+	SetDlgItem();
 }
 
 void CNoiseReductionDlg::GetValue()
@@ -251,8 +253,8 @@ void CNoiseReductionDlg::SetDlgItem()
 	}
 	else if (g_pNRSub2)
 	{
-		for(int i=NR_TAB_WEAK; i<NR_TAB_NUM; i++){
-			TNR_SET *pTNRSet = &g_pNRSub2->m_pDlgTNR[i].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+		for (int i = NR_TAB_WEAK; i < NR_TAB_NUM; i++) {
+			TNR_SET* pTNRSet = &g_pNRSub2->m_pDlgTNR[i].m_TNRSet[g_pNRSub2->m_pDlgTNR[i].GetActiveMapIdx()];
 			g_pNRSub2->CalcValue(pTNRSet);
 		}
 		g_pNRSub2->SetDlgItem();
@@ -847,6 +849,10 @@ BOOL CNoiseReductionDlg::ExportXml()
 				xml_node fac_5 = config.append_child("param");
 				fac_5.append_attribute("Name") = "fac_5";
 				fac_5.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[5];
+
+				xml_node alpha_init = config.append_child("param");
+				alpha_init.append_attribute("Name") = "alpha_init";
+				alpha_init.append_attribute("DecValue") = m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].alpha_init;
 			}
 		}
 
@@ -1418,12 +1424,12 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb root");
+			/*system("adb root");
 			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 #ifdef K6
 			system("adb pull /mnt/vendor/prodnv/enhance/NR.xml " + g_strXmldic);
 #endif // K6
-
+*/
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -1594,6 +1600,9 @@ BOOL CNoiseReductionDlg::ImportXml(int nSelection)
 
 				paramnode = paramnode.next_sibling();
 				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].tnr_map_fac[5] = atoi(paramnode.attribute("DecValue").value());
+
+				paramnode = paramnode.next_sibling();
+				m_dlgNRSub2[tnridx].m_pDlgTNR[modeidx].m_TNRSet[tabidx].alpha_init = atoi(paramnode.attribute("DecValue").value());
 			}
 		}
 
@@ -2118,7 +2127,7 @@ void CNoiseReductionDlg::OnWriteXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfWriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
+		INT nRet = g_CFrmConnect->WriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
 		if (nRet != sizeof(nr_common))
 		{
 			AfxMessageBox("Write NR XML Failed!");
@@ -2137,7 +2146,7 @@ void CNoiseReductionDlg::OnReadXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
 		if (nRet != sizeof(dcc_common))
 		{
 			AfxMessageBox("Read NR XML Failed!");

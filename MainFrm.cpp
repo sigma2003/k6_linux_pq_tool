@@ -266,23 +266,41 @@ BOOL CMainFrame::OnCreateClient(LPCREATESTRUCT lpcs, CCreateContext* pContext)
 //	return CFrameWnd::OnCreateClient(lpcs, pContext);
 }
 
-void CMainFrame::OnTvConnect() 
+void CMainFrame::RefreshConnectColor()
 {
-	int nTemp = g_nCurDlgID;
-	if (DLG_SETUP != g_nCurDlgID)
-	{
-		m_pwndTree->SetIDPage(DLG_SETUP);
-	}
-	((CSetupDlg*)(g_pDlg[DLG_SETUP]))->ConnectAndGetInfo();
-	m_pwndTree->SetIDPage(nTemp);
-	//g_pDlg[DLG_SETUP]->Create(g_nDlgID[DLG_SETUP], m_pwndView);
-	//g_pDlg[DLG_SETUP]->EnableWindow(TRUE);
-	//g_pDlg[DLG_SETUP]->ShowWindow(SW_SHOW);
+	if (!m_pwndTree || !m_pwndTree->GetSafeHwnd())
+		return;
+
+	CTreeCtrl& tree = m_pwndTree->GetTreeCtrl();
+
+	tree.SetBkColor(g_FrmConnect.m_bTvConnect ? RGB(200, 255, 200) : GetSysColor(COLOR_3DFACE));
+	tree.Invalidate();
 }
 
-void CMainFrame::OnTvDisconnect() 
+void CMainFrame::OnTvConnect()
 {
-	((CSetupDlg*)(g_pDlg[DLG_SETUP]))->DisconnectTV();
+	int nTemp = g_nCurDlgID;
+	CSetupDlg* pSetup = (CSetupDlg*)g_pDlg[DLG_SETUP];
+
+	if (DLG_SETUP != g_nCurDlgID)
+		m_pwndTree->SetIDPage(DLG_SETUP);
+
+	pSetup->ConnectAndGetInfo();
+	if (pSetup->GetSafeHwnd())
+		pSetup->UpdateConnectionItem();
+
+	m_pwndTree->SetIDPage(nTemp);
+	RefreshConnectColor();
+}
+
+void CMainFrame::OnTvDisconnect()
+{
+	CSetupDlg* pSetup = (CSetupDlg*)g_pDlg[DLG_SETUP];
+
+	pSetup->DisconnectTV();
+	if (pSetup->GetSafeHwnd())
+		pSetup->UpdateConnectionItem();
+	RefreshConnectColor();
 }
 
 BOOL CMainFrame::PreTranslateMessage(MSG* pMsg) 

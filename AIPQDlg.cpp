@@ -639,26 +639,26 @@ void CAIPQDlg::OnSetValue()
 	m_CmData.gamma_out = (struct gamma_data_t*)malloc(sizeof(struct gamma_data_t));
 
 	g_pRange->m_pfinit_sharpness_buff(&m_SharpnessData);
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, m_CmData.cur_lut, sizeof(UINT32)*GAMMA_LEVEL_TOTAL);
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, m_CmData.cur_lut, sizeof(UINT32)*GAMMA_LEVEL_TOTAL);
 	if (nRet != sizeof(UINT32)*GAMMA_LEVEL_TOTAL)
 	{
 		AfxMessageBox("Read GammaTable Failed For AIPQ!");
 		return;
 	}
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrixDefault, BSL_CMD_READ_TUNING_MODULE, &cmDefault, sizeof(cm_reg));
+	nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrixDefault, BSL_CMD_READ_TUNING_MODULE, &cmDefault, sizeof(cm_reg));
 	if (nRet != sizeof(cm_reg))
 	{
 		AfxMessageBox("Read ColorMatrix Failed For AIPQ!");
 		return;
 	}
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_RANGE_SHARPNESS, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input, sizeof(SHARPNESS_DATA));
+	nRet = g_CFrmConnect->ReadTuningModule(E_RANGE_SHARPNESS, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input, sizeof(SHARPNESS_DATA));
 	if (nRet != sizeof(SHARPNESS_DATA))
 	{
 		AfxMessageBox("Read Sharpness DATA Failed For AIPQ!");
 		return;
 	}
 
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_SHARPNESS_MODE, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input_m, sizeof(SHARPNESS_MODE));
+	nRet = g_CFrmConnect->ReadTuningModule(E_DPY_SHARPNESS_MODE, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input_m, sizeof(SHARPNESS_MODE));
 	if (nRet != sizeof(SHARPNESS_MODE))
 	{
 		AfxMessageBox("Read Sharpness MODE Failed For AIPQ!");
@@ -710,7 +710,7 @@ void CAIPQDlg::OnSetValue()
 	m_AIPQReg.aipq_set.nROffset = max(-1024, min(m_AIPQReg.aipq_set.nROffset, 1023));
 	m_AIPQReg.aipq_set.nGOffset = max(-1024, min(m_AIPQReg.aipq_set.nGOffset, 1023));
 	m_AIPQReg.aipq_set.nBOffset = max(-1024, min(m_AIPQReg.aipq_set.nBOffset, 1023));
-	nRet = g_CFrmConnect->m_pfWriteTuningModule(E_AIPQ_SETVALUE, BSL_CMD_WRITE_TUNING_MODULE, &m_AIPQReg, sizeof(AIPQ_REG));
+	nRet = g_CFrmConnect->WriteTuningModule(E_AIPQ_SETVALUE, BSL_CMD_WRITE_TUNING_MODULE, &m_AIPQReg, sizeof(AIPQ_REG));
 	if (!nRet)
 	{
 		AfxMessageBox("Write ImageQuality Data Failed!");
@@ -731,7 +731,7 @@ void CAIPQDlg::OnGetValue()
 		return;
 	}
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_AIPQ_SCENE, BSL_CMD_READ_TUNING_MODULE, &m_nAIPQSceneIdxSel, sizeof(int));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_AIPQ_SCENE, BSL_CMD_READ_TUNING_MODULE, &m_nAIPQSceneIdxSel, sizeof(int));
 	if (nRet != sizeof(int))
 	{
 		AfxMessageBox("Get AIPQ Scene Failed!");
@@ -743,13 +743,13 @@ void CAIPQDlg::OnGetValue()
 		AfxMessageBox(_T("Default scene do not support debugging!!"));
 	}
 
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_RANGE_DEFAULT, BSL_CMD_READ_TUNING_MODULE, &defaultRange, sizeof(RANGE_DATA));
+	nRet = g_CFrmConnect->ReadTuningModule(E_RANGE_DEFAULT, BSL_CMD_READ_TUNING_MODULE, &defaultRange, sizeof(RANGE_DATA));
 	if (nRet != sizeof(RANGE_DATA))
 	{
 		AfxMessageBox("Get Default Range Value Failed!");
 		return;
 	}
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_AIPQ_DELTA, BSL_CMD_READ_TUNING_MODULE, &m_AIPQData.aipq_set[m_nAIPQSceneIdxSel], sizeof(AIPQ_SET));
+	nRet = g_CFrmConnect->ReadTuningModule(E_AIPQ_DELTA, BSL_CMD_READ_TUNING_MODULE, &m_AIPQData.aipq_set[m_nAIPQSceneIdxSel], sizeof(AIPQ_SET));
 	if (nRet != sizeof(AIPQ_SET))
 	{
 		AfxMessageBox("Get AIPQ delta Value Failed!");

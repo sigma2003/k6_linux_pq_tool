@@ -7,6 +7,7 @@
 #define MAP_THR_NUM 5
 #define TMAP_X_NUM 6
 #define MAP_Y_NUM 6
+#define DJY_SUB1_CURVE_NUM 4
 
 typedef struct _DJY_SET__
 {
@@ -23,7 +24,7 @@ class CDejaggySub1 : public CDialog
 public:
 	CDejaggySub1(CWnd* pParent = nullptr);   // 标准构造函数
 	virtual ~CDejaggySub1();
-	CString m_strCurveTitle[4];
+	CString m_strCurveTitle[DJY_SUB1_CURVE_NUM];
 
 
 // 对话框数据
@@ -47,7 +48,7 @@ public:
 	CRect m_rectCur;
 	CPoint m_ptDropCur;
 	int m_nCurIdx;
-	DJY_SET_2 m_DJYSet[2];
+	DJY_SET_2 m_DJYSet[DJY_SUB1_CURVE_NUM];
 	BYTE m_nSetPtSel;
 	BOOL m_bDropStart, m_bMovePt;
 	int m_nSetPtSelTNR;

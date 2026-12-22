@@ -892,7 +892,7 @@ BOOL CPeakingDlg::SetDlgItem()
 }
 void CPeakingDlg::SetValue()
 {
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPYPeaking,BSL_CMD_WRITE_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DPYPeaking,BSL_CMD_WRITE_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 	if (!bRet)
 	{
 		AfxMessageBox("Write DPYPeaking parameter Failed!");
@@ -995,7 +995,7 @@ void CPeakingDlg::GetValue()
 {
 
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DPYPeaking, BSL_CMD_READ_TUNING_MODULE, &m_pk[m_nRes][m_nPeakingSrcIdxSel], nDataSize);
 
 	if (nRet != nDataSize)
 	{
@@ -2029,25 +2029,21 @@ void CPeakingDlg::OnBTNDPYPEAKINGImportValue()
 		case 101:
 			if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
 			{
-				//获取当前PC的配置
 				char g_szXmldic[MAX_PATH];
+
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
-				CString g_strXmldic(g_szXmldic);
-#ifdef K6
-				system("adb pull /mnt/vendor/prodnv/enhance / " + g_strXmldic); 
-#else
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
-#endif // K6
 
-				//检测文件是否存在
+				CreateDirectory(g_szXmldic, NULL);
+
 				strcpy(xmlPath, g_szXmldic);
-				_tcscat(xmlPath, _T("\\enhance\\Sharpness.xml"));
-				if (FILE* file = fopen(xmlPath, "r")) {
-					fclose(file);
-				}
-				else {
-					AfxMessageBox("Get TV Sharpness XML Failed!");
+				_tcscat(xmlPath, _T("\\Sharpness.xml"));
+
+				if (!K6LinuxUartGetFile("/vendor/etc/enhance/Sharpness.xml", xmlPath))
+				{
+					CString msg;
+					msg.Format(_T("Get TV Sharpness XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+					AfxMessageBox(msg);
 					return;
 				}
 			}

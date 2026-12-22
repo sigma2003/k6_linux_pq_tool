@@ -318,7 +318,7 @@ void CCprDlg::OnBTNWriteXml()
 	if (g_bThreadRunning) return;
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_CPR, BSL_CMD_WRITE_TUNING_MODULE_XML, &m_cprCommon, sizeof(m_cprCommon));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_CPR, BSL_CMD_WRITE_TUNING_MODULE_XML, &m_cprCommon, sizeof(m_cprCommon));
 		if (!bRet)
 		{
 			AfxMessageBox("Write Cpr xml Failed!");
@@ -338,7 +338,7 @@ void CCprDlg::OnBTNReadXml()
 	if (g_bThreadRunning) return;
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE_XML, &m_cprCommon, sizeof(m_cprCommon));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE_XML, &m_cprCommon, sizeof(m_cprCommon));
 		if (nRet != sizeof(CPR_PARAM))
 		{
 			AfxMessageBox("Read Cpr XML Failed!");
@@ -1228,7 +1228,7 @@ void CCprDlg::OnCprSetvalue()
 		return;
 	}
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_CPR,BSL_CMD_WRITE_TUNING_MODULE, &m_cprCommon.m_cprParam[m_nCurMode], sizeof(m_cprCommon.m_cprParam[m_nCurMode]));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_CPR,BSL_CMD_WRITE_TUNING_MODULE, &m_cprCommon.m_cprParam[m_nCurMode], sizeof(m_cprCommon.m_cprParam[m_nCurMode]));
 	if (!bRet)
 	{
 		AfxMessageBox("Write CPR parameter Failed!");
@@ -1249,7 +1249,7 @@ void CCprDlg::OnCprGetvalue()
 		AfxMessageBox("Please connect TV first.");
 		return;
 	}
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_cprCommon.m_cprParam[m_nCurMode], sizeof(m_cprCommon.m_cprParam[m_nCurMode]));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_cprCommon.m_cprParam[m_nCurMode], sizeof(m_cprCommon.m_cprParam[m_nCurMode]));
 	if (nRet != sizeof(m_cprCommon.m_cprParam[m_nCurMode]))
 	{
 		AfxMessageBox("Read CPR parameter Failed!");

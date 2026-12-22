@@ -1433,7 +1433,7 @@ void LocalDimmingDlg::OnBTNWriteXml()
 		localdimming LDParam;
 		memset(&LDParam, 0, sizeof(LOCALDIMMING_PARAM));
 		memcpy(&LDParam, &m_LoacalDimmingCommn.lDParam, sizeof(LOCALDIMMING_PARAM));
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_LOCALDIMMING, BSL_CMD_WRITE_TUNING_MODULE_XML, &LDParam, sizeof(localdimming));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_LOCALDIMMING, BSL_CMD_WRITE_TUNING_MODULE_XML, &LDParam, sizeof(localdimming));
 		if (!bRet)
 		{
 			AfxMessageBox("Write LocalDimming XML Failed!");
@@ -1452,7 +1452,7 @@ void LocalDimmingDlg::OnBTNReadXml()
 	{
 		localdimming LDParam;
 		memset(&LDParam, 0, sizeof(LOCALDIMMING_PARAM));
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_LOCALDIMMING, BSL_CMD_READ_TUNING_MODULE_XML, &LDParam, sizeof(localdimming));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_LOCALDIMMING, BSL_CMD_READ_TUNING_MODULE_XML, &LDParam, sizeof(localdimming));
 		if (nRet != sizeof(LOCALDIMMING_PARAM))
 		{
 			AfxMessageBox("Read LocalDimming XML Failed!");
@@ -1495,7 +1495,7 @@ void LocalDimmingDlg::OnBtnGetValue()
 
 void LocalDimmingDlg::SetValue()
 {
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_LOCALDIMMING, BSL_CMD_WRITE_TUNING_MODULE, &m_LoacalDimmingCommn.lDParam, sizeof(LOCALDIMMING_PARAM));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_LOCALDIMMING, BSL_CMD_WRITE_TUNING_MODULE, &m_LoacalDimmingCommn.lDParam, sizeof(LOCALDIMMING_PARAM));
 	if (!bRet)
 	{
 		AfxMessageBox("Write LoacalDimming parameter Failed!");
@@ -1508,7 +1508,7 @@ void LocalDimmingDlg::SetValue()
 
 void LocalDimmingDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_LOCALDIMMING, BSL_CMD_READ_TUNING_MODULE, &m_LoacalDimmingCommn.lDParam, sizeof(LOCALDIMMING_PARAM));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_LOCALDIMMING, BSL_CMD_READ_TUNING_MODULE, &m_LoacalDimmingCommn.lDParam, sizeof(LOCALDIMMING_PARAM));
 	if (nRet != sizeof(LOCALDIMMING_PARAM))
 	{
 		AfxMessageBox("Read LOCALDIMMING parameter Failed!");

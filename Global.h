@@ -291,28 +291,28 @@ enum    // for sharpness strength 0%, 50%, 100%
 	STRENGTH_100_PERCENT,
 	STRENGTH_INDEX_NUM
 };
-/*
 typedef enum
 {
-	CVD2_AV_PQ_PALM, // 0
-	CVD2_AV_PQ_NTSC443,
-	CVD2_AV_PQ_PALIBGDK,
-	CVD2_AV_PQ_PAL60,
-	CVD2_AV_PQ_SECAM,
-	CVD2_TV_PQ_PALM, // 5
-	CVD2_TV_PQ_PALIBGDK,
-	CVD2_TV_PQ_SECAM,
+	NTSC_M_AV_IN, // 0
+	NTSC_443_AV_IN,
+	PAL_IBGHD_AV_IN,
+	PAL_60_AV_IN,
+	SECAM_AV_IN,
+	NTSC_M_TV_IN, // 5
+	PAL_IBGHD_TV_IN,
+	SECAM_TV_IN,
 	NTSC_M_SV_IN,
 	PAL_IBGHD_SV_IN,
 	SECAM_SV_IN, // 10
-	CVD2_AV_PQ_PALM,
-	CVD2_TV_PQ_PALM,
+	PAL_M_AV_IN,
+	PAL_M_TV_IN,
 	PAL_M_SV_IN,
-	CVD2_AV_PQ_PALN,
-	CVD2_TV_PQ_PALM, // 15
+	PAL_N_AV_IN,
+	PAL_N_TV_IN, // 15
 	PAL_N_SV_IN,
-	END_TIME_IN // 17
-}TimeEnum;*/
+	END_TIME_IN,
+}TimeEnum;
+
 typedef enum
 {
 	CVD2_AV_PQ_NTSCM,      // AV输入，NTSC M制式
@@ -327,7 +327,7 @@ typedef enum
 	CVD2_TV_PQ_PALM,       // TV输入，PAL M制式
 	CVD2_TV_PQ_PALN,       // TV输入，PAL N制式
 	CVD2_TV_PQ_SECAM,      // TV输入，SECAM制式
-	END_TIME_IN,           // 枚举最大值，用于数组大小
+	CVD2_END_TIME_IN,           // 枚举最大值，用于数组大小
 } DRV_CVD2_PQTABLE_IDX;
 // 二进制文件头部结构
 typedef struct

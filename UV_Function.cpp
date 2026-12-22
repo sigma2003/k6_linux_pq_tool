@@ -294,7 +294,7 @@ void UV_Function::GetValue()
 {	
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_UV_Function, BSL_CMD_READ_TUNING_MODULE, &m_UvReg, sizeof(uv_reg));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_UV_Function, BSL_CMD_READ_TUNING_MODULE, &m_UvReg, sizeof(uv_reg));
 		if (nRet != sizeof(uv_reg))
 		{
 			AfxMessageBox("Read UV_Function parameter Failed!");
@@ -354,7 +354,7 @@ void UV_Function::SetValue()
 				((m_UvData.uvtable[m_nUV_Function_SrcIdxSel].uvcoring.uv_coring_sat[i][5]&0x1f) << 22) | ((m_UvData.uvtable[m_nUV_Function_SrcIdxSel].uvcoring.uv_coring_sat[i][6]&0x1f) << 27);
 		}
 
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_UV_Function, BSL_CMD_WRITE_TUNING_MODULE, &m_UvReg, sizeof(uv_reg));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_UV_Function, BSL_CMD_WRITE_TUNING_MODULE, &m_UvReg, sizeof(uv_reg));
 		if (!bRet)
 		{
 			AfxMessageBox("Write UV_Function parameter Failed!");
@@ -403,7 +403,7 @@ void UV_Function::OnBTNUVFUNCTIONWriteXml()
 	}
 	else
 	{
-		BOOL nRet = g_CFrmConnect->m_pfWriteTuningModule(E_UV_Function, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_UvData), sizeof(uv_common));
+		BOOL nRet = g_CFrmConnect->WriteTuningModule(E_UV_Function, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_UvData), sizeof(uv_common));
 		if (!nRet)
 		{
 			AfxMessageBox("Write UVFunction XML Failed!");
@@ -426,7 +426,7 @@ void UV_Function::OnBTNUVFUNCTIONReadXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_UV_Function, BSL_CMD_READ_TUNING_MODULE_XML, &(m_UvData), sizeof(uv_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_UV_Function, BSL_CMD_READ_TUNING_MODULE_XML, &(m_UvData), sizeof(uv_common));
 		if (nRet != sizeof(uv_common))
 		{
 			AfxMessageBox("Read UVFunction XML Failed!");
@@ -477,7 +477,7 @@ void UV_Function::OnBTNUVFUNCTIONImportValue()
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
 				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+				//system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 				//检测文件是否存在
 				strcpy(xmlPath, g_szXmldic);

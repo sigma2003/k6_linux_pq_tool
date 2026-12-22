@@ -1,5 +1,5 @@
 ﻿#pragma once
-
+#include "NoiseReductionNewSub2Dlg.h"
 
 #define MOTION_BIN_NUM    16
 #define MEAN_MT_BIN_NUM    16
@@ -53,6 +53,12 @@ public:
     void SetXmlData();
     void setLevel(int idx);
     BYTE m_byNRSrcIndex[MAP_SRC_NUM];
+    TNR_REG m_tnrRegTNR;
+    TNR_REG m_tnrRegTNRZ;
+    void RefreshTNRCurveData();
+    void CalcTNRCurvePoints(const TNR_PARA &para, int *thrArr, int *facArr);
+    void DrawTNRCurve(UINT nCtrlID, const int *thrArr, const int *facArr, COLORREF penColor);
+    double TransferValue(BOOL bPointToValue, double value);
 // 对话框数据
 	//#ifdef AFX_DESIGN_TIME
 	enum { IDD = IDD_DIALOG_NR_NEW_SUB4 };
@@ -64,8 +70,10 @@ protected:
 	DECLARE_MESSAGE_MAP()
 public:
 	afx_msg void OnBnClickedCheck1();
+    afx_msg void OnBnClickedCheckStopNmCalc();
     void InitNmConfig();
     virtual BOOL OnInitDialog();
+    afx_msg void OnPaint();
     afx_msg void OnDeltaposSpinFunc(NMHDR* pNMHDR, LRESULT* pResult);
     /*afx_msg void OnDeltaposSpinCtrlMode(NMHDR* pNMHDR, LRESULT* pResult);
     afx_msg void OnDeltaposSpinMeanMtGain(NMHDR* pNMHDR, LRESULT* pResult);

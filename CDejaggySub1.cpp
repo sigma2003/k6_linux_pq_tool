@@ -399,7 +399,7 @@ double CDejaggySub1::TransferValue(BOOL bPointToValue, double value)
 }
 void CDejaggySub1::GenerateData()
 {
-	for (int i = 0; i < 4; i++)
+	for (int i = 0; i < DJY_SUB1_CURVE_NUM; i++)
 	{
 		m_DJYSet[i].x[0] = 0;
 		m_DJYSet[i].x[1] = TransferValue(FALSE, g_pDejaggyDlg->m_strXmlData.dejaggy_arr[g_pDejaggyDlg->m_nTableIdx].config_2[i].slope_x0);

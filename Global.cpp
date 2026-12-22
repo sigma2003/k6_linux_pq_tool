@@ -2041,7 +2041,7 @@ BOOL WriteGamma_1024(COLORRGB* prgbGamma, int nStart, int nEnd, CStatic* pStatic
 	g_CFrmConnect->WriteRegByAddr(0x5840c080, nIndex);
 	Gamma_Switch gs;
 	gs.uEnable = 1;
-	g_CFrmConnect->m_pfWriteTuningModule(E_GAMMA_SWITCH, BSL_CMD_WRITE_TUNING_MODULE, &gs, sizeof(Gamma_Switch));
+	g_CFrmConnect->WriteTuningModule(E_GAMMA_SWITCH, BSL_CMD_WRITE_TUNING_MODULE, &gs, sizeof(Gamma_Switch));
 	if (nStart == 0 && nEnd == GAMMA_LEVEL_TOTAL-1)
 	{
 			GammaLut gammaLut;
@@ -2051,7 +2051,7 @@ BOOL WriteGamma_1024(COLORRGB* prgbGamma, int nStart, int nEnd, CStatic* pStatic
 			{
 				gammaLut.ulGammaData[i]= ROUND(prgbGamma[i].dG) * 1024*1024+ ROUND(prgbGamma[i].dB)* 1024 + ROUND(prgbGamma[i].dR);
 			}
-			BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_GAMMA, BSL_CMD_WRITE_TUNING_MODULE, gammaLut.ulGammaData, GAMMA_LEVEL_TOTAL*sizeof(unsigned long));
+			BOOL bRet = g_CFrmConnect->WriteTuningModule(E_GAMMA, BSL_CMD_WRITE_TUNING_MODULE, gammaLut.ulGammaData, GAMMA_LEVEL_TOTAL*sizeof(unsigned long));
 			if (!bRet)
 			{
 				AfxMessageBox("Write GammaTable Failed!");
@@ -2102,7 +2102,7 @@ void ReadGamma(COLORRGB* prgbGamma, CStatic* pStaticMsg, CProgressCtrl* pProgres
 		pStaticMsg->SetWindowText("Start read gamma table ...");
 
 	GammaLut gammaLut;
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, gammaLut.ulGammaData, sizeof(unsigned long)*GAMMA_LEVEL_TOTAL);
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, gammaLut.ulGammaData, sizeof(unsigned long)*GAMMA_LEVEL_TOTAL);
 	if (nRet != sizeof(UINT32)*GAMMA_LEVEL_TOTAL)
 	{
 		AfxMessageBox("Read GammaTable Failed!");
@@ -4218,8 +4218,8 @@ BOOL LoadPictureFile(CString fname,LPPICTURE *lppi)
 void RefreshMainTitle()
 {
 	char szTitle[256];
-	char szToolVer[20]="1.26.23.01";
-	sprintf(szTitle, "PQToolTV_R%s build %0u",szToolVer, g_nBuildVer);
+	char szToolVer[20]="K6_Linux_1.0.0";
+	sprintf(szTitle, "PQToolTV_%s build %0u",szToolVer, g_nBuildVer);
 	AfxGetMainWnd()->SetWindowText(szTitle);
 }
 

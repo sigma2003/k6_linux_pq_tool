@@ -14,22 +14,22 @@
       <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav</Extensions>
     </Filter>
     <Filter Include="MemMgr">
-      <UniqueIdentifier>{1a767f14-93d7-4e04-9751-65f1c19eaf55}</UniqueIdentifier>
+      <UniqueIdentifier>{ac92638d-e987-4743-9065-3a9a3d572ed5}</UniqueIdentifier>
     </Filter>
     <Filter Include="Utils">
-      <UniqueIdentifier>{e106ad62-02d8-4399-94ab-2fa85a700c8f}</UniqueIdentifier>
+      <UniqueIdentifier>{9b933a62-0f1d-45bb-9e13-04a9c990f83f}</UniqueIdentifier>
     </Filter>
     <Filter Include="ErrorToString">
-      <UniqueIdentifier>{6d369a83-c84b-4bba-ba0e-be07333b767d}</UniqueIdentifier>
+      <UniqueIdentifier>{385ea248-c96f-41f2-b2b1-49b570d7e7f6}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration">
-      <UniqueIdentifier>{4edea1e5-8053-4ffb-b85a-008243e4ceac}</UniqueIdentifier>
+      <UniqueIdentifier>{b970969a-58de-492c-85df-330f6e7ca542}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration\Base">
-      <UniqueIdentifier>{af6e5c0b-5571-4478-ab45-f835f5037d2c}</UniqueIdentifier>
+      <UniqueIdentifier>{efe7c3f1-3195-4d68-bcf1-1b5a45869b62}</UniqueIdentifier>
     </Filter>
     <Filter Include="Calibration\External">
-      <UniqueIdentifier>{3d9dd6e3-b1e5-4cf1-992b-cee4bbdaf5d0}</UniqueIdentifier>
+      <UniqueIdentifier>{64fac8ac-2831-4c22-b0a5-19e7520be813}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -78,12 +78,6 @@
     <ClCompile Include="..\..\..\Common\Thread\Thread.cpp">
       <Filter>Calibration\Base</Filter>
     </ClCompile>
-    <ClCompile Include="MeasureProc.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
-    <ClCompile Include="HsvRgbLutConvert.cpp">
-      <Filter>Calibration</Filter>
-    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="PQKernel.def">
@@ -95,7 +89,6 @@
     <None Include="res\PQKernel.rc2">
       <Filter>资源文件</Filter>
     </None>
-    <None Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="PQKernel.h">
@@ -170,16 +163,13 @@
     <ClInclude Include="..\..\..\Common\Include\numerical_gamma_correction_dll_data.h">
       <Filter>Calibration\External</Filter>
     </ClInclude>
-    <ClInclude Include="MeasureProc.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
-    <ClInclude Include="HsvRgbLutConvert.h">
-      <Filter>Calibration</Filter>
-    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PQKernel.rc">
       <Filter>资源文件</Filter>
     </ResourceCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <Text Include="ReadMe.txt" />
   </ItemGroup>
 </Project>

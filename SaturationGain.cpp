@@ -230,7 +230,7 @@ void CSaturationGainDlg::GetInitialValue(BOOL bFromVIPTable)
 
 	if(!bFromVIPTable)
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_SATGAIN, BSL_CMD_READ_TUNING_MODULE, &m_saturationGainData.satGainData[j], sizeof(SatgainData));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_SATGAIN, BSL_CMD_READ_TUNING_MODULE, &m_saturationGainData.satGainData[j], sizeof(SatgainData));
 		if (nRet != sizeof(SatgainData))
 		{
 			AfxMessageBox("Read SatGain From TV Failed!");
@@ -473,7 +473,7 @@ void CSaturationGainDlg::UpdateHW()
 	
 	if (g_CFrmConnect->m_bTvConnect & m_bSyncWithTV)
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE, &(m_saturationGainData.satGainData[j]), sizeof(SatgainData));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE, &(m_saturationGainData.satGainData[j]), sizeof(SatgainData));
 		if (!bRet)
 		{
 			AfxMessageBox("UpdateHW Failed!");
@@ -736,7 +736,7 @@ void CSaturationGainDlg::OnBTNWriteXml()
 	if (g_CFrmConnect->m_bTvConnect) 
 
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_saturationGainData), sizeof(Satgain_Common));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_saturationGainData), sizeof(Satgain_Common));
 		if (!bRet)
 		{
 			AfxMessageBox("Write SatGain XML Failed!");
@@ -757,7 +757,7 @@ void CSaturationGainDlg::OnBTNReadXml()
 	if (g_bThreadRunning) return;
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_SATGAIN, BSL_CMD_READ_TUNING_MODULE_XML, &m_saturationGainData, sizeof(Satgain_Common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_SATGAIN, BSL_CMD_READ_TUNING_MODULE_XML, &m_saturationGainData, sizeof(Satgain_Common));
 		if (nRet != sizeof(Satgain_Common))
 		{
 			AfxMessageBox("Read SatGain XML Failed!");
@@ -810,7 +810,7 @@ void CSaturationGainDlg::OnBtnWritetotv()
 
 	if (g_CFrmConnect->m_bTvConnect)
 	{
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE, &(m_saturationGainData.satGainData[j]), sizeof(SatgainData));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_SATGAIN, BSL_CMD_WRITE_TUNING_MODULE, &(m_saturationGainData.satGainData[j]), sizeof(SatgainData));
 		if (!bRet)
 		{
 			AfxMessageBox("Write SatGain to TV Failed!");
@@ -879,7 +879,7 @@ void CSaturationGainDlg::OnBtnSATGAINImportValue()
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
 				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+				//system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 				//检测文件是否存在
 				strcpy(xmlPath, g_szXmldic);

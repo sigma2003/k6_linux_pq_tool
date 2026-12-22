@@ -645,7 +645,7 @@ void CNoiseReductionNewSub1Dlg::SetValue(int nID, int nItem)
 		m_nrReg.nrParam.mosquito_nr_strength = nrSet->nM_NR_S;
 	}
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE, &m_nrReg, sizeof(NRREG));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE, &m_nrReg, sizeof(NRREG));
 	if (!bRet)
 	{
 		AfxMessageBox("Write NR Parameter Failed!");
@@ -658,7 +658,7 @@ void CNoiseReductionNewSub1Dlg::SetValue(int nID, int nItem)
 }
 void CNoiseReductionNewSub1Dlg::GetValue()
 {
-	int nRet = g_CFrmConnect->m_pfReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE, &m_nrReg, sizeof(NRREG));
+	int nRet = g_CFrmConnect->ReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE, &m_nrReg, sizeof(NRREG));
 	if (nRet != sizeof(NRREG))
 	{
 		AfxMessageBox("Read NR parameter Failed!");

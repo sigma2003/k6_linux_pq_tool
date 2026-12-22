@@ -163,7 +163,7 @@ void CDynamicContrastSceneDetectDlg::OnWriteXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfWriteTuningModule(E_DCC_Config, BSL_CMD_WRITE_TUNING_MODULE_XML, &(g_pUserCurve->m_dcSWSceneDet), sizeof(dcc_common));
+		INT nRet = g_CFrmConnect->WriteTuningModule(E_DCC_Config, BSL_CMD_WRITE_TUNING_MODULE_XML, &(g_pUserCurve->m_dcSWSceneDet), sizeof(dcc_common));
 		if (nRet != sizeof(dcc_common))
 		{
 			AfxMessageBox("Write DCC XML Failed!");
@@ -182,7 +182,7 @@ void CDynamicContrastSceneDetectDlg::OnReadXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DCC_Config, BSL_CMD_READ_TUNING_MODULE_XML, &(g_pUserCurve->m_dcSWSceneDet), sizeof(dcc_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_DCC_Config, BSL_CMD_READ_TUNING_MODULE_XML, &(g_pUserCurve->m_dcSWSceneDet), sizeof(dcc_common));
 		if (nRet != sizeof(dcc_common))
 		{
 			AfxMessageBox("Read DCC XML Failed!");
@@ -218,7 +218,7 @@ void CDynamicContrastSceneDetectDlg::GetValue()
 
 	GetCurValue(&(g_pUserCurve->m_dcSWSceneDet.dcc_config[g_pUserCurve->m_nUserCurveSrcIdxSel]));
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DCC_HistInfo, BSL_CMD_READ_TUNING_MODULE, &HistInfo, sizeof(ST_SWDC_Info));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DCC_HistInfo, BSL_CMD_READ_TUNING_MODULE, &HistInfo, sizeof(ST_SWDC_Info));
 	if (nRet == sizeof(ST_SWDC_Info))
 	{
 		g_pUserCurve->m_nCurSceneSel = HistInfo.ulHistCaseCur-1;
@@ -240,7 +240,7 @@ void CDynamicContrastSceneDetectDlg::GetCurValue(dcc_cfg* pSWDCSet)
 {
 	int i, j, k;
 	dcc_cfg dcc_config;
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DCC_Config, BSL_CMD_READ_TUNING_MODULE, &dcc_config, sizeof(dcc_cfg));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DCC_Config, BSL_CMD_READ_TUNING_MODULE, &dcc_config, sizeof(dcc_cfg));
 
 	if (nRet == sizeof(dcc_cfg))
 	{
@@ -269,7 +269,7 @@ void CDynamicContrastSceneDetectDlg::GetValueAll()
 	int i;
 	ST_SWDC_Info HistInfo;
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DCC_HistInfo, BSL_CMD_READ_TUNING_MODULE, &HistInfo, sizeof(ST_SWDC_Info));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_DCC_HistInfo, BSL_CMD_READ_TUNING_MODULE, &HistInfo, sizeof(ST_SWDC_Info));
 	if (nRet == sizeof(ST_SWDC_Info))
 	{
 		g_pUserCurve->m_nCurSceneSel = HistInfo.ulHistCaseCur-1;
@@ -324,7 +324,7 @@ void CDynamicContrastSceneDetectDlg::SetValue()
 		}
 	}
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DCC_Config, BSL_CMD_WRITE_TUNING_MODULE, pSWDCSet, sizeof(dcc_cfg));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DCC_Config, BSL_CMD_WRITE_TUNING_MODULE, pSWDCSet, sizeof(dcc_cfg));
 	if (!bRet)
 		AfxMessageBox("Set DCC Config Fail!", MB_ICONERROR);
 	else
@@ -938,7 +938,7 @@ BOOL CDynamicContrastSceneDetectDlg::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			//system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 			//¼ì²âÎÄ¼þÊÇ·ñ´æÔÚ
 			strcpy(xmlPath, g_szXmldic);

@@ -19,5 +19,5 @@ adb shell setprop persist.vendor.modem.log_dest 1
 adb shell setprop ro.boot.product.vendor.sku 1H01
 adb shell stop vendor.engpcclientlte
 adb shell start vendor.engpcclientlte
-adb pull /vendor/etc/enhance/ .\template\
+::adb pull /vendor/etc/enhance/ .\template\
 adb pull /mnt/vendor/prodnv/enhance/ .\template\

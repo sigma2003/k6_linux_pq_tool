@@ -241,7 +241,7 @@ BOOL CDebugDlgPage1::OnCommand(WPARAM wParam, LPARAM lParam)
 					ST_PQ_CMDSET_CLR_MATRIX clrMatrix;
 					
 					int nIndex = 0;
-					INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+					INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 					if (nRet != sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX))
 					{
 						AfxMessageBox("Read clrMatrix Parameter Failed!");
@@ -265,7 +265,7 @@ BOOL CDebugDlgPage1::OnCommand(WPARAM wParam, LPARAM lParam)
 							clrMatrix.iHue = 50;
 						}
 
-						BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+						BOOL bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 						if (!bRet)
 						{
 							AfxMessageBox("Write ColorMatrix Parameter Failed!");
@@ -282,7 +282,7 @@ BOOL CDebugDlgPage1::OnCommand(WPARAM wParam, LPARAM lParam)
 					ST_PQ_CMDSET_CLR_MATRIX clrMatrix;
 					
 					int nIndex = 0;
-					INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+					INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 					if (nRet != sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX))
 					{
 						AfxMessageBox("Read clrMatrix Parameter Failed!");
@@ -304,7 +304,7 @@ BOOL CDebugDlgPage1::OnCommand(WPARAM wParam, LPARAM lParam)
 							clrMatrix.iCTRGBGain[0] = clrMatrix.iCTRGBGain[1] = clrMatrix.iCTRGBGain[2]= 1024;
 							clrMatrix.iCTRGBBias[0] = clrMatrix.iCTRGBBias[1] = clrMatrix.iCTRGBBias[2] = 0;
 						}
-						BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+						BOOL bRet = g_CFrmConnect->WriteTuningModule(E_ColorMatrix, BSL_CMD_WRITE_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 						if (!bRet)
 						{
 							AfxMessageBox("Write ColorMatrix Parameter Failed!");
@@ -575,7 +575,7 @@ void CDebugDlgPage1::GetDebugFunc()
 	BOOL bUseFullHue = TRUE;
 	int nGainNormal = 64;
 	
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrix, BSL_CMD_READ_TUNING_MODULE, &clrMatrix, sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX));
 	if (nRet != sizeof(ST_PQ_CMDSET_CLR_MATRIX_EX))
 	{
 		AfxMessageBox("Read clrMatrix Parameter Failed!");

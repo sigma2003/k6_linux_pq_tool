@@ -33,13 +33,21 @@ typedef struct{
 	int fac_3;
 	int fac_4;
 	int fac_5;
+	int alpha_init;
 }TNR_PARA;
 
 typedef struct 
 {
 	int tnr_map_en;
 	TNR_PARA  tnr_para;
+	TNR_PARA  v_tnr_para;
 } TNR_REG;
+
+typedef struct
+{
+	int tnr_map_en;
+	TNR_PARA tnr_para;
+} TNR_C_REG;
 
 /////////////////////////////////////////////////////////////////////////////
 // CNoiseReductionNewSub2Dlg dialog
@@ -75,6 +83,7 @@ public:
 	int nNRSub2MapSrcSel,nNRSub2MapSrcIdxSel;
 	int m_nTNRTabSel;
 	TNR_REG m_tnrReg;
+	TNR_C_REG m_tnrCReg;
 	friend class CNoiseReductionDlg;
 	friend class CNRItemTNRDlg;
 

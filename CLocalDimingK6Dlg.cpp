@@ -449,13 +449,13 @@ bool CLocalDimingK6Dlg::ImportXml(int nSelection) {
             GetExeFilePath(g_szXmldic, "", MAX_PATH);
             _tcscat(g_szXmldic, _T("\\template"));
             CString g_strXmldic(g_szXmldic);
-            system("adb root");
+            /*system("adb root");
 #ifdef K6
             system("adb pull /mnt/vendor/prodnv/enhance/LocalDimming.xml " + g_strXmldic);
 #else
             system("adb pull /mnt/vendor/enhance/LocalDimming.xml " + g_strXmldic);
 #endif // K6
-
+*/
 
             //检测文件是否存在
             strcpy(xmlPath, g_szXmldic);

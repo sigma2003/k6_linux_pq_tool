@@ -585,26 +585,26 @@ void CRangeDlg::SetRangeSW()
 
 	INT nRet = 0;
 
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, m_CmData.cur_lut, sizeof(UINT32)*GAMMA_LEVEL_TOTAL);
+	nRet = g_CFrmConnect->ReadTuningModule(E_GAMMA, BSL_CMD_READ_TUNING_MODULE, m_CmData.cur_lut, sizeof(UINT32)*GAMMA_LEVEL_TOTAL);
 	if (nRet != sizeof(UINT32)*GAMMA_LEVEL_TOTAL)
 	{
 		AfxMessageBox("Read GammaTable Failed For ImageQuality!");
 		return;
 	}
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_ColorMatrixDefault, BSL_CMD_READ_TUNING_MODULE, &cmDefault, sizeof(cm_reg));
+	nRet = g_CFrmConnect->ReadTuningModule(E_ColorMatrixDefault, BSL_CMD_READ_TUNING_MODULE, &cmDefault, sizeof(cm_reg));
 	if (nRet != sizeof(cm_reg))
 	{
 		AfxMessageBox("Read ColorMatrix Failed For ImageQuality!");
 		return;
 	}
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_RANGE_SHARPNESS, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input, sizeof(SHARPNESS_DATA));
+	nRet = g_CFrmConnect->ReadTuningModule(E_RANGE_SHARPNESS, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input, sizeof(SHARPNESS_DATA));
 	if (nRet != sizeof(SHARPNESS_DATA))
 	{
 		AfxMessageBox("Read Sharpness DATA Failed For ImageQuality!");
 		return;
 	}
 
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_SHARPNESS_MODE, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input_m, sizeof(SHARPNESS_MODE));
+	nRet = g_CFrmConnect->ReadTuningModule(E_DPY_SHARPNESS_MODE, BSL_CMD_READ_TUNING_MODULE, &m_SharpnessData.input_m, sizeof(SHARPNESS_MODE));
 	if (nRet != sizeof(SHARPNESS_MODE))
 	{
 		AfxMessageBox("Read Sharpness MODE Failed For AIPQ!");
@@ -633,7 +633,7 @@ void CRangeDlg::SetRangeSW()
 	memcpy(&m_ImgQualityReg.pt_para,&m_CmData.pt_para,sizeof(m_ImgQualityReg.pt_para));
 	memcpy(&m_ImgQualityReg.gamma_out,m_CmData.gamma_out,sizeof(m_ImgQualityReg.gamma_out));
 	memcpy(&m_ImgQualityReg.sharpness_out,m_SharpnessData.output,sizeof(m_ImgQualityReg.sharpness_out));
-	nRet = g_CFrmConnect->m_pfWriteTuningModule(E_IMGQUALITY_SETVALUE, BSL_CMD_WRITE_TUNING_MODULE, &m_ImgQualityReg, sizeof(IMGQUALITY_REG));
+	nRet = g_CFrmConnect->WriteTuningModule(E_IMGQUALITY_SETVALUE, BSL_CMD_WRITE_TUNING_MODULE, &m_ImgQualityReg, sizeof(IMGQUALITY_REG));
 	//m_pffree_colormatrix_buff(&m_CmData);
 	free(m_CmData.output);
 	m_CmData.output = NULL;
@@ -662,7 +662,7 @@ void CRangeDlg::GetRange()
 void CRangeDlg::GetRangeSW()// 
 {
 	RANGE_SET *range = &m_rangeForGet[m_nRangeSrcIdxSel];
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_RANGE_DEFAULT, BSL_CMD_READ_TUNING_MODULE, &m_ImgQualityReg.pt_para, sizeof(RANGE_DATA));//Default
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_RANGE_DEFAULT, BSL_CMD_READ_TUNING_MODULE, &m_ImgQualityReg.pt_para, sizeof(RANGE_DATA));//Default
 	if (nRet != sizeof(RANGE_DATA))
 	{
 		AfxMessageBox("Read Range Data Failed!");

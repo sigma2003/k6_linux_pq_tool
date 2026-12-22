@@ -292,14 +292,14 @@ void CHDRGamutMappingDlg::OnBnClickedButtonGmmapGetValue()
 		return;
 	}
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_REGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_REGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
 	if (nRet != sizeof(HDR_REGAMMA_REG))
 	{
 		AfxMessageBox("Read HDR ReGamma Parameter Failed!");
 		return;
 	}
 	HDR_CONFIG_REG hdrCFGReg;
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
+	nRet = g_CFrmConnect->ReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
 	if (nRet != sizeof(hdrCFGReg))
 	{
 		AfxMessageBox("Read HDR Config data Failed!");
@@ -326,7 +326,7 @@ void CHDRGamutMappingDlg::OnBnClickedButtonGmmapGetValue()
 
 	UpdateUI();
 	BOOL m_bDegamma_Bypass = ((g_CFrmConnect->ReadRegByAddr(reg_hdr_rd10)) & 0x00000020) >> 9;
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_READ_TUNING_MODULE, m_pGamut_conv_para->degamma_lut_t, sizeof(m_pGamut_conv_para->degamma_lut_t));
+	nRet = g_CFrmConnect->ReadTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_READ_TUNING_MODULE, m_pGamut_conv_para->degamma_lut_t, sizeof(m_pGamut_conv_para->degamma_lut_t));
 	if (nRet != sizeof(m_pGamut_conv_para->degamma_lut_t))
 	{
 		AfxMessageBox("Read HDR DegammaLut Data Failed!");
@@ -381,7 +381,7 @@ void CHDRGamutMappingDlg::OnBnClickedButtonGmmapSetValue()
 		return;
 	}
 	HDR_CONFIG_REG hdrCFGReg;
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_CFG, BSL_CMD_READ_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
 	if (nRet != sizeof(hdrCFGReg))
 	{
 		AfxMessageBox("Read HDR Config data Failed!");
@@ -406,13 +406,13 @@ void CHDRGamutMappingDlg::OnBnClickedButtonGmmapSetValue()
 		}
 	}
 	hdrCFGReg.Gamut_map_en = m_pConfig->gamut_mapping_en;
-	nRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_CFG, BSL_CMD_WRITE_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
+	nRet = g_CFrmConnect->WriteTuningModule(E_HDR_CFG, BSL_CMD_WRITE_TUNING_MODULE, &hdrCFGReg, sizeof(hdrCFGReg));
 	if (m_pConfig->regamma_en) {
 		for (int i = 0;i < 1025;i++) {
 			m_hdrRgReg.RegammaLut[i] = m_pGamut_conv_para->regamma_lut_t[i];
 		}
 		//memcpy(m_hdrRgReg.RegammaLut, m_pGamut_conv_para->regamma_lut_t, sizeof(UINT16) * HDR_REGAMMA_LEVEL);
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_REGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HDR_REGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
 		if (!bRet)
 		{
 			AfxMessageBox("Write HDR ReGamma Parameter Failed!");
@@ -423,7 +423,7 @@ void CHDRGamutMappingDlg::OnBnClickedButtonGmmapSetValue()
 	if (m_pConfig->degamma_en) {
 		//BOOL m_bDegamma_Bypass = 1;
 		//g_CFrmConnect->WriteRegByAddr(reg_hdr_rd10, (g_CFrmConnect->ReadRegByAddr(reg_hdr_rd10) & 0xffffffdf) + (m_bDegamma_Bypass << 9));
-		BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_pGamut_conv_para->degamma_lut_t, sizeof(m_pGamut_conv_para->degamma_lut_t));
+		BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HDR_DEGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_pGamut_conv_para->degamma_lut_t, sizeof(m_pGamut_conv_para->degamma_lut_t));
 		if (!bRet)
 		{
 			AfxMessageBox("Write HDR DegammaLut Data Failed!");

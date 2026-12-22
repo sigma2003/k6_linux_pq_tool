@@ -95,7 +95,7 @@ void CReglistDlg::GetValue()
 	{
 		if(m_bSatGain)
 		{
-			INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_SatReg, sizeof(SatgainData));
+			INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_SatReg, sizeof(SatgainData));
 			if (nRet != sizeof(m_SatReg))
 			{
 				AfxMessageBox("Read SatGain Reg Failed!");
@@ -105,7 +105,7 @@ void CReglistDlg::GetValue()
 
 		if(m_bUVFunction)
 		{
-			INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_UvReg, sizeof(uv_table));
+			INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_UvReg, sizeof(uv_table));
 			if (nRet != sizeof(m_UvReg))
 			{
 				AfxMessageBox("Read UV Reg Failed!");
@@ -115,7 +115,7 @@ void CReglistDlg::GetValue()
 
 		if(m_bDCC)
 		{
-			INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_DccReg, sizeof(dcc_cfg));
+			INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_DccReg, sizeof(dcc_cfg));
 			if (nRet != sizeof(m_DccReg))
 			{
 				AfxMessageBox("Read DCC Reg Failed!");
@@ -125,7 +125,7 @@ void CReglistDlg::GetValue()
 
 		if(m_bColorMatrix)
 		{
-			INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_CmReg, sizeof(cm_table));
+			INT nRet = g_CFrmConnect->ReadTuningModule(E_CPR, BSL_CMD_READ_TUNING_MODULE, &m_CmReg, sizeof(cm_table));
 			if (nRet != sizeof(m_CmReg))
 			{
 				AfxMessageBox("Read DCC Reg Failed!");

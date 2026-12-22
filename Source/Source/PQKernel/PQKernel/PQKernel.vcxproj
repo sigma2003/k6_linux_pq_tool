@@ -11,7 +11,7 @@
     </ProjectConfiguration>
   </ItemGroup>
   <PropertyGroup Label="Globals">
-    <VCProjectVersion>17.0</VCProjectVersion>
+    <VCProjectVersion>18.0</VCProjectVersion>
     <ProjectGuid>{FE6FC99C-0A10-475C-9118-9CEA72A1FDD8}</ProjectGuid>
     <RootNamespace>PQKernel</RootNamespace>
     <Keyword>MFCDLLProj</Keyword>
@@ -19,14 +19,14 @@
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <UseOfMfc>false</UseOfMfc>
     <CharacterSet>Unicode</CharacterSet>
     <WholeProgramOptimization>true</WholeProgramOptimization>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
     <ConfigurationType>DynamicLibrary</ConfigurationType>
-    <PlatformToolset>v143</PlatformToolset>
+    <PlatformToolset>v145</PlatformToolset>
     <UseOfMfc>Static</UseOfMfc>
     <CharacterSet>Unicode</CharacterSet>
   </PropertyGroup>
@@ -41,7 +41,7 @@
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
   <PropertyGroup>
-    <_ProjectFileVersion>17.0.34031.279</_ProjectFileVersion>
+    <_ProjectFileVersion>18.0.12306.134</_ProjectFileVersion>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
     <OutDir>$(SolutionDir)$(Configuration)\</OutDir>
@@ -76,7 +76,7 @@
       <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;PhaseCheck.lib;regression_dll.lib;HSV_RGB_3D_LUT_conversion_dll.lib;AGC_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>PhoneCommand.lib;CAManagerD.lib;PhaseCheck.lib;regression_dll.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>../../../../Doc/Debug/$(ProjectName)D.dll</OutputFile>
       <AdditionalLibraryDirectories>../../../Common/Lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <ModuleDefinitionFile>.\PQKernelD.def</ModuleDefinitionFile>
@@ -135,9 +135,7 @@
     <ClCompile Include="BaseOpr.cpp" />
     <ClCompile Include="DutOpr.cpp" />
     <ClCompile Include="GammaCalibration.cpp" />
-    <ClCompile Include="HsvRgbLutConvert.cpp" />
     <ClCompile Include="LogImp.cpp" />
-    <ClCompile Include="MeasureProc.cpp" />
     <ClCompile Include="OptionHelpper.cpp" />
     <ClCompile Include="PQKernel.cpp" />
     <ClCompile Include="PQKernelImp.cpp" />
@@ -151,7 +149,6 @@
   <ItemGroup>
     <None Include="PQKernel.def" />
     <None Include="PQKernelD.def" />
-    <None Include="ReadMe.txt" />
     <None Include="res\PQKernel.rc2" />
   </ItemGroup>
   <ItemGroup>
@@ -170,9 +167,7 @@
     <ClInclude Include="BaseOpr.h" />
     <ClInclude Include="DutOpr.h" />
     <ClInclude Include="GammaCalibration.h" />
-    <ClInclude Include="HsvRgbLutConvert.h" />
     <ClInclude Include="LogImp.h" />
-    <ClInclude Include="MeasureProc.h" />
     <ClInclude Include="OptionHelpper.h" />
     <ClInclude Include="PQKernel.h" />
     <ClInclude Include="PQKernelImp.h" />
@@ -186,10 +181,7 @@
     <ResourceCompile Include="PQKernel.rc" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\CAManager\CAManager\CAManager.vcxproj">
-      <Project>{ded3cc2d-a344-4d3e-997b-8cad97b810fc}</Project>
-      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
-    </ProjectReference>
+    <Text Include="ReadMe.txt" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

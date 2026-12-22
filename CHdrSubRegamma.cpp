@@ -926,7 +926,7 @@ void CHdrRegammaDlg::OnBTNGetValue()
 void CHdrRegammaDlg::GetValue()
 {
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_REGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_REGAMMALUT, BSL_CMD_READ_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
 	if (nRet != sizeof(HDR_REGAMMA_REG))
 	{
 		AfxMessageBox("Read HDR ReGamma Parameter Failed!");
@@ -952,7 +952,7 @@ void CHdrRegammaDlg::SetValue()
 	memcpy(&m_hdrRgReg.RgParam,&m_hdrRgData.HdrRgParam[m_nHdrMode],sizeof(HDR_REGAMMA_PARAM));
 	memcpy(m_hdrRgReg.RegammaLut,m_hdrRgData.HdrRegammaLut[m_nHdrMode],sizeof(UINT16)*HDR_REGAMMA_LEVEL);
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_REGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HDR_REGAMMALUT, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrRgReg, sizeof(HDR_REGAMMA_REG));
 	if (!bRet)
     {
         AfxMessageBox("Write HDR ReGamma Parameter Failed!");

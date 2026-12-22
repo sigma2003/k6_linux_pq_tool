@@ -660,7 +660,7 @@ void SigamaNR::SetValue(int nID, int nItem)
 	m_SigmaNrReg.variance_th.motion_th_4 =  m_nMotion_TH[4][m_nNRMapIdxSel];
 	m_SigmaNrReg.variance_th.motion_th_5 =  m_nMotion_TH[5][m_nNRMapIdxSel];
 	m_SigmaNrReg.variance_th.motion_th_6 =  m_nMotion_TH[6][m_nNRMapIdxSel];
-	int bRet = g_CFrmConnect->m_pfWriteTuningModule(E_SigmaNR, BSL_CMD_WRITE_TUNING_MODULE, &m_SigmaNrReg, sizeof(SigmaNR_Reg));
+	int bRet = g_CFrmConnect->WriteTuningModule(E_SigmaNR, BSL_CMD_WRITE_TUNING_MODULE, &m_SigmaNrReg, sizeof(SigmaNR_Reg));
 	if (!bRet)
 	{
 		AfxMessageBox("Write SigmaNR Parameter Failed!");
@@ -946,7 +946,7 @@ void SigamaNR::OnGetValue()
 
 void SigamaNR::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_SigmaNR, BSL_CMD_READ_TUNING_MODULE, &m_SigmaNrReg, sizeof(SigmaNR_Reg));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_SigmaNR, BSL_CMD_READ_TUNING_MODULE, &m_SigmaNrReg, sizeof(SigmaNR_Reg));
 	if (nRet != sizeof(SigmaNR_Reg))
 	{
 		AfxMessageBox("Read SigamaNR parameter Failed!");
@@ -2593,7 +2593,7 @@ BOOL SigamaNR::ImportXml(int nSelection)
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("\\template"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb pull /mnt/vendor/enhance " + g_strXmldic);
+			//system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);
@@ -3253,7 +3253,7 @@ void SigamaNR::OnWriteXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfWriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
+		INT nRet = g_CFrmConnect->WriteTuningModule(E_NR, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
 		if (nRet != sizeof(nr_common))
 		{
 			AfxMessageBox("Write NR XML Failed!");
@@ -3272,7 +3272,7 @@ void SigamaNR::OnReadXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_NR, BSL_CMD_READ_TUNING_MODULE_XML, &(m_nrdata), sizeof(nr_common));
 		if (nRet != sizeof(dcc_common))
 		{
 			AfxMessageBox("Read NR XML Failed!");

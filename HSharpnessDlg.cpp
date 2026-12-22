@@ -867,7 +867,7 @@ void CHSharpnessDlg::SetValue()
 	//Write Dark param
 	memcpy(&(m_hshrpSingleData.hDarkParam),&m_hshrpdkData[m_nHSharpSrcIdxSel],sizeof(HSHARPDKBASE));
 
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HorSharpness,BSL_CMD_WRITE_TUNING_MODULE, &m_hshrpSingleData, sizeof(m_hshrpSingleData));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_HorSharpness,BSL_CMD_WRITE_TUNING_MODULE, &m_hshrpSingleData, sizeof(m_hshrpSingleData));
 	if (!bRet)
 	{
 		AfxMessageBox("Write HorSharpness parameter Failed!");
@@ -1057,7 +1057,7 @@ void CHSharpnessDlg::GetValue()
 	else
 		m_nResSel = MD_SEL;
 
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HorSharpness, BSL_CMD_READ_TUNING_MODULE, &m_hshrpSingleData, sizeof(m_hshrpSingleData));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HorSharpness, BSL_CMD_READ_TUNING_MODULE, &m_hshrpSingleData, sizeof(m_hshrpSingleData));
 	if (nRet != sizeof(m_hshrpSingleData))
 	{
 		AfxMessageBox("Read HorSharpness parameter Failed!");
@@ -1994,24 +1994,25 @@ void CHSharpnessDlg::OnBTNHSHARPNESSImportValue()
 		case 101:
 			if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
 			{
-				//获取当前PC的配置
 				char g_szXmldic[MAX_PATH];
+
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
-				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
-				//检测文件是否存在
+				CreateDirectory(g_szXmldic, NULL);
+
 				strcpy(xmlPath, g_szXmldic);
-				_tcscat(xmlPath, _T("\\enhance\\Sharpness.xml"));
-				if (FILE* file = fopen(xmlPath, "r")) {
-					fclose(file);
-				}
-				else {
-					AfxMessageBox("Get TV Sharpness XML Failed!");
+				_tcscat(xmlPath, _T("\\Sharpness.xml"));
+
+				if (!K6LinuxUartGetFile("/vendor/etc/enhance/Sharpness.xml", xmlPath))
+				{
+					CString msg;
+					msg.Format(_T("Get TV Sharpness XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+					AfxMessageBox(msg);
 					return;
 				}
 			}
+			break;
 			break;
 		}
 	}

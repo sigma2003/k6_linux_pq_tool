@@ -221,7 +221,7 @@ END_MESSAGE_MAP()
  void CDecontourDlg::GetValue()
  {
 
-	 INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_DECONTOUR, BSL_CMD_READ_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
+	 INT nRet = g_CFrmConnect->ReadTuningModule(E_DECONTOUR, BSL_CMD_READ_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
 
 	 if (nRet != sizeof(DCTR_DATA))
 	 {
@@ -235,7 +235,7 @@ END_MESSAGE_MAP()
  }
  void CDecontourDlg::SetValue()
  {
-	 BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DECONTOUR, BSL_CMD_WRITE_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
+	 BOOL bRet = g_CFrmConnect->WriteTuningModule(E_DECONTOUR, BSL_CMD_WRITE_TUNING_MODULE, &m_strDctr, sizeof(DCTR_DATA));
 	 if (!bRet)
 	 {
 		 AfxMessageBox("Write Decontour parameter Failed!");
@@ -275,8 +275,8 @@ END_MESSAGE_MAP()
 			GetExeFilePath(g_szXmldic, "", MAX_PATH);
 			_tcscat(g_szXmldic, _T("template\\"));
 			CString g_strXmldic(g_szXmldic);
-			system("adb root");
-			system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
+			//system("adb root");
+			//system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
 
 			//检测文件是否存在
 			strcpy(xmlPath, g_szXmldic);

@@ -320,21 +320,21 @@ void CSLRSharpnessDlg::OnBTNSLRSHARPNESSImportValue()
 		case 101:
 			if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
 			{
-				//获取当前PC的配置
 				char g_szXmldic[MAX_PATH];
+
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
-				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
-				//检测文件是否存在
+				CreateDirectory(g_szXmldic, NULL);
+
 				strcpy(xmlPath, g_szXmldic);
-				_tcscat(xmlPath, _T("\\enhance\\Sharpness.xml"));
-				if (FILE* file = fopen(xmlPath, "r")) {
-					fclose(file);
-				}
-				else {
-					AfxMessageBox("Get TV Sharpness XML Failed!");
+				_tcscat(xmlPath, _T("\\Sharpness.xml"));
+
+				if (!K6LinuxUartGetFile("/vendor/etc/enhance/Sharpness.xml", xmlPath))
+				{
+					CString msg;
+					msg.Format(_T("Get TV Sharpness XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+					AfxMessageBox(msg);
 					return;
 				}
 			}

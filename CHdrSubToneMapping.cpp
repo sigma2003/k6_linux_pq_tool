@@ -1112,14 +1112,14 @@ void CHdrToneMappingDlg::OnBTNGetValue()
 }
 void CHdrToneMappingDlg::GetValue()
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_TMLUT, BSL_CMD_READ_TUNING_MODULE, &tmReg, sizeof(tmReg));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_HDR_TMLUT, BSL_CMD_READ_TUNING_MODULE, &tmReg, sizeof(tmReg));
 	if (nRet != sizeof(tmReg))
 	{
 		AfxMessageBox("Read HDR ToneMapping Param Failed!");
 		return;
 	}
 	memcpy(&m_hdrTMData.HdrTMParam[m_nHdrMode],&tmReg.HdrTMParam,sizeof(tmReg.HdrTMParam));
-	nRet = g_CFrmConnect->m_pfReadTuningModule(E_HDR_TM_LUT_DATA, BSL_CMD_READ_TUNING_MODULE, &m_hdrTmLutData, sizeof(m_hdrTmLutData));
+	nRet = g_CFrmConnect->ReadTuningModule(E_HDR_TM_LUT_DATA, BSL_CMD_READ_TUNING_MODULE, &m_hdrTmLutData, sizeof(m_hdrTmLutData));
 	if (nRet != sizeof(m_hdrTmLutData))
 	{
 		AfxMessageBox("Read HDR TM LUT DATA Failed!");
@@ -1138,7 +1138,7 @@ void CHdrToneMappingDlg::SetValue()
 	BOOL bRet = 0;
 	//memset(&tmReg,0,sizeof(tmReg));
 	memcpy(&tmReg.HdrTMParam,&m_hdrTMData.HdrTMParam[m_nHdrMode],sizeof(tmReg.HdrTMParam));
-	bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_TMLUT, BSL_CMD_WRITE_TUNING_MODULE, &tmReg, sizeof(tmReg));
+	bRet = g_CFrmConnect->WriteTuningModule(E_HDR_TMLUT, BSL_CMD_WRITE_TUNING_MODULE, &tmReg, sizeof(tmReg));
 	if (!bRet)
 	{
 		AfxMessageBox("Write HDR ToneMapping Param Failed!");
@@ -1151,7 +1151,7 @@ void CHdrToneMappingDlg::SetValue()
 		m_hdrTmLutData.HdrTMLut[i] = m_hdrTMData.HdrTMLut[m_nHdrMode][i];
 	}
 	//memcpy(m_hdrTmLutData.HdrTMLut, m_hdrTMData.HdrTMLut[m_nHdrMode], sizeof(m_hdrTmLutData.HdrTMLut));
-	bRet = g_CFrmConnect->m_pfWriteTuningModule(E_HDR_TM_LUT_DATA, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrTmLutData, sizeof(m_hdrTmLutData));
+	bRet = g_CFrmConnect->WriteTuningModule(E_HDR_TM_LUT_DATA, BSL_CMD_WRITE_TUNING_MODULE, &m_hdrTmLutData, sizeof(m_hdrTmLutData));
 	if (!bRet)
 	{
 		AfxMessageBox("Write HDR ToneMapping tm lut data Failed!");

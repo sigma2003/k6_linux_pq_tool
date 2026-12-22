@@ -340,7 +340,7 @@ void CDeinterlaceDlg::OnApplyTo()
 
 void CDeinterlaceDlg::SetValue() 
 {
-	BOOL bRet = g_CFrmConnect->m_pfWriteTuningModule(E_Deinterlace, BSL_CMD_WRITE_TUNING_MODULE, &m_DeinterParam.deinterlace_cfg[m_nDeinterSrcIdxSel][m_nRes], sizeof(DI_FILTER));
+	BOOL bRet = g_CFrmConnect->WriteTuningModule(E_Deinterlace, BSL_CMD_WRITE_TUNING_MODULE, &m_DeinterParam.deinterlace_cfg[m_nDeinterSrcIdxSel][m_nRes], sizeof(DI_FILTER));
 	if (!bRet)
 	{
 		AfxMessageBox("Write Deinterlace Parameter Failed!");
@@ -353,7 +353,7 @@ void CDeinterlaceDlg::SetValue()
 
 void CDeinterlaceDlg::GetValue() 
 {
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_Deinterlace, BSL_CMD_READ_TUNING_MODULE, &m_DeinterParam.deinterlace_cfg[m_nDeinterSrcIdxSel][m_nRes], sizeof(DI_FILTER));
+	INT nRet = g_CFrmConnect->ReadTuningModule(E_Deinterlace, BSL_CMD_READ_TUNING_MODULE, &m_DeinterParam.deinterlace_cfg[m_nDeinterSrcIdxSel][m_nRes], sizeof(DI_FILTER));
 	if (nRet != sizeof(DI_FILTER))
 	{
 		AfxMessageBox("Read Deinterlace parameter Failed!");
@@ -601,7 +601,7 @@ void CDeinterlaceDlg::OnWriteXml()
 	}
 	else
 	{
-		INT nRet = g_CFrmConnect->m_pfWriteTuningModule(E_Deinterlace, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_DeinterParam), sizeof(deinterlace_common));
+		INT nRet = g_CFrmConnect->WriteTuningModule(E_Deinterlace, BSL_CMD_WRITE_TUNING_MODULE_XML, &(m_DeinterParam), sizeof(deinterlace_common));
 		if (nRet != sizeof(deinterlace_common))
 		{
 			AfxMessageBox("Write Deinterlace XML Failed!");
@@ -613,7 +613,7 @@ void CDeinterlaceDlg::OnReadXml()
 {
 	if (g_CFrmConnect->m_bTvConnect) 
 	{
-		INT nRet = g_CFrmConnect->m_pfReadTuningModule(E_Deinterlace, BSL_CMD_READ_TUNING_MODULE_XML, &m_DeinterParam, sizeof(deinterlace_common));
+		INT nRet = g_CFrmConnect->ReadTuningModule(E_Deinterlace, BSL_CMD_READ_TUNING_MODULE_XML, &m_DeinterParam, sizeof(deinterlace_common));
 		if (nRet != sizeof(deinterlace_common))
 		{
 			AfxMessageBox("Read Deinterlace XML Failed!");

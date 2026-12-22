@@ -151,13 +151,40 @@ void CNoiseReductionNewSub2Dlg::SetModifiedValue(int PtSelTNR)
 		SetValue(0, IDC_SPIN_TNR_MAP_FAC0);
 	}
 }
+static void FillTnrPara(TNR_PARA* pPara, const TNR_SET* pTNRSet)
+{
+	pPara->th_0 = pTNRSet->tnr_map_thr[0];
+	pPara->th_1 = pTNRSet->tnr_map_thr[1];
+	pPara->th_2 = pTNRSet->tnr_map_thr[2];
+	pPara->th_3 = pTNRSet->tnr_map_thr[3];
+	pPara->th_4 = pTNRSet->tnr_map_thr[4];
+	pPara->slp_0 = pTNRSet->tnr_map_slp[0];
+	pPara->slp_1 = pTNRSet->tnr_map_slp[1];
+	pPara->slp_2 = pTNRSet->tnr_map_slp[2];
+	pPara->slp_3 = pTNRSet->tnr_map_slp[3];
+	pPara->slp_4 = pTNRSet->tnr_map_slp[4];
+	pPara->slp_5 = pTNRSet->tnr_map_slp[5];
+	pPara->fac_0 = pTNRSet->tnr_map_fac[0];
+	pPara->fac_1 = pTNRSet->tnr_map_fac[1];
+	pPara->fac_2 = pTNRSet->tnr_map_fac[2];
+	pPara->fac_3 = pTNRSet->tnr_map_fac[3];
+	pPara->fac_4 = pTNRSet->tnr_map_fac[4];
+	pPara->fac_5 = pTNRSet->tnr_map_fac[5];
+	pPara->alpha_init = pTNRSet->alpha_init;
+}
+
 void CNoiseReductionNewSub2Dlg::SetValue(int nID, int nItem)
 {
 	int tabSel = g_pNoiseReduction->m_nNRTabSel-NR_TAB_SEL_TNR;
-	TNR_SET *pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
-	m_tnrReg.tnr_map_en = m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET* pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[m_pDlgTNR[m_nTNRTabSel].GetActiveMapIdx()];
 	BOOL bRet;
 	int subCmd = 0;
+	BOOL bIsVirtual = (tabSel == TNR_TAB_TNR || tabSel == TNR_TAB_TNRZ);
+	void* pRegBuf;
+	int regSize;
+
+	if (tabSel < TNR_TAB_TNR || tabSel > TNR_TAB_TNRZC)
+		return;
 
 	switch(tabSel)
 	{
@@ -179,24 +206,24 @@ void CNoiseReductionNewSub2Dlg::SetValue(int nID, int nItem)
 	default:
 		break;
 	}
-	m_tnrReg.tnr_para.th_0 = pTNRSet->tnr_map_thr[0];
-	m_tnrReg.tnr_para.th_1 = pTNRSet->tnr_map_thr[1];
-	m_tnrReg.tnr_para.th_2 = pTNRSet->tnr_map_thr[2];
-	m_tnrReg.tnr_para.th_3 = pTNRSet->tnr_map_thr[3];
-	m_tnrReg.tnr_para.th_4 = pTNRSet->tnr_map_thr[4];
-	m_tnrReg.tnr_para.slp_0 = pTNRSet->tnr_map_slp[0];
-	m_tnrReg.tnr_para.slp_1 = pTNRSet->tnr_map_slp[1];
-	m_tnrReg.tnr_para.slp_2 = pTNRSet->tnr_map_slp[2];
-	m_tnrReg.tnr_para.slp_3 = pTNRSet->tnr_map_slp[3];
-	m_tnrReg.tnr_para.slp_4 = pTNRSet->tnr_map_slp[4];
-	m_tnrReg.tnr_para.slp_5 = pTNRSet->tnr_map_slp[5];
-	m_tnrReg.tnr_para.fac_0 = pTNRSet->tnr_map_fac[0];
-	m_tnrReg.tnr_para.fac_1 = pTNRSet->tnr_map_fac[1];
-	m_tnrReg.tnr_para.fac_2 = pTNRSet->tnr_map_fac[2];
-	m_tnrReg.tnr_para.fac_3 = pTNRSet->tnr_map_fac[3];
-	m_tnrReg.tnr_para.fac_4 = pTNRSet->tnr_map_fac[4];
-	m_tnrReg.tnr_para.fac_5 = pTNRSet->tnr_map_fac[5];
-	bRet = g_CFrmConnect->m_pfWriteTuningModule(subCmd, BSL_CMD_WRITE_TUNING_MODULE, &m_tnrReg, sizeof(TNR_REG));
+
+	if (bIsVirtual)
+	{
+		m_tnrReg.tnr_map_en = m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel];
+		FillTnrPara(&m_tnrReg.tnr_para, pTNRSet);
+		FillTnrPara(&m_tnrReg.v_tnr_para, pTNRSet);
+		pRegBuf = &m_tnrReg;
+		regSize = sizeof(TNR_REG);
+	}
+	else
+	{
+		m_tnrCReg.tnr_map_en = m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel];
+		FillTnrPara(&m_tnrCReg.tnr_para, pTNRSet);
+		pRegBuf = &m_tnrCReg;
+		regSize = sizeof(TNR_C_REG);
+	}
+
+	bRet = g_CFrmConnect->WriteTuningModule(subCmd, BSL_CMD_WRITE_TUNING_MODULE, pRegBuf, regSize);
 	if (!bRet)
 	{
 		AfxMessageBox("Write TNR Parameter Failed!");
@@ -364,6 +391,14 @@ void CNoiseReductionNewSub2Dlg::GetValue()
 	TNR_SET *pTNRSet;
 	TabTnrCtrl(NR_TAB_CURGET, FALSE);//Set to current page	
 	int subCmd = 0;
+	BOOL bIsVirtual = (tabSel == TNR_TAB_TNR || tabSel == TNR_TAB_TNRZ);
+	void* pRegBuf = bIsVirtual ? (void*)&m_tnrReg : (void*)&m_tnrCReg;
+	int regSize = bIsVirtual ? sizeof(TNR_REG) : sizeof(TNR_C_REG);
+	TNR_PARA* pSrcPara;
+
+	if (tabSel < TNR_TAB_TNR || tabSel > TNR_TAB_TNRZC)
+		return;
+
 	switch(tabSel)
 	{
 	case TNR_TAB_TNR:
@@ -384,38 +419,53 @@ void CNoiseReductionNewSub2Dlg::GetValue()
 	default:
 		break;
 	}
-	INT nRet = g_CFrmConnect->m_pfReadTuningModule(subCmd, BSL_CMD_READ_TUNING_MODULE, &m_tnrReg, sizeof(TNR_REG));
-	if (nRet != sizeof(TNR_REG))
+	INT nRet = g_CFrmConnect->ReadTuningModule(subCmd, BSL_CMD_READ_TUNING_MODULE, pRegBuf, regSize);
+	if (nRet != regSize)
 	{
-		AfxMessageBox("Read TNR parameter Failed!");
+		CString strMsg;
+		strMsg.Format(_T("Read TNR parameter Failed! nRet=%d, sizeof(TNR_REG)=%d"),
+			nRet, regSize);
+		AfxMessageBox(strMsg);
 		return;
 	}
 	else
 	{
 		//AfxMessageBox("Read TNR parameter Successed!");
 	}
-	m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel] = m_tnrReg.tnr_map_en;
+	if (bIsVirtual)
+	{
+		m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel] = m_tnrReg.tnr_map_en;
+		pSrcPara = &m_tnrReg.v_tnr_para;
+	}
+	else
+	{
+		m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel] = m_tnrCReg.tnr_map_en;
+		pSrcPara = &m_tnrCReg.tnr_para;
+	}
 
-	pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
-	pTNRSet->tnr_map_thr[0] = m_tnrReg.tnr_para.th_0;
-	pTNRSet->tnr_map_thr[1] = m_tnrReg.tnr_para.th_1;
-	pTNRSet->tnr_map_thr[2] = m_tnrReg.tnr_para.th_2;
-	pTNRSet->tnr_map_thr[3] = m_tnrReg.tnr_para.th_3;
-	pTNRSet->tnr_map_thr[4] = m_tnrReg.tnr_para.th_4;
-	pTNRSet->tnr_map_slp[0] = m_tnrReg.tnr_para.slp_0;
-	pTNRSet->tnr_map_slp[1] = m_tnrReg.tnr_para.slp_1;
-	pTNRSet->tnr_map_slp[2] = m_tnrReg.tnr_para.slp_2;
-	pTNRSet->tnr_map_slp[3] = m_tnrReg.tnr_para.slp_3;
-	pTNRSet->tnr_map_slp[4] = m_tnrReg.tnr_para.slp_4;
-	pTNRSet->tnr_map_slp[5] = m_tnrReg.tnr_para.slp_5;
-	pTNRSet->tnr_map_fac[0] = m_tnrReg.tnr_para.fac_0;
-	pTNRSet->tnr_map_fac[1] = m_tnrReg.tnr_para.fac_1;
-	pTNRSet->tnr_map_fac[2] = m_tnrReg.tnr_para.fac_2;
-	pTNRSet->tnr_map_fac[3] = m_tnrReg.tnr_para.fac_3;
-	pTNRSet->tnr_map_fac[4] = m_tnrReg.tnr_para.fac_4;
-	pTNRSet->tnr_map_fac[5] = m_tnrReg.tnr_para.fac_5;
+	pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[m_pDlgTNR[m_nTNRTabSel].GetActiveMapIdx()];
 
+	pTNRSet->tnr_map_thr[0] = pSrcPara->th_0;
+	pTNRSet->tnr_map_thr[1] = pSrcPara->th_1;
+	pTNRSet->tnr_map_thr[2] = pSrcPara->th_2;
+	pTNRSet->tnr_map_thr[3] = pSrcPara->th_3;
+	pTNRSet->tnr_map_thr[4] = pSrcPara->th_4;
+	pTNRSet->tnr_map_slp[0] = pSrcPara->slp_0;
+	pTNRSet->tnr_map_slp[1] = pSrcPara->slp_1;
+	pTNRSet->tnr_map_slp[2] = pSrcPara->slp_2;
+	pTNRSet->tnr_map_slp[3] = pSrcPara->slp_3;
+	pTNRSet->tnr_map_slp[4] = pSrcPara->slp_4;
+	pTNRSet->tnr_map_slp[5] = pSrcPara->slp_5;
+	pTNRSet->tnr_map_fac[0] = pSrcPara->fac_0;
+	pTNRSet->tnr_map_fac[1] = pSrcPara->fac_1;
+	pTNRSet->tnr_map_fac[2] = pSrcPara->fac_2;
+	pTNRSet->tnr_map_fac[3] = pSrcPara->fac_3;
+	pTNRSet->tnr_map_fac[4] = pSrcPara->fac_4;
+	pTNRSet->tnr_map_fac[5] = pSrcPara->fac_5;
+	pTNRSet->alpha_init = pSrcPara->alpha_init;
 	CalcValue(pTNRSet);
+	m_pDlgTNR[m_nTNRTabSel].SetDlgItem(ID_ALL);
+	Invalidate(FALSE);
 }
 void CNoiseReductionNewSub2Dlg::CalcValue(TNR_SET *pTNRSet)
 {
@@ -437,6 +487,7 @@ void CNoiseReductionNewSub2Dlg::CalcValue(TNR_SET *pTNRSet)
 
 void CNoiseReductionNewSub2Dlg::SetDlgItem()
 {
+	if (g_pNoiseReduction == NULL) return;
 	int tabSel = g_pNoiseReduction->m_nNRTabSel-NR_TAB_SEL_TNR;
 	((CButton*)GetDlgItem(IDC_CHECK_TNR_MAP_ENABLE))->SetCheck(m_bTNRMapEnable[g_pNoiseReduction->m_nNRMapIdxSel]);
 }
@@ -498,6 +549,7 @@ void CNoiseReductionNewSub2Dlg::CreateSubDlg()
 		m_pDlgTNR[i].Create(IDD_DIALOG_NR_ITEM_TNR, this);
 		m_pDlgTNR[i].MoveWindow(&rect, FALSE);
 	}
+	m_pDlgTNR[NR_TAB_CURGET].m_bIsCurGetPage = TRUE;
 }
 
 BOOL CNoiseReductionNewSub2Dlg::OnInitDialog() 
@@ -585,7 +637,7 @@ double CNoiseReductionNewSub2Dlg::TransferValue(BOOL bPointToValue, double value
 
 void CNoiseReductionNewSub2Dlg::DrawTNRMapCurve()
 {
-	TNR_SET *pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET* pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[m_pDlgTNR[m_nTNRTabSel].GetActiveMapIdx()];
 	CMemDCEx MemDC(GetDlgItem(IDC_TNR_MAP_CURVE), GetSysColor(COLOR_ACTIVEBORDER));
 	CRect rectPoint;
 	CPoint pt;
@@ -652,7 +704,7 @@ void CNoiseReductionNewSub2Dlg::DrawTNRMapCurve()
 	//Draw Slope
 	for (i=0; i<NR_TAB_NUM; i++)
 	{
-		pTNRSet = &m_pDlgTNR[i].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+		pTNRSet = &m_pDlgTNR[i].m_TNRSet[m_pDlgTNR[i].GetActiveMapIdx()];
 		penStyle = (i == m_nTNRTabSel) ? PS_SOLID : PS_DOT;
 		penThin = (i == m_nTNRTabSel) ? 2 : 1;
 		brushSize = (i == m_nTNRTabSel) ? 4 : 3;
@@ -688,7 +740,7 @@ void CNoiseReductionNewSub2Dlg::DrawTNRMapCurve()
 
 BOOL CNoiseReductionNewSub2Dlg::CheckIsPoint(CPoint point)
 {
-	TNR_SET *pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET* pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[m_pDlgTNR[m_nTNRTabSel].GetActiveMapIdx()];
 	CCalcDCValue calcDC(GetDlgItem(IDC_TNR_MAP_CURVE));
 	calcDC.SetCoord(0, 0, TNR_THR_MAXVAL, TNR_FAC_MAXVAL);
 	DPOINT dpoint = calcDC.PointToValue(point, TRUE);
@@ -715,7 +767,7 @@ BOOL CNoiseReductionNewSub2Dlg::CheckIsPoint(CPoint point)
 
 BOOL CNoiseReductionNewSub2Dlg::CheckRange(CPoint point)
 {
-	TNR_SET *pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[g_pNoiseReduction->m_nNRMapIdxSel];
+	TNR_SET* pTNRSet = &m_pDlgTNR[m_nTNRTabSel].m_TNRSet[m_pDlgTNR[m_nTNRTabSel].GetActiveMapIdx()];
 	CCalcDCValue calcDC(GetDlgItem(IDC_TNR_MAP_CURVE));
 	calcDC.SetCoord(0, 0, TNR_THR_MAXVAL, TNR_FAC_MAXVAL);
 	DPOINT dpoint = calcDC.PointToValue(point, TRUE);

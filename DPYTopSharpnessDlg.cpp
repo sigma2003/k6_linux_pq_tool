@@ -3,6 +3,7 @@
 */
 #include "stdafx.h"
 #include "ColorAdjustTool.h"
+#include "Connect.h"
 #include "DPYTopSharpnessDlg.h"
 #include "SharpnessLib.h"
 #include "PreDCTI.h"
@@ -1166,13 +1167,13 @@ void CDPYTopSharpnessDlg::GetVarFromHw(void)
 	int iType = gDpyTop->m_Peaking_Type;
 	int bRet = 0;
 	if (iType == 0) {
-		bRet = g_CFrmConnect->m_pfReadTuningModule(E_DPYTOP, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopYReg), sizeof(DPYTOP_Y_REG));
+		bRet = g_CFrmConnect->ReadTuningModule(E_DPYTOP, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopYReg), sizeof(DPYTOP_Y_REG));
 	}
 	else if (iType == 1) {
-		bRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_SHARPNESS_TOP_CB, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopCBReg), sizeof(DPYTOP_CB_REG));
+		bRet = g_CFrmConnect->ReadTuningModule(E_DPY_SHARPNESS_TOP_CB, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopCBReg), sizeof(DPYTOP_CB_REG));
 	}
 	else if(iType == 2) {
-		bRet = g_CFrmConnect->m_pfReadTuningModule(E_DPY_SHARPNESS_TOP_CR, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopCRReg), sizeof(DPYTOP_CR_REG));
+		bRet = g_CFrmConnect->ReadTuningModule(E_DPY_SHARPNESS_TOP_CR, BSL_CMD_READ_TUNING_MODULE, &(gDpyTop->m_DpyTopCRReg), sizeof(DPYTOP_CR_REG));
 	}
 	else
 	{
@@ -1975,13 +1976,13 @@ void CDPYTopSharpnessDlg::SetValue(int nID, int nItem)
 	GetViewVar();
 	int bRet = 0;
 	if (iType == 0) {
-		bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPYTOP, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopYReg), sizeof(DPYTOP_Y_REG));
+		bRet = g_CFrmConnect->WriteTuningModule(E_DPYTOP, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopYReg), sizeof(DPYTOP_Y_REG));
 	}
 	else if (iType == 1) {
-		bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_SHARPNESS_TOP_CB, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopCBReg), sizeof(DPYTOP_CB_REG));
+		bRet = g_CFrmConnect->WriteTuningModule(E_DPY_SHARPNESS_TOP_CB, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopCBReg), sizeof(DPYTOP_CB_REG));
 	}
 	else if (iType == 2) {
-		bRet = g_CFrmConnect->m_pfWriteTuningModule(E_DPY_SHARPNESS_TOP_CR, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopCRReg), sizeof(DPYTOP_CR_REG));
+		bRet = g_CFrmConnect->WriteTuningModule(E_DPY_SHARPNESS_TOP_CR, BSL_CMD_WRITE_TUNING_MODULE, &(gDpyTop->m_DpyTopCRReg), sizeof(DPYTOP_CR_REG));
 	}
 	else
 	{
@@ -3233,21 +3234,21 @@ void CDPYTopSharpnessDlg::OnBTNDPYTOPImportValue()
 		case 101:
 			if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
 			{
-				//获取当前PC的配置
 				char g_szXmldic[MAX_PATH];
+
 				GetExeFilePath(g_szXmldic, "", MAX_PATH);
 				_tcscat(g_szXmldic, _T("\\template"));
-				CString g_strXmldic(g_szXmldic);
-				system("adb pull /mnt/vendor/enhance " + g_strXmldic);
 
-				//检测文件是否存在
+				CreateDirectory(g_szXmldic, NULL);
+
 				strcpy(xmlPath, g_szXmldic);
-				_tcscat(xmlPath, _T("\\enhance\\Sharpness.xml"));
-				if (FILE* file = fopen(xmlPath, "r")) {
-					fclose(file);
-				}
-				else {
-					AfxMessageBox("Get TV Sharpness XML Failed!");
+				_tcscat(xmlPath, _T("\\Sharpness.xml"));
+
+				if (!K6LinuxUartGetFile("/vendor/etc/enhance/Sharpness.xml", xmlPath))
+				{
+					CString msg;
+					msg.Format(_T("Get TV Sharpness XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+					AfxMessageBox(msg);
 					return;
 				}
 			}

@@ -6,6 +6,7 @@
 #endif // _MSC_VER > 1000
 // NRItemTNRDlg.h : header file
 //
+#define TNR_ALPHA_INIT_MAX 127
 
 #define TNR_MAP_THR_NUM 5
 #define TNR_MAP_SLP_NUM 6
@@ -16,6 +17,7 @@ typedef struct _TNR_SET
 	WORD tnr_map_thr[TNR_MAP_THR_NUM+1];//Thr5 don't save to bin
 	int tnr_map_slp[TNR_MAP_SLP_NUM];
 	BYTE tnr_map_fac[TNR_MAP_FAC_NUM+1];//Fac6 don't save to bin
+	int alpha_init;
 }TNR_SET;
 
 /////////////////////////////////////////////////////////////////////////////
@@ -31,12 +33,14 @@ private:
 public:
 	CNRItemTNRDlg(CWnd* pParent = NULL);   // standard constructor
 	TNR_SET m_TNRSet[MAP_SRCINDEX_MAX_NUM];//For VIP Table
+	BOOL m_bIsCurGetPage;
 
 	BOOL UpdateValue(int nIDC, WORD value);
 	void SetDlgItem(int nID);
 	void InitialValue(BYTE type, BYTE srcndex);
 	BYTE GetTNRDiv();
 	void CalcSlope(TNR_SET *pTNRSet);
+	int GetActiveMapIdx();
 
 // Dialog Data
 	//{{AFX_DATA(CNRItemTNRDlg)
@@ -64,6 +68,7 @@ protected:
 	virtual BOOL OnInitDialog();
 	afx_msg void OnDeltaposSpinThr(NMHDR* pNMHDR, LRESULT* pResult);
 	afx_msg void OnDeltaposSpinFac(NMHDR* pNMHDR, LRESULT* pResult);
+	afx_msg void OnDeltaposSpinAlphaInit(NMHDR* pNMHDR, LRESULT* pResult);
 	//}}AFX_MSG
 	DECLARE_MESSAGE_MAP()
 };
