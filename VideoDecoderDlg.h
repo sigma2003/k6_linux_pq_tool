@@ -429,23 +429,23 @@ typedef struct _IMAGE_ENHANCE
 	BYTE white_st_enhance;
 	BYTE black_dy_enhance;
 	BYTE white_dy_enhance;
-	BYTE ring_linear_case;//0~5(5:�ۭq)
-	BYTE ring_linear_value[2][RING_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
+	BYTE ring_linear_case;//0~5(5:�ۭq)
+	BYTE ring_linear_value[2][RING_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
 }IMAGE_ENHANCE;
 
 typedef struct _MARGIN_LINEAR
 {
-	BYTE black_edge_case;//1~5(5:�ۭq)
-	BYTE white_edge_case;//1~5(5:�ۭq)
-	BYTE black_edge_value[2][MARGIN_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
-	BYTE white_edge_value[2][MARGIN_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
+	BYTE black_edge_case;//1~5(5:�ۭq)
+	BYTE white_edge_case;//1~5(5:�ۭq)
+	BYTE black_edge_value[2][MARGIN_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
+	BYTE white_edge_value[2][MARGIN_LINEAR_ITEM];//0:�ײv0,2,4,6,8, 1:�ۭq
 }MARGIN_LINEAR;
 /////
 typedef struct _SAD_WEIGHT_PLAN
 {
 	BYTE bSADWeightEn;
-	BYTE bSADWeightPlanCase; // 1~4(4:�ۭq)
-	BYTE bSADWeightValue[2][MARGIN_LINEAR_ITEM];//0:suggest plan 1, suggest plan 2, suggest plan 3,    1:�ۭq
+	BYTE bSADWeightPlanCase; // 1~4(4:�ۭq)
+	BYTE bSADWeightValue[2][MARGIN_LINEAR_ITEM];//0:suggest plan 1, suggest plan 2, suggest plan 3,    1:�ۭq
 }SAD_WEIGHT_PLAN;
 /////
 enum
@@ -864,7 +864,7 @@ typedef struct _SVD_TIMING
 
 typedef struct _SVD_TABLE_BASE
 {
-	SVD_TIMING timing[END_TIME_IN+COMMON+CURRENT_GET];
+	SVD_TIMING timing[CVD2_END_TIME_IN+COMMON+CURRENT_GET];
 } SVD_TABLE_BASE;
 
 #include "VideoDecoderNewSub1Dlg.h"
@@ -917,7 +917,7 @@ public:
 
 	// For VIP Table
 	SVD_TABLE_BASE m_svdBase;
-	CDWordArray m_svdScript[END_TIME_IN+COMMON+CURRENT_GET];
+	CDWordArray m_svdScript[CVD2_END_TIME_IN+COMMON+CURRENT_GET];
 	int DetectLPFSel(BOOL bLPFOptionEn, unsigned char h1, unsigned char h2, unsigned char h3, unsigned char h4);
 	BYTE GetColorSys();
 	void SetDebugMode(BYTE debugOpt);
@@ -927,7 +927,7 @@ public:
 	void CheckSADWeightCase(int timing, BYTE *pRingValue);
 
 	// For sub window
-	BOOL m_bSyncScript[END_TIME_IN+COMMON+CURRENT_GET];
+	BOOL m_bSyncScript[CVD2_END_TIME_IN+COMMON+CURRENT_GET];
 	BOOL m_bSVDSync;
 
 // Dialog Data
@@ -973,16 +973,23 @@ protected:
 	void ResetDefault(BOOL bRedraw=TRUE);
 	void InitSrcComboBox();
 	void InitialSVDValue();
+	void WriteSVDValue(BYTE colorSys);
 	void SetSVDValue();
+	void ReadSVDValue();
 	void GetSVDValue();
 	void ChangeTabSel(int nIndex);
 	void InsertSubDlg();
 	void CreateSubDlg();
 	void UpdateAllUI();
-	BOOL SaveDefFile(LPCTSTR lpStrFilePath);
+	BOOL SaveDefFile(LPCTSTR lpStrFilePath, LPCTSTR lpStrOutFilePath);
 	BOOL LoadDefFile(LPCTSTR lpStrFilePath);
 	BOOL LoadDefFile_ext(LPCTSTR lpStrFilePath);
-
+	BOOL SaveDefFileOld(LPCTSTR lpStrFilePath);
+	BOOL LoadDefFileOld(LPCTSTR lpStrFilePath);
+	void LoadInitialPQTable();          // Auto-load template/PQ_Table.h as CVD2 initial values
+	void InvalidateOriginalData();     // Mark m_svdScript as dirty when UI modifies data
+	BOOL m_bInitializingUI;            // TRUE during UpdateAllUI/SetSVDValue initialization
+	BOOL m_bSvdScriptDirty[CVD2_END_TIME_IN]; // TRUE when data has been modified through UI
 	// Generated message map functions
 	//{{AFX_MSG(CVideoDecoderDlg)
 	virtual BOOL OnInitDialog();

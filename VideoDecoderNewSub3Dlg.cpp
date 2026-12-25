@@ -152,6 +152,7 @@ BOOL CVideoDecoderNewSub3Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub3Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	COMB_FILTER_ADJUST *pFilterAdj = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].filterAdjust;
 	BYTE dystValue[TEST_DYST_NUM][2] = {{0x14,0x10},{0x14,0x20},{0,0}};
 
@@ -243,77 +244,77 @@ void CVideoDecoderNewSub3Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_SCROLLBAR_DYST_BALANCE_WHOLE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_WHOLE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_WHOLE_ADDR, 0, 4)+pFilterAdj->dyst_balance_whole);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_WHOLE_ADDR, 0, 4,pFilterAdj->dyst_balance_whole);
 	}
 
 	if(g_nChipID < CHIP_ID_8506)
 	{
 		if (nIDC == IDC_SCROLLBAR_DYST_BALANCE_LOCAL || nItem == ITEM_ALL)
 		{
-			g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_LOCAL_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_LOCAL_ADDR, 0, 7)+pFilterAdj->dyst_balance_local);
+			g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_LOCAL_ADDR, 0, 7,pFilterAdj->dyst_balance_local);
 		}
 		if (nIDC == IDC_SCROLLBAR_DYST_BALANCE_COLOR || nItem == ITEM_ALL)
 		{
-			g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_COLOR_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_COLOR_ADDR, 0, 6)+pFilterAdj->dyst_balance_color);
+			g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_COLOR_ADDR, 0, 6,pFilterAdj->dyst_balance_color);
 		}
 	}
 	if (nIDC == IDC_SCROLLBAR_DYST_BALANCE_DY_THRESHOLD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR1, 0, 7)+pFilterAdj->dyst_balance_dy_threshold);
-		g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR2, 0, 7)+pFilterAdj->dyst_balance_dy_threshold);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR1, 0, 7,pFilterAdj->dyst_balance_dy_threshold);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_DY_THRESHOLD_ADDR2, 0, 7,pFilterAdj->dyst_balance_dy_threshold);
 	}
 	if (nIDC == IDC_SCROLLBAR_DYST_BALANCE_DY_WEIGHTED || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_DYST_BALANCE_DY_WEIGHTED_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_DYST_BALANCE_DY_WEIGHTED_ADDR, 0, 6)+pFilterAdj->dyst_balance_dy_weighted);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_DYST_BALANCE_DY_WEIGHTED_ADDR, 0, 6,pFilterAdj->dyst_balance_dy_weighted);
 	}
 	
 	if (nIDC == IDC_SCROLLBAR_NET_REDUCE_FREQ_DETECT || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_FREQ_DETECT_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_FREQ_DETECT_ADDR1, 0, 7)+pFilterAdj->net_reduce_freq_detect);
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_FREQ_DETECT_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_FREQ_DETECT_ADDR2, 0, 0)+((pFilterAdj->net_reduce_freq_detect == 0) ? 0 : 1));
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_FREQ_DETECT_ADDR1, 0, 7,pFilterAdj->net_reduce_freq_detect);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_FREQ_DETECT_ADDR2, 0, 0,((pFilterAdj->net_reduce_freq_detect == 0) ? 0 : 1));
 	}
 	if (nIDC == IDC_SCROLLBAR_NET_REDUCE_POINT_CIRCULAR || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR1, 0, 6)+pFilterAdj->net_reduce_point_circular);
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR2, 0, 6)+pFilterAdj->net_reduce_point_circular);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR1, 0, 6,pFilterAdj->net_reduce_point_circular);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_POINT_CIRCULAR_ADDR2, 0, 6,pFilterAdj->net_reduce_point_circular);
 	}
 	if (nIDC == IDC_SCROLLBAR_NET_REDUCE_DC_VARIATION || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_DC_VARIATION_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_DC_VARIATION_ADDR, 0, 6)+pFilterAdj->net_reduce_dc_variation);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_DC_VARIATION_ADDR, 0, 6,pFilterAdj->net_reduce_dc_variation);
 	}
 	if (nIDC == IDC_SCROLLBAR_NET_REDUCE_COLOR_LESS || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NET_REDUCE_COLOR_LESS_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NET_REDUCE_COLOR_LESS_ADDR, 0, 6)+pFilterAdj->net_reduce_color_less);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NET_REDUCE_COLOR_LESS_ADDR, 0, 6,pFilterAdj->net_reduce_color_less);
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_COMB_FILTER_HORIZONTAL || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR1, 0, 6)+pFilterAdj->non3d_comb_filter_horizontal);
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR2, 0, 6)+(64-pFilterAdj->non3d_comb_filter_horizontal*2));
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR1, 0, 6,pFilterAdj->non3d_comb_filter_horizontal);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_COMB_FILTER_HORIZONTAL_ADDR2, 0, 6,(64-pFilterAdj->non3d_comb_filter_horizontal*2));
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_COMB_FILTER_VERTICAL || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR1, 0, 6)+pFilterAdj->non3d_comb_filter_vertical);
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR2, 0, 6)+(64-pFilterAdj->non3d_comb_filter_vertical*2));
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR1, 0, 6,pFilterAdj->non3d_comb_filter_vertical);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_COMB_FILTER_VERTICAL_ADDR2, 0, 6,(64-pFilterAdj->non3d_comb_filter_vertical*2));
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_SIG_VERTICAL_BRIGHT || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_SIG_VERTICAL_BRIGHT_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_SIG_VERTICAL_BRIGHT_ADDR, 0, 7)+pFilterAdj->non3d_sig_vertical_bright);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_SIG_VERTICAL_BRIGHT_ADDR, 0, 7,pFilterAdj->non3d_sig_vertical_bright);
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_SIG_VERTICAL_COLOR_THICK || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_SIG_VERTICAL_COLOR_THICK_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_SIG_VERTICAL_COLOR_THICK_ADDR, 0, 7)+pFilterAdj->non3d_sig_vertical_color_thick);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_SIG_VERTICAL_COLOR_THICK_ADDR, 0, 7,pFilterAdj->non3d_sig_vertical_color_thick);
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_SIG_VERTICAL_COLOR_VAR || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_SIG_VERTICAL_COLOR_VAR_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_SIG_VERTICAL_COLOR_VAR_ADDR, 0, 5)+pFilterAdj->non3d_sig_vertical_color_var);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_SIG_VERTICAL_COLOR_VAR_ADDR, 0, 5,pFilterAdj->non3d_sig_vertical_color_var);
 	}
 	if (nIDC == IDC_SCROLLBAR_NON3D_SIG_HORIZONTAL_DETAIL || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(FILTER_NON3D_SIG_HORIZONTAL_DETAIL_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_NON3D_SIG_HORIZONTAL_DETAIL_ADDR, 0, 7)+pFilterAdj->non3d_sig_horizontal_detail);
+		g_CFrmConnect->WriteMaskByAddr(FILTER_NON3D_SIG_HORIZONTAL_DETAIL_ADDR, 0, 7,pFilterAdj->non3d_sig_horizontal_detail);
 	}
 	if (nIDC == IDC_RADIO_TEST_ENTER_FORMAL || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteByteByAddr(FILTER_TEST_ENTER_DYST_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(FILTER_TEST_ENTER_DYST_ADDR2, 4,5)+ (pFilterAdj->test_enter_dyst_option<<4));
+		g_CFrmConnect->WriteMaskByAddr(FILTER_TEST_ENTER_DYST_ADDR2, 4,5, (pFilterAdj->test_enter_dyst_option));
 	}
 	if (nIDC == IDC_SCROLLBAR_POST_MODIFICATION_VER_LUMA_CHANGE || nItem == ITEM_ALL)
 	{
@@ -500,10 +501,10 @@ void CVideoDecoderNewSub3Dlg::UpdateUI()
 	((CButton*)GetDlgItem(IDC_RADIO_DEBUG_FORMAL))->SetCheck(pDebugMode->debug_mode_option == DEBUG_FORMAL);
 
 	//NTSC & AV NTSC443 & AV PAL60 gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC && colSys != COLOR_SYS_NTSC443 && colSys != COLOR_SYS_PAL60) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_M_AV_IN && curTiming != NTSC_443_AV_IN && curTiming != PAL_60_AV_IN && curTiming != NTSC_M_TV_IN && curTiming != NTSC_M_SV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_PALM && curTiming != CVD2_AV_PQ_NTSC443 && curTiming != CVD2_AV_PQ_PAL60 && curTiming != CVD2_TV_PQ_PALM ) ? TRUE : FALSE;
 
 	bShow = bOpenHideItem ? bShow : FALSE;
 	GetDlgItem(IDC_SCROLLBAR_DYST_BALANCE_DY_THRESHOLD)->EnableWindow(bShow);
@@ -513,11 +514,11 @@ void CVideoDecoderNewSub3Dlg::UpdateUI()
 	//~NTSC & AV NTSC443 & AV PAL60 gray
 
 	//PAL & AV NTSC443 & AV PAL60 gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC443 && colSys != COLOR_SYS_PAL && colSys != COLOR_SYS_PALM && colSys != COLOR_SYS_PALN && colSys != COLOR_SYS_PAL60) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_443_AV_IN && curTiming != PAL_IBGHD_AV_IN && curTiming != PAL_60_AV_IN && curTiming != PAL_IBGHD_TV_IN && curTiming != PAL_IBGHD_SV_IN
-		&& curTiming != PAL_M_AV_IN && curTiming != PAL_M_TV_IN && curTiming != PAL_M_SV_IN && curTiming != PAL_N_AV_IN && curTiming != PAL_N_TV_IN && curTiming != PAL_N_SV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_NTSC443 && curTiming != CVD2_AV_PQ_PALIBGDK && curTiming != CVD2_AV_PQ_PAL60 && curTiming != CVD2_TV_PQ_PALIBGDK 
+		&& curTiming != CVD2_AV_PQ_PALM && curTiming != CVD2_TV_PQ_PALM && curTiming != CVD2_AV_PQ_PALN && curTiming != CVD2_TV_PQ_PALM ) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_DYST_BALANCE_LOCAL)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_DYST_BALANCE_LOCAL)->EnableWindow(bShow);
@@ -527,10 +528,10 @@ void CVideoDecoderNewSub3Dlg::UpdateUI()
 	//~PAL & AV NTSC443 & AV PAL60 gray
 
 	//AV NTSC443 & AV PAL60 gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC443 && colSys != COLOR_SYS_PAL60) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_443_AV_IN && curTiming != PAL_60_AV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_NTSC443 && curTiming != CVD2_AV_PQ_PAL60) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_DYST_BALANCE_WHOLE)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_DYST_BALANCE_WHOLE)->EnableWindow(bShow);
@@ -554,20 +555,20 @@ void CVideoDecoderNewSub3Dlg::UpdateUI()
 	//~AV NTSC443 & AV PAL60 gray
 
 	//PAL gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_PAL && colSys != COLOR_SYS_PALM && colSys != COLOR_SYS_PALN) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != PAL_IBGHD_AV_IN && curTiming != PAL_IBGHD_TV_IN && curTiming != PAL_IBGHD_SV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_PALIBGDK && curTiming != CVD2_TV_PQ_PALIBGDK ) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_NON3D_COMB_FILTER_VERTICAL)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_NON3D_COMB_FILTER_VERTICAL)->EnableWindow(bShow);
 	//~PAL gray
 
 	//NTSC gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_M_AV_IN && curTiming != NTSC_M_TV_IN && curTiming != NTSC_M_SV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_PALM && curTiming != CVD2_TV_PQ_PALM ) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_DYST_BALANCE_WHOLE)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_DYST_BALANCE_WHOLE)->EnableWindow(bShow);

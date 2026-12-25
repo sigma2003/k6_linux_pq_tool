@@ -1,5 +1,7 @@
 #include "stdafx.h"
 #include "ToolFun.h"
+#include <commctrl.h>
+#pragma comment(lib, "comctl32.lib")
 
 // ==========Enum TeraTerm Window===========
 typedef struct _PARAM_ENUM_WND
@@ -273,8 +275,8 @@ BOOL ExtractResource(IN int nSourceID, IN LPCTSTR lpResourceType, IN LPCTSTR lpF
 	{
 		if (dwSize == fwrite(pBuffer, sizeof(char), dwSize, fp))
 			bRt = TRUE;
+		fclose(fp);
 	}
-	fclose(fp);
 	
 	return bRt;
 }
@@ -387,269 +389,6 @@ void YCC2RGB(COLORYUV* yuvIn, COLORRGB* rgbOut, double* pdMatrix, BOOL bLimit)
 	
 }
 
-/*
-BOOL CALLBACK enumProc(HWND hwnd, LPARAM lParam)
-{ 
-	if (hwnd == NULL)
-	{
-		return FALSE;
-	}
-
-	if (::IsWindow(hwnd) && ::IsWindowVisible(hwnd) && ((GetWindowLong(hwnd, GWL_EXSTYLE)&WS_EX_TOOLWINDOW)!=WS_EX_TOOLWINDOW) &&
-	(GetWindowLong(hwnd, GWL_HWNDPARENT)==0))
-	{
-		TCHAR szCap[256] = {0};
-
-		::GetWindowText(hwnd, szCap, 256);
-
-		if (strstr(szCap, "Tera Term") != NULL && strstr(szCap, ((CMainFrame*)lParam)->m_szWndTitle) != NULL && ((CMainFrame*)lParam)->m_bFoundTT == FALSE)
-		{
-			((CMainFrame*)lParam)->m_hwndTT = hwnd;
-			((CMainFrame*)lParam)->m_bFoundTT = TRUE;
-		}
-		else if (((CMainFrame*)lParam)->m_bFoundTT == FALSE)
-		{
-			((CMainFrame*)lParam)->m_hwndTT = NULL;
-		}
-
-//		AfxMessageBox(szCap);
-
-//		if (strlen(szCap) == 0)
-//		{
-//			return TRUE;
-//		}
-
-//		if (lstrcmp(_T("Program Manager"),szCap) == 0) 
-//		{
-//			return TRUE;
-//		}
-//
-//		TRACE( " name = %s\n", szCap );
-
-	}
-	return TRUE;
-}
-
-BOOL CALLBACK enumProcChild(HWND hwnd, LPARAM lParam)
-{ 
-	if (hwnd == NULL)
-	{
-		return FALSE;
-	}
-
-	if (::IsWindow(hwnd) && ::IsWindowVisible(hwnd))
-	{
-		TCHAR szCap[256] = {0};
-
-		::GetWindowText(hwnd, szCap, 256);
-
-		if (strcmp(szCap, "") == 0)
-		{
-			int nSel = SendMessage(hwnd, CB_GETCURSEL, 0, 0);
-			SendMessage(hwnd, CB_GETLBTEXT, (WPARAM)nSel, (LPARAM)(LPCSTR)szCap);
-		}
-
-		if (strstr(szCap, ((CMainFrame*)lParam)->m_szWndTitle) != NULL)
-		{
-			((CMainFrame*)lParam)->m_bFoundTTCOM = TRUE;
-			return FALSE;
-		}
-
-	}
-	return TRUE;
-}
-
-BOOL CALLBACK enumProcOK(HWND hwnd, LPARAM lParam)
-{ 
-	if (hwnd == NULL)
-	{
-		return FALSE;
-	}
-
-	if (::IsWindow(hwnd) && ::IsWindowVisible(hwnd))
-	{
-		TCHAR szCap[256] = {0};
-
-		::GetWindowText(hwnd, szCap, 256);
-
-		if (strcmp(szCap, "OK") == 0)
-		{
-			SendMessage(hwnd, BM_CLICK, 0, 0);
-			return FALSE;
-		}
-	}
-	return TRUE;
-}
-*/
-
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::InitialQueue(CWnd* pwndUndoCtrl, 
-// 										 CWnd* pwndRedoCtrl, 
-// 										 CWnd* pwndMsg, 
-// 										 DATA_TYPE *data)
-// {
-// 	m_pwndUndoCtrl = pwndUndoCtrl;
-// 	m_pwndRedoCtrl = pwndRedoCtrl;
-// 	m_pwndMsg = pwndMsg;
-// 	m_data = data;
-// 
-// 	RemoveAllQueue();
-// 	AddTailQueue(FALSE);
-// 	m_nCurQueSel = 0;
-// 	m_nCurQueID = 0;
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::AddQueue(IN DATA_TYPE *dataCur/*=NULL*/, BOOL bRedraw/*=TRUE*/)
-// {
-// 	DATA_TYPE *data;
-// 
-// 	if (NULL != dataCur)
-// 		data = dataCur;
-// 	else if (NULL != m_data)
-// 		data = m_data;
-// 	else return;
-// 
-// 	int nCount = m_dataList.GetCount();
-// 	for (int i = m_nCurQueSel+1; i < nCount; i++)
-// 	{
-// 		RemoveTailQueue();
-// 	}
-// 	AddTailQueue(data, bRedraw);
-// 
-// 	m_nCurQueSel = m_dataList.GetCount()-1;
-// 	if (bRedraw) SetQueBtn();
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::AddTailQueue(IN DATA_TYPE *dataCur, BOOL bRedraw/*=TRUE*/)
-// {
-// 	CDataBase *dataBase = new CDataBase;
-// 
-// 	BackupData(dataCur, &dataBase->m_data);
-// 	dataBase->m_nID = m_nCurQueID = m_nDoCount;
-// 	m_dataList.AddTail(dataBase);
-// 	m_nDoCount++;
-// 	if (m_dataList.GetCount() > m_nMaxHistory) RemoveHeadQueue();
-// 
-// 	CString strMsg;
-// 	strMsg.Format("%d", m_nCurQueID);
-// 	if (bRedraw && m_pwndMsg) m_pwndMsg->SetWindowText(strMsg);
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::RemoveTailQueue()
-// {
-// 	CDataBase *dataBase;
-// 	
-// 	dataBase = (CDataBase*) m_dataList.GetTail();
-// 	m_dataList.RemoveTail();
-// 	free(dataBase);
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::RemoveHeadQueue()
-// {
-// 	CDataBase *dataBase;
-// 
-// 	dataBase = (CDataBase*) m_dataList.GetHead();
-// 	m_dataList.RemoveHead();
-// 	free(dataBase);
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::RemoveAllQueue()
-// {
-// 	int i, nCount;
-// 	CDataBase *dataBase;
-// 	
-// 	nCount = m_dataList.GetCount();
-// 	for (i = 0; i < nCount; i++)
-// 	{
-// 		dataBase = (CDataBase*)m_dataList.GetTail();
-// 		free(dataBase);
-// 	}
-// 	m_dataList.RemoveAll();
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::BackupData(IN DATA_TYPE *dataCur, OUT DATA_TYPE *data)
-// {
-// 	memcpy(data, dataCur, sizeof(DATA_TYPE));
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::RestoreData(IN DATA_TYPE *data, OUT DATA_TYPE *dataCur)
-// {
-// 	memcpy(dataCur, data, sizeof(DATA_TYPE));
-// }
-// 
-// template<class DATA_TYPE>
-// BOOL CUndoQueue<DATA_TYPE>::GetUndo(DATA_TYPE **data)
-// {
-// 	if (m_nCurQueSel > 0)
-// 	{
-// 		m_nCurQueSel -= 1;
-// 		
-// 		CDataBase *dataBase = (CDataBase*)m_dataList.GetAt(m_dataList.FindIndex(m_nCurQueSel));
-// 		*data = &dataBase->m_data;
-// 		if (NULL != m_data) RestoreData(&dataBase->m_data, m_data);
-// 		m_nCurQueID = dataBase->m_nID;
-// 
-// 		if (m_pwndMsg)
-// 		{
-// 			CString strMsg;
-// 			strMsg.Format("%d", m_nCurQueID);
-// 			m_pwndMsg->SetWindowText(strMsg);
-// 		}
-// 		SetQueBtn();
-// 		return TRUE;
-// 	}
-// 	return FALSE;
-// }
-// 
-// template<class DATA_TYPE>
-// BOOL CUndoQueue<DATA_TYPE>::GetRedo(DATA_TYPE **data) 
-// {
-// 	if (m_nCurQueSel < m_dataList.GetCount()-1)
-// 	{
-// 		m_nCurQueSel += 1;
-// 		
-// 		CDataBase *dataBase = (CDataBase*)m_dataList.GetAt(m_dataList.FindIndex(m_nCurQueSel));
-// 		*data = &dataBase->m_data;
-// 		if (NULL != m_data) RestoreData(&dataBase->m_data, m_data);
-// 		m_nCurQueID = dataBase->m_nID;
-// 
-// 		if (m_pwndMsg)
-// 		{
-// 			CString strMsg;
-// 			strMsg.Format("%d", m_nCurQueID);
-// 			m_pwndMsg->SetWindowText(strMsg);
-// 		}
-// 		SetQueBtn();
-// 		return TRUE;
-// 	}
-// 	return FALSE;
-// }
-// 
-// template<class DATA_TYPE>
-// void CUndoQueue<DATA_TYPE>::SetQueBtn()
-// {
-// 	// History Control
-// 	if (m_pwndUndoCtrl)
-// 	{
-// 		if (m_nCurQueSel == 0) m_pwndUndoCtrl->EnableWindow(FALSE);
-// 		else m_pwndUndoCtrl->EnableWindow(TRUE);
-// 	}
-// 	if (m_pwndRedoCtrl)
-// 	{
-// 		if (m_nCurQueSel == m_dataList.GetCount()-1 || m_dataList.IsEmpty()) m_pwndRedoCtrl->EnableWindow(FALSE);
-// 		else m_pwndRedoCtrl->EnableWindow(TRUE);
-// 	}
-// 	if (m_nCurQueSel == m_dataList.GetCount()-1 || m_dataList.IsEmpty()) m_pwndRedoCtrl->EnableWindow(FALSE);
-// 	else m_pwndRedoCtrl->EnableWindow(TRUE);
-// }
-
 void TransRGB2YUV(OUT int &nY, OUT int &nU, OUT int &nV, IN int nR, IN int nG, IN int nB)
 {
 	nY = 263 * nR + 516 * nG + 100 * nB + 65536;
@@ -659,4 +398,168 @@ void TransRGB2YUV(OUT int &nY, OUT int &nU, OUT int &nV, IN int nR, IN int nG, I
 	nY >>= 10;
 	nU >>= 10;
 	nV >>= 10;
+}
+
+K6Progress::K6Progress() : m_hWnd(NULL), m_hLabel(NULL), m_hBar(NULL), m_hParent(NULL),
+m_total(0), m_bytesPerSec(92160), m_start(0), m_lastTick(0)
+{}
+
+K6Progress::~K6Progress()
+{
+	Close();
+}
+
+void K6Progress::Open(DWORD baud)
+{
+	static BOOL registered = FALSE;
+	const int width = 380, height = 120;
+	HINSTANCE hInst = AfxGetInstanceHandle();
+	HFONT hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
+	RECT rc = { 0 };
+
+	if (!registered)
+	{
+		WNDCLASS wc = { 0 };
+
+		InitCommonControls();
+		wc.lpfnWndProc = DefWindowProc;
+		wc.hInstance = hInst;
+		wc.hCursor = LoadCursor(NULL, IDC_WAIT);
+		wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
+		wc.lpszClassName = _T("K6ProgressWnd");
+		RegisterClass(&wc);
+		registered = TRUE;
+	}
+
+	m_bytesPerSec = (baud >= 9600) ? baud / 10 : 960;
+
+	m_hParent = AfxGetMainWnd() ? AfxGetMainWnd()->GetSafeHwnd() : NULL;
+	if (m_hParent)
+		GetWindowRect(m_hParent, &rc);
+	else
+	{
+		rc.right = GetSystemMetrics(SM_CXSCREEN);
+		rc.bottom = GetSystemMetrics(SM_CYSCREEN);
+	}
+
+	m_hWnd = CreateWindowEx(WS_EX_DLGMODALFRAME | WS_EX_TOPMOST, _T("K6ProgressWnd"), _T("Please wait"),
+		WS_POPUP | WS_CAPTION,
+		rc.left + ((rc.right - rc.left) - width) / 2, rc.top + ((rc.bottom - rc.top) - height) / 2,
+		width, height, m_hParent, NULL, hInst, NULL);
+	if (!m_hWnd)
+		return;
+
+	m_hLabel = CreateWindowEx(0, _T("STATIC"), _T(""), WS_CHILD | WS_VISIBLE,
+		16, 10, 340, 34, m_hWnd, NULL, hInst, NULL);
+	m_hBar = CreateWindowEx(0, PROGRESS_CLASS, NULL, WS_CHILD | WS_VISIBLE | PBS_SMOOTH,
+		16, 52, 340, 18, m_hWnd, NULL, hInst, NULL);
+	SendMessage(m_hLabel, WM_SETFONT, (WPARAM)hFont, TRUE);
+	SendMessage(m_hBar, PBM_SETRANGE, 0, MAKELPARAM(0, 100));
+
+	ShowWindow(m_hWnd, SW_SHOW);
+	if (m_hParent)
+		EnableWindow(m_hParent, FALSE);
+
+	SetStatus(_T("Requesting XML from TV..."));
+}
+
+void K6Progress::SetStatus(LPCTSTR text)
+{
+	if (!m_hWnd)
+		return;
+	SetWindowText(m_hLabel, text);
+	Pump();
+}
+
+void K6Progress::SetTotal(DWORD total)
+{
+	m_total = total;
+	m_start = GetTickCount();
+	m_lastTick = 0;
+	Update(0);
+}
+
+void K6Progress::Update(DWORD done)
+{
+	DWORD now = GetTickCount();
+	DWORD elapsed = now - m_start;
+	DWORD remainSec;
+	CString text;
+
+	if (!m_hWnd || m_total == 0)
+		return;
+	if (done < m_total && m_lastTick != 0 && (now - m_lastTick) < 200)
+		return;
+	m_lastTick = now ? now : 1;
+
+	if (done >= 16384 && elapsed > 500)
+		remainSec = (DWORD)(((ULONGLONG)(m_total - done) * elapsed) / ((ULONGLONG)done * 1000));
+	else
+		remainSec = (m_total - done) / m_bytesPerSec;
+	if (done < m_total && remainSec == 0)
+		remainSec = 1;
+
+	text.Format(_T("Receiving XML from TV...\n%lu / %lu KB    about %lu s left"),
+		(unsigned long)(done / 1024), (unsigned long)(m_total / 1024), (unsigned long)remainSec);
+	SetWindowText(m_hLabel, text);
+	SendMessage(m_hBar, PBM_SETPOS, (WPARAM)((ULONGLONG)done * 100 / m_total), 0);
+	Pump();
+}
+
+void K6Progress::StartItems(DWORD total, LPCTSTR title)
+{
+	m_total = total;
+	m_start = GetTickCount();
+	m_lastTick = 0;
+	SetStatus(title);
+}
+
+void K6Progress::UpdateItems(DWORD done, LPCTSTR title)
+{
+	DWORD now = GetTickCount();
+	DWORD elapsed = now - m_start;
+	CString text;
+
+	if (!m_hWnd || m_total == 0)
+		return;
+	if (done > m_total)
+		done = m_total;
+	if (done < m_total && m_lastTick != 0 && (now - m_lastTick) < 200)
+		return;
+	m_lastTick = now ? now : 1;
+
+	if (elapsed > 1000 && done > 0)
+		text.Format(_T("%s\n%lu / %lu    about %lu s left"), title,
+			(unsigned long)done, (unsigned long)m_total,
+			(unsigned long)((ULONGLONG)(m_total - done) * elapsed / ((ULONGLONG)done * 1000)));
+	else
+		text.Format(_T("%s\n%lu / %lu"), title, (unsigned long)done, (unsigned long)m_total);
+	SetWindowText(m_hLabel, text);
+	SendMessage(m_hBar, PBM_SETPOS, (WPARAM)((ULONGLONG)done * 100 / m_total), 0);
+	Pump();
+}
+
+void K6Progress::Close()
+{
+	if (m_hParent)
+	{
+		EnableWindow(m_hParent, TRUE);
+		m_hParent = NULL;
+	}
+	if (m_hWnd)
+	{
+		DestroyWindow(m_hWnd);
+		m_hWnd = NULL;
+	}
+}
+
+void K6Progress::Pump()
+{
+	MSG msg;
+	int i;
+
+	for (i = 0; i < 50 && PeekMessage(&msg, m_hWnd, 0, 0, PM_REMOVE); i++)
+		DispatchMessage(&msg);
+	for (i = 0; i < 50 && PeekMessage(&msg, NULL, WM_PAINT, WM_PAINT, PM_REMOVE); i++)
+		DispatchMessage(&msg);
 }

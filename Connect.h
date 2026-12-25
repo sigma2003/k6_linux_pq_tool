@@ -168,6 +168,8 @@ typedef struct _CONNECTION_CONFIG
 	DWORD dwSocketPort;
 } CONNECTION_CONFIG;
 
+enum REG_PASS { REG_PASS_NONE, REG_PASS_COUNT, REG_PASS_RUN };
+
 class CFrmConnect
 {
 public:
@@ -217,11 +219,12 @@ public:
 	BOOL GetDutInfo(DUT_INFO* pRcv);
 	VOID WriteRegByAddr(DWORD dwRegAddr, DWORD dwRegData);
 	VOID WriteByteByAddr(DWORD dwRegAddr, DWORD dwRegData);
+	VOID WriteMaskByAddr(DWORD dwRegAddr, int nStartBit, int nEndBit, DWORD dwValue);
 	DWORD ReadRegByAddr(DWORD dwRegAddr);
 	DWORD ReadByteByAddr(DWORD dwRegAddr);
 	DWORD ReadMaskByAddr(DWORD dwRegAddr, int nStartBit, int nEndBit);
 	
-	DWORD ReadMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit);
+	DWORD ReadMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit, DWORD dwValue = 0);
 	DWORD ReadByteMaskByAddr(DWORD ulAddress, int nStartBit, int nEndBit);
 	DWORD ReadByteMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit);
 
@@ -237,6 +240,15 @@ public:
 
 	VOID OpenBin(LPVOID pBuf, int bintype);
 	void OnLinkBroken(LPCTSTR info);
+
+	REG_PASS m_nRegPass = REG_PASS_NONE;
+	DWORD m_dwRegTotal = 0;
+	DWORD m_dwRegDone = 0;
+	LPCTSTR m_szRegTitle = _T("");
+	BOOL RegPassStep();
+	void BeginRegCount();
+	void BeginRegProgress(LPCTSTR title);
+	void EndRegProgress();
 };
 
 BOOL K6LinuxUartConnect(DWORD port, DWORD baud);

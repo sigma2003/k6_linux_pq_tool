@@ -64,12 +64,12 @@ void CVideoDecoderNewSub2Dlg::SetModifiedValue()
 		if (m_nDropID_VD2 == IDC_MARGIN_LINEAR_BLACK_EDGE)
 		{
 			saveCase = pMarginLinear->black_edge_case == 5 ? 1 : 0;
-			g_CFrmConnect->WriteRegByAddr(MARGIN_LINEAR_BLACK_EDGE_ADDR+m_nSetPtSel_VD2, g_CFrmConnect->ReadMaskByAddrInverse(MARGIN_LINEAR_BLACK_EDGE_ADDR+m_nSetPtSel_VD2, 0, 7)+pMarginLinear->black_edge_value[saveCase][m_nSetPtSel_VD2]);
+			g_CFrmConnect->WriteMaskByAddr(MARGIN_LINEAR_BLACK_EDGE_ADDR+m_nSetPtSel_VD2, 0, 7,pMarginLinear->black_edge_value[saveCase][m_nSetPtSel_VD2]);
 		}
 		else if (m_nDropID_VD2 == IDC_MARGIN_LINEAR_WHITE_EDGE)
 		{
 			saveCase = pMarginLinear->white_edge_case == 5 ? 1 : 0;
-			g_CFrmConnect->WriteRegByAddr(MARGIN_LINEAR_WHITE_EDGE_ADDR+m_nSetPtSel_VD2, g_CFrmConnect->ReadMaskByAddrInverse(MARGIN_LINEAR_WHITE_EDGE_ADDR+m_nSetPtSel_VD2, 0, 7)+pMarginLinear->white_edge_value[saveCase][m_nSetPtSel_VD2]);
+			g_CFrmConnect->WriteMaskByAddr(MARGIN_LINEAR_WHITE_EDGE_ADDR+m_nSetPtSel_VD2, 0, 7,pMarginLinear->white_edge_value[saveCase][m_nSetPtSel_VD2]);
 		}
 	}
 }
@@ -236,6 +236,7 @@ BOOL CVideoDecoderNewSub2Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub2Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	int i;
 	MARGIN_LINEAR *pMarginLinear = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].marginLinear;
 	BYTE ringValue[MARGIN_LINEAR_CASE-1][MARGIN_LINEAR_ITEM] =
@@ -282,14 +283,14 @@ void CVideoDecoderNewSub2Dlg::SetValue(int nIDC, int nItem)
 	{
 		for(i=0; i<MARGIN_LINEAR_ITEM; i++)
 		{
-			g_CFrmConnect->WriteRegByAddr(MARGIN_LINEAR_BLACK_EDGE_ADDR+i, g_CFrmConnect->ReadMaskByAddrInverse(MARGIN_LINEAR_BLACK_EDGE_ADDR+i, 0, 7)+pMarginLinear->black_edge_value[pMarginLinear->black_edge_case == 5 ? 1 : 0][i]);
+			g_CFrmConnect->WriteMaskByAddr(MARGIN_LINEAR_BLACK_EDGE_ADDR+i, 0, 7,pMarginLinear->black_edge_value[pMarginLinear->black_edge_case == 5 ? 1 : 0][i]);
 		}
 	}
 	if (nIDC == IDC_MARGIN_LINEAR_WHITE_EDGE || nItem == ITEM_ALL)
 	{
 		for(i=0; i<MARGIN_LINEAR_ITEM; i++)
 		{
-			g_CFrmConnect->WriteRegByAddr(MARGIN_LINEAR_WHITE_EDGE_ADDR+i, g_CFrmConnect->ReadMaskByAddrInverse(MARGIN_LINEAR_WHITE_EDGE_ADDR+i, 0, 7)+pMarginLinear->white_edge_value[pMarginLinear->white_edge_case == 5 ? 1 : 0][i]);
+			g_CFrmConnect->WriteMaskByAddr(MARGIN_LINEAR_WHITE_EDGE_ADDR+i, 0, 7,pMarginLinear->white_edge_value[pMarginLinear->white_edge_case == 5 ? 1 : 0][i]);
 		}
 	}
 }

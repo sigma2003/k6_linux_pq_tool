@@ -69,7 +69,7 @@ BOOL CVideoDecoderNewSub9Dlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				
 				if (g_CFrmConnect->m_bTvConnect && g_pVideoDecoder->m_bSVDSync)
 				{
-					g_CFrmConnect->WriteRegByAddr(ADVADJ_UV_INTERVAL_ENABLE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(ADVADJ_UV_INTERVAL_ENABLE_ADDR, 7, 7)+(pAdvAdj->uv_interval_enable<<7));
+					g_CFrmConnect->WriteMaskByAddr(ADVADJ_UV_INTERVAL_ENABLE_ADDR, 7, 7,(pAdvAdj->uv_interval_enable));
 				}
 			}
 			
@@ -80,7 +80,7 @@ BOOL CVideoDecoderNewSub9Dlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				
 				if (g_CFrmConnect->m_bTvConnect && g_pVideoDecoder->m_bSVDSync)
 				{
-					g_CFrmConnect->WriteRegByAddr(COLOR_BYP_BW_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_BYP_BW_ADDR, 3, 3)+(pColorSharp->bByp_BW_en<<3));
+					g_CFrmConnect->WriteMaskByAddr(COLOR_BYP_BW_ADDR, 3, 3,(pColorSharp->bByp_BW_en));
 				}
 			}
 
@@ -91,7 +91,7 @@ BOOL CVideoDecoderNewSub9Dlg::OnCommand(WPARAM wParam, LPARAM lParam)
 				
 				if (g_CFrmConnect->m_bTvConnect && g_pVideoDecoder->m_bSVDSync)
 				{
-					g_CFrmConnect->WriteRegByAddr(COLOR_BYP_BW_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_BYP_BW_ADDR, 2, 2)+(pColorSharp->bAxis_SW_en<<2));
+					g_CFrmConnect->WriteMaskByAddr(COLOR_BYP_BW_ADDR, 2, 2,(pColorSharp->bAxis_SW_en));
 				}
 			}
 
@@ -171,6 +171,7 @@ BOOL CVideoDecoderNewSub9Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub9Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	COLOR_SHARP *pColorSharp = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].colorSharp;
 	BYTE colorThird[5][2] = {{0,0},{1,0},{1,1},{1,2},{1,3}};
 
@@ -287,42 +288,42 @@ void CVideoDecoderNewSub9Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CB_FIRST || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CB_FIRST_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CB_FIRST_ADDR, 4, 6)+(pColorSharp->color_cb_first<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CB_FIRST_ADDR, 4, 6,(pColorSharp->color_cb_first));
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CR_FIRST || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CR_FIRST_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CR_FIRST_ADDR, 4, 6)+(pColorSharp->color_cr_first<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CR_FIRST_ADDR, 4, 6,(pColorSharp->color_cr_first));
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CB_SECOND|| nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CB_SECOND_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CB_SECOND_ADDR1, 0, 7)+pColorSharp->color_cb_second);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CB_SECOND_ADDR1, 0, 7,pColorSharp->color_cb_second);
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CR_SECOND|| nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CR_SECOND_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CR_SECOND_ADDR1, 0, 7)+pColorSharp->color_cr_second);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CR_SECOND_ADDR1, 0, 7,pColorSharp->color_cr_second);
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CB_THIRD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CBCR_THIRD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CBCR_THIRD_ADDR, 4, 4)+(pColorSharp->color_cb_third_value[0]<<4));
-		g_CFrmConnect->WriteRegByAddr(COLOR_CBCR_THIRD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CBCR_THIRD_ADDR, 0, 1)+pColorSharp->color_cb_third_value[1]);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CBCR_THIRD_ADDR, 4, 4,(pColorSharp->color_cb_third_value[0]));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CBCR_THIRD_ADDR, 0, 1,pColorSharp->color_cb_third_value[1]);
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_CR_THIRD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_CBCR_THIRD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CBCR_THIRD_ADDR, 5, 5)+(pColorSharp->color_cr_third_value[0]<<5));
-		g_CFrmConnect->WriteRegByAddr(COLOR_CBCR_THIRD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_CBCR_THIRD_ADDR, 2, 3)+(pColorSharp->color_cr_third_value[1]<<2));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CBCR_THIRD_ADDR, 5, 5,(pColorSharp->color_cr_third_value[0]));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_CBCR_THIRD_ADDR, 2, 3,(pColorSharp->color_cr_third_value[1]));
 	}
 	if (nIDC == IDC_SCROLLBAR_UVDELAY_CB_SLOPE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 2, 3)+(pColorSharp->uvdelay_cb_slope<<2));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 2, 3,(pColorSharp->uvdelay_cb_slope));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_UVDELAY_CB_SLOPE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 2, 3)+(pColorSharp->uvdelay_cb_slope<<2));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 2, 3,(pColorSharp->uvdelay_cb_slope));
 	}
 	if (nIDC == IDC_SCROLLBAR_UVDELAY_CR_SLOPE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 0, 1)+pColorSharp->uvdelay_cr_slope);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_SLOPE_ADDR, 0, 1,pColorSharp->uvdelay_cr_slope);
 	}
 	
 	/*
@@ -338,81 +339,81 @@ void CVideoDecoderNewSub9Dlg::SetValue(int nIDC, int nItem)
 	if (nIDC == IDC_SCROLLBAR_COLOR_CB_SIG_WIDTH || nItem == ITEM_ALL)
 	{
 		value = pColorSharp->color_cb_sig_width;
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CB_WIDTH_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CB_WIDTH_ADDR1, 0, 3)+value);
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CB_WIDTH_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CB_WIDTH_ADDR1, 4, 7)+(value<<4));
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CB_WIDTH_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CB_WIDTH_ADDR2, 4, 7)+(value<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CB_WIDTH_ADDR1, 0, 3,value);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CB_WIDTH_ADDR1, 4, 7,(value));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CB_WIDTH_ADDR2, 4, 7,(value));
 	}
 	if (nIDC == IDC_SCROLLBAR_COLOR_CR_SIG_WIDTH || nItem == ITEM_ALL)
 	{
 		value = pColorSharp->color_cr_sig_width;
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CR_WIDTH_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CR_WIDTH_ADDR1, 0, 3)+value);
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CR_WIDTH_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CR_WIDTH_ADDR1, 4, 7)+(value<<4));
-		g_CFrmConnect->WriteRegByAddr(COLOR_SIG_CR_WIDTH_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_SIG_CR_WIDTH_ADDR2, 0, 3)+value);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CR_WIDTH_ADDR1, 0, 3,value);
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CR_WIDTH_ADDR1, 4, 7,(value));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_SIG_CR_WIDTH_ADDR2, 0, 3,value);
 	}
 
 	if(nIDC ==IDC_CHECK_UV_INTERVAL_ENABLE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(ADVADJ_UV_INTERVAL_ENABLE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(ADVADJ_UV_INTERVAL_ENABLE_ADDR, 7, 7)+(pAdvAdj->uv_interval_enable<<7));
+		g_CFrmConnect->WriteMaskByAddr(ADVADJ_UV_INTERVAL_ENABLE_ADDR, 7, 7,(pAdvAdj->uv_interval_enable));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_G_TO_M  || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_G_TO_M || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_G2M<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_G2M));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_M_TO_G  || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_M_TO_G || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_M2G<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_M2G));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_Y_TO_C  || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_Y_TO_C || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_Y2C<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_Y2C));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_C_TO_Y || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_C_TO_Y  || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_C2Y<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_C2Y));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_R_TO_B || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_R_TO_B  || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_R2B<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_R2B));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_B_TO_R || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CB_B_TO_R || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, 4, 6)+(pColorSharp->uvdelay_scene_cross_cb_B2R<<4));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, 4, 6,(pColorSharp->uvdelay_scene_cross_cb_B2R));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_G_TO_M || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_G_TO_M || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_G2M));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_G2M));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_M_TO_G || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_M_TO_G || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_M2G));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_M2G_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_M2G));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_Y_TO_C || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_Y_TO_C || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_Y2C));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_Y2C_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_Y2C));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_C_TO_Y || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_C_TO_Y || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_C2Y));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_C2Y_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_C2Y));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_R_TO_B || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_R_TO_B || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_R2B));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_R2B_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_R2B));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_B_TO_R || nIDC == IDC_EDIT_COLOR_SHARP_UV_DELAY_SCENE_CROSS_CR_B_TO_R ||nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, 0, 2)+(pColorSharp->uvdelay_scene_cross_cr_B2R));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_UVDELAY_CBCR_INTERVAL_B2R_ADDR, 0, 2,(pColorSharp->uvdelay_scene_cross_cr_B2R));
 	}
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_UV_DELAY_DBG_PIXEL_DELAY ||  nIDC == IDC_EDIT_COLOR_UV_DELAY_DBG_PIXEL_DELAY || nItem == ITEM_ALL)
@@ -446,17 +447,17 @@ void CVideoDecoderNewSub9Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_SCROLLBAR_COLOR_SHARP_BYP_BW_LENGTH || nIDC == IDC_EDIT_COLOR_BYP_BW_LENGTH|| nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_BYP_BW_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_BYP_BW_ADDR, 0, 1)+(pColorSharp->byp_bw_length));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_BYP_BW_ADDR, 0, 1,(pColorSharp->byp_bw_length));
 	}
 
 	if(nIDC ==IDC_CHECK_COLOR_BYP_BW || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_BYP_BW_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_BYP_BW_ADDR, 3, 3)+(pColorSharp->bByp_BW_en<<3));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_BYP_BW_ADDR, 3, 3,(pColorSharp->bByp_BW_en));
 	}
 
 	if(nIDC ==IDC_CHECK_COLOR_AXIS_SW || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(COLOR_BYP_BW_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(COLOR_BYP_BW_ADDR, 2, 2)+(pColorSharp->bAxis_SW_en<<2));
+		g_CFrmConnect->WriteMaskByAddr(COLOR_BYP_BW_ADDR, 2, 2,(pColorSharp->bAxis_SW_en));
 	}
 
 	if(nIDC ==IDC_COMBO_CBCR_DELAY_STAGE_2_MODE || nItem == ITEM_ALL)

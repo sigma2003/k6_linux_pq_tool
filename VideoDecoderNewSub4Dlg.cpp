@@ -154,6 +154,7 @@ BOOL CVideoDecoderNewSub4Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub4Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	MISC_CONTROL *pMiscCtrl = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].miscControl;
 
 	switch(nIDC)
@@ -249,67 +250,67 @@ void CVideoDecoderNewSub4Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_SCROLLBAR_EDGE_DETECT_STD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_EDGE_DETECT_STD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_EDGE_DETECT_STD_ADDR, 0, 7)+pMiscCtrl->edge_detect_std);
+		g_CFrmConnect->WriteByteByAddr(MISC_EDGE_DETECT_STD_ADDR, pMiscCtrl->edge_detect_std);
 	}
 	if (nIDC == IDC_SCROLLBAR_EDGE_DETECT_COEF || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_EDGE_DETECT_COEF_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_EDGE_DETECT_COEF_ADDR, 0, 4)+pMiscCtrl->edge_detect_coef);
+		g_CFrmConnect->WriteByteByAddr(MISC_EDGE_DETECT_COEF_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_EDGE_DETECT_COEF_ADDR)&0xe0)+pMiscCtrl->edge_detect_coef);
 	}
 	if (nIDC == IDC_SCROLLBAR_PLANE_DETECT_STD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_PLANE_DETECT_STD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_PLANE_DETECT_STD_ADDR, 0, 7)+pMiscCtrl->plane_detect_std);
+		g_CFrmConnect->WriteByteByAddr(MISC_PLANE_DETECT_STD_ADDR, pMiscCtrl->plane_detect_std);
 	}
 	if (nIDC == IDC_SCROLLBAR_PLANE_DETECT_COEF || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_PLANE_DETECT_COEF_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_PLANE_DETECT_COEF_ADDR, 0, 4)+pMiscCtrl->plane_detect_coef);
+		g_CFrmConnect->WriteByteByAddr(MISC_PLANE_DETECT_COEF_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_PLANE_DETECT_COEF_ADDR) & 0xe0) + pMiscCtrl->plane_detect_coef);
 	}
 	if (nIDC == IDC_SCROLLBAR_ENV_VARIATION_STD || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ENV_VARIATION_STD_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ENV_VARIATION_STD_ADDR, 0, 6)+pMiscCtrl->env_variation_std);
+		g_CFrmConnect->WriteByteByAddr(MISC_ENV_VARIATION_STD_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_ENV_VARIATION_STD_ADDR)&0x80)+pMiscCtrl->env_variation_std);
 	}
 	if (nIDC == IDC_SCROLLBAR_ENV_VARIATION_COEF || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ENV_VARIATION_COEF_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ENV_VARIATION_COEF_ADDR, 0, 4)+pMiscCtrl->env_variation_coef);
+		g_CFrmConnect->WriteByteByAddr(MISC_ENV_VARIATION_COEF_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_ENV_VARIATION_COEF_ADDR) & 0xe0) + pMiscCtrl->env_variation_coef);
 	}
 	if (nIDC == IDC_SCROLLBAR_DY_COMPENSATION_IF || nItem == ITEM_ALL)
 	{
 		value = pMiscCtrl->dy_compensation_if;
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_IF_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_IF_ADDR1, 0, 3)+value);
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_IF_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_IF_ADDR2, 0, 3)+value);
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_IF_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_IF_ADDR2, 4, 7)+(value<<4));
-		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_IF_ADDR3, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_IF_ADDR3, 4, 7)+(((16-value)<<4)&0xff));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_IF_ADDR1, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_IF_ADDR1)&0xf0)+value);
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_IF_ADDR2, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_IF_ADDR2 & 0xf0) + value));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_IF_ADDR2, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_IF_ADDR2 & 0x0f) + (value<<4)));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_IF_ADDR3, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_IF_ADDR3)&0x0f)+((16-value)<<4));
 	}
 	if (nIDC == IDC_SCROLLBAR_DY_COMPENSATION_FSC || nItem == ITEM_ALL)
 	{
 		value = pMiscCtrl->dy_compensation_fsc;
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_FSC_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_FSC_ADDR1, 4, 7)+(value<<4));
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_FSC_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_FSC_ADDR1, 0, 3)+(16-value));
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_FSC_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_FSC_ADDR2, 4, 7)+(value<<4));
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_FSC_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_FSC_ADDR2, 0, 3)+(16-value));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR1, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR1)&0x0f) +(value<<4));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR1, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR1)&0xf0) +(16-value));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR2, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR2)&0x0f) +(value<<4));
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR2, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_FSC_ADDR2)&0xe0)+(16-value));
 	}
 	if (nIDC == IDC_SCROLLBAR_DY_COMPENSATION_SIMULARITY || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_DY_COMPENSATION_SIMULARITY_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_DY_COMPENSATION_SIMULARITY_ADDR, 0, 4)+pMiscCtrl->dy_compensation_simularity);
+		g_CFrmConnect->WriteByteByAddr(MISC_DY_COMPENSATION_SIMULARITY_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_DY_COMPENSATION_SIMULARITY_ADDR)&0xe0)+pMiscCtrl->dy_compensation_simularity);
 	}
 	if (nIDC == IDC_SCROLLBAR_ST_LOW_FREQ_DOWN || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ST_LOW_FREQ_DOWN_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ST_LOW_FREQ_DOWN_ADDR, 0, 7)+pMiscCtrl->st_low_freq_down);
+		g_CFrmConnect->WriteByteByAddr(MISC_ST_LOW_FREQ_DOWN_ADDR, pMiscCtrl->st_low_freq_down);
 	}
 	if (nIDC == IDC_SCROLLBAR_ST_LOW_FREQ_UP || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ST_LOW_FREQ_UP_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ST_LOW_FREQ_UP_ADDR, 0, 7)+pMiscCtrl->st_low_freq_up);
+		g_CFrmConnect->WriteByteByAddr(MISC_ST_LOW_FREQ_UP_ADDR, pMiscCtrl->st_low_freq_up);
 	}
 	if (nIDC == IDC_SCROLLBAR_ST_WHOLE_FREQ_DOWN || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ST_WHOLE_FREQ_DOWN_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ST_WHOLE_FREQ_DOWN_ADDR, 0, 7)+pMiscCtrl->st_whole_freq_down);
+		g_CFrmConnect->WriteByteByAddr(MISC_ST_WHOLE_FREQ_DOWN_ADDR,pMiscCtrl->st_whole_freq_down);
 	}
 	if (nIDC == IDC_SCROLLBAR_ST_WHOLE_FREQ_UP || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(MISC_ST_WHOLE_FREQ_UP_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(MISC_ST_WHOLE_FREQ_UP_ADDR, 0, 7)+pMiscCtrl->st_whole_freq_up);
+		g_CFrmConnect->WriteByteByAddr(MISC_ST_WHOLE_FREQ_UP_ADDR, pMiscCtrl->st_whole_freq_up);
 	}
 	if (nIDC == IDC_COMBO_FASLE_COLOR_REDUCTION_MODE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteByteByAddr(MISC_FALSE_COLOR_REDUCTION_MODE_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_FALSE_COLOR_REDUCTION_MODE_ADDR)&0xf8)+pMiscCtrl->bFalse_Color_Reduction_Mode);
+		g_CFrmConnect->WriteByteByAddr(MISC_FALSE_COLOR_REDUCTION_MODE_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_FALSE_COLOR_REDUCTION_MODE_ADDR)&0x7)+(pMiscCtrl->bFalse_Color_Reduction_Mode<<3));
 	}
 	if (nIDC == IDC_SCROLLBAR_FALSE_COLOR_REDUCTION_LUMA_TH || nIDC == IDC_EDIT_FALSE_COLOR_REDUCTION_LUMA_TH || nItem == ITEM_ALL)
 	{
@@ -321,7 +322,7 @@ void CVideoDecoderNewSub4Dlg::SetValue(int nIDC, int nItem)
 	}
 	if (nIDC == IDC_SCROLLBAR_FALSE_COLOR_REDUCTION_L_VAR_SCALE || nIDC == IDC_EDIT_FALSE_COLOR_REDUCTION_L_VAR_SCALE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteByteByAddr(MISC_FALSE_COLOR_REDUCTION_VAR_SCALE_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_FALSE_COLOR_REDUCTION_VAR_SCALE_ADDR)&0x0f)+(pMiscCtrl->bFalse_Color_Reduction_L_Var_Scale<<4));
+		g_CFrmConnect->WriteByteByAddr(MISC_FALSE_COLOR_REDUCTION_VAR_SCALE_ADDR, (g_CFrmConnect->ReadByteByAddr(MISC_FALSE_COLOR_REDUCTION_VAR_SCALE_ADDR) & 0x7) + (pMiscCtrl->bFalse_Color_Reduction_L_Var_Scale<<3));
 	}
 	if (nIDC == IDC_SCROLLBAR_FALSE_COLOR_REDUCTION_C_VAR_SCALE || nIDC == IDC_EDIT_FALSE_COLOR_REDUCTION_C_VAR_SCALE || nItem == ITEM_ALL)
 	{
@@ -526,10 +527,10 @@ void CVideoDecoderNewSub4Dlg::UpdateUI()
 	((CButton*)GetDlgItem(IDC_RADIO_DEBUG_FORMAL))->SetCheck(pDebugMode->debug_mode_option == DEBUG_FORMAL);
 
 	//AV NTSC443 & PAL 60 gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC443 && colSys != COLOR_SYS_PAL60) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_443_AV_IN && curTiming != PAL_60_AV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_NTSC443 && curTiming != CVD2_AV_PQ_PAL60) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_DY_COMPENSATION_IF)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_DY_COMPENSATION_IF)->EnableWindow(bShow);

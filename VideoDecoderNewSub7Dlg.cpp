@@ -103,6 +103,7 @@ BOOL CVideoDecoderNewSub7Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub7Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	SECAM_ADJUST *pSECAMAdj = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].SECAMAdjust;
 
 	switch(nIDC)
@@ -168,43 +169,43 @@ void CVideoDecoderNewSub7Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_SCROLLBAR_SECAM_FILTER1 || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_FILTER1_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_FILTER1_ADDR, 0, 7)+pSECAMAdj->filter1_value);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_FILTER1_ADDR, 0, 7,pSECAMAdj->filter1_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_SECAM_FILTER2 || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_FILTER2_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_FILTER2_ADDR, 0, 7)+pSECAMAdj->filter2_value);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_FILTER2_ADDR, 0, 7,pSECAMAdj->filter2_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_SECAM_FILTER3 || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_FILTER3_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_FILTER3_ADDR, 0, 7)+pSECAMAdj->filter3_value);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_FILTER3_ADDR, 0, 7,pSECAMAdj->filter3_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_SECAM_NET_DETAIL_VAR || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_NET_DETAIL_VAR_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_NET_DETAIL_VAR_ADDR, 4, 5)+(pSECAMAdj->net_detail_var<<4));
+		g_CFrmConnect->WriteMaskByAddr(SECAM_NET_DETAIL_VAR_ADDR, 4, 5,pSECAMAdj->net_detail_var);
 	}
 	if (nIDC == IDC_RADIO_SECAM_MID_COLBAR_ADD_DETAIL || nIDC == IDC_RADIO_SECAM_MID_COLBAR_DELETE_RING || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_COLBAR_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_COLBAR_RING_REDUCE_ADDR, 0, 1)+pSECAMAdj->mid_colorbar_ring_reduce_value);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_COLBAR_RING_REDUCE_ADDR, 0, 1,pSECAMAdj->mid_colorbar_ring_reduce_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_COLBAR_BLACK_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_COLBAR_BLACK_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_COLBAR_BLACK_RING_REDUCE_ADDR, 0, 3)+pSECAMAdj->mid_colorbar_black_ring_reduce);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_COLBAR_BLACK_RING_REDUCE_ADDR, 0, 3,pSECAMAdj->mid_colorbar_black_ring_reduce);
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_COLBAR_WHITE_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_COLBAR_WHITE_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_COLBAR_WHITE_RING_REDUCE_ADDR, 4, 7)+(pSECAMAdj->mid_colorbar_white_ring_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_COLBAR_WHITE_RING_REDUCE_ADDR, 4, 7,(pSECAMAdj->mid_colorbar_white_ring_reduce));
 	}
 	if (nIDC == IDC_RADIO_SECAM_MID_NORMAL_ADD_DETAIL || nIDC == IDC_RADIO_SECAM_MID_NORMAL_DELETE_RING || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_NORMAL_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_NORMAL_RING_REDUCE_ADDR, 6, 7)+(pSECAMAdj->mid_normal_ring_reduce_value<<6));
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_NORMAL_RING_REDUCE_ADDR, 6, 7,(pSECAMAdj->mid_normal_ring_reduce_value));
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_NORMAL_BLACK_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_NORMAL_BLACK_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_NORMAL_BLACK_RING_REDUCE_ADDR, 0, 3)+pSECAMAdj->mid_normal_black_ring_reduce);
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_NORMAL_BLACK_RING_REDUCE_ADDR, 0, 3,pSECAMAdj->mid_normal_black_ring_reduce);
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_NORMAL_WHITE_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(SECAM_MID_NORMAL_WHITE_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(SECAM_MID_NORMAL_WHITE_RING_REDUCE_ADDR, 4, 7)+(pSECAMAdj->mid_normal_white_ring_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(SECAM_MID_NORMAL_WHITE_RING_REDUCE_ADDR, 4, 7,(pSECAMAdj->mid_normal_white_ring_reduce));
 	}
 	if (nIDC == IDC_CHECK_SECAM_VIRTICAL_FILTER_EN || nItem == ITEM_ALL)
 	{

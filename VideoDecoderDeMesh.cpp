@@ -49,6 +49,7 @@ END_MESSAGE_MAP()
 
 BOOL CVideoDecoderDeMesh::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	DEMESH *pDeMesh = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].DeMesh;
 
 	switch(nIDC)

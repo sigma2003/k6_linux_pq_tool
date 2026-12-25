@@ -211,6 +211,7 @@ BOOL CVideoDecoderNewSub5Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub5Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	int i;
 	DEBUG_MODE *pDebugMode = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].debugMode;
 	BYTE debugValue[DEBUG_OPTION_NUM][3] = {{0x11,0,0},{4,0,0},{1,1,0},{1,0,0},{7,0,0},{0xb,0,0},
@@ -306,21 +307,21 @@ void CVideoDecoderNewSub5Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_RADIO_DEBUG_FORMAL || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(DEBUG_MARK_MODE_ADDR1, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_MARK_MODE_ADDR1, 3, 7)+(pDebugMode->debug_mode_adjust_value[0]<<3));
-		g_CFrmConnect->WriteRegByAddr(DEBUG_MARK_MODE_ADDR2, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_MARK_MODE_ADDR2, 4, 4)+(pDebugMode->debug_mode_adjust_value[1]<<4));
-		g_CFrmConnect->WriteRegByAddr(DEBUG_MARK_MODE_ADDR3, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_MARK_MODE_ADDR3, 6, 7)+(pDebugMode->debug_mode_adjust_value[2]<<6));
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_MARK_MODE_ADDR1, 3, 7,(pDebugMode->debug_mode_adjust_value[0]));
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_MARK_MODE_ADDR2, 4, 4,(pDebugMode->debug_mode_adjust_value[1]));
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_MARK_MODE_ADDR3, 6, 7,(pDebugMode->debug_mode_adjust_value[2]));
 	}
 	if (pDebugMode->debug_mode_option == DEBUG_DYST_BALANCE_WHOLE)
 	{
-		g_CFrmConnect->WriteRegByAddr(DEBUG_DYST_BALANCE_WHOLE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_DYST_BALANCE_WHOLE_ADDR, 5, 7)+(pDebugMode->debug_dyst_whole_balance<<5));
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_DYST_BALANCE_WHOLE_ADDR, 5, 7,(pDebugMode->debug_dyst_whole_balance));
 	}
 	else if (pDebugMode->debug_mode_option == DEBUG_ST_NOISE_REDUCE)
 	{
-		g_CFrmConnect->WriteRegByAddr(DEBUG_ST_NOISE_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_ST_NOISE_REDUCE_ADDR, 4, 7)+(pDebugMode->debug_st_noise_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_ST_NOISE_REDUCE_ADDR, 4, 7,(pDebugMode->debug_st_noise_reduce));
 	}
 	else if (pDebugMode->debug_mode_option == DEBUG_MISC_ENV_VARIATION)
 	{
-		g_CFrmConnect->WriteRegByAddr(DEBUG_MISC_ENV_VARIATION_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(DEBUG_MISC_ENV_VARIATION_ADDR, 0, 4)+pDebugMode->debug_misc_env_variation);
+		g_CFrmConnect->WriteMaskByAddr(DEBUG_MISC_ENV_VARIATION_ADDR, 0, 4,pDebugMode->debug_misc_env_variation);
 	}
 	if (nIDC == IDC_SCROLLBAR_DERING_FILTER_VAR_SCALE || nIDC == IDC_EDIT_DERING_FILTER_VAR_SCALE || nItem == ITEM_ALL)
 	{
@@ -473,17 +474,17 @@ void CVideoDecoderNewSub5Dlg::UpdateUI()
 
 	if (g_CFrmConnect->m_bTvConnect)
 	{
-		chLock = g_CFrmConnect->ReadMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 3, 3)>>3;
-		vLock = g_CFrmConnect->ReadMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 2, 2)>>2;
-		hLock = g_CFrmConnect->ReadMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 1, 1)>>1;
-		noSig = g_CFrmConnect->ReadMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 0, 0);
-		accnSTD = g_CFrmConnect->ReadMaskByAddr(DEBUG_ACCNONSTD_STATUS_ADDR, 7, 7)>>7;
-		vnSTD = g_CFrmConnect->ReadMaskByAddr(DEBUG_VHNONSTD_STATUS_ADDR, 2, 2)>>2;
-		hnSTD = g_CFrmConnect->ReadMaskByAddr(DEBUG_VHNONSTD_STATUS_ADDR, 1, 1)>>1;
-		noColSV = g_CFrmConnect->ReadMaskByAddr(DEBUG_NOCOLOR_STATUS_ADDR, 6, 6)>>6;
-		noColAV = g_CFrmConnect->ReadMaskByAddr(DEBUG_NOCOLOR_STATUS_ADDR, 5, 5)>>5;
-		det625 = g_CFrmConnect->ReadMaskByAddr(DEBUG_COLOR_SYS_ADDR1, 4, 4)>>4;
-		noiseVal = g_CFrmConnect->ReadMaskByAddr(DEBUG_NOISE_STATUS_ADDR, 0, 7);
+		chLock = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 3, 3)>>3;
+		vLock = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 2, 2)>>2;
+		hLock = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 1, 1)>>1;
+		noSig = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_LOCK_STATUS_ADDR, 0, 0);
+		accnSTD = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_ACCNONSTD_STATUS_ADDR, 7, 7)>>7;
+		vnSTD = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_VHNONSTD_STATUS_ADDR, 2, 2)>>2;
+		hnSTD = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_VHNONSTD_STATUS_ADDR, 1, 1)>>1;
+		noColSV = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_NOCOLOR_STATUS_ADDR, 6, 6)>>6;
+		noColAV = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_NOCOLOR_STATUS_ADDR, 5, 5)>>5;
+		det625 = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_COLOR_SYS_ADDR1, 4, 4)>>4;
+		noiseVal = g_CFrmConnect->ReadByteMaskByAddr(DEBUG_NOISE_STATUS_ADDR, 0, 7);
 	}
 	((CRichEditCtrl*)GetDlgItem(IDC_RICHEDIT_DEBUG_CHLOCK))->SetBackgroundColor(FALSE, chLock ? RGB(0, 255, 0) : RGB(0, 0, 0));
 	SetDlgItemText(IDC_RICHEDIT_DEBUG_CHLOCK, "C");

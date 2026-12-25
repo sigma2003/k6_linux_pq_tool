@@ -53,7 +53,7 @@ void CVideoDecoderNewSub6Dlg::SetNewMode(BYTE newModeOpt)
 
 	if (newModeOpt)//enable
 	{
-		value = (curTiming == NTSC_443_AV_IN || (curTiming == END_TIME_IN+CURRENT_GET && pDebugMode->debug_color_sys == COLOR_SYS_NTSC443)) ? 0xb0 : 0xf0;
+		value = (curTiming == CVD2_AV_PQ_NTSC443 || (curTiming == CVD2_END_TIME_IN+CURRENT_GET && pDebugMode->debug_color_sys == COLOR_SYS_NTSC443)) ? 0xb0 : 0xf0;
 	}
 	UpdateValue(IDC_RADIO_N443PAL60_NEWMODE_DISABLE, value);
 	UpdateUI();
@@ -97,6 +97,7 @@ BOOL CVideoDecoderNewSub6Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub6Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	N443PAL60_ADJUST *pN443PAL60Adj = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].N443PAL60Adjust;
 
 	switch(nIDC)
@@ -189,9 +190,9 @@ void CVideoDecoderNewSub6Dlg::UpdateUI()
 	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_N443PAL60_COLOR_VAR_TH))->SetScrollPos(pN443PAL60Adj->color_var_threshold, TRUE);
 	SetDlgItemInt(IDC_EDIT_N443PAL60_COLOR_VAR_TH, pN443PAL60Adj->color_var_threshold, FALSE);
 
-	if (curTiming == NTSC_443_AV_IN || (curTiming == END_TIME_IN+CURRENT_GET && colorSys == COLOR_SYS_NTSC443))
+	if (curTiming == CVD2_AV_PQ_NTSC443 || (curTiming == CVD2_END_TIME_IN+CURRENT_GET && colorSys == COLOR_SYS_NTSC443))
 		new_mode_option = (pN443PAL60Adj->new_mode_value == 0xb0) ? 1 : 0;
-	else if (curTiming == PAL_60_AV_IN || (curTiming == END_TIME_IN+CURRENT_GET && colorSys == COLOR_SYS_PAL60))
+	else if (curTiming == CVD2_AV_PQ_PAL60 || (curTiming == CVD2_END_TIME_IN+CURRENT_GET && colorSys == COLOR_SYS_PAL60))
 		new_mode_option = (pN443PAL60Adj->new_mode_value == 0xf0) ? 1 : 0;
 	((CButton*)GetDlgItem(IDC_RADIO_N443PAL60_NEWMODE_DISABLE))->SetCheck(new_mode_option == 0);
 	((CButton*)GetDlgItem(IDC_RADIO_N443PAL60_NEWMODE_ENABLE))->SetCheck(new_mode_option == 1);

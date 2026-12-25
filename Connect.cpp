@@ -6,14 +6,13 @@
 #include "Connect.h"
 #include "math.h"
 #include <vector>
-#include <commctrl.h>
-#pragma comment(lib, "comctl32.lib")
 
 static HANDLE g_hK6LinuxUart = INVALID_HANDLE_VALUE;
 static BOOL g_bK6LinuxInPQMode = FALSE;
 static DWORD g_dwK6LinuxBaud = 921600;
 static CString g_K6LinuxUartError;
 static BOOL g_bK6RxEsc = FALSE;
+static K6Progress s_regProgress;
 
 static CRITICAL_SECTION g_csK6Uart;
 static struct K6UartCsInit { K6UartCsInit() { InitializeCriticalSection(&g_csK6Uart); } } g_k6UartCsInit;
@@ -558,142 +557,6 @@ static BOOL K6LinuxUartReadLine(char* buf, int max)
 	buf[len] = '\0';
 	return FALSE;
 }
-
-
-
-class K6Progress
-{
-public:
-	K6Progress() : m_hWnd(NULL), m_hLabel(NULL), m_hBar(NULL), m_hParent(NULL),
-		m_total(0), m_bytesPerSec(92160), m_start(0), m_lastTick(0) {}
-	~K6Progress() { Close(); }
-
-	void Open(DWORD baud)
-	{
-		static BOOL registered = FALSE;
-		const int width = 380, height = 120;
-		HINSTANCE hInst = AfxGetInstanceHandle();
-		HFONT hFont = (HFONT)GetStockObject(DEFAULT_GUI_FONT);
-		RECT rc = { 0 };
-
-		if (!registered)
-		{
-			WNDCLASS wc = { 0 };
-
-			InitCommonControls();
-			wc.lpfnWndProc = DefWindowProc;
-			wc.hInstance = hInst;
-			wc.hCursor = LoadCursor(NULL, IDC_WAIT);
-			wc.hbrBackground = (HBRUSH)(COLOR_BTNFACE + 1);
-			wc.lpszClassName = _T("K6ProgressWnd");
-			RegisterClass(&wc);
-			registered = TRUE;
-		}
-
-		m_bytesPerSec = (baud >= 9600) ? baud / 10 : 960;
-
-		m_hParent = AfxGetMainWnd() ? AfxGetMainWnd()->GetSafeHwnd() : NULL;
-		if (m_hParent)
-			GetWindowRect(m_hParent, &rc);
-		else
-		{
-			rc.right = GetSystemMetrics(SM_CXSCREEN);
-			rc.bottom = GetSystemMetrics(SM_CYSCREEN);
-		}
-
-		m_hWnd = CreateWindowEx(WS_EX_DLGMODALFRAME | WS_EX_TOPMOST, _T("K6ProgressWnd"), _T("Please wait"),
-			WS_POPUP | WS_CAPTION,
-			rc.left + ((rc.right - rc.left) - width) / 2, rc.top + ((rc.bottom - rc.top) - height) / 2,
-			width, height, m_hParent, NULL, hInst, NULL);
-		if (!m_hWnd)
-			return;
-
-		m_hLabel = CreateWindowEx(0, _T("STATIC"), _T(""), WS_CHILD | WS_VISIBLE,
-			16, 10, 340, 34, m_hWnd, NULL, hInst, NULL);
-		m_hBar = CreateWindowEx(0, PROGRESS_CLASS, NULL, WS_CHILD | WS_VISIBLE | PBS_SMOOTH,
-			16, 52, 340, 18, m_hWnd, NULL, hInst, NULL);
-		SendMessage(m_hLabel, WM_SETFONT, (WPARAM)hFont, TRUE);
-		SendMessage(m_hBar, PBM_SETRANGE, 0, MAKELPARAM(0, 100));
-
-		ShowWindow(m_hWnd, SW_SHOW);
-		if (m_hParent)
-			EnableWindow(m_hParent, FALSE);
-
-		SetStatus(_T("Requesting XML from TV..."));
-	}
-
-	void SetStatus(LPCTSTR text)
-	{
-		if (!m_hWnd)
-			return;
-		SetWindowText(m_hLabel, text);
-		Pump();
-	}
-
-	void SetTotal(DWORD total)
-	{
-		m_total = total;
-		m_start = GetTickCount();
-		m_lastTick = 0;
-		Update(0);
-	}
-
-	void Update(DWORD done)
-	{
-		DWORD now = GetTickCount();
-		DWORD elapsed = now - m_start;
-		DWORD remainSec;
-		CString text;
-
-		if (!m_hWnd || m_total == 0)
-			return;
-		if (done < m_total && m_lastTick != 0 && (now - m_lastTick) < 200)
-			return;
-		m_lastTick = now ? now : 1;
-
-		if (done >= 16384 && elapsed > 500)
-			remainSec = (DWORD)(((ULONGLONG)(m_total - done) * elapsed) / ((ULONGLONG)done * 1000));
-		else
-			remainSec = (m_total - done) / m_bytesPerSec;
-		if (done < m_total && remainSec == 0)
-			remainSec = 1;
-
-		text.Format(_T("Receiving XML from TV...\n%lu / %lu KB    about %lu s left"),
-			(unsigned long)(done / 1024), (unsigned long)(m_total / 1024), (unsigned long)remainSec);
-		SetWindowText(m_hLabel, text);
-		SendMessage(m_hBar, PBM_SETPOS, (WPARAM)((ULONGLONG)done * 100 / m_total), 0);
-		Pump();
-	}
-
-	void Close()
-	{
-		if (m_hParent)
-		{
-			EnableWindow(m_hParent, TRUE);
-			m_hParent = NULL;
-		}
-		if (m_hWnd)
-		{
-			DestroyWindow(m_hWnd);
-			m_hWnd = NULL;
-		}
-	}
-
-private:
-	void Pump()
-	{
-		MSG msg;
-		int i;
-
-		for (i = 0; i < 50 && PeekMessage(&msg, m_hWnd, 0, 0, PM_REMOVE); i++)
-			DispatchMessage(&msg);
-		for (i = 0; i < 50 && PeekMessage(&msg, NULL, WM_PAINT, WM_PAINT, PM_REMOVE); i++)
-			DispatchMessage(&msg);
-	}
-
-	HWND m_hWnd, m_hLabel, m_hBar, m_hParent;
-	DWORD m_total, m_bytesPerSec, m_start, m_lastTick;
-};
 
 static BOOL K6LinuxUartFetchFile(const char* remotePath, std::string& out, K6Progress* progress)
 {
@@ -1285,12 +1148,46 @@ BOOL CFrmConnect::ConnectTV(DWORD ConnectionType, DWORD Port, DWORD Baudrate, DW
     return bRet;
 }
 
+BOOL CFrmConnect::RegPassStep()
+{
+	if (m_nRegPass == REG_PASS_COUNT)
+	{
+		m_dwRegTotal++;
+		return FALSE;
+	}
+	if (m_nRegPass == REG_PASS_RUN)
+		s_regProgress.UpdateItems(++m_dwRegDone, m_szRegTitle);
+	return TRUE;
+}
+
+void CFrmConnect::BeginRegCount()
+{
+	m_dwRegTotal = 0;
+	m_nRegPass = REG_PASS_COUNT;
+}
+
+void CFrmConnect::BeginRegProgress(LPCTSTR title)
+{
+	m_szRegTitle = title;
+	m_dwRegDone = 0;
+	m_nRegPass = REG_PASS_RUN;
+	s_regProgress.Open(g_dwK6LinuxBaud);
+	s_regProgress.StartItems(m_dwRegTotal, title);
+}
+
+void CFrmConnect::EndRegProgress()
+{
+	m_nRegPass = REG_PASS_NONE;
+	s_regProgress.Close();
+}
+
 void CFrmConnect::OnLinkBroken(LPCTSTR info)
 {
 	if (m_bLinkBroken)
 		return;
 
 	m_bLinkBroken = TRUE;
+	EndRegProgress();
 
 	if (AfxGetMainWnd())
 		AfxGetMainWnd()->PostMessage(WM_COMMAND, ID_TV_DISCONNECT);
@@ -1311,6 +1208,9 @@ VOID CFrmConnect::WriteRegByAddr(DWORD dwRegAddr, DWORD dwRegData)
 {
 	BOOL bRet;
 	CString stInfo;
+
+	if (!RegPassStep())
+		return;
 
 	DebugLogPrint("WriteRegByAddr(0x%08x, 0x%08x)\r\n", dwRegAddr, dwRegData);
 
@@ -1338,6 +1238,9 @@ DWORD CFrmConnect::ReadRegByAddr(DWORD dwRegAddr)
 	BOOL bRet;
 	CString stInfo;
 	DWORD dwRegData = 0;
+
+	if (!RegPassStep())
+		return 0;
 
 	if (m_nConnectionCfg.m_nConnectionType == UART_TYPE)
 	{
@@ -1402,13 +1305,22 @@ void CFrmConnect::WriteByteByAddr(DWORD dwRegAddr, DWORD dwRegData)
 	WriteRegByAddr(tempAdr,(tempData & (~dwMask))+(dwRegData<<startBit));
 }
 
-DWORD CFrmConnect::ReadMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit)
+void CFrmConnect::WriteMaskByAddr(DWORD dwRegAddr, int nStartBit, int nEndBit, DWORD dwValue)
 {
-	DebugLogPrint("ReadMaskByAddrInverse(0x%08x, %d %d)\r\n", ulAddress, nStartBit, nEndBit);
+	const DWORD dwAlignedAddr = dwRegAddr & ~0x3UL;
+	const int nByteShift = (dwRegAddr & 0x3) * 8;
+
+	WriteRegByAddr(dwAlignedAddr,
+		ReadMaskByAddrInverse(dwAlignedAddr, nStartBit + nByteShift, nEndBit + nByteShift, dwValue));
+}
+
+DWORD CFrmConnect::ReadMaskByAddrInverse(DWORD ulAddress, int nStartBit, int nEndBit, DWORD dwValue)
+{
+	DebugLogPrint("ReadMaskByAddrInverse(0x%08x, %d %d, 0x%08x)\r\n", ulAddress, nStartBit, nEndBit, dwValue);
 	DWORD dwMask = 0xffffffff;
 	dwMask = (dwMask >> nStartBit) << nStartBit;
-	dwMask = (dwMask << (31-nEndBit)) >> (31-nEndBit); 
-	return ReadRegByAddr(ulAddress)&(~dwMask);
+	dwMask = (dwMask << (31 - nEndBit)) >> (31 - nEndBit);
+	return (ReadRegByAddr(ulAddress) & ~dwMask) | ((dwValue << nStartBit) & dwMask);
 }
 
 DWORD CFrmConnect::ReadByteMaskByAddr(DWORD ulAddress, int nStartBit, int nEndBit)
@@ -1416,7 +1328,7 @@ DWORD CFrmConnect::ReadByteMaskByAddr(DWORD ulAddress, int nStartBit, int nEndBi
 	DebugLogPrint("ReadByteMaskByAddr(0x%08x, %d %d)\r\n", ulAddress, nStartBit, nEndBit);
 	DWORD dwMask = 0xff;
 	dwMask = (dwMask >> nStartBit) << nStartBit;
-	dwMask = (dwMask << (7-nEndBit)) >> (7-nEndBit);
+	dwMask = ((dwMask << (7 - nEndBit)) & 0xff) >> (7 - nEndBit);
 	return ReadByteByAddr(ulAddress)&dwMask;
 }
 

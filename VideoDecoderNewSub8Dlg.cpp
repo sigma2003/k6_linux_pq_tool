@@ -88,6 +88,7 @@ BOOL CVideoDecoderNewSub8Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub8Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	ADV_ADJUST *pAdvAdj = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].advAdjust;
 
 	switch(nIDC)
@@ -337,7 +338,7 @@ void CVideoDecoderNewSub8Dlg::SetValue(int nIDC, int nItem)
 	{
             if(g_nChipID >= CHIP_ID_8503E)
             {
-                g_CFrmConnect->WriteByteByAddr(ADVADJ_SW_COLOR_NOISE_SMALL_NEW_ADDR, pAdvAdj->sw_color_noise_small);
+                g_CFrmConnect->WriteByteByAddr(ADVADJ_SW_COLOR_NOISE_SMALL_NEW_ADDR, (g_CFrmConnect->ReadByteByAddr(ADVADJ_SW_COLOR_NOISE_SMALL_NEW_ADDR)&0x80) +pAdvAdj->sw_color_noise_small);
             }
             else
             {

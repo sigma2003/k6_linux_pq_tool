@@ -369,6 +369,7 @@ void CVideoDecoderLumaAdjust::OnPaint()
 
 BOOL CVideoDecoderLumaAdjust::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	LUMA_ADJUST *pLumaAdjust = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].lumaadjust;
 
 	switch(nIDC)
@@ -553,7 +554,7 @@ void CVideoDecoderLumaAdjust::SetValue(int nIDC, int nItem)
 	//Noise Level
 	if (nIDC == IDC_SCROLLBAR_NOISE_LEVEL_TH || nIDC == IDC_EDIT_NOISE_LEVEL_TH || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteByteByAddr(LUMAADJ_NOISE_LEVEL_TH_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(LUMAADJ_NOISE_LEVEL_TH_ADDR, 0, 5)+pLumaAdjust->Noise_Level_TH);
+		g_CFrmConnect->WriteMaskByAddr(LUMAADJ_NOISE_LEVEL_TH_ADDR, 0, 5,pLumaAdjust->Noise_Level_TH);
 	}
 
 	// 1D / 2D Trend

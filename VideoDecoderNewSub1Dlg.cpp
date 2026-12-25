@@ -58,7 +58,7 @@ void CVideoDecoderNewSub1Dlg::SetModifiedValue()
 	{
 		IMAGE_ENHANCE *pImageEnhance = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].imageEnhance;
 
-		g_CFrmConnect->WriteRegByAddr(IMAGE_RING_LINEAR_ADDR+m_nSetPtSel_VD1, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_RING_LINEAR_ADDR+m_nSetPtSel_VD1, 0, 7)+pImageEnhance->ring_linear_value[pImageEnhance->ring_linear_case == 5 ? 1 : 0][m_nSetPtSel_VD1]);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_RING_LINEAR_ADDR+m_nSetPtSel_VD1, 0, 7,pImageEnhance->ring_linear_value[pImageEnhance->ring_linear_case == 5 ? 1 : 0][m_nSetPtSel_VD1]);
 	}
 }
 
@@ -186,6 +186,7 @@ BOOL CVideoDecoderNewSub1Dlg::PreTranslateMessage(MSG* pMsg)
 
 BOOL CVideoDecoderNewSub1Dlg::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	int i;
 	IMAGE_ENHANCE *pImageEnhance = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].imageEnhance;
 	BYTE ringValue[RING_LINEAR_CASE-1][RING_LINEAR_ITEM] =
@@ -264,61 +265,61 @@ void CVideoDecoderNewSub1Dlg::SetValue(int nIDC, int nItem)
 
 	if (nIDC == IDC_RADIO_LOW_ADD_DETAIL || nIDC == IDC_RADIO_LOW_DELETE_RING || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_LOW_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_LOW_RING_REDUCE_ADDR, 0, 1)+pImageEnhance->low_ring_reduce_value);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_LOW_RING_REDUCE_ADDR, 0, 1,pImageEnhance->low_ring_reduce_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_LOW_BLACK_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_LOW_BLACK_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_LOW_BLACK_RING_REDUCE_ADDR, 0, 3)+pImageEnhance->low_black_ring_reduce);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_LOW_BLACK_RING_REDUCE_ADDR, 0, 3,pImageEnhance->low_black_ring_reduce);
 	}
 	if (nIDC == IDC_SCROLLBAR_LOW_WHITE_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_LOW_WHITE_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_LOW_WHITE_RING_REDUCE_ADDR, 4, 7)+(pImageEnhance->low_white_ring_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_LOW_WHITE_RING_REDUCE_ADDR, 4, 7,(pImageEnhance->low_white_ring_reduce));
 	}
 	if (nIDC == IDC_RADIO_MID_ADD_DETAIL || nIDC == IDC_RADIO_MID_DELETE_RING || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_MID_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_MID_RING_REDUCE_ADDR, 0, 1)+pImageEnhance->mid_ring_reduce_value);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_MID_RING_REDUCE_ADDR, 0, 1,pImageEnhance->mid_ring_reduce_value);
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_BLACK_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_MID_BLACK_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_MID_BLACK_RING_REDUCE_ADDR, 0, 3)+pImageEnhance->mid_black_ring_reduce);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_MID_BLACK_RING_REDUCE_ADDR, 0, 3,pImageEnhance->mid_black_ring_reduce);
 	}
 	if (nIDC == IDC_SCROLLBAR_MID_WHITE_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_MID_WHITE_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_MID_WHITE_RING_REDUCE_ADDR, 4, 7)+(pImageEnhance->mid_white_ring_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_MID_WHITE_RING_REDUCE_ADDR, 4, 7,(pImageEnhance->mid_white_ring_reduce));
 	}
 	if (nIDC == IDC_RADIO_HIGH_ADD_DETAIL || nIDC == IDC_RADIO_HIGH_DELETE_RING || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_HIGH_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_HIGH_RING_REDUCE_ADDR, 2, 3)+(pImageEnhance->high_ring_reduce_value<<2));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_HIGH_RING_REDUCE_ADDR, 2, 3,(pImageEnhance->high_ring_reduce_value));
 	}
 	if (nIDC == IDC_SCROLLBAR_HIGH_BLACK_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_HIGH_BLACK_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_HIGH_BLACK_RING_REDUCE_ADDR, 0, 3)+pImageEnhance->high_black_ring_reduce);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_HIGH_BLACK_RING_REDUCE_ADDR, 0, 3,pImageEnhance->high_black_ring_reduce);
 	}
 	if (nIDC == IDC_SCROLLBAR_HIGH_WHITE_RING_REDUCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_HIGH_WHITE_RING_REDUCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_HIGH_WHITE_RING_REDUCE_ADDR, 4, 7)+(pImageEnhance->high_white_ring_reduce<<4));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_HIGH_WHITE_RING_REDUCE_ADDR, 4, 7,(pImageEnhance->high_white_ring_reduce));
 	}
 	if (nIDC == IDC_SCROLLBAR_BLACK_ST_ENHANCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_BLACK_ST_ENHANCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_BLACK_ST_ENHANCE_ADDR, 0, 3)+pImageEnhance->black_st_enhance);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_BLACK_ST_ENHANCE_ADDR, 0, 3,pImageEnhance->black_st_enhance);
 	}
 	if (nIDC == IDC_SCROLLBAR_WHITE_ST_ENHANCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_WHITE_ST_ENHANCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_WHITE_ST_ENHANCE_ADDR, 4, 7)+(pImageEnhance->white_st_enhance<<4));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_WHITE_ST_ENHANCE_ADDR, 4, 7,(pImageEnhance->white_st_enhance));
 	}
 	if (nIDC == IDC_SCROLLBAR_BLACK_DY_ENHANCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_BLACK_DY_ENHANCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_BLACK_DY_ENHANCE_ADDR, 0, 3)+pImageEnhance->black_dy_enhance);
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_BLACK_DY_ENHANCE_ADDR, 0, 3,pImageEnhance->black_dy_enhance);
 	}
 	if (nIDC == IDC_SCROLLBAR_WHITE_DY_ENHANCE || nItem == ITEM_ALL)
 	{
-		g_CFrmConnect->WriteRegByAddr(IMAGE_WHITE_DY_ENHANCE_ADDR, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_WHITE_DY_ENHANCE_ADDR, 4, 7)+(pImageEnhance->white_dy_enhance<<4));
+		g_CFrmConnect->WriteMaskByAddr(IMAGE_WHITE_DY_ENHANCE_ADDR, 4, 7,(pImageEnhance->white_dy_enhance));
 	}
 	if (nIDC == IDC_RING_LINEAR_CURVE || nItem == ITEM_ALL)
 	{
 		for(int i=0; i<RING_LINEAR_ITEM; i++)
 		{
-			g_CFrmConnect->WriteRegByAddr(IMAGE_RING_LINEAR_ADDR+i, g_CFrmConnect->ReadMaskByAddrInverse(IMAGE_RING_LINEAR_ADDR+i, 0, 7)+pImageEnhance->ring_linear_value[pImageEnhance->ring_linear_case == 5 ? 1 : 0][i]);
+			g_CFrmConnect->WriteMaskByAddr(IMAGE_RING_LINEAR_ADDR+i, 0, 7,pImageEnhance->ring_linear_value[pImageEnhance->ring_linear_case == 5 ? 1 : 0][i]);
 		}
 	}
 }
@@ -734,10 +735,10 @@ void CVideoDecoderNewSub1Dlg::UpdateUI()
 	((CButton*)GetDlgItem(IDC_RADIO_DEBUG_FORMAL))->SetCheck(pDebugMode->debug_mode_option == DEBUG_FORMAL);
 
 	//AV NTSC443 & PAL 60 gray
-	if (curTiming == END_TIME_IN+1)
+	if (curTiming == CVD2_END_TIME_IN+1)
 		bShow = (colSys != COLOR_SYS_NTSC443 && colSys != COLOR_SYS_PAL60) ? TRUE : FALSE;
 	else
-		bShow = (curTiming != NTSC_443_AV_IN && curTiming != PAL_60_AV_IN) ? TRUE : FALSE;
+		bShow = (curTiming != CVD2_AV_PQ_NTSC443 && curTiming != CVD2_AV_PQ_PAL60) ? TRUE : FALSE;
 
 	GetDlgItem(IDC_SCROLLBAR_BLACK_ST_ENHANCE)->EnableWindow(bShow);
 	GetDlgItem(IDC_EDIT_BLACK_ST_ENHANCE)->EnableWindow(bShow);

@@ -327,7 +327,7 @@ typedef enum
 	CVD2_TV_PQ_PALM,       // TV输入，PAL M制式
 	CVD2_TV_PQ_PALN,       // TV输入，PAL N制式
 	CVD2_TV_PQ_SECAM,      // TV输入，SECAM制式
-	CVD2_END_TIME_IN,           // 枚举最大值，用于数组大小
+	CVD2_END_TIME_IN,      // 枚举最大值，用于数组大小
 } DRV_CVD2_PQTABLE_IDX;
 // 二进制文件头部结构
 typedef struct
@@ -339,7 +339,7 @@ typedef struct
 // 二进制文件整体头部
 typedef struct
 {
-	PQ_BOOK_ENTRY entries[END_TIME_IN];  // 12个枚举对应的索引信息
+	PQ_BOOK_ENTRY entries[CVD2_END_TIME_IN];  // 12个枚举对应的索引信息
 	// 紧接着是实际数据（data指针仅用于内存操作，不写入文件）
 } PQ_BOOK_HEADER;
 typedef enum

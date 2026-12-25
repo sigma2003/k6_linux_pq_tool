@@ -490,6 +490,7 @@ BOOL CVideoDecoderMISC::OnCommand(WPARAM wParam, LPARAM lParam)
 
 BOOL CVideoDecoderMISC::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	MISC_CONTROL_EXT *pMisc_Control_Ext = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].MiscControlExt;
 
 	switch(nIDC)

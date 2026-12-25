@@ -716,6 +716,28 @@ protected:
 		}
 	}
 };
+
+class K6Progress
+{
+public:
+	K6Progress();
+	~K6Progress();
+
+	void Open(DWORD baud);
+	void SetStatus(LPCTSTR text);
+	void SetTotal(DWORD total);
+	void Update(DWORD done);
+	void StartItems(DWORD total, LPCTSTR title);
+	void UpdateItems(DWORD done, LPCTSTR title);
+	void Close();
+
+private:
+	void Pump();
+
+	HWND m_hWnd, m_hLabel, m_hBar, m_hParent;
+	DWORD m_total, m_bytesPerSec, m_start, m_lastTick;
+};
+
 typedef struct _COLOR_HSI
 {
 	double dHue;

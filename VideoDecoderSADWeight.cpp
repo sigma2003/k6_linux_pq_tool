@@ -72,6 +72,7 @@ void CVideoDecoderSADWeight::SetValue(int nIDC, int nItem)
 }
 BOOL CVideoDecoderSADWeight::UpdateValue(BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	int i;
 	SAD_WEIGHT_PLAN *pSADWeight = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].SADWeightPlan;
 	BYTE SuggestPlanValue[SAD_WEIGHT_VARIANCE_CASE-1][SAD_WEIGHT_VARIANCE_ITEM] =

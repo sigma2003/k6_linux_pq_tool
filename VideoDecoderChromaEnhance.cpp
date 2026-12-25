@@ -754,7 +754,7 @@ void CVideoDecoderChromaEnhance::SelectPt(BYTE bFrameId, CPoint point)
 
 void CVideoDecoderChromaEnhance::OnMouseMove(UINT nFlags, CPoint point) 
 {
-	BYTE bFrameId;
+	BYTE bFrameId = FRAME_ANGLE_LEVEL;
 	if (m_Rect_Angle_Level.PtInRect(point))
 	{
 		bFrameId = FRAME_ANGLE_LEVEL;
@@ -782,7 +782,7 @@ void CVideoDecoderChromaEnhance::OnMouseMove(UINT nFlags, CPoint point)
 
 void CVideoDecoderChromaEnhance::OnLButtonDown(UINT nFlags, CPoint point) 
 {
-	BYTE bFrameId;
+	BYTE bFrameId = FRAME_ANGLE_LEVEL;
 	if (m_Rect_Angle_Level.PtInRect(point))
 	{
 		bFrameId = FRAME_ANGLE_LEVEL;
@@ -1288,6 +1288,7 @@ void CVideoDecoderChromaEnhance::OnPaint()
 
 BOOL CVideoDecoderChromaEnhance::UpdateValue(int nIDC, BYTE value)
 {
+	g_pVideoDecoder->InvalidateOriginalData();
 	CHROMA_ENHANCE *pChromaEnhance = &g_pVideoDecoder->m_svdBase.timing[g_pVideoDecoder->m_nIDTiming].ChromaEnhance;
 
 	switch(nIDC)
