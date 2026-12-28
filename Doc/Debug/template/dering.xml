@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<root>
+	<enhance major_version="17"/>
+	<enhance version="2608071806"/>
+	<enhance chip_version="UIS6761"/>
+	<mode Name="input_mapping_table">
+		<param Name="DTV_SD" DecValue="0"/>
+		<param Name="DTV_HD" DecValue="0"/>
+		<param Name="DTV_UHD" DecValue="0"/>
+		<param Name="HDMI_SD" DecValue="0"/>
+		<param Name="HDMI_HD" DecValue="0"/>
+		<param Name="HDMI_UHD" DecValue="0"/>
+		<param Name="DVI" DecValue="0"/>
+		<param Name="JPEG" DecValue="0"/>
+		<param Name="NETWORK" DecValue="0"/>
+		<param Name="HDR10" DecValue="0"/>
+		<param Name="HDR10_PLUS" DecValue="0"/>
+		<param Name="HDR_HLG" DecValue="0"/>
+		<param Name="HDR_DOLBY" DecValue="0"/>
+		<param Name="ATV_NTSC" DecValue="0"/>
+		<param Name="ATV_PAL" DecValue="0"/>
+		<param Name="AV_NTSC" DecValue="0"/>
+		<param Name="AV_PAL" DecValue="0"/>
+	</mode>
+	<table Name="tab_idx_0">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="0"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="0"/>
+		<param name="snr_gain1" DecValue="128"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="409"/>
+	</table>
+	<table Name="tab_idx_1">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="7"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="10"/>
+		<param name="snr_gain1" DecValue="180"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="576"/>
+	</table>
+	<table Name="tab_idx_2">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="7"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="10"/>
+		<param name="snr_gain1" DecValue="180"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="576"/>
+	</table>
+	<table Name="tab_idx_3">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="7"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="10"/>
+		<param name="snr_gain1" DecValue="180"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="576"/>
+	</table>
+	<table Name="tab_idx_4">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="7"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="10"/>
+		<param name="snr_gain1" DecValue="180"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="576"/>
+	</table>
+	<table Name="tab_idx_5">
+		<param name="dering_en" DecValue="1"/>
+		<param name="penalty_config" DecValue="31"/>
+		<param name="varr_penalty_med_rsh" DecValue="7"/>
+		<param name="varr_penalty_snr_rsh" DecValue="7"/>
+		<param name="conr_penalty_max" DecValue="250"/>
+		<param name="luma_penalty_afa" DecValue="3"/>
+		<param name="luma_penalty_slp" DecValue="50"/>
+		<param name="luma_penalty_max" DecValue="200"/>
+		<param name="luma_penalty_cor" DecValue="20"/>
+		<param name="edge_penalty_gain0" DecValue="8"/>
+		<param name="edge_penalty_gain1" DecValue="2"/>
+		<param name="edge_penalty_gain2" DecValue="4"/>
+		<param name="edge_penalty_rsh" DecValue="2"/>
+		<param name="edge_penalty_max" DecValue="200"/>
+		<param name="csat_penalty_cor" DecValue="16"/>
+		<param name="csat_penalty_gain" DecValue="4"/>
+		<param name="csat_penalty_max" DecValue="100"/>
+		<param name="alpha_gain" DecValue="12"/>
+		<param name="alpha_dbg" DecValue="0"/>
+		<param name="alpha_dbg_th" DecValue="250"/>
+		<param name="snr_sel" DecValue="0"/>
+		<param name="snr_chk_middle_pxl" DecValue="1"/>
+		<param name="snr_th1" DecValue="10"/>
+		<param name="snr_gain1" DecValue="180"/>
+		<param name="snr_gain2" DecValue="0"/>
+		<param name="snr_slope" DecValue="576"/>
+	</table>
+</root>
