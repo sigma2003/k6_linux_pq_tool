@@ -4218,7 +4218,7 @@ BOOL LoadPictureFile(CString fname,LPPICTURE *lppi)
 void RefreshMainTitle()
 {
 	char szTitle[256];
-	char szToolVer[20]="K6_Linux_1.0.0";
+	char szToolVer[20]="K6_Linux_1.0.2";
 	sprintf(szTitle, "PQToolTV_%s build %0u",szToolVer, g_nBuildVer);
 	AfxGetMainWnd()->SetWindowText(szTitle);
 }

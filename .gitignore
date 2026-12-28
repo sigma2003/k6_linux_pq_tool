@@ -24,3 +24,7 @@ ipch/
 *.dll
 *.lib
 *.bak
+
+Doc/Debug/*.exe
+
+*.rar

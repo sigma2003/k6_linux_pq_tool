@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include"CDeringSubDlg.h"
-#define XML_ITEM_MAX_VALUE 10
+#define DERING_XML_MAX_ITEM 64
 typedef struct _dering_data_t {
 	unsigned short dering_en;
 	unsigned short  penalty_config;
@@ -39,8 +39,8 @@ typedef struct  input_mapping_table {
 typedef struct  _dering_xml_data {
 	int dering_num;
 	int map_num;
-	MAP_ITEM map_item[XML_ITEM_MAX_VALUE];
-	DERING dering_list[XML_ITEM_MAX_VALUE];
+	MAP_ITEM map_item[DERING_XML_MAX_ITEM];
+	DERING dering_list[DERING_XML_MAX_ITEM];
 }DERING_XML_DATA,*LPDERING_XML_DATA;
 
 class CDeringDlg : public CDialog
@@ -56,6 +56,7 @@ public:
 	BOOL ImportXml(int nSelection = 100);
 	BOOL ExportXml();
 	DERING_XML_DATA m_strDeringXmlData;
+	int m_nTableSel;
 	BOOL ReadXml(CString path, LPDERING_XML_DATA pData);
     BOOL WriteXml(CString path, LPDERING_XML_DATA pData);
 	void SetValue();

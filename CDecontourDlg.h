@@ -1,5 +1,5 @@
 ﻿#pragma once
-#define XML_ITEM_MAX_VALUE 10
+
 #define X_MAXVAL 255
 #include "CDecontourXml.h"
 typedef unsigned char      uint08_t;
@@ -149,7 +149,9 @@ private:
     void UpdateCurveConfig();
     void UpdateUI();
     void GetUIData();
-
+    void FillXmlCombo();
+    void LoadTable();
+    void SaveTable();
 
 
 public:

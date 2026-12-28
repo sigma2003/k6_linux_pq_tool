@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <root>
-	<enhance major_version="17"/>
-	<enhance version="2605150930"/>
+	<enhance major_version="19"/>
+	<enhance version="2608071806"/>
 	<enhance chip_version="UIS6761"/>
 	<mode Name="input_mapping_table">
 		<param Name="DTV_SD" DecValue="0"/>
@@ -13,7 +13,14 @@
 		<param Name="DVI" DecValue="1"/>
 		<param Name="JPEG" DecValue="1"/>
 		<param Name="NETWORK" DecValue="1"/>
-		<param Name="HDR" DecValue="1"/>
+		<param Name="HDR10" DecValue="1"/>
+		<param Name="HDR10_PLUS" DecValue="1"/>
+		<param Name="HDR_HLG" DecValue="1"/>
+		<param Name="HDR_DOLBY" DecValue="1"/>
+		<param Name="ATV_NTSC" DecValue="0"/>
+		<param Name="ATV_PAL" DecValue="0"/>
+		<param Name="AV_NTSC" DecValue="0"/>
+		<param Name="AV_PAL" DecValue="0"/>
 	</mode>
 	<table Name="tab_idx_0">
 		<mode Name="general">
@@ -23,20 +30,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="126"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="194"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -45,8 +52,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -59,18 +66,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -94,20 +101,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="202"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="296"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -116,8 +123,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -130,18 +137,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -165,20 +172,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -187,8 +194,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -201,18 +208,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -244,20 +251,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
+				<param name="luma_slope" DecValue="194"/>
 				<param name="mix_slope" DecValue="126"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -266,8 +273,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -280,18 +287,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -315,20 +322,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="202"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="296"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -337,8 +344,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -351,18 +358,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -386,20 +393,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -408,8 +415,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -422,18 +429,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -465,20 +472,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="126"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="194"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -487,8 +494,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -501,18 +508,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -536,20 +543,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="202"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="296"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -558,8 +565,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -572,18 +579,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -607,20 +614,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -629,8 +636,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -643,18 +650,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -686,20 +693,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="126"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="194"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -708,8 +715,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -722,18 +729,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -757,20 +764,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="202"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="296"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -779,8 +786,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -793,18 +800,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -828,20 +835,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -850,8 +857,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -864,18 +871,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -907,20 +914,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="126"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="194"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -929,8 +936,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -943,18 +950,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -978,20 +985,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="202"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="296"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -1000,8 +1007,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -1014,18 +1021,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -1049,20 +1056,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -1071,8 +1078,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -1085,18 +1092,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -1128,20 +1135,20 @@
 		<mode Name="dctr">
 			<config mode="weak">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="128"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="100"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="126"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="194"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -1150,8 +1157,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -1164,18 +1171,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -1199,20 +1206,20 @@
 			</config>
 			<config mode="medium">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="200"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="150"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
+				<param name="luma_slope" DecValue="296"/>
 				<param name="mix_slope" DecValue="202"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -1221,8 +1228,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -1235,18 +1242,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>
@@ -1270,20 +1277,20 @@
 			</config>
 			<config mode="strong">
 				<param name="intp_diff_gain" DecValue="8"/>
-				<param name="grid_diff_gain" DecValue="8"/>
-				<param name="pixl_diff_gain" DecValue="4"/>
-				<param name="ctr_diff_gain" DecValue="2"/>
-				<param name="dta_diff_gain" DecValue="2"/>
-				<param name="ctr_pxl_thr" DecValue="32"/>
+				<param name="grid_diff_gain" DecValue="6"/>
+				<param name="pixl_diff_gain" DecValue="8"/>
+				<param name="ctr_diff_gain" DecValue="8"/>
+				<param name="dta_diff_gain" DecValue="8"/>
+				<param name="ctr_pxl_thr" DecValue="106"/>
 				<param name="ctr_var_thr" DecValue="32"/>
-				<param name="mix_th1" DecValue="30"/>
-				<param name="mix_gain1" DecValue="255"/>
+				<param name="mix_th1" DecValue="10"/>
+				<param name="mix_gain1" DecValue="200"/>
 				<param name="mix_gain2" DecValue="10"/>
-				<param name="luma_slope" DecValue="48"/>
-				<param name="mix_slope" DecValue="261"/>
+				<param name="luma_slope" DecValue="64"/>
+				<param name="mix_slope" DecValue="407"/>
 				<param name="luma_th1" DecValue="30"/>
-				<param name="luma_gain1" DecValue="100"/>
-				<param name="luma_gain2" DecValue="10"/>
+				<param name="luma_gain1" DecValue="150"/>
+				<param name="luma_gain2" DecValue="30"/>
 				<param name="global_th1" DecValue="30"/>
 				<param name="global_gain1" DecValue="100"/>
 				<param name="global_gain2" DecValue="10"/>
@@ -1292,8 +1299,8 @@
 				<param name="iter_th1" DecValue="20"/>
 				<param name="iter_gain1" DecValue="250"/>
 				<param name="iter_gain2" DecValue="0"/>
-				<param name="med_mix_th1" DecValue="120"/>
-				<param name="med_mix_th2" DecValue="0"/>
+				<param name="med_mix_th1" DecValue="48"/>
+				<param name="med_mix_th2" DecValue="120"/>
 				<param name="idiff_acc_gain" DecValue="4"/>
 				<param name="gflat_cnt_gain" DecValue="4"/>
 				<param name="med_iter" DecValue="4"/>
@@ -1306,18 +1313,18 @@
 				<param name="intp_cor_th" DecValue="60"/>
 				<param name="mmdiff_cor_th" DecValue="10"/>
 				<param name="coring_gain_mmdiff" DecValue="8"/>
-				<param name="coring_gain_luma" DecValue="60"/>
-				<param name="coring_slope" DecValue="120"/>
+				<param name="coring_gain_luma" DecValue="8"/>
+				<param name="coring_slope" DecValue="160"/>
 				<param name="grid_slope" DecValue="48"/>
 				<param name="grid_th1" DecValue="96"/>
 				<param name="grid_gain1" DecValue="0"/>
 				<param name="grid_gain2" DecValue="87"/>
-				<param name="sobel_th1" DecValue="16"/>
-				<param name="sobel_th2" DecValue="30"/>
-				<param name="scn_stb_th" DecValue="0"/>
-				<param name="scn_cnt_mode" DecValue="3"/>
-				<param name="edge_cnt_th1" DecValue="3"/>
-				<param name="edge_cnt_th2" DecValue="0"/>
+				<param name="sobel_th1" DecValue="20"/>
+				<param name="sobel_th2" DecValue="8"/>
+				<param name="scn_stb_th" DecValue="256"/>
+				<param name="scn_cnt_mode" DecValue="0"/>
+				<param name="edge_cnt_th1" DecValue="30"/>
+				<param name="edge_cnt_th2" DecValue="3"/>
 				<param name="glow_cnt_th" DecValue="3200"/>
 				<param name="grid_coring_slope" DecValue="320"/>
 				<param name="grid_coring_th1" DecValue="20"/>

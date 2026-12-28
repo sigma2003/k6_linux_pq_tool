@@ -44,6 +44,8 @@ CDeringDlg::CDeringDlg(CWnd* pParent /*=nullptr*/)
 	m_Dering_data.snr_gain2 = 60;
 	m_Dering_data.snr_slope = 576;
 
+	memset(&m_strDeringXmlData, 0, sizeof(m_strDeringXmlData));
+	m_nTableSel = 0;
 }
 
 CDeringDlg::~CDeringDlg()
@@ -86,6 +88,17 @@ BOOL CDeringDlg::OnInitDialog()
 	// TODO:  在此添加额外的初始化
 	CreateSubDlg();
 	ChangeTabSel(0);
+
+	if (m_strDeringXmlData.dering_num == 0)
+	{
+		char xmlPath[MAX_PATH] = "";
+		GetExeFilePath(xmlPath, "", MAX_PATH);
+		_tcscat(xmlPath, _T("\\template\\Dering.xml"));
+		if (GetFileAttributes(xmlPath) != INVALID_FILE_ATTRIBUTES)
+			ReadXml(xmlPath, &m_strDeringXmlData);
+	}
+	if (m_strDeringXmlData.dering_num > 0)
+		UpdateUI();
 
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
@@ -198,12 +211,20 @@ void CDeringDlg::OnBnClickedBtnApplyCurrent()
 
 void CDeringDlg::OnCbnSelchangeComboNrSrcIndex()
 {
+	m_nTableSel = m_cmbTableIndex.GetCurSel();
 	memcpy(&m_Dering_data , &(m_strDeringXmlData.dering_list[m_cmbTableIndex.GetCurSel()]),sizeof(DERING));
 	m_dlgDreingSub.UpdateValue();
 }
 
 BOOL CDeringDlg::ExportXml()
 {
+
+	if (m_cmbTableIndex.GetCurSel() == CB_ERR)
+	{
+		AfxMessageBox("Please import Dering XML first.");
+		return FALSE;
+	}
+
 	m_dlgDreingSub.GetDlgItemValue();
 	memcpy(&(m_strDeringXmlData.dering_list[m_cmbTableIndex.GetCurSel()]) ,&m_Dering_data, sizeof(DERING));
 	CFileDialog dlg(FALSE, _T("xml"), _T("DERING.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("DERING Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
@@ -349,19 +370,21 @@ BOOL CDeringDlg::ReadXml(CString path, LPDERING_XML_DATA pData)
 	}
 	xml_node root = doc.child("root");
 	pugi::xpath_node_set items = doc.select_nodes("/root/mode/param");
-	pData->map_num = items.size();
+	memset(pData, 0, sizeof(DERING_XML_DATA));
 	int count = 0;
 	for (pugi::xpath_node xnode : items) {
+		if (count >= DERING_XML_MAX_ITEM)
+			break;
 		pugi::xml_node item = xnode.node();
 		CString name = item.attribute("Name").value();
 		int value = item.attribute("DecValue").as_int();
 
-		strcpy(pData->map_item[count++].name, item.attribute("Name").value());
+		strncpy_s(pData->map_item[count++].name, item.attribute("Name").value(), _TRUNCATE);
         pData->map_item[count-1].value = value;
 	}
-
+	pData->map_num = count;
 	pugi::xpath_node_set items1 = doc.select_nodes("/root/table");
-	pData->dering_num = items1.size();
+	pData->dering_num = min((int)items1.size(), DERING_XML_MAX_ITEM);
 	count = 0;
 	for (pugi::xpath_node xnode : items1) {
 		pugi::xml_node item = xnode.node();
@@ -370,6 +393,9 @@ BOOL CDeringDlg::ReadXml(CString path, LPDERING_XML_DATA pData)
 		int pos = tableName.ReverseFind('_');
 		CString it = tableName.Mid(pos+1);
 		int value = _ttoi(it);
+
+		if (value < 0 || value >= DERING_XML_MAX_ITEM)
+			continue;
 		for (pugi::xml_node child : item.children()) {
 			if (strcmp(child.attribute("name").as_string(),"dering_en") == 0) {
 				pData->dering_list[value].dering_en = child.attribute("DecValue").as_int();
@@ -452,6 +478,10 @@ BOOL CDeringDlg::ReadXml(CString path, LPDERING_XML_DATA pData)
 		}
 
 	}
+
+	m_nTableSel = 0;
+	if (pData->dering_num > 0)
+		memcpy(&m_Dering_data, &pData->dering_list[0], sizeof(DERING));
 	return true;
 }
 BOOL CDeringDlg::WriteXml(CString path, LPDERING_XML_DATA pData)
@@ -464,43 +494,38 @@ BOOL CDeringDlg::WriteXml(CString path, LPDERING_XML_DATA pData)
 BOOL CDeringDlg::ImportXml(int nSelection)
 {
 	char xmlPath[MAX_PATH] = "";
+
 	switch (nSelection)
 	{
 	case 100:
 		strcpy(xmlPath, GetXmlPath());
 		break;
 	case 101:
-		if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
-		{
-			//获取当前PC的配置
-			char g_szXmldic[MAX_PATH];
-			GetExeFilePath(g_szXmldic, "", MAX_PATH);
-			_tcscat(g_szXmldic, _T("\\template"));
-			CString g_strXmldic(g_szXmldic);
-			//system("adb root");
-			//system("adb pull /mnt/vendor/prodnv/enhance/Dering.xml " + g_strXmldic);
+	{
+		if (IDOK != AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+			return FALSE;
 
-			//检测文件是否存在
-			strcpy(xmlPath, g_szXmldic);
-			_tcscat(xmlPath, _T("\\enhance\\Dering.xml"));
-			if (FILE* file = fopen(xmlPath, "r")) {
-				fclose(file);
-			}
-			else {
-				AfxMessageBox("Get TV Dering XML Failed!");
-				return false;
-			}
+		GetExeFilePath(xmlPath, "", MAX_PATH);
+		_tcscat(xmlPath, _T("\\template"));
+		CreateDirectory(xmlPath, NULL);
+		_tcscat(xmlPath, _T("\\Dering.xml"));
+
+		if (!K6LinuxUartGetFile("/vendor/etc/enhance/dering.xml", xmlPath))
+		{
+			CString msg;
+			msg.Format(_T("Get TV Dering XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+			AfxMessageBox(msg);
+			return FALSE;
 		}
 		break;
 	}
-
-	USES_CONVERSION;
-	xml_document doc;
-	if (!doc.load_file(xmlPath)) { //加载xml文件
-		return false;
 	}
-	return ReadXml(xmlPath, &m_strDeringXmlData);
 
+	xml_document doc;
+	if (!doc.load_file(xmlPath))
+		return FALSE;
+
+	return ReadXml(xmlPath, &m_strDeringXmlData);
 }
 CString CDeringDlg::GetXmlPath() {
 	CFileDialog dlg(TRUE, _T("xml"), NULL, OFN_FILEMUSTEXIST, _T("Dering Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
@@ -518,7 +543,7 @@ void CDeringDlg::UpdateUI()
 		str.Format(_T("%d"), i);
 		m_cmbTableIndex.AddString(str);
 	}
-	m_cmbTableIndex.SetCurSel(0);
+	m_cmbTableIndex.SetCurSel(m_nTableSel);
 	m_cmbDrSrcIndex.ResetContent();
 	for (int i = 0;i < m_strDeringXmlData.map_num;i++) {
 		CString str;
@@ -549,16 +574,9 @@ void CDeringDlg::OnBnClickedBtnNrImportvalue()
 		::GetCursorPos(&curPos);
 
 		int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
-		CFileDialog dlgEx(TRUE, _T("xml"), _T("Dering.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dering Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
 		switch (nSelection)
 		{
 		case 100:
-
-			if (IDOK != dlgEx.DoModal())
-			{
-				AfxMessageBox(_T("Load Dering Param Fail!"));
-				return;
-			}
 			bRet = ImportXml(100);
 			break;
 		case 101:
@@ -605,6 +623,8 @@ void CDeringDlg::OnBnClickedBtbSetIndex()
 {
 	// TODO: 在此添加控件通知处理程序代码
 	int idx = m_cmbDrSrcIndex.GetCurSel();
+	if (idx == CB_ERR)
+		return;
 	m_strDeringXmlData.map_item[idx].value = GetDlgItemInt(IDC_EDIT_DR_SRC_INDEX);
 	m_cmbDrSrcIndex.ResetContent();
 	for (int i = 0;i < m_strDeringXmlData.map_num;i++) {

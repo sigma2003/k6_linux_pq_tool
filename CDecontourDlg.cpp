@@ -73,20 +73,28 @@ BEGIN_MESSAGE_MAP(CDecontourDlg, CDialog)
     ON_CBN_SELCHANGE(IDC_COMBO_DPY_DCTR_DBG, &CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg)
     ON_CBN_SELCHANGE(IDC_COMBO_WEIGHT, &CDecontourDlg::OnCbnSelchangeComboWeight)
 END_MESSAGE_MAP()
- void CDecontourDlg::OnSetValue() 
-{
-     //UpdateDctrFromCurveConfig();
-     GetUIData();
-     SetValue();
 
+
+void CDecontourDlg::OnSetValue()
+{
+    if (!g_CFrmConnect->m_bTvConnect)
+    {
+        AfxMessageBox("Please connect TV first.");
+        return;
+    }
+    SetValue();
 }
- void CDecontourDlg::OnGetValue()
-{
-	 GetValue();
-     UpdateCurveConfig();
-     UpdateUI();
 
-     
+void CDecontourDlg::OnGetValue()
+{
+    if (!g_CFrmConnect->m_bTvConnect)
+    {
+        AfxMessageBox("Please connect TV first.");
+        return;
+    }
+    GetValue();
+    UpdateCurveConfig();
+    UpdateUI();
 }
  void CDecontourDlg::UpdateUI()
 {
@@ -116,103 +124,127 @@ END_MESSAGE_MAP()
 
 }
 
- void CDecontourDlg::OnSetIndex()
-{
-     int idx = m_cmbSource.GetCurSel();
-     m_pXmlData->map_item[idx].value =GetDlgItemInt(IDC_EDIT_SRC_INDEX);
+ void CDecontourDlg::FillXmlCombo()
+ {
+     if (m_pXmlData == NULL)
+         return;
+
+     CString str;
+     int i;
+
+     m_cmbTableIdx.ResetContent();
+     for (i = 0; i < m_pXmlData->decontour_num; i++)
+     {
+         str.Format(_T("%d"), i);
+         m_cmbTableIdx.AddString(str);
+     }
+     m_cmbTableIdx.SetCurSel(m_nTableIdx);
+
      m_cmbSource.ResetContent();
-     for (int i = 0;i < m_pXmlData->map_num;i++) {
-         CString str;
+     for (i = 0; i < m_pXmlData->map_num; i++)
+     {
          str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);
          m_cmbSource.AddString(str);
      }
+     m_cmbSource.SetCurSel(0);
+     SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
+
+     m_cmbWeightLevel.ResetContent();
+     m_cmbWeightLevel.AddString("weak");
+     m_cmbWeightLevel.AddString("medium");
+     m_cmbWeightLevel.AddString("strong");
+     m_cmbWeightLevel.SetCurSel(m_nLevelIdx);
+ }
+
+ void CDecontourDlg::LoadTable()
+ {
+     if (m_pXmlData == NULL)
+         return;
+
+     MODE_DECONTOUR_DT* pTable = &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx];
+     ModeToDctr(&m_strDctr, &pTable->structDctr);
+     m_strDctr.en = pTable->structGeneral.reg_dpy_dctr_en;
+     m_strDctr.dbg = pTable->structGeneral.reg_dpy_dctr_dbg;
+     UpdateCurveConfig();
+     UpdateUI();
+ }
+
+ void CDecontourDlg::SaveTable()
+ {
+     if (m_pXmlData == NULL)
+         return;
+
+     DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr, &m_strDctr);
+     for (int lv = 0; lv < 3; lv++)
+     {
+         m_pXmlData->structDec[lv][m_nTableIdx].structGeneral.reg_dpy_dctr_en = m_strDctr.en;
+         m_pXmlData->structDec[lv][m_nTableIdx].structGeneral.reg_dpy_dctr_dbg = m_strDctr.dbg;
+     }
+ }
+
+ void CDecontourDlg::OnSetIndex()
+ {
+     int idx = m_cmbSource.GetCurSel();
+     int value = GetDlgItemInt(IDC_EDIT_SRC_INDEX);
+
+     if (m_pXmlData == NULL || idx == CB_ERR)
+         return;
+     if (value >= m_pXmlData->decontour_num)
+     {
+         AfxMessageBox("Index out of range.");
+         return;
+     }
+     m_pXmlData->map_item[idx].value = value;
+
+     CString str;
+     str.Format(_T("%s:%d"), m_pXmlData->map_item[idx].name, value);
+     m_cmbSource.DeleteString(idx);
+     m_cmbSource.InsertString(idx, str);
      m_cmbSource.SetCurSel(idx);
-     
-}
+ }
+
  void CDecontourDlg::OnResumeNradjust()
 {
 
 }
+
  void CDecontourDlg::OnBTNNRExportValue()
-{
-     if (m_pXmlData == NULL) {
-         MessageBox("没有导入xml数据");
+ {
+     if (m_pXmlData == NULL)
+     {
+         AfxMessageBox("Please import Decontour XML first.");
          return;
      }
-     GetUIData();
+     SaveTable();
      ExportXml();
-}
+ }
+
  void CDecontourDlg::OnBTNNRImportValue()
-{
-     bool bRet = false;
-     if (!g_CFrmConnect->m_bTvConnect) {
+ {
+     int nSelection = 100;
 
-
-         bRet =  ImportXml(100);
-     }
-     else {
+     if (g_CFrmConnect->m_bTvConnect)
+     {
          CMenu SubMenu;
          SubMenu.CreatePopupMenu();
-
          SubMenu.AppendMenu(MF_STRING, 100, "From File");
          SubMenu.AppendMenu(MF_STRING, 101, "From Current TV");
 
          POINT curPos;
          ::GetCursorPos(&curPos);
-
-         int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
-         CFileDialog dlgEx(TRUE, _T("xml"), _T("Decontour.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Decontour Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
-         switch (nSelection)
-         {
-         case 100:
-
-             if (IDOK != dlgEx.DoModal())
-             {
-                 AfxMessageBox(_T("Load Decontour Param Fail!"));
-                 return;
-             }
-             bRet= ImportXml(100);
-             break;
-         case 101:
-
-             bRet=  ImportXml(101);
-             break;
-         }
-    
-     }
-     if (bRet) {
-         m_cmbTableIdx.ResetContent();
-         for (int i = 0;i < m_pXmlData->decontour_num;i++) {
-             CString str;
-             str.Format(_T("%d"), i);
-             m_cmbTableIdx.AddString(str);
-         }
-         m_cmbTableIdx.SetCurSel(0);
-         m_cmbSource.ResetContent();
-         for (int i = 0;i < m_pXmlData->map_num;i++) {
-             CString str;
-             str.Format(_T("%s:%d"), m_pXmlData->map_item[i].name, m_pXmlData->map_item[i].value);
-             m_cmbSource.AddString(str);
-         }
-
-         m_cmbSource.SetCurSel(0);
-         SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
-          
-         ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
-
-         m_cmbWeightLevel.AddString("weak");
-         m_cmbWeightLevel.AddString("medium");
-         m_cmbWeightLevel.AddString("strong");
-         m_cmbWeightLevel.SetCurSel(0);
-         UpdateCurveConfig();
-         UpdateUI();
-
-   
-
+         nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
+         if (nSelection == 0)
+             return;
      }
 
-     //SetDlgItemInt(IDC_EDIT_SRC_INDEX, m_pXmlData->map_item[0].value);
-}
+     if (!ImportXml(nSelection))
+         return;
+
+     m_nTableIdx = 0;
+     m_nLevelIdx = 0;
+     FillXmlCombo();
+     LoadTable();
+ }
 
  void CDecontourDlg::InitialValue()
  {
@@ -261,43 +293,40 @@ END_MESSAGE_MAP()
  }
  BOOL CDecontourDlg::ImportXml(int nSelection)
  {
-	 char xmlPath[MAX_PATH] = "";
-	switch (nSelection)
-	{
-	case 100:
-		strcpy(xmlPath, GetXmlPath());
-		break;
-	case 101:
-		if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
-		{
-			//获取当前PC的配置
-			char g_szXmldic[MAX_PATH];
-			GetExeFilePath(g_szXmldic, "", MAX_PATH);
-			_tcscat(g_szXmldic, _T("template\\"));
-			CString g_strXmldic(g_szXmldic);
-			//system("adb root");
-			//system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
+     char xmlPath[MAX_PATH] = "";
 
-			//检测文件是否存在
-			strcpy(xmlPath, g_szXmldic);
-			_tcscat(xmlPath, _T("enhance\\Decontour.xml"));
-			if (FILE* file = fopen(xmlPath, "r")) {
-				fclose(file);
-			}
-			else {
-				//AfxMessageBox("Get TV decontour XML Failed!");
-				//return false;
-			}
-		}
-		break;
-	}
-    //E:\GIT\PQ_TV\pq-tool-phone\Doc\Debug\template\enhance\Decontour.xml
-	if (mXmlHandler.ReadFromFile(xmlPath) < 0) {
-		return false;
-	}
-	m_pXmlData = mXmlHandler.GetData();
-	 return true;
- 
+     if (nSelection == 101)
+     {
+         if (IDOK != AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+             return FALSE;
+
+         GetExeFilePath(xmlPath, "", MAX_PATH);
+         _tcscat(xmlPath, _T("\\template"));
+         CreateDirectory(xmlPath, NULL);
+         _tcscat(xmlPath, _T("\\Decontour.xml"));
+
+         if (!K6LinuxUartGetFile("/vendor/etc/enhance/Decontour.xml", xmlPath))
+         {
+             CString msg;
+             msg.Format(_T("Get TV Decontour XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+             AfxMessageBox(msg);
+             return FALSE;
+         }
+     }
+     else
+     {
+         strcpy(xmlPath, GetXmlPath());
+         if (xmlPath[0] == '\0')
+             return FALSE;
+     }
+
+     if (mXmlHandler.ReadFromFile(xmlPath) < 0)
+     {
+         AfxMessageBox(mXmlHandler.GetLastError());
+         return FALSE;
+     }
+     m_pXmlData = mXmlHandler.GetData();
+     return TRUE;
  }
  BOOL CDecontourDlg::ExportXml()
     
@@ -386,6 +415,21 @@ BOOL CDecontourDlg::OnInitDialog()
     m_cmbDpyDctrDbg.AddString(_T("flat region"));          // Index 9 (or 10) -> Value 10
     m_cmbDpyDctrDbg.AddString(_T("internal motion detection")); // Index 10 (or 11) -> Value 11
     m_cmbDpyDctrDbg.SetCurSel(0);
+
+    if (m_pXmlData == NULL)
+    {
+        char xmlPath[MAX_PATH] = "";
+        GetExeFilePath(xmlPath, "", MAX_PATH);
+        _tcscat(xmlPath, _T("\\template\\Decontour.xml"));
+        if (GetFileAttributes(xmlPath) != INVALID_FILE_ATTRIBUTES && mXmlHandler.ReadFromFile(xmlPath) == 0)
+        {
+            m_pXmlData = mXmlHandler.GetData();
+            FillXmlCombo();
+            LoadTable();
+        }
+    }
+    else
+        FillXmlCombo();
 
     SetDlgItem();
 
@@ -925,18 +969,11 @@ void CDecontourDlg::OnHScroll(UINT nSBCode, UINT nPos, CScrollBar* pScrollBar)
     if (nEditID) {
         SetDlgItemText(nEditID, szText);
     }
-    m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope =  ComputeSlope();
-    ((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_DEC_SLOPE))->SetScrollPos(m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
-    sprintf(szText, "%d", m_strCuvreConfig[m_cmbCurveType.GetCurSel()].slope);
-    SetDlgItemText(IDC_EDIT_DEC_SLOPE, szText);
+    if (iID == IDC_SCROLLBAR_DEC_TH1 || iID == IDC_SCROLLBAR_DEC_TH2 ||
+        iID == IDC_SCROLLBAR_DEC_GAIN1 || iID == IDC_SCROLLBAR_DEC_GAIN2)
+        UpdateDctrFromCurveConfig();
     UpdateUI();
-    ComputeData();
-    DrawCurve();
-    UpdateDctrFromCurveConfig();
-    if (m_pXmlData != NULL) {
-        
-        DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr, &m_strDctr);
-    }
+    SaveTable();
     CDialog::OnHScroll(nSBCode, nPos, pScrollBar);
 }
 
@@ -962,8 +999,8 @@ void CDecontourDlg::OnCbnSelchangeComboCurveType()
 
 void CDecontourDlg::OnBnClickedCheckDctrEnable()
 {
-
     m_strDctr.en = ((CButton*)GetDlgItem(IDC_CHECK_DCTR_ENABLE))->GetCheck();
+    SaveTable();
 }
 
 
@@ -976,17 +1013,7 @@ void CDecontourDlg::OnBnClickedCheckDbg()
 void CDecontourDlg::OnCbnSelchangeComboNrSrcIndex()
 {
     m_nTableIdx = m_cmbTableIdx.GetCurSel();
-
-    if( m_pXmlData != NULL){
-        //DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr ,&m_strDctr);
-       ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
-
-    }
-
-    UpdateCurveConfig();
-    ComputeData();
-    SetDlgItem();
-    DrawCurve();
+    LoadTable();
 }
 
 
@@ -1340,20 +1367,13 @@ int CDecontourDlg::ComputeSlope() {
 
 void CDecontourDlg::OnCbnSelchangeComboDpyDctrDbg()
 {
-    // TODO: 在此添加控件通知处理程序代码
     m_strDctr.dbg = m_cmbDpyDctrDbg.GetCurSel();
+    SaveTable();
 }
 
 
 void CDecontourDlg::OnCbnSelchangeComboWeight()
 {
     m_nLevelIdx = m_cmbWeightLevel.GetCurSel();
-    if (m_pXmlData != NULL) {
-        ModeToDctr(&m_strDctr, &m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr);
-        //DctrToMode(&m_pXmlData->structDec[m_nLevelIdx][m_nTableIdx].structDctr, &m_strDctr);
-    }
-    UpdateCurveConfig();
-    ComputeData();
-    SetDlgItem();
-    DrawCurve();
+    LoadTable();
 }
