@@ -62,8 +62,8 @@ typedef struct _djy_data {
     int16_t reg_djg_clr_prct_cb_slope_x1;
     int16_t reg_djg_clr_prct_cb_slope_x2;
     int16_t reg_djg_clr_prct_cb_slope_x3;
-    int16_t reg_djg_clr_prct_cb_slope_y0;
     int16_t reg_djg_clr_prct_cb_slope_y1;
+    int16_t reg_djg_clr_prct_cb_slope_y0;
     int16_t reg_djg_clr_prct_cb_slope_y3; // 注意：原列表跳过了 y2，此处保持原样
     int32_t reg_djg_clr_prct_cb_slope_s0;
     int32_t reg_djg_clr_prct_cb_slope_s2; // 注意：原列表跳过了 s1，此处保持原样
@@ -92,6 +92,7 @@ typedef struct _djy_data_ {
     int16_t reg_djg_final_gain;
 }DEJAGGY_ARR, * LPDEJAGGY_ARR;
 
+#define DEJAGGY_XML_MAX_ITEM 64
 typedef struct  _mapping_table {
     char name[100];
     unsigned int value;
@@ -100,8 +101,8 @@ typedef struct  _mapping_table {
 typedef struct  _xml_data {
     unsigned int map_num;
     unsigned int data_num;
-    MAPITEM map_item[10];
-    DEJAGGY_ARR dejaggy_arr[10];
+    MAPITEM map_item[DEJAGGY_XML_MAX_ITEM];
+    DEJAGGY_ARR dejaggy_arr[DEJAGGY_XML_MAX_ITEM];
 
 }XML_DATA, * LPXMLDATA;
 // CDejaggyDlg 对话框

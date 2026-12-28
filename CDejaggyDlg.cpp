@@ -99,6 +99,12 @@ CString CDejaggyDlg::GetXmlPath() {
 BOOL CDejaggyDlg::ExportXml()
 {
 
+	if (m_strXmlData.data_num == 0)
+	{
+		AfxMessageBox("Please import Dejaggy XML first.");
+		return FALSE;
+	}
+
 	CFileDialog dlg(FALSE, _T("xml"), _T("DEJAGGY.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("DEJAGGY Tuning Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
 
 	if (IDOK != dlg.DoModal())
@@ -109,48 +115,44 @@ BOOL CDejaggyDlg::ExportXml()
 	WriteXml(dlg.GetPathName(), &m_strXmlData);
 	return TRUE;
 }
+
 BOOL CDejaggyDlg::ImportXml(int nSelection)
 {
 	char xmlPath[MAX_PATH] = "";
-	switch (nSelection)
+
+	if (nSelection == 101)
 	{
-	case 100:
-		strcpy(xmlPath, GetXmlPath());
-		break;
-	case 101:
-		if (IDOK == AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+		if (IDOK != AfxMessageBox("It will take several time, OK?", MB_OKCANCEL))
+			return FALSE;
+
+		GetExeFilePath(xmlPath, "", MAX_PATH);
+		_tcscat(xmlPath, _T("\\template"));
+		CreateDirectory(xmlPath, NULL);
+		_tcscat(xmlPath, _T("\\Dejaggy.xml"));
+
+		if (!K6LinuxUartGetFile("/vendor/etc/enhance/Dejaggy.xml", xmlPath))
 		{
-			//获取当前PC的配置
-			char g_szXmldic[MAX_PATH];
-			GetExeFilePath(g_szXmldic, "", MAX_PATH);
-			_tcscat(g_szXmldic, _T("\\template"));
-			CString g_strXmldic(g_szXmldic);
-			//system("adb root");
-			//system("adb pull /mnt/vendor/prodnv/enhance/ " + g_strXmldic);
-
-			//检测文件是否存在
-			strcpy(xmlPath, g_szXmldic);
-			_tcscat(xmlPath, _T("\\enhance\\Dejaggy.xml"));
-			if (FILE* file = fopen(xmlPath, "r")) {
-				fclose(file);
-			}
-			else {
-				AfxMessageBox("Get TV dejaggy XML Failed!");
-				return false;
-			}
+			CString msg;
+			msg.Format(_T("Get TV Dejaggy XML Failed!\r\n%s"), (LPCTSTR)K6LinuxUartGetLastErrorText());
+			AfxMessageBox(msg);
+			return FALSE;
 		}
-		break;
+	}
+	else
+	{
+		strcpy(xmlPath, GetXmlPath());
+		if (xmlPath[0] == '\0')
+			return FALSE;
 	}
 
-	USES_CONVERSION;
-	xml_document doc;
-	if (!doc.load_file(xmlPath)) { //加载xml文件
-		return false;
+	if (!ReadXml(xmlPath, &m_strXmlData))
+	{
+		AfxMessageBox("Load Dejaggy Param Fail!");
+		return FALSE;
 	}
-
-	return ReadXml(xmlPath, &m_strXmlData);
-
+	return TRUE;
 }
+
 BOOL CDejaggyDlg::WriteXml(CString path, LPXMLDATA pData)
 {
 	if (!pData) return FALSE;
@@ -284,29 +286,32 @@ BOOL CDejaggyDlg::ReadXml(CString path, LPXMLDATA pData)
 		return false;
 	}
 	xml_node root = doc.child("root");
-	pugi::xpath_node_set items = doc.select_nodes("/root/mode/param");
-	pData->map_num = items.size();
-	int count = 0;
-	for (pugi::xpath_node xnode : items) {
-		pugi::xml_node item = xnode.node();
-		CString name = item.attribute("Name").value();
-		int value = item.attribute("DecValue").as_int();
+		pugi::xpath_node_set items = doc.select_nodes("/root/mode/param");
+		memset(pData, 0, sizeof(XML_DATA));
+		int count = 0;
+		for (pugi::xpath_node xnode : items) {
+			if (count >= DEJAGGY_XML_MAX_ITEM)
+				break;
+			pugi::xml_node item = xnode.node();
+			int value = item.attribute("DecValue").as_int();
 
-		strcpy(pData->map_item[count++].name, item.attribute("Name").value());
-		pData->map_item[count - 1].value = value;
-	}
+			strncpy_s(pData->map_item[count++].name, item.attribute("Name").value(), _TRUNCATE);
+			pData->map_item[count - 1].value = value;
+		}
+		pData->map_num = count;
 
-	pugi::xpath_node_set items1 = doc.select_nodes("/root/table");
-	pData->data_num = items1.size();
-	count = 0;
-	for (pugi::xpath_node xnode : items1) {
-		pugi::xml_node item = xnode.node();
+		pugi::xpath_node_set items1 = doc.select_nodes("/root/table");
+		pData->data_num = min((int)items1.size(), DEJAGGY_XML_MAX_ITEM);
+		for (pugi::xpath_node xnode : items1) {
+			pugi::xml_node item = xnode.node();
 
-		CString tableName = item.attribute("Name").as_string();
-		int pos = tableName.ReverseFind('_');
-		CString it = tableName.Mid(pos + 1);
-		int value = _ttoi(it);
-		for (pugi::xml_node child : item.children()) {
+			CString tableName = item.attribute("Name").as_string();
+			int pos = tableName.ReverseFind('_');
+			CString it = tableName.Mid(pos + 1);
+			int value = _ttoi(it);
+			if (value < 0 || value >= DEJAGGY_XML_MAX_ITEM)
+				continue;
+			for (pugi::xml_node child : item.children()) {
 			if (strcmp(child.attribute("name").as_string(), "djg_enable") == 0) {
 				pData->dejaggy_arr[value].reg_djg_enable = child.attribute("DecValue").as_int();
 			}
@@ -607,10 +612,11 @@ void CDejaggyDlg::UpdateUI(int tableIdx )
 		m_cmbSource.AddString(str);
 	}
 	m_cmbSource.SetCurSel(0);
-	SetDlgItemInt(IDC_EDIT_DJY_INDEX_0, m_strXmlData.map_item[m_cmbSource.GetCurSel()].value);
-	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_FINAL_GAIN))->SetScrollPos(m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_final_gain);
-	SetDlgItemInt(IDC_EDIT_FINAL_GAIN, m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_final_gain);
-	((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->SetCheck(m_strXmlData.dejaggy_arr[m_cmbSource.GetCurSel()].reg_djg_enable);
+	if (m_strXmlData.map_num > 0)
+		SetDlgItemInt(IDC_EDIT_DJY_INDEX_0, m_strXmlData.map_item[0].value);
+	((CScrollBar*)GetDlgItem(IDC_SCROLLBAR_FINAL_GAIN))->SetScrollPos(m_strXmlData.dejaggy_arr[tableIdx].reg_djg_final_gain);
+	SetDlgItemInt(IDC_EDIT_FINAL_GAIN, m_strXmlData.dejaggy_arr[tableIdx].reg_djg_final_gain);
+	((CButton*)GetDlgItem(IDC_CHECK_ENABLE))->SetCheck(m_strXmlData.dejaggy_arr[tableIdx].reg_djg_enable);
 	m_dlgDjySub2.UpdateUI(tableIdx,m_dlgDjySub2.m_nCurIdx);
     m_dlgDjySub1.SetUIValue(tableIdx, m_dlgDjySub1.m_nCurIdx);
 }
@@ -641,7 +647,15 @@ BOOL CDejaggyDlg::OnInitDialog()
 	m_cmbTableIdx.SetCurSel(0);
 	CreateSubDlg();
 	ChangeTabSel(0);
-	UpdateUI(0);
+	if (m_strXmlData.data_num == 0)
+	{
+		char xmlPath[MAX_PATH] = "";
+		GetExeFilePath(xmlPath, "", MAX_PATH);
+		_tcscat(xmlPath, _T("\\template\\Dejaggy.xml"));
+		if (GetFileAttributes(xmlPath) != INVALID_FILE_ATTRIBUTES)
+			ReadXml(xmlPath, &m_strXmlData);
+	}
+	UpdateUI(m_nTableIdx);
 	return TRUE;  // return TRUE unless you set the focus to a control
 	// 异常: OCX 属性页应返回 FALSE
 }
@@ -657,54 +671,28 @@ BOOL CDejaggyDlg::OnInitDialog()
 
 void CDejaggyDlg::OnBnClickedBtnNrImportvalue()
 {
-	// TODO: 在此添加控件通知处理程序代码
-	bool bRet = false;
-	if (!g_CFrmConnect->m_bTvConnect) {
-		CFileDialog dlg(TRUE, _T("xml"), _T("Dejaggy.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dejaggy Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
-		if (IDOK != dlg.DoModal())
-		{
-			AfxMessageBox(_T("Load Dejaggy Param Fail!"));
-			return;
-		}
+	int nSelection = 100;
 
-		USES_CONVERSION;
-		//m_docMemc.reset();
-
-		bRet = ImportXml(100);
-	}
-	else {
+	if (g_CFrmConnect->m_bTvConnect)
+	{
 		CMenu SubMenu;
 		SubMenu.CreatePopupMenu();
-
 		SubMenu.AppendMenu(MF_STRING, 100, "From File");
 		SubMenu.AppendMenu(MF_STRING, 101, "From Current TV");
 
 		POINT curPos;
 		::GetCursorPos(&curPos);
-
-		int nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
-		CFileDialog dlgEx(TRUE, _T("xml"), _T("Dejaggy.xml"), OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, _T("Dejaggy Data(*.xml)|*.xml|All Files (*.*)|*.*||"), this);
-		switch (nSelection)
-		{
-		case 100:
-
-			if (IDOK != dlgEx.DoModal())
-			{
-				AfxMessageBox(_T("Load Dejaggy Param Fail!"));
-				return;
-			}
-			bRet = ImportXml(100);
-			break;
-		case 101:
-
-			bRet = ImportXml(101);
-			break;
-		}
-
+		nSelection = SubMenu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RETURNCMD, curPos.x, curPos.y, this, NULL);
+		if (nSelection == 0)
+			return;
 	}
+
+	if (!ImportXml(nSelection))
+		return;
+
+	m_nTableIdx = 0;
 	UpdateUI(0);
 }
-
 
 void CDejaggyDlg::OnBnClickedBtnNrExportvalue()
 {
@@ -715,15 +703,14 @@ void CDejaggyDlg::OnBnClickedBtnNrExportvalue()
 
 void CDejaggyDlg::OnBnClickedBtnSetValue()
 {
-	/*
 	if (g_bThreadRunning) return;
 
 	if (!g_CFrmConnect->m_bTvConnect)
 	{
 		AfxMessageBox("Please connect TV first.");
 		return;
-	}*/
-    SetValue();
+	}
+	SetValue();
 }
 
 
@@ -743,13 +730,21 @@ void CDejaggyDlg::OnBnClickedBtnGetValue()
 void CDejaggyDlg::OnBnClickedBtbSetIndex()
 {
 	int idx = m_cmbSource.GetCurSel();
-	m_strXmlData.map_item[idx].value = GetDlgItemInt(IDC_EDIT_DJY_INDEX_0);
-	m_cmbSource.ResetContent();
-	for (int i = 0;i < m_strXmlData.map_num;i++) {
-		CString str;
-		str.Format(_T("%s:%d"), m_strXmlData.map_item[i].name, m_strXmlData.map_item[i].value);
-		m_cmbSource.AddString(str);
+	int value = GetDlgItemInt(IDC_EDIT_DJY_INDEX_0);
+
+	if (idx == CB_ERR)
+		return;
+	if (value >= (int)m_strXmlData.data_num)
+	{
+		AfxMessageBox("Index out of range.");
+		return;
 	}
+	m_strXmlData.map_item[idx].value = value;
+
+	CString str;
+	str.Format(_T("%s:%d"), m_strXmlData.map_item[idx].name, value);
+	m_cmbSource.DeleteString(idx);
+	m_cmbSource.InsertString(idx, str);
 	m_cmbSource.SetCurSel(idx);
 }
 
